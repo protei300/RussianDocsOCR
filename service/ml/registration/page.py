@@ -75,67 +75,77 @@ class RegistrationReader:
     def cut(self, pipe, rgb: np.ndarray, *, docconf: float = 0.5, img_size: int = 1500) -> dict:
         """Steps -1, 1 and 2. Must run while the pipeline is leased; returns plain data
         (crops are copies), so the stamps can be read after the lease is released."""
+        from service.ml.runtime import wipe_arrays
+
         t0 = time.perf_counter()
         with _quiet():
             res = pipe.process_frame(rgb, ocr=False, find_text_fields=False, check_quality=True,
                                      docconf=docconf, img_size=img_size)
-        types = sorted({r.doctype or 'NONE' for r in res})
-        top = res[0]
-        quality = {str(k): (float(v) if isinstance(v, (int, float, np.generic)) else str(v))
-                   for k, v in (top.quality or {}).items()}
-        out = {'doc_type': top.doctype or 'NONE', 'types_in_frame': types, 'quality': quality,
-               'pages': [], 'stamps': [], 'timings': {}}
-        t = top.doctype or 'NONE'
-        if len(res) > 1 and len(types) > 1:
-            out['decision'] = 'multiple_documents'
-        elif t == ADDR:
-            out['decision'] = 'registration'
-        elif t != 'NONE':
-            out['decision'] = 'not_registration'
-        else:
-            out['decision'] = ('stamp_fragment' if self._best_stamp(pipe, rgb) >= self.cfg.stamp_conf_fallback
-                               else 'no_document')
-        out['timings']['frame'] = time.perf_counter() - t0
-        if out['decision'] not in ('registration', 'stamp_fragment'):
-            return out
-        t0 = time.perf_counter()
-        if out['decision'] == 'registration':
-            # the way back to the photo is copied: the caller zeroes every array the
-            # pipeline kept once the lease ends (runtime rule 11), its matrices included,
-            # and the stamps' boxes are mapped back after that
-            geometry = copy.deepcopy(top.geometry)
+        try:
+            types = sorted({r.doctype or 'NONE' for r in res})
+            top = res[0]
+            quality = {str(k): (bool(v) if isinstance(v, (bool, np.bool_))
+                                else float(v) if isinstance(v, (int, float, np.generic))
+                                else str(v))
+                       for k, v in (top.quality or {}).items()}
+            out = {'doc_type': top.doctype or 'NONE', 'types_in_frame': types, 'quality': quality,
+                   'pages': [], 'stamps': [], 'timings': {}}
+            t = top.doctype or 'NONE'
+            if len(res) > 1 and len(types) > 1:
+                out['decision'] = 'multiple_documents'
+            elif t == ADDR:
+                out['decision'] = 'registration'
+            elif t != 'NONE':
+                out['decision'] = 'not_registration'
+            else:
+                out['decision'] = ('stamp_fragment' if self._best_stamp(pipe, rgb) >= self.cfg.stamp_conf_fallback
+                                   else 'no_document')
+            out['timings']['frame'] = time.perf_counter() - t0
+            if out['decision'] not in ('registration', 'stamp_fragment'):
+                return out
+            t0 = time.perf_counter()
+            if out['decision'] == 'registration':
+                # the way back to the photo is copied: the caller zeroes every array the
+                # pipeline kept once the lease ends (runtime rule 11), its matrices included,
+                # and the stamps' boxes are mapped back after that
+                geometry = copy.deepcopy(top.geometry)
 
-            def to_photo(pts, g=geometry):
-                pts = np.asarray(pts, np.float64).reshape(-1, 2)
-                return pts if g is None else g.to_input(pts)
-            canvas = top.img_with_fixed_perspective
-            pages = self._pages(top, rgb)
-            obbs = self._detect(pipe, canvas)
-            for p in pages:
-                if p['cut']:
-                    p.update(decision='cut', page_type=None, page_conf=None, decided_by='cut', best_stamp_conf=None)
-                else:
-                    kind, t, c = self._page_kind(pipe, p['img'])
-                    by = 'classifier'
-                    # the stamp detector outranks the page classifier (user, decision #185): on half a
-                    # spread the classifier often says NONE or another type while the stamps are sure
-                    best = max((float(o[5]) for o in obbs if p['x0'] <= o[0] < p['x1']), default=0.0)
-                    if kind != 'registration' and best >= self.cfg.stamp_conf_fallback:
-                        kind, by = 'registration', 'stamps'
-                    p.update(decision=kind, page_type=t, page_conf=c, decided_by=by,
-                             best_stamp_conf=round(best, 4))
-                p.pop('img', None)
-        else:                                       # the photo itself is the stamp's page
-            canvas, to_photo = rgb, (lambda pts: np.asarray(pts, np.float64).reshape(-1, 2))
-            h, w = rgb.shape[:2]
-            pages = [{'x0': 0.0, 'x1': float(w), 'y0': 0.0, 'quad': None, 'outside': 0.0, 'cut': False,
-                      'decision': 'registration', 'page_type': ADDR, 'page_conf': None,
-                      'decided_by': 'stamp_fragment', 'best_stamp_conf': None}]
-            obbs = self._detect(pipe, canvas)
-        out['pages'] = pages
-        out['stamps'] = self._stamp_crops(canvas, to_photo, pages, obbs, pipe.registration_stamps)
-        out['timings']['stamps_found'] = time.perf_counter() - t0
-        return out
+                def to_photo(pts, g=geometry):
+                    pts = np.asarray(pts, np.float64).reshape(-1, 2)
+                    return pts if g is None else g.to_input(pts)
+                canvas = top.img_with_fixed_perspective
+                pages = self._pages(top, rgb)
+                obbs = self._detect(pipe, canvas)
+                for p in pages:
+                    if p['cut']:
+                        p.update(decision='cut', page_type=None, page_conf=None, decided_by='cut', best_stamp_conf=None)
+                    else:
+                        kind, t, c = self._page_kind(pipe, p['img'])
+                        by = 'classifier'
+                        # the stamp detector outranks the page classifier (user, decision #185): on half a
+                        # spread the classifier often says NONE or another type while the stamps are sure
+                        best = max((float(o[5]) for o in obbs if p['x0'] <= o[0] < p['x1']), default=0.0)
+                        if kind != 'registration' and best >= self.cfg.stamp_conf_fallback:
+                            kind, by = 'registration', 'stamps'
+                        p.update(decision=kind, page_type=t, page_conf=c, decided_by=by,
+                                 best_stamp_conf=round(best, 4))
+                    p.pop('img', None)
+            else:                                       # the photo itself is the stamp's page
+                canvas, to_photo = rgb, (lambda pts: np.asarray(pts, np.float64).reshape(-1, 2))
+                h, w = rgb.shape[:2]
+                pages = [{'x0': 0.0, 'x1': float(w), 'y0': 0.0, 'quad': None, 'outside': 0.0, 'cut': False,
+                          'decision': 'registration', 'page_type': ADDR, 'page_conf': None,
+                          'decided_by': 'stamp_fragment', 'best_stamp_conf': None}]
+                obbs = self._detect(pipe, canvas)
+            out['pages'] = pages
+            out['stamps'] = self._stamp_crops(canvas, to_photo, pages, obbs, pipe.registration_stamps)
+            out['timings']['stamps_found'] = time.perf_counter() - t0
+            return out
+        finally:
+            # Wipe every PipelineResults produced by process_frame (including earlier
+            # elements on multiple_documents frames that are not pipe.results).
+            for r in res:
+                wipe_arrays(getattr(r, '_meta_results', None))
 
     def _best_stamp(self, pipe, img) -> float:
         det = pipe.registration_stamps

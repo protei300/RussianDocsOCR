@@ -4,246 +4,246 @@
     {
       "ambiguous": false,
       "cls": 31,
-      "conf": 0.956,
+      "conf": 0.947,
       "display": "Reg_number",
       "id": "b0",
       "kind": "text",
       "label": "Reg_number",
-      "text": "P106CM78",
-      "x1": 602,
-      "x2": 754,
-      "y1": 279,
-      "y2": 316
+      "text": "M788HY102",
+      "x1": 567,
+      "x2": 730,
+      "y1": 249,
+      "y2": 283
     },
     {
       "ambiguous": false,
       "cls": 32,
-      "conf": 0.942,
+      "conf": 0.944,
       "display": "VIN",
       "id": "b1",
       "kind": "text",
       "label": "VIN",
-      "text": "3PWPZEZXJLLSA8216",
-      "x1": 119,
-      "x2": 429,
-      "y1": 392,
-      "y2": 430
+      "text": "XDFA3RU65JTYZGNCT",
+      "x1": 90,
+      "x2": 408,
+      "y1": 351,
+      "y2": 386
     },
     {
       "ambiguous": false,
       "cls": 33,
-      "conf": 0.926,
+      "conf": 0.884,
       "display": "Vehicle_make_ru",
       "id": "b2",
       "kind": "text",
       "label": "Vehicle_make_ru",
-      "text": "ВАЗ 21140",
-      "x1": 467,
-      "x2": 618,
-      "y1": 436,
-      "y2": 473
+      "text": "МЕРСЕДЕС-БЕНЦ Е200",
+      "x1": 435,
+      "x2": 765,
+      "y1": 391,
+      "y2": 431
     },
     {
       "ambiguous": false,
       "cls": 34,
-      "conf": 0.937,
+      "conf": 0.901,
       "display": "Vehicle_make_en",
       "id": "b3",
       "kind": "text",
       "label": "Vehicle_make_en",
-      "text": "VAZ 21140",
-      "x1": 472,
-      "x2": 611,
-      "y1": 479,
-      "y2": 510
+      "text": "MERCEDES-BENZ E200",
+      "x1": 437,
+      "x2": 754,
+      "y1": 427,
+      "y2": 459
     },
     {
       "ambiguous": false,
       "cls": 35,
-      "conf": 0.932,
+      "conf": 0.938,
       "display": "Vehicle_type",
       "id": "b4",
       "kind": "text",
       "label": "Vehicle_type",
-      "text": "ЛЕГКОВОЙ ВНЕДОРОЖНИК",
-      "x1": 312,
-      "x2": 624,
-      "y1": 508,
-      "y2": 555
+      "text": "ЛЕГКОВОЙ СЕДАН",
+      "x1": 281,
+      "x2": 545,
+      "y1": 449,
+      "y2": 498
     },
     {
       "ambiguous": false,
       "cls": 36,
-      "conf": 0.947,
+      "conf": 0.922,
       "display": "Vehicle_category",
       "id": "b5",
       "kind": "text",
       "label": "Vehicle_category",
-      "text": "B/M1",
-      "x1": 775,
-      "x2": 853,
-      "y1": 574,
-      "y2": 611
+      "text": "B",
+      "x1": 737,
+      "x2": 767,
+      "y1": 502,
+      "y2": 533
     },
     {
       "ambiguous": false,
       "cls": 37,
-      "conf": 0.935,
+      "conf": 0.928,
       "display": "Vehicle_year",
       "id": "b6",
       "kind": "text",
       "label": "Vehicle_year",
-      "text": "2019",
-      "x1": 470,
-      "x2": 544,
-      "y1": 604,
-      "y2": 640
+      "text": "2014",
+      "x1": 436,
+      "x2": 508,
+      "y1": 547,
+      "y2": 581
     },
     {
       "ambiguous": false,
       "cls": 38,
-      "conf": 0.942,
+      "conf": 0.931,
       "display": "Chassis_number",
       "id": "b7",
       "kind": "text",
       "label": "Chassis_number",
       "text": "ОТСУТСТВУЕТ",
-      "x1": 475,
-      "x2": 688,
-      "y1": 652,
-      "y2": 688
+      "x1": 454,
+      "x2": 665,
+      "y1": 590,
+      "y2": 624
     },
     {
       "ambiguous": false,
       "cls": 39,
-      "conf": 0.92,
+      "conf": 0.927,
       "display": "Body_number",
       "id": "b8",
       "kind": "text",
       "label": "Body_number",
-      "text": "3PWPZEZXJLLSA8216",
-      "x1": 148,
-      "x2": 450,
-      "y1": 744,
-      "y2": 781
+      "text": "XDFA3RU65JTYZGNCT",
+      "x1": 90,
+      "x2": 404,
+      "y1": 683,
+      "y2": 718
     },
     {
       "ambiguous": false,
       "cls": 40,
-      "conf": 0.953,
+      "conf": 0.932,
       "display": "Vehicle_color",
       "id": "b9",
       "kind": "text",
       "label": "Vehicle_color",
-      "text": "БЕЖЕВЫЙ",
-      "x1": 262,
-      "x2": 422,
-      "y1": 786,
-      "y2": 829
+      "text": "СНЕЖНО-БЕЛЫЙ",
+      "x1": 207,
+      "x2": 460,
+      "y1": 723,
+      "y2": 768
     },
     {
       "ambiguous": false,
       "cls": 41,
-      "conf": 0.952,
+      "conf": 0.928,
       "display": "Engine_power",
       "id": "b10",
       "kind": "text",
       "label": "Engine_power",
-      "text": "217/295",
-      "x1": 771,
-      "x2": 879,
-      "y1": 858,
-      "y2": 893
+      "text": "135.3/184",
+      "x1": 726,
+      "x2": 877,
+      "y1": 785,
+      "y2": 819
     },
     {
       "ambiguous": false,
       "cls": 42,
-      "conf": 0.938,
+      "conf": 0.941,
       "display": "Eco_class",
       "id": "b11",
       "kind": "text",
       "label": "Eco_class",
-      "text": "ШЕСТОЙ",
-      "x1": 581,
-      "x2": 714,
-      "y1": 899,
-      "y2": 943
+      "text": "ТРЕТИЙ",
+      "x1": 530,
+      "x2": 657,
+      "y1": 824,
+      "y2": 867
     },
     {
       "ambiguous": false,
       "cls": 43,
-      "conf": 0.933,
+      "conf": 0.934,
       "display": "Max_mass",
       "id": "b12",
       "kind": "text",
       "label": "Max_mass",
-      "text": "3168",
-      "x1": 860,
-      "x2": 929,
-      "y1": 952,
-      "y2": 986
+      "text": "2192",
+      "x1": 819,
+      "x2": 891,
+      "y1": 879,
+      "y2": 912
     },
     {
       "ambiguous": false,
       "cls": 44,
-      "conf": 0.93,
+      "conf": 0.924,
       "display": "Curb_mass",
       "id": "b13",
       "kind": "text",
       "label": "Curb_mass",
-      "text": "2490",
-      "x1": 863,
-      "x2": 933,
-      "y1": 993,
-      "y2": 1027
+      "text": "1640",
+      "x1": 820,
+      "x2": 891,
+      "y1": 926,
+      "y2": 959
     },
     {
       "ambiguous": false,
       "cls": 45,
-      "conf": 0.936,
+      "conf": 0.939,
       "display": "PTS_number",
       "id": "b14",
       "kind": "text",
       "label": "PTS_number",
-      "text": "ПТС: 50РК403873",
-      "x1": 188,
-      "x2": 413,
-      "y1": 1116,
-      "y2": 1153
-    },
-    {
-      "ambiguous": false,
-      "cls": 5,
-      "conf": 0.936,
-      "display": "Document number",
-      "id": "b15",
-      "kind": "text",
-      "label": "Licence_number",
-      "text": "26 56 845008",
-      "x1": 449,
-      "x2": 712,
-      "y1": 1187,
-      "y2": 1233
+      "text": "ПТС: 52ТЕ346370",
+      "x1": 87,
+      "x2": 329,
+      "y1": 1068,
+      "y2": 1104
     },
     {
       "ambiguous": true,
       "cls": 5,
-      "conf": 0.925,
+      "conf": 0.947,
+      "display": "Document number",
+      "id": "b15",
+      "kind": "text",
+      "label": "Licence_number",
+      "text": null,
+      "x1": 362,
+      "x2": 648,
+      "y1": 1145,
+      "y2": 1188
+    },
+    {
+      "ambiguous": false,
+      "cls": 5,
+      "conf": 0.95,
       "display": "Document number",
       "id": "b16",
       "kind": "text",
       "label": "Licence_number",
-      "text": null,
-      "x1": 466,
-      "x2": 679,
-      "y1": 1233,
-      "y2": 1277
+      "text": "99 64 783960",
+      "x1": 403,
+      "x2": 605,
+      "y1": 1200,
+      "y2": 1238
     }
   ],
   "canvas": {
-    "height": 1409,
+    "height": 1275,
     "is_fallback": false,
-    "width": 1010
+    "width": 958
   },
   "coord_space": "canvas",
   "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
@@ -256,17 +256,17 @@
       "box_ids": [
         "b8"
       ],
-      "conf": 0.92,
+      "conf": 0.927,
       "display": "Body_number",
       "name": "Body_number",
       "script": "ru",
-      "value": "3PWPZEZXJLLSA8216"
+      "value": "XDFA3RU65JTYZGNCT"
     },
     {
       "box_ids": [
         "b7"
       ],
-      "conf": 0.942,
+      "conf": 0.931,
       "display": "Chassis_number",
       "name": "Chassis_number",
       "script": "ru",
@@ -276,161 +276,161 @@
       "box_ids": [
         "b13"
       ],
-      "conf": 0.93,
+      "conf": 0.924,
       "display": "Curb_mass",
       "name": "Curb_mass",
       "script": "ru",
-      "value": "2490"
+      "value": "1640"
     },
     {
       "box_ids": [
         "b11"
       ],
-      "conf": 0.938,
+      "conf": 0.941,
       "display": "Eco_class",
       "name": "Eco_class",
       "script": "ru",
-      "value": "ШЕСТОЙ"
+      "value": "ТРЕТИЙ"
     },
     {
       "box_ids": [
         "b10"
       ],
-      "conf": 0.952,
+      "conf": 0.928,
       "display": "Engine_power",
       "name": "Engine_power",
       "script": "ru",
-      "value": "217/295"
+      "value": "135.3/184"
     },
     {
       "box_ids": [
         "b15",
         "b16"
       ],
-      "conf": 0.936,
+      "conf": 0.95,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
-      "value": "26 56 845008"
+      "value": "99 64 783960"
     },
     {
       "box_ids": [
         "b12"
       ],
-      "conf": 0.933,
+      "conf": 0.934,
       "display": "Max_mass",
       "name": "Max_mass",
       "script": "ru",
-      "value": "3168"
+      "value": "2192"
     },
     {
       "box_ids": [
         "b14"
       ],
-      "conf": 0.936,
+      "conf": 0.939,
       "display": "PTS_number",
       "name": "PTS_number",
       "script": "ru",
-      "value": "ПТС: 50РК403873"
+      "value": "ПТС: 52ТЕ346370"
     },
     {
       "box_ids": [
         "b0"
       ],
-      "conf": 0.956,
+      "conf": 0.947,
       "display": "Reg_number",
       "name": "Reg_number",
       "script": "ru",
-      "value": "P106CM78"
+      "value": "M788HY102"
     },
     {
       "box_ids": [
         "b1"
       ],
-      "conf": 0.942,
+      "conf": 0.944,
       "display": "VIN",
       "name": "VIN",
       "script": "ru",
-      "value": "3PWPZEZXJLLSA8216"
+      "value": "XDFA3RU65JTYZGNCT"
     },
     {
       "box_ids": [
         "b5"
       ],
-      "conf": 0.947,
+      "conf": 0.922,
       "display": "Vehicle_category",
       "name": "Vehicle_category",
       "script": "ru",
-      "value": "B/M1"
+      "value": "B"
     },
     {
       "box_ids": [
         "b9"
       ],
-      "conf": 0.953,
+      "conf": 0.932,
       "display": "Vehicle_color",
       "name": "Vehicle_color",
       "script": "ru",
-      "value": "БЕЖЕВЫЙ"
+      "value": "СНЕЖНО-БЕЛЫЙ"
     },
     {
       "box_ids": [
         "b3"
       ],
-      "conf": 0.937,
+      "conf": 0.901,
       "display": "Vehicle_make_en",
       "name": "Vehicle_make_en",
       "script": "en",
-      "value": "VAZ 21140"
+      "value": "MERCEDES-BENZ E200"
     },
     {
       "box_ids": [
         "b2"
       ],
-      "conf": 0.926,
+      "conf": 0.884,
       "display": "Vehicle_make_ru",
       "name": "Vehicle_make_ru",
       "script": "ru",
-      "value": "ВАЗ 21140"
+      "value": "МЕРСЕДЕС-БЕНЦ Е200"
     },
     {
       "box_ids": [
         "b4"
       ],
-      "conf": 0.932,
+      "conf": 0.938,
       "display": "Vehicle_type",
       "name": "Vehicle_type",
       "script": "ru",
-      "value": "ЛЕГКОВОЙ ВНЕДОРОЖНИК"
+      "value": "ЛЕГКОВОЙ СЕДАН"
     },
     {
       "box_ids": [
         "b6"
       ],
-      "conf": 0.935,
+      "conf": 0.928,
       "display": "Vehicle_year",
       "name": "Vehicle_year",
       "script": "ru",
-      "value": "2019"
+      "value": "2014"
     }
   ],
   "ocr": {
-    "Body_number": "3PWPZEZXJLLSA8216",
+    "Body_number": "XDFA3RU65JTYZGNCT",
     "Chassis_number": "ОТСУТСТВУЕТ",
-    "Curb_mass": "2490",
-    "Eco_class": "ШЕСТОЙ",
-    "Engine_power": "217/295",
-    "Licence_number": "26 56 845008",
-    "Max_mass": "3168",
-    "PTS_number": "ПТС: 50РК403873",
-    "Reg_number": "P106CM78",
-    "VIN": "3PWPZEZXJLLSA8216",
-    "Vehicle_category": "B/M1",
-    "Vehicle_color": "БЕЖЕВЫЙ",
-    "Vehicle_make_en": "VAZ 21140",
-    "Vehicle_make_ru": "ВАЗ 21140",
-    "Vehicle_type": "ЛЕГКОВОЙ ВНЕДОРОЖНИК",
-    "Vehicle_year": "2019"
+    "Curb_mass": "1640",
+    "Eco_class": "ТРЕТИЙ",
+    "Engine_power": "135.3/184",
+    "Licence_number": "99 64 783960",
+    "Max_mass": "2192",
+    "PTS_number": "ПТС: 52ТЕ346370",
+    "Reg_number": "M788HY102",
+    "VIN": "XDFA3RU65JTYZGNCT",
+    "Vehicle_category": "B",
+    "Vehicle_color": "СНЕЖНО-БЕЛЫЙ",
+    "Vehicle_make_en": "MERCEDES-BENZ E200",
+    "Vehicle_make_ru": "МЕРСЕДЕС-БЕНЦ Е200",
+    "Vehicle_type": "ЛЕГКОВОЙ СЕДАН",
+    "Vehicle_year": "2014"
   },
   "quality": {
     "Blur": "good",
@@ -441,19 +441,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.1139,
-    "_deskew": 0.0,
-    "_doc_detector": 0.3055,
+    "_blur": 0.0665,
+    "_deskew": 0.0159,
+    "_doc_detector": 0.2971,
     "_doctype_angle": 0.0072,
-    "_document_detector": 0.0986,
-    "_fields_detector": 0.1157,
-    "_glare": 0.1239,
-    "_lcd_spoofing": 0.0125,
-    "_ocr": 0.4077,
-    "_print_spoofing": 0.0256,
-    "_quality_and_borders": 0.3454,
-    "_register_pages": 2.456,
-    "_split_words": 0.3234,
-    "total": 3.754
+    "_document_detector": 0.1152,
+    "_fields_detector": 0.1275,
+    "_glare": 0.0251,
+    "_lcd_spoofing": 0.0134,
+    "_ocr": 0.4487,
+    "_print_spoofing": 0.009,
+    "_quality_and_borders": 0.2995,
+    "_register_pages": 1.6554,
+    "_split_words": 0.2574,
+    "total": 2.9268
   }
 }

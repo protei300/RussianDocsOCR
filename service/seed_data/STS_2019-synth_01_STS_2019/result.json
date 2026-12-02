@@ -1,0 +1,472 @@
+{
+ "doc_type": "STS_2019",
+ "doc_type_base": "STS",
+ "doc_type_era": "2019",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 1060,
+  "height": 1431,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Reg_number",
+   "display": "Reg_number",
+   "kind": "text",
+   "x1": 169,
+   "y1": 344,
+   "x2": 372,
+   "y2": 383,
+   "conf": 0.945,
+   "cls": 31,
+   "text": "T336PY23",
+   "ambiguous": false
+  },
+  {
+   "id": "b1",
+   "label": "VIN",
+   "display": "VIN",
+   "kind": "text",
+   "x1": 167,
+   "y1": 439,
+   "x2": 573,
+   "y2": 480,
+   "conf": 0.931,
+   "cls": 32,
+   "text": "SL71B9E398LV3UY6H",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "Vehicle_make_ru",
+   "display": "Vehicle_make_ru",
+   "kind": "text",
+   "x1": 305,
+   "y1": 494,
+   "x2": 433,
+   "y2": 532,
+   "conf": 0.94,
+   "cls": 33,
+   "text": "HAVAL",
+   "ambiguous": false
+  },
+  {
+   "id": "b3",
+   "label": "Vehicle_make_en",
+   "display": "Vehicle_make_en",
+   "kind": "text",
+   "x1": 307,
+   "y1": 546,
+   "x2": 465,
+   "y2": 585,
+   "conf": 0.945,
+   "cls": 34,
+   "text": "JOLION",
+   "ambiguous": false
+  },
+  {
+   "id": "b4",
+   "label": "Vehicle_type",
+   "display": "Vehicle_type",
+   "kind": "text",
+   "x1": 304,
+   "y1": 592,
+   "x2": 671,
+   "y2": 647,
+   "conf": 0.932,
+   "cls": 35,
+   "text": "ЛЕГКОВОЙ ПРОЧЕЕ",
+   "ambiguous": false
+  },
+  {
+   "id": "b5",
+   "label": "Vehicle_category",
+   "display": "Vehicle_category",
+   "kind": "text",
+   "x1": 759,
+   "y1": 663,
+   "x2": 796,
+   "y2": 701,
+   "conf": 0.927,
+   "cls": 36,
+   "text": "B",
+   "ambiguous": false
+  },
+  {
+   "id": "b6",
+   "label": "Vehicle_year",
+   "display": "Vehicle_year",
+   "kind": "text",
+   "x1": 475,
+   "y1": 715,
+   "x2": 581,
+   "y2": 754,
+   "conf": 0.933,
+   "cls": 37,
+   "text": "2024",
+   "ambiguous": false
+  },
+  {
+   "id": "b7",
+   "label": "Chassis_number",
+   "display": "Chassis_number",
+   "kind": "text",
+   "x1": 470,
+   "y1": 766,
+   "x2": 739,
+   "y2": 804,
+   "conf": 0.936,
+   "cls": 38,
+   "text": "ОТСУТСТВУЕТ",
+   "ambiguous": false
+  },
+  {
+   "id": "b8",
+   "label": "Body_number",
+   "display": "Body_number",
+   "kind": "text",
+   "x1": 163,
+   "y1": 879,
+   "x2": 571,
+   "y2": 920,
+   "conf": 0.911,
+   "cls": 39,
+   "text": "SL71B9E398LV3UY6H",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "Vehicle_color",
+   "display": "Vehicle_color",
+   "kind": "text",
+   "x1": 202,
+   "y1": 928,
+   "x2": 359,
+   "y2": 976,
+   "conf": 0.949,
+   "cls": 40,
+   "text": "ЖЕЛТЫЙ",
+   "ambiguous": false
+  },
+  {
+   "id": "b10",
+   "label": "Type_approval",
+   "display": "Type_approval",
+   "kind": "text",
+   "x1": 577,
+   "y1": 1004,
+   "x2": 1034,
+   "y2": 1040,
+   "conf": 0.898,
+   "cls": 49,
+   "text": "TCRUE-DE.AE95.36480",
+   "ambiguous": false
+  },
+  {
+   "id": "b11",
+   "label": "Eco_class",
+   "display": "Eco_class",
+   "kind": "text",
+   "x1": 572,
+   "y1": 1046,
+   "x2": 844,
+   "y2": 1102,
+   "conf": 0.944,
+   "cls": 42,
+   "text": "ЧЕТВЕРТЫЙ/4",
+   "ambiguous": false
+  },
+  {
+   "id": "b12",
+   "label": "PTS_number",
+   "display": "PTS_number",
+   "kind": "text",
+   "x1": 454,
+   "y1": 1107,
+   "x2": 837,
+   "y2": 1147,
+   "conf": 0.919,
+   "cls": 45,
+   "text": "1644 06917387251",
+   "ambiguous": false
+  },
+  {
+   "id": "b13",
+   "label": "Max_mass",
+   "display": "Max_mass",
+   "kind": "text",
+   "x1": 943,
+   "y1": 1158,
+   "x2": 1040,
+   "y2": 1192,
+   "conf": 0.93,
+   "cls": 43,
+   "text": "1901",
+   "ambiguous": false
+  },
+  {
+   "id": "b14",
+   "label": "Curb_mass",
+   "display": "Curb_mass",
+   "kind": "text",
+   "x1": 883,
+   "y1": 1214,
+   "x2": 989,
+   "y2": 1251,
+   "conf": 0.936,
+   "cls": 44,
+   "text": "1478",
+   "ambiguous": false
+  },
+  {
+   "id": "b15",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 340,
+   "y1": 1298,
+   "x2": 702,
+   "y2": 1351,
+   "conf": 0.94,
+   "cls": 5,
+   "text": "99 86 876564",
+   "ambiguous": false
+  }
+ ],
+ "fields": [
+  {
+   "name": "Body_number",
+   "display": "Body_number",
+   "value": "SL71B9E398LV3UY6H",
+   "script": "ru",
+   "conf": 0.911,
+   "box_ids": [
+    "b8"
+   ]
+  },
+  {
+   "name": "Chassis_number",
+   "display": "Chassis_number",
+   "value": "ОТСУТСТВУЕТ",
+   "script": "ru",
+   "conf": 0.936,
+   "box_ids": [
+    "b7"
+   ]
+  },
+  {
+   "name": "Curb_mass",
+   "display": "Curb_mass",
+   "value": "1478",
+   "script": "ru",
+   "conf": 0.936,
+   "box_ids": [
+    "b14"
+   ]
+  },
+  {
+   "name": "Eco_class",
+   "display": "Eco_class",
+   "value": "ЧЕТВЕРТЫЙ/4",
+   "script": "ru",
+   "conf": 0.944,
+   "box_ids": [
+    "b11"
+   ]
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "99 86 876564",
+   "script": "num",
+   "conf": 0.94,
+   "box_ids": [
+    "b15"
+   ]
+  },
+  {
+   "name": "Max_mass",
+   "display": "Max_mass",
+   "value": "1901",
+   "script": "ru",
+   "conf": 0.93,
+   "box_ids": [
+    "b13"
+   ]
+  },
+  {
+   "name": "PTS_number",
+   "display": "PTS_number",
+   "value": "1644 06917387251",
+   "script": "ru",
+   "conf": 0.919,
+   "box_ids": [
+    "b12"
+   ]
+  },
+  {
+   "name": "Reg_number",
+   "display": "Reg_number",
+   "value": "T336PY23",
+   "script": "ru",
+   "conf": 0.945,
+   "box_ids": [
+    "b0"
+   ]
+  },
+  {
+   "name": "Type_approval",
+   "display": "Type_approval",
+   "value": "TCRUE-DE.AE95.36480",
+   "script": "ru",
+   "conf": 0.898,
+   "box_ids": [
+    "b10"
+   ]
+  },
+  {
+   "name": "VIN",
+   "display": "VIN",
+   "value": "SL71B9E398LV3UY6H",
+   "script": "ru",
+   "conf": 0.931,
+   "box_ids": [
+    "b1"
+   ]
+  },
+  {
+   "name": "Vehicle_category",
+   "display": "Vehicle_category",
+   "value": "B",
+   "script": "ru",
+   "conf": 0.927,
+   "box_ids": [
+    "b5"
+   ]
+  },
+  {
+   "name": "Vehicle_color",
+   "display": "Vehicle_color",
+   "value": "ЖЕЛТЫЙ",
+   "script": "ru",
+   "conf": 0.949,
+   "box_ids": [
+    "b9"
+   ]
+  },
+  {
+   "name": "Vehicle_make_en",
+   "display": "Vehicle_make_en",
+   "value": "JOLION",
+   "script": "en",
+   "conf": 0.945,
+   "box_ids": [
+    "b3"
+   ]
+  },
+  {
+   "name": "Vehicle_make_ru",
+   "display": "Vehicle_make_ru",
+   "value": "HAVAL",
+   "script": "ru",
+   "conf": 0.94,
+   "box_ids": [
+    "b2"
+   ]
+  },
+  {
+   "name": "Vehicle_type",
+   "display": "Vehicle_type",
+   "value": "ЛЕГКОВОЙ ПРОЧЕЕ",
+   "script": "ru",
+   "conf": 0.932,
+   "box_ids": [
+    "b4"
+   ]
+  },
+  {
+   "name": "Vehicle_year",
+   "display": "Vehicle_year",
+   "value": "2024",
+   "script": "ru",
+   "conf": 0.933,
+   "box_ids": [
+    "b6"
+   ]
+  }
+ ],
+ "ocr": {
+  "Reg_number": "T336PY23",
+  "VIN": "SL71B9E398LV3UY6H",
+  "Vehicle_make_ru": "HAVAL",
+  "Vehicle_make_en": "JOLION",
+  "Vehicle_type": "ЛЕГКОВОЙ ПРОЧЕЕ",
+  "Vehicle_category": "B",
+  "Vehicle_year": "2024",
+  "Chassis_number": "ОТСУТСТВУЕТ",
+  "Body_number": "SL71B9E398LV3UY6H",
+  "Vehicle_color": "ЖЕЛТЫЙ",
+  "Type_approval": "TCRUE-DE.AE95.36480",
+  "Eco_class": "ЧЕТВЕРТЫЙ/4",
+  "PTS_number": "1644 06917387251",
+  "Max_mass": "1901",
+  "Curb_mass": "1478",
+  "Licence_number": "99 86 876564"
+ },
+ "quality": {
+  "DocConf": 0.99,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "REAL"
+ },
+ "timings": {
+  "_document_detector": 0.0166,
+  "_doctype_angle": 0.0065,
+  "_quality_and_borders": 0.0558,
+  "_glare": 0.0183,
+  "_blur": 0.021,
+  "_print_spoofing": 0.0176,
+  "_lcd_spoofing": 0.0186,
+  "_doc_detector": 0.0542,
+  "_register_pages": 1.1748,
+  "_deskew": 0.0169,
+  "_fields_detector": 0.0192,
+  "_split_words": 0.0639,
+  "_ocr": 0.3905,
+  "total": 1.7442
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 1292.7,
+   "doc_max_side": 1675.4,
+   "doc_conf": 0.99,
+   "blur_coef": 1.0,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 247.52,
+   "photo_median": 158.0,
+   "photo_p95": 190.0,
+   "photo_std": 32.85,
+   "photo_dyn_range": 115.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 8.31,
+   "persp_opp_edge_ratio": 1.1479,
+   "quad_clipped_edges": 0
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "STS_2019",
+  "checks": {}
+ },
+ "barcode": null
+}

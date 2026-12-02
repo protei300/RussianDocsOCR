@@ -6,6 +6,6 @@
     1060,
     3
   ],
-  "sha256": "86cb09ccd0ff58dd3a3f5d337e5abe529a8249e4f4170c8118d3514004ff22a0",
+  "sha256": "10ced36a032a894832b1ec4ff152150c2a31b38f476b306bb3f3cc4b4f0e561e",
   "note": "pixels are not committed; regenerate with `python -m conformance.refcli regen --with-pixels` to compare magnitudes"
 }

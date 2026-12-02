@@ -21,6 +21,11 @@ PyYAML==6.0.2
 scikit-learn==1.7.0                 # нужен DocTypeAngles (Metric / NearestNeighbors)
 scipy>=1.14.0,<2                    # нужен page_registration/line_refine.py (least_squares); 1.15 на Python 3.10, 1.16 на 3.11+
 
+# ── Штрихкоды: PDF417 (DLBACK_ALL) и QR (BIRTHCERT_2018) ───────────────────────
+# Apache-2.0, пресобранные колёса под Python 3.10+, без системных DLL.
+# Опционально в рантайме: без пакета проверки штрихкодов честно возвращают not_applicable.
+zxing-cpp==2.3.0
+
 # ── Тесты ─────────────────────────────────────────────────────────────────────
 pytest==9.0.3                        # >=9.0.3: закрывает GHSA-алерт Dependabot
 

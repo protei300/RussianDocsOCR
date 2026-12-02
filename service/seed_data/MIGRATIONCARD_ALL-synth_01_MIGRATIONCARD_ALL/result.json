@@ -1,0 +1,425 @@
+{
+ "doc_type": "MIGRATIONCARD_ALL",
+ "doc_type_base": "MIGRATIONCARD",
+ "doc_type_era": "ALL",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 753,
+  "height": 1151,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Card_series",
+   "display": "Card_series",
+   "kind": "text",
+   "x1": 378,
+   "y1": 152,
+   "x2": 481,
+   "y2": 186,
+   "conf": 0.894,
+   "cls": 10,
+   "text": "2320",
+   "ambiguous": false
+  },
+  {
+   "id": "b1",
+   "label": "Card_number",
+   "display": "Card_number",
+   "kind": "text",
+   "x1": 378,
+   "y1": 214,
+   "x2": 560,
+   "y2": 250,
+   "conf": 0.901,
+   "cls": 11,
+   "text": "1292323",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 247,
+   "y1": 266,
+   "x2": 303,
+   "y2": 294,
+   "conf": 0.883,
+   "cls": 0,
+   "text": "ХЭ",
+   "ambiguous": false
+  },
+  {
+   "id": "b3",
+   "label": "Last_name_en",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 248,
+   "y1": 300,
+   "x2": 305,
+   "y2": 328,
+   "conf": 0.863,
+   "cls": 2,
+   "text": "HE",
+   "ambiguous": false
+  },
+  {
+   "id": "b4",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 246,
+   "y1": 335,
+   "x2": 337,
+   "y2": 364,
+   "conf": 0.843,
+   "cls": 1,
+   "text": "МИН",
+   "ambiguous": false
+  },
+  {
+   "id": "b5",
+   "label": "Sex_ru",
+   "display": "Sex",
+   "kind": "text",
+   "x1": 375,
+   "y1": 438,
+   "x2": 533,
+   "y2": 477,
+   "conf": 0.911,
+   "cls": 7,
+   "text": "М",
+   "ambiguous": false
+  },
+  {
+   "id": "b6",
+   "label": "Birth_date",
+   "display": "Date of birth",
+   "kind": "text",
+   "x1": 48,
+   "y1": 505,
+   "x2": 363,
+   "y2": 543,
+   "conf": 0.868,
+   "cls": 5,
+   "text": "18.11.2003",
+   "ambiguous": false
+  },
+  {
+   "id": "b7",
+   "label": "Citizenship",
+   "display": "Citizenship",
+   "kind": "text",
+   "x1": 373,
+   "y1": 507,
+   "x2": 503,
+   "y2": 540,
+   "conf": 0.889,
+   "cls": 12,
+   "text": "КИТАЙ",
+   "ambiguous": false
+  },
+  {
+   "id": "b8",
+   "label": "Visa_number",
+   "display": "Visa_number",
+   "kind": "text",
+   "x1": 394,
+   "y1": 575,
+   "x2": 516,
+   "y2": 607,
+   "conf": 0.888,
+   "cls": 13,
+   "text": "1092672",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 40,
+   "y1": 613,
+   "x2": 281,
+   "y2": 651,
+   "conf": 0.848,
+   "cls": 4,
+   "text": "EQ70856923",
+   "ambiguous": false
+  },
+  {
+   "id": "b10",
+   "label": "Inviting_party",
+   "display": "Inviting_party",
+   "kind": "text",
+   "x1": 356,
+   "y1": 755,
+   "x2": 542,
+   "y2": 781,
+   "conf": 0.632,
+   "cls": 15,
+   "text": "САМАРСКАЯ ОБЛ.",
+   "ambiguous": false
+  },
+  {
+   "id": "b11",
+   "label": "Visit_purpose",
+   "display": "Visit_purpose",
+   "kind": "text",
+   "x1": 156,
+   "y1": 759,
+   "x2": 312,
+   "y2": 791,
+   "conf": 0.738,
+   "cls": 14,
+   "text": "РАБОТА/ЕТРЙОУТЕПЬ",
+   "ambiguous": false
+  },
+  {
+   "id": "b12",
+   "label": "Stay_to",
+   "display": "Stay_to",
+   "kind": "text",
+   "x1": 374,
+   "y1": 859,
+   "x2": 478,
+   "y2": 885,
+   "conf": 0.812,
+   "cls": 17,
+   "text": "15.03.2025",
+   "ambiguous": false
+  },
+  {
+   "id": "b13",
+   "label": "Stay_from",
+   "display": "Stay_from",
+   "kind": "text",
+   "x1": 113,
+   "y1": 860,
+   "x2": 219,
+   "y2": 886,
+   "conf": 0.819,
+   "cls": 16,
+   "text": "12.12.2024",
+   "ambiguous": false
+  }
+ ],
+ "fields": [
+  {
+   "name": "Birth_date",
+   "display": "Date of birth",
+   "value": "18.11.2003",
+   "script": "num",
+   "conf": 0.868,
+   "box_ids": [
+    "b6"
+   ],
+   "normalized": "18.11.2003"
+  },
+  {
+   "name": "Card_number",
+   "display": "Card_number",
+   "value": "1292323",
+   "script": "ru",
+   "conf": 0.901,
+   "box_ids": [
+    "b1"
+   ]
+  },
+  {
+   "name": "Card_series",
+   "display": "Card_series",
+   "value": "2320",
+   "script": "ru",
+   "conf": 0.894,
+   "box_ids": [
+    "b0"
+   ]
+  },
+  {
+   "name": "Citizenship",
+   "display": "Citizenship",
+   "value": "КИТАЙ",
+   "script": "ru",
+   "conf": 0.889,
+   "box_ids": [
+    "b7"
+   ]
+  },
+  {
+   "name": "First_name_ru",
+   "display": "First name",
+   "value": "МИН",
+   "script": "ru",
+   "conf": 0.843,
+   "box_ids": [
+    "b4"
+   ]
+  },
+  {
+   "name": "Inviting_party",
+   "display": "Inviting_party",
+   "value": "САМАРСКАЯ ОБЛ.",
+   "script": "ru",
+   "conf": 0.632,
+   "box_ids": [
+    "b10"
+   ]
+  },
+  {
+   "name": "Last_name_en",
+   "display": "Last name",
+   "value": "HE",
+   "script": "en",
+   "conf": 0.863,
+   "box_ids": [
+    "b3"
+   ]
+  },
+  {
+   "name": "Last_name_ru",
+   "display": "Last name",
+   "value": "ХЭ",
+   "script": "ru",
+   "conf": 0.883,
+   "box_ids": [
+    "b2"
+   ]
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "EQ70856923",
+   "script": "num",
+   "conf": 0.848,
+   "box_ids": [
+    "b9"
+   ]
+  },
+  {
+   "name": "Sex_ru",
+   "display": "Sex",
+   "value": "М",
+   "script": "ru",
+   "conf": 0.911,
+   "box_ids": [
+    "b5"
+   ]
+  },
+  {
+   "name": "Stay_from",
+   "display": "Stay_from",
+   "value": "12.12.2024",
+   "script": "ru",
+   "conf": 0.819,
+   "box_ids": [
+    "b13"
+   ],
+   "normalized": "12.12.2024"
+  },
+  {
+   "name": "Stay_to",
+   "display": "Stay_to",
+   "value": "15.03.2025",
+   "script": "ru",
+   "conf": 0.812,
+   "box_ids": [
+    "b12"
+   ],
+   "normalized": "15.03.2025"
+  },
+  {
+   "name": "Visa_number",
+   "display": "Visa_number",
+   "value": "1092672",
+   "script": "ru",
+   "conf": 0.888,
+   "box_ids": [
+    "b8"
+   ]
+  },
+  {
+   "name": "Visit_purpose",
+   "display": "Visit_purpose",
+   "value": "РАБОТА/ЕТРЙОУТЕПЬ",
+   "script": "ru",
+   "conf": 0.738,
+   "box_ids": [
+    "b11"
+   ]
+  }
+ ],
+ "ocr": {
+  "Card_series": "2320",
+  "Card_number": "1292323",
+  "Last_name_ru": "ХЭ",
+  "Last_name_en": "HE",
+  "First_name_ru": "МИН",
+  "Sex_ru": "М",
+  "Citizenship": "КИТАЙ",
+  "Birth_date": "18.11.2003",
+  "Visa_number": "1092672",
+  "Licence_number": "EQ70856923",
+  "Inviting_party": "САМАРСКАЯ ОБЛ.",
+  "Visit_purpose": "РАБОТА/ЕТРЙОУТЕПЬ",
+  "Stay_to": "15.03.2025",
+  "Stay_from": "12.12.2024"
+ },
+ "quality": {
+  "DocConf": 0.9855,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "REAL"
+ },
+ "timings": {
+  "_document_detector": 0.016,
+  "_doctype_angle": 0.0113,
+  "_doc_detector": 0.0917,
+  "_quality_and_borders": 0.0478,
+  "_glare": 0.0205,
+  "_blur": 0.0214,
+  "_print_spoofing": 0.0186,
+  "_lcd_spoofing": 0.0195,
+  "_register_pages": 0.0,
+  "_deskew": 0.0096,
+  "_fields_detector": 0.0169,
+  "_split_words": 0.018,
+  "_ocr": 0.2555,
+  "total": 0.4199
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 883.0,
+   "doc_max_side": 1198.0,
+   "doc_conf": 0.9855,
+   "blur_coef": 0.9565,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 322.83,
+   "photo_median": 190.0,
+   "photo_p95": 220.0,
+   "photo_std": 30.55,
+   "photo_dyn_range": 102.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 2.81,
+   "persp_opp_edge_ratio": 1.0322,
+   "quad_clipped_edges": 0
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "MIGRATIONCARD_ALL",
+  "checks": {}
+ },
+ "barcode": null
+}

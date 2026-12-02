@@ -1,0 +1,198 @@
+{
+  "Licence_number": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "EXT-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-2",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "999540951"
+      }
+    ],
+    "notes": []
+  },
+  "Last_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Last_name_en": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-8",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "KUZNETSOV"
+      }
+    ],
+    "notes": []
+  },
+  "Middle_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "First_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "First_name_en": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-8",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "EVGENII"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-3",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "11.03.1958"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_place_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Sex_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-7",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "M"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_place_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Sex_en": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-7",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "M"
+      }
+    ],
+    "notes": []
+  },
+  "Issue_organisation_code": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Issue_organization_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Issue_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "EXT-3",
+        "kind": "confirming",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
+  "Expiration_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "EXT-3",
+        "kind": "confirming",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-4",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "28.05.2033"
+      }
+    ],
+    "notes": []
+  },
+  "MRZ": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-9",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-8",
+        "kind": "confirming",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  }
+}

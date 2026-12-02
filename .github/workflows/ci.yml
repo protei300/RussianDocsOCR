@@ -294,14 +294,19 @@ jobs:
       # A stage whose golden is empty compares nothing and passes — the dominant defect class in this
       # project ("a check that could not fail"). Four real instances were found by hand; this makes the
       # fifth loud.
-      # The one sanctioned empty golden: the registration page has no text fields (the address
-      # lines replace them), so its `fields.bbox` is `[]` and that IS the assertion - a port that
-      # detects any field there fails on length ('0 vs 1'). Add to this set only with that proof.
+      # Sanctioned empty goldens (each verified to fail on non-empty actual via compare_json):
+      # - INTPASSPORTADDR_ALL fields.bbox = []: registration page uses address lines, not text fields.
+      # - DLBACK_ALL fields.bbox = []: DL back is decoded via PDF417 barcode, no text fields.
+      # - STSBACK_1996 leasing = null: negative leasing control (STSBACK_2019 tests {'leasing': True}).
       - name: No golden is empty
         run: |
           python -c "
           import json, pathlib, sys
-          MEANT_EMPTY = {'conformance/cases/INTPASSPORTADDR_ALL-synth_01_INTPASSPORTADDR_ALL/stages/fields.bbox.json'}
+          MEANT_EMPTY = {
+              'conformance/cases/INTPASSPORTADDR_ALL-synth_01_INTPASSPORTADDR_ALL/stages/fields.bbox.json',
+              'conformance/cases/DLBACK_ALL-synth_01_DLBACK_ALL/stages/fields.bbox.json',
+              'conformance/cases/STSBACK_1996-synth_01_STSBACK_1996/stages/leasing.json',
+          }
           empty = []
           for path in pathlib.Path('conformance/cases').rglob('*.json'):
               try:

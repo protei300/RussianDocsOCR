@@ -34,6 +34,11 @@
     "checks": [],
     "notes": []
   },
+  "Apartment_number": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
   "House_number": {
     "status": "unchecked",
     "checks": [],

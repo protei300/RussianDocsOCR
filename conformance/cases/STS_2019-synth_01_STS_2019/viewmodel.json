@@ -4,232 +4,232 @@
     {
       "ambiguous": false,
       "cls": 31,
-      "conf": 0.947,
+      "conf": 0.945,
       "display": "Reg_number",
       "id": "b0",
       "kind": "text",
       "label": "Reg_number",
-      "text": "P391MB77",
-      "x1": 183,
-      "x2": 364,
-      "y1": 343,
-      "y2": 380
+      "text": "T336PY23",
+      "x1": 169,
+      "x2": 372,
+      "y1": 344,
+      "y2": 383
     },
     {
       "ambiguous": false,
       "cls": 32,
-      "conf": 0.93,
+      "conf": 0.931,
       "display": "VIN",
       "id": "b1",
       "kind": "text",
       "label": "VIN",
-      "text": "JDKUXW3NNU4XHS9V5",
-      "x1": 191,
-      "x2": 559,
-      "y1": 434,
-      "y2": 472
+      "text": "SL71B9E398LV3UY6H",
+      "x1": 167,
+      "x2": 573,
+      "y1": 439,
+      "y2": 480
     },
     {
       "ambiguous": false,
       "cls": 33,
-      "conf": 0.931,
+      "conf": 0.94,
       "display": "Vehicle_make_ru",
       "id": "b2",
       "kind": "text",
       "label": "Vehicle_make_ru",
-      "text": "HYUNDAI SOLARIS",
-      "x1": 312,
-      "x2": 638,
-      "y1": 483,
-      "y2": 520
+      "text": "HAVAL",
+      "x1": 305,
+      "x2": 433,
+      "y1": 494,
+      "y2": 532
     },
     {
       "ambiguous": false,
       "cls": 34,
-      "conf": 0.934,
+      "conf": 0.945,
       "display": "Vehicle_make_en",
       "id": "b3",
       "kind": "text",
       "label": "Vehicle_make_en",
-      "text": "HYUNDAI SOLARIS",
-      "x1": 312,
-      "x2": 638,
-      "y1": 529,
-      "y2": 566
+      "text": "JOLION",
+      "x1": 307,
+      "x2": 465,
+      "y1": 546,
+      "y2": 585
     },
     {
       "ambiguous": false,
       "cls": 35,
-      "conf": 0.888,
+      "conf": 0.932,
       "display": "Vehicle_type",
       "id": "b4",
       "kind": "text",
       "label": "Vehicle_type",
-      "text": "ЛЕГКОВОЙ КОМБИ (ХЭТЧВЕК)",
-      "x1": 316,
-      "x2": 833,
-      "y1": 581,
-      "y2": 633
+      "text": "ЛЕГКОВОЙ ПРОЧЕЕ",
+      "x1": 304,
+      "x2": 671,
+      "y1": 592,
+      "y2": 647
     },
     {
       "ambiguous": false,
       "cls": 36,
-      "conf": 0.948,
+      "conf": 0.927,
       "display": "Vehicle_category",
       "id": "b5",
       "kind": "text",
       "label": "Vehicle_category",
-      "text": "B/M1",
-      "x1": 719,
-      "x2": 817,
-      "y1": 635,
-      "y2": 678
+      "text": "B",
+      "x1": 759,
+      "x2": 796,
+      "y1": 663,
+      "y2": 701
     },
     {
       "ambiguous": false,
       "cls": 37,
-      "conf": 0.934,
+      "conf": 0.933,
       "display": "Vehicle_year",
       "id": "b6",
       "kind": "text",
       "label": "Vehicle_year",
-      "text": "2022",
-      "x1": 473,
-      "x2": 570,
-      "y1": 692,
-      "y2": 728
+      "text": "2024",
+      "x1": 475,
+      "x2": 581,
+      "y1": 715,
+      "y2": 754
     },
     {
       "ambiguous": false,
       "cls": 38,
-      "conf": 0.939,
+      "conf": 0.936,
       "display": "Chassis_number",
       "id": "b7",
       "kind": "text",
       "label": "Chassis_number",
       "text": "ОТСУТСТВУЕТ",
-      "x1": 460,
-      "x2": 702,
-      "y1": 741,
-      "y2": 778
+      "x1": 470,
+      "x2": 739,
+      "y1": 766,
+      "y2": 804
     },
     {
       "ambiguous": false,
       "cls": 39,
-      "conf": 0.928,
+      "conf": 0.911,
       "display": "Body_number",
       "id": "b8",
       "kind": "text",
       "label": "Body_number",
-      "text": "JDKUXW3NNU4XHS9V5",
-      "x1": 181,
-      "x2": 555,
-      "y1": 840,
-      "y2": 879
+      "text": "SL71B9E398LV3UY6H",
+      "x1": 163,
+      "x2": 571,
+      "y1": 879,
+      "y2": 920
     },
     {
       "ambiguous": false,
       "cls": 40,
-      "conf": 0.946,
+      "conf": 0.948,
       "display": "Vehicle_color",
       "id": "b9",
       "kind": "text",
       "label": "Vehicle_color",
-      "text": "КРАСНЫЙ",
-      "x1": 214,
-      "x2": 380,
-      "y1": 894,
-      "y2": 941
+      "text": "ЖЕЛТЫЙ",
+      "x1": 202,
+      "x2": 359,
+      "y1": 928,
+      "y2": 976
     },
     {
       "ambiguous": false,
       "cls": 49,
-      "conf": 0.936,
+      "conf": 0.898,
       "display": "Type_approval",
       "id": "b10",
       "kind": "text",
       "label": "Type_approval",
-      "text": "TCRUE-RU.BY03.56748",
-      "x1": 543,
-      "x2": 942,
-      "y1": 958,
-      "y2": 1001
+      "text": "TCRUE-DE.AE95.36480",
+      "x1": 577,
+      "x2": 1034,
+      "y1": 1004,
+      "y2": 1040
     },
     {
       "ambiguous": false,
       "cls": 42,
-      "conf": 0.947,
+      "conf": 0.944,
       "display": "Eco_class",
       "id": "b11",
       "kind": "text",
       "label": "Eco_class",
-      "text": "ПЯТЫЙ/5",
-      "x1": 549,
-      "x2": 713,
-      "y1": 1008,
-      "y2": 1062
+      "text": "ЧЕТВЕРТЫЙ/4",
+      "x1": 572,
+      "x2": 844,
+      "y1": 1046,
+      "y2": 1102
     },
     {
       "ambiguous": false,
       "cls": 45,
-      "conf": 0.933,
+      "conf": 0.919,
       "display": "PTS_number",
       "id": "b12",
       "kind": "text",
       "label": "PTS_number",
-      "text": "1642 61241339481",
-      "x1": 436,
-      "x2": 782,
-      "y1": 1063,
-      "y2": 1109
+      "text": "1644 06917З87251",
+      "x1": 454,
+      "x2": 836,
+      "y1": 1107,
+      "y2": 1147
     },
     {
       "ambiguous": false,
       "cls": 43,
-      "conf": 0.945,
+      "conf": 0.93,
       "display": "Max_mass",
       "id": "b13",
       "kind": "text",
       "label": "Max_mass",
-      "text": "3214",
-      "x1": 876,
-      "x2": 968,
-      "y1": 1104,
-      "y2": 1140
+      "text": "1901",
+      "x1": 943,
+      "x2": 1040,
+      "y1": 1158,
+      "y2": 1192
     },
     {
       "ambiguous": false,
       "cls": 44,
-      "conf": 0.942,
+      "conf": 0.936,
       "display": "Curb_mass",
       "id": "b14",
       "kind": "text",
       "label": "Curb_mass",
-      "text": "2650",
-      "x1": 815,
-      "x2": 909,
-      "y1": 1157,
-      "y2": 1196
+      "text": "1478",
+      "x1": 883,
+      "x2": 989,
+      "y1": 1214,
+      "y2": 1251
     },
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.952,
+      "conf": 0.94,
       "display": "Document number",
       "id": "b15",
       "kind": "text",
       "label": "Licence_number",
-      "text": "19 43 269684",
-      "x1": 317,
-      "x2": 664,
-      "y1": 1261,
-      "y2": 1322
+      "text": "99 86 876564",
+      "x1": 340,
+      "x2": 702,
+      "y1": 1298,
+      "y2": 1351
     }
   ],
   "canvas": {
-    "height": 1414,
+    "height": 1431,
     "is_fallback": false,
-    "width": 1013
+    "width": 1060
   },
   "coord_space": "canvas",
   "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
@@ -242,17 +242,17 @@
       "box_ids": [
         "b8"
       ],
-      "conf": 0.928,
+      "conf": 0.911,
       "display": "Body_number",
       "name": "Body_number",
       "script": "ru",
-      "value": "JDKUXW3NNU4XHS9V5"
+      "value": "SL71B9E398LV3UY6H"
     },
     {
       "box_ids": [
         "b7"
       ],
-      "conf": 0.939,
+      "conf": 0.936,
       "display": "Chassis_number",
       "name": "Chassis_number",
       "script": "ru",
@@ -262,160 +262,160 @@
       "box_ids": [
         "b14"
       ],
-      "conf": 0.942,
+      "conf": 0.936,
       "display": "Curb_mass",
       "name": "Curb_mass",
       "script": "ru",
-      "value": "2650"
+      "value": "1478"
     },
     {
       "box_ids": [
         "b11"
       ],
-      "conf": 0.947,
+      "conf": 0.944,
       "display": "Eco_class",
       "name": "Eco_class",
       "script": "ru",
-      "value": "ПЯТЫЙ/5"
+      "value": "ЧЕТВЕРТЫЙ/4"
     },
     {
       "box_ids": [
         "b15"
       ],
-      "conf": 0.952,
+      "conf": 0.94,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
-      "value": "19 43 269684"
+      "value": "99 86 876564"
     },
     {
       "box_ids": [
         "b13"
       ],
-      "conf": 0.945,
+      "conf": 0.93,
       "display": "Max_mass",
       "name": "Max_mass",
       "script": "ru",
-      "value": "3214"
+      "value": "1901"
     },
     {
       "box_ids": [
         "b12"
       ],
-      "conf": 0.933,
+      "conf": 0.919,
       "display": "PTS_number",
       "name": "PTS_number",
       "script": "ru",
-      "value": "1642 61241339481"
+      "value": "1644 06917З87251"
     },
     {
       "box_ids": [
         "b0"
       ],
-      "conf": 0.947,
+      "conf": 0.945,
       "display": "Reg_number",
       "name": "Reg_number",
       "script": "ru",
-      "value": "P391MB77"
+      "value": "T336PY23"
     },
     {
       "box_ids": [
         "b10"
       ],
-      "conf": 0.936,
+      "conf": 0.898,
       "display": "Type_approval",
       "name": "Type_approval",
       "script": "ru",
-      "value": "TCRUE-RU.BY03.56748"
+      "value": "TCRUE-DE.AE95.36480"
     },
     {
       "box_ids": [
         "b1"
       ],
-      "conf": 0.93,
+      "conf": 0.931,
       "display": "VIN",
       "name": "VIN",
       "script": "ru",
-      "value": "JDKUXW3NNU4XHS9V5"
+      "value": "SL71B9E398LV3UY6H"
     },
     {
       "box_ids": [
         "b5"
       ],
-      "conf": 0.948,
+      "conf": 0.927,
       "display": "Vehicle_category",
       "name": "Vehicle_category",
       "script": "ru",
-      "value": "B/M1"
+      "value": "B"
     },
     {
       "box_ids": [
         "b9"
       ],
-      "conf": 0.946,
+      "conf": 0.948,
       "display": "Vehicle_color",
       "name": "Vehicle_color",
       "script": "ru",
-      "value": "КРАСНЫЙ"
+      "value": "ЖЕЛТЫЙ"
     },
     {
       "box_ids": [
         "b3"
       ],
-      "conf": 0.934,
+      "conf": 0.945,
       "display": "Vehicle_make_en",
       "name": "Vehicle_make_en",
       "script": "en",
-      "value": "HYUNDAI SOLARIS"
+      "value": "JOLION"
     },
     {
       "box_ids": [
         "b2"
       ],
-      "conf": 0.931,
+      "conf": 0.94,
       "display": "Vehicle_make_ru",
       "name": "Vehicle_make_ru",
       "script": "ru",
-      "value": "HYUNDAI SOLARIS"
+      "value": "HAVAL"
     },
     {
       "box_ids": [
         "b4"
       ],
-      "conf": 0.888,
+      "conf": 0.932,
       "display": "Vehicle_type",
       "name": "Vehicle_type",
       "script": "ru",
-      "value": "ЛЕГКОВОЙ КОМБИ (ХЭТЧВЕК)"
+      "value": "ЛЕГКОВОЙ ПРОЧЕЕ"
     },
     {
       "box_ids": [
         "b6"
       ],
-      "conf": 0.934,
+      "conf": 0.933,
       "display": "Vehicle_year",
       "name": "Vehicle_year",
       "script": "ru",
-      "value": "2022"
+      "value": "2024"
     }
   ],
   "ocr": {
-    "Body_number": "JDKUXW3NNU4XHS9V5",
+    "Body_number": "SL71B9E398LV3UY6H",
     "Chassis_number": "ОТСУТСТВУЕТ",
-    "Curb_mass": "2650",
-    "Eco_class": "ПЯТЫЙ/5",
-    "Licence_number": "19 43 269684",
-    "Max_mass": "3214",
-    "PTS_number": "1642 61241339481",
-    "Reg_number": "P391MB77",
-    "Type_approval": "TCRUE-RU.BY03.56748",
-    "VIN": "JDKUXW3NNU4XHS9V5",
-    "Vehicle_category": "B/M1",
-    "Vehicle_color": "КРАСНЫЙ",
-    "Vehicle_make_en": "HYUNDAI SOLARIS",
-    "Vehicle_make_ru": "HYUNDAI SOLARIS",
-    "Vehicle_type": "ЛЕГКОВОЙ КОМБИ (ХЭТЧВЕК)",
-    "Vehicle_year": "2022"
+    "Curb_mass": "1478",
+    "Eco_class": "ЧЕТВЕРТЫЙ/4",
+    "Licence_number": "99 86 876564",
+    "Max_mass": "1901",
+    "PTS_number": "1644 06917З87251",
+    "Reg_number": "T336PY23",
+    "Type_approval": "TCRUE-DE.AE95.36480",
+    "VIN": "SL71B9E398LV3UY6H",
+    "Vehicle_category": "B",
+    "Vehicle_color": "ЖЕЛТЫЙ",
+    "Vehicle_make_en": "JOLION",
+    "Vehicle_make_ru": "HAVAL",
+    "Vehicle_type": "ЛЕГКОВОЙ ПРОЧЕЕ",
+    "Vehicle_year": "2024"
   },
   "quality": {
     "Blur": "good",
@@ -426,19 +426,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.1187,
-    "_deskew": 0.0,
-    "_doc_detector": 0.3898,
-    "_doctype_angle": 0.011,
-    "_document_detector": 0.1138,
-    "_fields_detector": 0.1053,
-    "_glare": 0.1382,
-    "_lcd_spoofing": 0.0395,
-    "_ocr": 0.4335,
-    "_print_spoofing": 0.019,
-    "_quality_and_borders": 0.4294,
-    "_register_pages": 1.9054,
-    "_split_words": 0.2152,
-    "total": 3.2136
+    "_blur": 0.0696,
+    "_deskew": 0.0216,
+    "_doc_detector": 0.2355,
+    "_doctype_angle": 0.0071,
+    "_document_detector": 0.1072,
+    "_fields_detector": 0.1353,
+    "_glare": 0.0373,
+    "_lcd_spoofing": 0.0154,
+    "_ocr": 0.4744,
+    "_print_spoofing": 0.009,
+    "_quality_and_borders": 0.2528,
+    "_register_pages": 1.1735,
+    "_split_words": 0.2573,
+    "total": 2.4292
   }
 }

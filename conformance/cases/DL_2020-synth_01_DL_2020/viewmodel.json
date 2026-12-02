@@ -1,0 +1,540 @@
+{
+  "address": null,
+  "boxes": [
+    {
+      "ambiguous": false,
+      "cls": 1,
+      "conf": 0.903,
+      "display": "Last name",
+      "id": "b0",
+      "kind": "text",
+      "label": "Last_name_ru",
+      "text": "КРЫЛОВА",
+      "x1": 491,
+      "x2": 680,
+      "y1": 174,
+      "y2": 215
+    },
+    {
+      "ambiguous": false,
+      "cls": 0,
+      "conf": 0.951,
+      "display": "Photo",
+      "id": "b1",
+      "kind": "visual",
+      "label": "Face",
+      "text": null,
+      "x1": 81,
+      "x2": 386,
+      "y1": 187,
+      "y2": 649
+    },
+    {
+      "ambiguous": false,
+      "cls": 3,
+      "conf": 0.937,
+      "display": "Last name",
+      "id": "b2",
+      "kind": "text",
+      "label": "Last_name_en",
+      "text": "KRYLOVA",
+      "x1": 493,
+      "x2": 628,
+      "y1": 210,
+      "y2": 244
+    },
+    {
+      "ambiguous": false,
+      "cls": 17,
+      "conf": 0.926,
+      "display": "Middle name",
+      "id": "b3",
+      "kind": "text",
+      "label": "Middle_name_ru",
+      "text": "ВЛАДИСЛАВОВНА",
+      "x1": 631,
+      "x2": 964,
+      "y1": 252,
+      "y2": 295
+    },
+    {
+      "ambiguous": false,
+      "cls": 2,
+      "conf": 0.912,
+      "display": "First name",
+      "id": "b4",
+      "kind": "text",
+      "label": "First_name_ru",
+      "text": "ЖАННА",
+      "x1": 493,
+      "x2": 631,
+      "y1": 255,
+      "y2": 294
+    },
+    {
+      "ambiguous": false,
+      "cls": 21,
+      "conf": 0.921,
+      "display": "Middle name",
+      "id": "b5",
+      "kind": "text",
+      "label": "Middle_name_en",
+      "text": "VLADISLAVOVNA",
+      "x1": 619,
+      "x2": 856,
+      "y1": 293,
+      "y2": 331
+    },
+    {
+      "ambiguous": false,
+      "cls": 4,
+      "conf": 0.902,
+      "display": "First name",
+      "id": "b6",
+      "kind": "text",
+      "label": "First_name_en",
+      "text": "ZHANNA",
+      "x1": 493,
+      "x2": 619,
+      "y1": 295,
+      "y2": 330
+    },
+    {
+      "ambiguous": false,
+      "cls": 10,
+      "conf": 0.912,
+      "display": "Date of birth",
+      "id": "b7",
+      "kind": "text",
+      "label": "Birth_date",
+      "text": "05.08.1984",
+      "x1": 495,
+      "x2": 679,
+      "y1": 337,
+      "y2": 376
+    },
+    {
+      "ambiguous": false,
+      "cls": 11,
+      "conf": 0.918,
+      "display": "Place of birth",
+      "id": "b8",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": "САМАРСКАЯ ОБЛ.",
+      "x1": 493,
+      "x2": 808,
+      "y1": 378,
+      "y2": 421
+    },
+    {
+      "ambiguous": false,
+      "cls": 12,
+      "conf": 0.913,
+      "display": "Place of birth",
+      "id": "b9",
+      "kind": "text",
+      "label": "Birth_place_en",
+      "text": "SAMARSKAIA OBLAST'",
+      "x1": 492,
+      "x2": 801,
+      "y1": 415,
+      "y2": 454
+    },
+    {
+      "ambiguous": false,
+      "cls": 7,
+      "conf": 0.918,
+      "display": "Valid until",
+      "id": "b10",
+      "kind": "text",
+      "label": "Expiration_date",
+      "text": "15.10.2031",
+      "x1": 857,
+      "x2": 1039,
+      "y1": 455,
+      "y2": 493
+    },
+    {
+      "ambiguous": false,
+      "cls": 6,
+      "conf": 0.92,
+      "display": "Date of issue",
+      "id": "b11",
+      "kind": "text",
+      "label": "Issue_date",
+      "text": "15.10.2021",
+      "x1": 495,
+      "x2": 675,
+      "y1": 456,
+      "y2": 495
+    },
+    {
+      "ambiguous": false,
+      "cls": 13,
+      "conf": 0.9,
+      "display": "Issuing authority",
+      "id": "b12",
+      "kind": "text",
+      "label": "Issue_organization_ru",
+      "text": "ГИБДД",
+      "x1": 495,
+      "x2": 621,
+      "y1": 501,
+      "y2": 542
+    },
+    {
+      "ambiguous": true,
+      "cls": 20,
+      "conf": 0.883,
+      "display": "Authority code",
+      "id": "b13",
+      "kind": "text",
+      "label": "Issue_organisation_code",
+      "text": null,
+      "x1": 620,
+      "x2": 706,
+      "y1": 504,
+      "y2": 541
+    },
+    {
+      "ambiguous": false,
+      "cls": 14,
+      "conf": 0.903,
+      "display": "Issuing authority",
+      "id": "b14",
+      "kind": "text",
+      "label": "Issue_organization_en",
+      "text": "GIBDD",
+      "x1": 495,
+      "x2": 592,
+      "y1": 542,
+      "y2": 577
+    },
+    {
+      "ambiguous": false,
+      "cls": 20,
+      "conf": 0.889,
+      "display": "Authority code",
+      "id": "b15",
+      "kind": "text",
+      "label": "Issue_organisation_code",
+      "text": "6350",
+      "x1": 592,
+      "x2": 670,
+      "y1": 543,
+      "y2": 577
+    },
+    {
+      "ambiguous": false,
+      "cls": 5,
+      "conf": 0.924,
+      "display": "Document number",
+      "id": "b16",
+      "kind": "text",
+      "label": "Licence_number",
+      "text": "00 02 928315",
+      "x1": 493,
+      "x2": 717,
+      "y1": 577,
+      "y2": 620
+    },
+    {
+      "ambiguous": false,
+      "cls": 15,
+      "conf": 0.903,
+      "display": "Place of residence",
+      "id": "b17",
+      "kind": "text",
+      "label": "Living_region_ru",
+      "text": "САМАРСКАЯ ОБЛ.",
+      "x1": 494,
+      "x2": 811,
+      "y1": 621,
+      "y2": 665
+    },
+    {
+      "ambiguous": false,
+      "cls": 16,
+      "conf": 0.928,
+      "display": "Place of residence",
+      "id": "b18",
+      "kind": "text",
+      "label": "Living_region_en",
+      "text": "SAMARSKAIA OBL.",
+      "x1": 493,
+      "x2": 749,
+      "y1": 661,
+      "y2": 696
+    },
+    {
+      "ambiguous": false,
+      "cls": 9,
+      "conf": 0.89,
+      "display": "Signature",
+      "id": "b19",
+      "kind": "visual",
+      "label": "Signature",
+      "text": null,
+      "x1": 130,
+      "x2": 310,
+      "y1": 662,
+      "y2": 755
+    },
+    {
+      "ambiguous": false,
+      "cls": 8,
+      "conf": 0.896,
+      "display": "Categories",
+      "id": "b20",
+      "kind": "text",
+      "label": "Driver_class",
+      "text": "A A1 B B1 M",
+      "x1": 488,
+      "x2": 796,
+      "y1": 718,
+      "y2": 773
+    }
+  ],
+  "canvas": {
+    "height": 830,
+    "is_fallback": false,
+    "width": 1225
+  },
+  "coord_space": "canvas",
+  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+  "device": "cpu",
+  "doc_type": "DL_2020",
+  "doc_type_base": "DL",
+  "doc_type_era": "2020",
+  "fields": [
+    {
+      "box_ids": [
+        "b0"
+      ],
+      "conf": 0.903,
+      "display": "Last name",
+      "name": "Last_name_ru",
+      "script": "ru",
+      "value": "КРЫЛОВА"
+    },
+    {
+      "box_ids": [
+        "b2"
+      ],
+      "conf": 0.937,
+      "display": "Last name",
+      "name": "Last_name_en",
+      "script": "en",
+      "value": "KRYLOVA"
+    },
+    {
+      "box_ids": [
+        "b4"
+      ],
+      "conf": 0.912,
+      "display": "First name",
+      "name": "First_name_ru",
+      "script": "ru",
+      "value": "ЖАННА"
+    },
+    {
+      "box_ids": [
+        "b6"
+      ],
+      "conf": 0.902,
+      "display": "First name",
+      "name": "First_name_en",
+      "script": "en",
+      "value": "ZHANNA"
+    },
+    {
+      "box_ids": [
+        "b3"
+      ],
+      "conf": 0.926,
+      "display": "Middle name",
+      "name": "Middle_name_ru",
+      "script": "ru",
+      "value": "ВЛАДИСЛАВОВНА"
+    },
+    {
+      "box_ids": [
+        "b5"
+      ],
+      "conf": 0.921,
+      "display": "Middle name",
+      "name": "Middle_name_en",
+      "script": "en",
+      "value": "VLADISLAVOVNA"
+    },
+    {
+      "box_ids": [
+        "b7"
+      ],
+      "conf": 0.912,
+      "display": "Date of birth",
+      "name": "Birth_date",
+      "normalized": "05.08.1984",
+      "script": "num",
+      "value": "05.08.1984"
+    },
+    {
+      "box_ids": [
+        "b8"
+      ],
+      "conf": 0.918,
+      "display": "Place of birth",
+      "name": "Birth_place_ru",
+      "script": "ru",
+      "value": "САМАРСКАЯ ОБЛ."
+    },
+    {
+      "box_ids": [
+        "b9"
+      ],
+      "conf": 0.913,
+      "display": "Place of birth",
+      "name": "Birth_place_en",
+      "script": "en",
+      "value": "SAMARSKAIA OBLAST'"
+    },
+    {
+      "box_ids": [
+        "b16"
+      ],
+      "conf": 0.924,
+      "display": "Document number",
+      "name": "Licence_number",
+      "script": "num",
+      "value": "00 02 928315"
+    },
+    {
+      "box_ids": [
+        "b11"
+      ],
+      "conf": 0.92,
+      "display": "Date of issue",
+      "name": "Issue_date",
+      "normalized": "15.10.2021",
+      "script": "num",
+      "value": "15.10.2021"
+    },
+    {
+      "box_ids": [
+        "b10"
+      ],
+      "conf": 0.918,
+      "display": "Valid until",
+      "name": "Expiration_date",
+      "normalized": "15.10.2031",
+      "script": "num",
+      "value": "15.10.2031"
+    },
+    {
+      "box_ids": [
+        "b12"
+      ],
+      "conf": 0.9,
+      "display": "Issuing authority",
+      "name": "Issue_organization_ru",
+      "script": "ru",
+      "value": "ГИБДД"
+    },
+    {
+      "box_ids": [
+        "b14"
+      ],
+      "conf": 0.903,
+      "display": "Issuing authority",
+      "name": "Issue_organization_en",
+      "script": "en",
+      "value": "GIBDD"
+    },
+    {
+      "box_ids": [
+        "b13",
+        "b15"
+      ],
+      "conf": 0.889,
+      "display": "Authority code",
+      "name": "Issue_organisation_code",
+      "script": "num",
+      "value": "6350"
+    },
+    {
+      "box_ids": [
+        "b17"
+      ],
+      "conf": 0.903,
+      "display": "Place of residence",
+      "name": "Living_region_ru",
+      "script": "ru",
+      "value": "САМАРСКАЯ ОБЛ."
+    },
+    {
+      "box_ids": [
+        "b18"
+      ],
+      "conf": 0.928,
+      "display": "Place of residence",
+      "name": "Living_region_en",
+      "script": "en",
+      "value": "SAMARSKAIA OBL."
+    },
+    {
+      "box_ids": [
+        "b20"
+      ],
+      "conf": 0.896,
+      "display": "Categories",
+      "name": "Driver_class",
+      "script": "ru",
+      "value": "A A1 B B1 M"
+    }
+  ],
+  "ocr": {
+    "Birth_date": "05.08.1984",
+    "Birth_place_en": "SAMARSKAIA OBLAST'",
+    "Birth_place_ru": "САМАРСКАЯ ОБЛ.",
+    "Driver_class": "A A1 B B1 M",
+    "Expiration_date": "15.10.2031",
+    "First_name_en": "ZHANNA",
+    "First_name_ru": "ЖАННА",
+    "Issue_date": "15.10.2021",
+    "Issue_organisation_code": "6350",
+    "Issue_organization_en": "GIBDD",
+    "Issue_organization_ru": "ГИБДД",
+    "Last_name_en": "KRYLOVA",
+    "Last_name_ru": "КРЫЛОВА",
+    "Licence_number": "00 02 928315",
+    "Living_region_en": "SAMARSKAIA OBL.",
+    "Living_region_ru": "САМАРСКАЯ ОБЛ.",
+    "Middle_name_en": "VLADISLAVOVNA",
+    "Middle_name_ru": "ВЛАДИСЛАВОВНА"
+  },
+  "quality": {
+    "Blur": "good",
+    "DocConf": 0.99,
+    "Glare": "good",
+    "LCDSpoofing": "FAKE",
+    "PrintSpoofing": "FAKE"
+  },
+  "recognised": true,
+  "timings": {
+    "_blur": 0.0631,
+    "_deskew": 0.011,
+    "_doc_detector": 0.1866,
+    "_doctype_angle": 0.0058,
+    "_document_detector": 0.1045,
+    "_fields_detector": 0.1238,
+    "_glare": 0.021,
+    "_lcd_spoofing": 0.0369,
+    "_ocr": 0.4044,
+    "_print_spoofing": 0.006,
+    "_quality_and_borders": 0.2136,
+    "_register_pages": 0.0,
+    "_split_words": 0.2686,
+    "total": 1.1317
+  }
+}

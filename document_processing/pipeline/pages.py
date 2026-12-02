@@ -24,6 +24,19 @@ QUAD_SAME_PAGE_IOU = 0.40
 QUAD_CLIPPED_IOU = 0.80
 
 
+def is_spread_doctype(doc_type: str | None) -> bool:
+    """True for booklet document types commonly photographed as a two-page spread.
+
+    Internal passports (including registration-address spreads) and external
+    passports (``EXTPASSPORT_2003``, ``EXTPASSPORTBIO_2007``) are booklets that
+    users often capture open across two pages; keeping up to 2 segments on the
+    Borders stage prevents discarding the main data page in favour of the blank
+    opposite page (GitHub issue #30).
+    """
+    lower = (doc_type or '').lower()
+    return 'intpassport' in lower or lower.startswith('extpassport')
+
+
 def _segments_payload(meta_results: dict):
     """Normalise DocDetector's contours into plain ``[[x, y], ...]`` lists.
 
@@ -69,13 +82,11 @@ class PagesStage:
         Returns:
             np.ndarray: Image with fixed perspective
         """
-        # Only internal passports are photographed as a two-page spread; all
-        # other doc types are single cards/pages, so keep just the largest
-        # segment (prevents background blobs from being stitched in). The
-        # stitch direction is chosen automatically from the pages' layout.
-        doc_type = (self.results.doctype or '')
-        is_spread = 'intpassport' in doc_type.lower()
-        max_pages = 2 if is_spread else 1
+        # Booklet passports (internal & external) are often photographed as a
+        # two-page spread; single cards/sheets keep just the largest segment so
+        # background blobs are never stitched in. The stitch direction is chosen
+        # automatically from the pages' layout.
+        max_pages = 2 if is_spread_doctype(self.results.doctype) else 1
         result = self.doc_detector.predict_transform(img, stack='auto', max_pages=max_pages)
         self.results._meta_results = self.results._meta_results | result
 

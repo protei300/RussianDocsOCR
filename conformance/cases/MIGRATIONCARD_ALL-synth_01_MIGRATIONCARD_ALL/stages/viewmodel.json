@@ -5,8 +5,8 @@
   "recognised": true,
   "device": "cpu",
   "canvas": {
-    "width": 991,
-    "height": 1436,
+    "width": 753,
+    "height": 1151,
     "is_fallback": false
   },
   "coord_space": "canvas",
@@ -17,13 +17,13 @@
       "label": "Card_series",
       "display": "Card_series",
       "kind": "text",
-      "x1": 491,
-      "y1": 206,
-      "x2": 619,
-      "y2": 245,
-      "conf": 0.89,
+      "x1": 378,
+      "y1": 152,
+      "x2": 481,
+      "y2": 186,
+      "conf": 0.894,
       "cls": 10,
-      "text": "0001",
+      "text": "2320",
       "ambiguous": false
     },
     {
@@ -31,13 +31,13 @@
       "label": "Card_number",
       "display": "Card_number",
       "kind": "text",
-      "x1": 492,
-      "y1": 287,
-      "x2": 730,
-      "y2": 330,
-      "conf": 0.902,
+      "x1": 378,
+      "y1": 214,
+      "x2": 560,
+      "y2": 250,
+      "conf": 0.901,
       "cls": 11,
-      "text": "0000002",
+      "text": "1292323",
       "ambiguous": false
     },
     {
@@ -45,13 +45,13 @@
       "label": "Last_name_ru",
       "display": "Last name",
       "kind": "text",
-      "x1": 325,
-      "y1": 358,
-      "x2": 659,
-      "y2": 389,
-      "conf": 0.815,
+      "x1": 247,
+      "y1": 266,
+      "x2": 303,
+      "y2": 294,
+      "conf": 0.883,
       "cls": 0,
-      "text": "ПРИМЕРОВА",
+      "text": "ХЭ",
       "ambiguous": false
     },
     {
@@ -59,13 +59,13 @@
       "label": "Last_name_en",
       "display": "Last name",
       "kind": "text",
-      "x1": 321,
-      "y1": 401,
-      "x2": 664,
-      "y2": 432,
-      "conf": 0.763,
+      "x1": 248,
+      "y1": 300,
+      "x2": 305,
+      "y2": 328,
+      "conf": 0.863,
       "cls": 2,
-      "text": "PRIMEROVAA",
+      "text": "HE",
       "ambiguous": false
     },
     {
@@ -73,13 +73,13 @@
       "label": "First_name_ru",
       "display": "First name",
       "kind": "text",
-      "x1": 321,
-      "y1": 443,
-      "x2": 510,
-      "y2": 477,
-      "conf": 0.865,
+      "x1": 246,
+      "y1": 335,
+      "x2": 337,
+      "y2": 364,
+      "conf": 0.843,
       "cls": 1,
-      "text": "АЛИНА",
+      "text": "МИН",
       "ambiguous": false
     },
     {
@@ -87,125 +87,125 @@
       "label": "Sex_ru",
       "display": "Sex",
       "kind": "text",
-      "x1": 748,
-      "y1": 573,
-      "x2": 938,
-      "y2": 608,
-      "conf": 0.841,
+      "x1": 375,
+      "y1": 438,
+      "x2": 533,
+      "y2": 477,
+      "conf": 0.911,
       "cls": 7,
-      "text": "Ж М",
+      "text": "М",
       "ambiguous": false
     },
     {
       "id": "b6",
-      "label": "Sex_ru",
-      "display": "Sex",
-      "kind": "text",
-      "x1": 485,
-      "y1": 577,
-      "x2": 602,
-      "y2": 605,
-      "conf": 0.597,
-      "cls": 7,
-      "text": null,
-      "ambiguous": true
-    },
-    {
-      "id": "b7",
       "label": "Birth_date",
       "display": "Date of birth",
       "kind": "text",
-      "x1": 68,
-      "y1": 654,
-      "x2": 455,
-      "y2": 690,
-      "conf": 0.836,
+      "x1": 48,
+      "y1": 505,
+      "x2": 363,
+      "y2": 543,
+      "conf": 0.868,
       "cls": 5,
-      "text": "02.02.1981",
+      "text": "18.11.2003",
+      "ambiguous": false
+    },
+    {
+      "id": "b7",
+      "label": "Citizenship",
+      "display": "Citizenship",
+      "kind": "text",
+      "x1": 373,
+      "y1": 507,
+      "x2": 503,
+      "y2": 540,
+      "conf": 0.889,
+      "cls": 12,
+      "text": "КИТАЙ",
       "ambiguous": false
     },
     {
       "id": "b8",
-      "label": "Citizenship",
-      "display": "Citizenship",
+      "label": "Visa_number",
+      "display": "Visa_number",
       "kind": "text",
-      "x1": 462,
-      "y1": 656,
-      "x2": 832,
-      "y2": 692,
-      "conf": 0.804,
-      "cls": 12,
-      "text": "ТАДЖИКИСТАН Н",
+      "x1": 394,
+      "y1": 575,
+      "x2": 516,
+      "y2": 607,
+      "conf": 0.888,
+      "cls": 13,
+      "text": "1092672",
       "ambiguous": false
     },
     {
       "id": "b9",
-      "label": "Visa_number",
-      "display": "Visa_number",
+      "label": "Licence_number",
+      "display": "Document number",
       "kind": "text",
-      "x1": 495,
-      "y1": 764,
-      "x2": 688,
-      "y2": 798,
-      "conf": 0.727,
-      "cls": 13,
-      "text": "000000002",
+      "x1": 40,
+      "y1": 613,
+      "x2": 281,
+      "y2": 651,
+      "conf": 0.848,
+      "cls": 4,
+      "text": "EQ70856923",
       "ambiguous": false
     },
     {
       "id": "b10",
-      "label": "Licence_number",
-      "display": "Document number",
+      "label": "Inviting_party",
+      "display": "Inviting_party",
       "kind": "text",
-      "x1": 59,
-      "y1": 786,
-      "x2": 349,
-      "y2": 817,
-      "conf": 0.805,
-      "cls": 4,
-      "text": "AB00000002",
+      "x1": 356,
+      "y1": 755,
+      "x2": 542,
+      "y2": 781,
+      "conf": 0.631,
+      "cls": 15,
+      "text": "САМАРСКАЯ ОБЛ.",
       "ambiguous": false
     },
     {
       "id": "b11",
-      "label": "Inviting_party",
-      "display": "Inviting_party",
+      "label": "Visit_purpose",
+      "display": "Visit_purpose",
       "kind": "text",
-      "x1": 451,
-      "y1": 973,
-      "x2": 827,
-      "y2": 1006,
-      "conf": 0.728,
-      "cls": 15,
-      "text": "ООО МАКЕТ, Г. ПРИМЕРСК",
+      "x1": 156,
+      "y1": 759,
+      "x2": 312,
+      "y2": 791,
+      "conf": 0.738,
+      "cls": 14,
+      "text": "РАБОТА/ЕТРЙОУТЕПЬ",
       "ambiguous": false
     },
     {
       "id": "b12",
-      "label": "Stay_from",
-      "display": "Stay_from",
+      "label": "Stay_to",
+      "display": "Stay_to",
       "kind": "text",
-      "x1": 157,
-      "y1": 1068,
-      "x2": 345,
-      "y2": 1100,
-      "conf": 0.836,
-      "cls": 16,
-      "text": "02.11.2026",
+      "x1": 374,
+      "y1": 859,
+      "x2": 478,
+      "y2": 885,
+      "conf": 0.812,
+      "cls": 17,
+      "text": "15.03.2025",
       "ambiguous": false
     },
     {
       "id": "b13",
-      "label": "Stay_to",
-      "display": "Stay_to",
+      "label": "Stay_from",
+      "display": "Stay_from",
       "kind": "text",
-      "x1": 478,
-      "y1": 1068,
-      "x2": 664,
-      "y2": 1102,
-      "conf": 0.869,
-      "cls": 17,
-      "text": "03.12.2026",
+      "x1": 113,
+      "y1": 860,
+      "x2": 219,
+      "y2": 886,
+      "conf": 0.819,
+      "cls": 16,
+      "text": "12.12.2024",
       "ambiguous": false
     }
   ],
@@ -213,20 +213,20 @@
     {
       "name": "Birth_date",
       "display": "Date of birth",
-      "value": "02.02.1981",
+      "value": "18.11.2003",
       "script": "num",
-      "conf": 0.836,
+      "conf": 0.868,
       "box_ids": [
-        "b7"
+        "b6"
       ],
-      "normalized": "02.02.1981"
+      "normalized": "18.11.2003"
     },
     {
       "name": "Card_number",
       "display": "Card_number",
-      "value": "0000002",
+      "value": "1292323",
       "script": "ru",
-      "conf": 0.902,
+      "conf": 0.901,
       "box_ids": [
         "b1"
       ]
@@ -234,9 +234,9 @@
     {
       "name": "Card_series",
       "display": "Card_series",
-      "value": "0001",
+      "value": "2320",
       "script": "ru",
-      "conf": 0.89,
+      "conf": 0.894,
       "box_ids": [
         "b0"
       ]
@@ -244,19 +244,19 @@
     {
       "name": "Citizenship",
       "display": "Citizenship",
-      "value": "ТАДЖИКИСТАН Н",
+      "value": "КИТАЙ",
       "script": "ru",
-      "conf": 0.804,
+      "conf": 0.889,
       "box_ids": [
-        "b8"
+        "b7"
       ]
     },
     {
       "name": "First_name_ru",
       "display": "First name",
-      "value": "АЛИНА",
+      "value": "МИН",
       "script": "ru",
-      "conf": 0.865,
+      "conf": 0.843,
       "box_ids": [
         "b4"
       ]
@@ -264,19 +264,19 @@
     {
       "name": "Inviting_party",
       "display": "Inviting_party",
-      "value": "ООО МАКЕТ, Г. ПРИМЕРСК",
+      "value": "САМАРСКАЯ ОБЛ.",
       "script": "ru",
-      "conf": 0.728,
+      "conf": 0.631,
       "box_ids": [
-        "b11"
+        "b10"
       ]
     },
     {
       "name": "Last_name_en",
       "display": "Last name",
-      "value": "PRIMEROVAA",
+      "value": "HE",
       "script": "en",
-      "conf": 0.763,
+      "conf": 0.863,
       "box_ids": [
         "b3"
       ]
@@ -284,9 +284,9 @@
     {
       "name": "Last_name_ru",
       "display": "Last name",
-      "value": "ПРИМЕРОВА",
+      "value": "ХЭ",
       "script": "ru",
-      "conf": 0.815,
+      "conf": 0.883,
       "box_ids": [
         "b2"
       ]
@@ -294,94 +294,104 @@
     {
       "name": "Licence_number",
       "display": "Document number",
-      "value": "AB00000002",
+      "value": "EQ70856923",
       "script": "num",
-      "conf": 0.805,
+      "conf": 0.848,
       "box_ids": [
-        "b10"
+        "b9"
       ]
     },
     {
       "name": "Sex_ru",
       "display": "Sex",
-      "value": "Ж М",
+      "value": "М",
       "script": "ru",
-      "conf": 0.841,
+      "conf": 0.911,
       "box_ids": [
-        "b5",
-        "b6"
+        "b5"
       ]
     },
     {
       "name": "Stay_from",
       "display": "Stay_from",
-      "value": "02.11.2026",
+      "value": "12.12.2024",
       "script": "ru",
-      "conf": 0.836,
+      "conf": 0.819,
       "box_ids": [
-        "b12"
+        "b13"
       ],
-      "normalized": "02.11.2026"
+      "normalized": "12.12.2024"
     },
     {
       "name": "Stay_to",
       "display": "Stay_to",
-      "value": "03.12.2026",
+      "value": "15.03.2025",
       "script": "ru",
-      "conf": 0.869,
+      "conf": 0.812,
       "box_ids": [
-        "b13"
+        "b12"
       ],
-      "normalized": "03.12.2026"
+      "normalized": "15.03.2025"
     },
     {
       "name": "Visa_number",
       "display": "Visa_number",
-      "value": "000000002",
+      "value": "1092672",
       "script": "ru",
-      "conf": 0.727,
+      "conf": 0.888,
       "box_ids": [
-        "b9"
+        "b8"
+      ]
+    },
+    {
+      "name": "Visit_purpose",
+      "display": "Visit_purpose",
+      "value": "РАБОТА/ЕТРЙОУТЕПЬ",
+      "script": "ru",
+      "conf": 0.738,
+      "box_ids": [
+        "b11"
       ]
     }
   ],
   "ocr": {
-    "Card_series": "0001",
-    "Card_number": "0000002",
-    "Last_name_ru": "ПРИМЕРОВА",
-    "Last_name_en": "PRIMEROVAA",
-    "First_name_ru": "АЛИНА",
-    "Sex_ru": "Ж М",
-    "Birth_date": "02.02.1981",
-    "Citizenship": "ТАДЖИКИСТАН Н",
-    "Visa_number": "000000002",
-    "Licence_number": "AB00000002",
-    "Inviting_party": "ООО МАКЕТ, Г. ПРИМЕРСК",
-    "Stay_from": "02.11.2026",
-    "Stay_to": "03.12.2026"
+    "Card_series": "2320",
+    "Card_number": "1292323",
+    "Last_name_ru": "ХЭ",
+    "Last_name_en": "HE",
+    "First_name_ru": "МИН",
+    "Sex_ru": "М",
+    "Citizenship": "КИТАЙ",
+    "Birth_date": "18.11.2003",
+    "Visa_number": "1092672",
+    "Licence_number": "EQ70856923",
+    "Inviting_party": "САМАРСКАЯ ОБЛ.",
+    "Visit_purpose": "РАБОТА/ЕТРЙОУТЕПЬ",
+    "Stay_to": "15.03.2025",
+    "Stay_from": "12.12.2024"
   },
   "quality": {
-    "DocConf": 0.9981,
+    "DocConf": 0.9855,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.1457,
-    "_doctype_angle": 0.0224,
-    "_quality_and_borders": 0.4811,
-    "_glare": 0.1308,
-    "_blur": 0.1773,
-    "_print_spoofing": 0.0139,
-    "_lcd_spoofing": 0.009,
-    "_doc_detector": 0.4522,
+    "_document_detector": 0.1452,
+    "_doctype_angle": 0.0165,
+    "_doc_detector": 0.4983,
+    "_quality_and_borders": 0.2806,
+    "_glare": 0.0805,
+    "_blur": 0.0537,
+    "_print_spoofing": 0.0055,
+    "_lcd_spoofing": 0.0323,
     "_register_pages": 0.0,
-    "_deskew": 0.023,
-    "_fields_detector": 0.1698,
-    "_split_words": 0.1024,
-    "_ocr": 0.9911,
-    "total": 1.9355
+    "_deskew": 0.0149,
+    "_fields_detector": 0.1484,
+    "_split_words": 0.14,
+    "_ocr": 0.4073,
+    "total": 1.3726
   },
   "address": null
 }

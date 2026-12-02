@@ -30,33 +30,23 @@ from service.core.seed import _TYPE_ORDER  # noqa: E402
 from service.ml import runtime  # noqa: E402
 from service.ml.transform import build_search_text  # noqa: E402
 
+MATERIAL = ROOT / "conformance" / "material"
 SAMPLES = ROOT / "samples"
 OUT = ROOT / "service" / "seed_data"
 
 
-def _planned() -> list[dict]:
-    """The cases to rebuild, taken from the existing manifest.
-
-    The manifest is the single source of the case list - conformance derives its
-    cases from it, so a second way of deciding what exists would be a second list
-    by another name. Rediscovering material by scanning ``samples/`` was exactly
-    that: it decided membership by what happened to sit in a folder, which is why
-    material living anywhere else could not be used at all, and why an entry
-    deliberately marked withdrawn would silently vanish on the next rebuild.
-
-    Falls back to the old scan only when there is no manifest yet - bootstrapping
-    a fresh checkout still has to work.
-    """
-    path = OUT / "manifest.json"
-    if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
-    plan = []
-    for type_name in _TYPE_ORDER:
-        sample = next(iter(sorted((SAMPLES / type_name).glob("*.jpg"))), None)
-        if sample is not None:
-            rel = str(sample.relative_to(ROOT)).replace("\\", "/")
-            plan.append({"slug": f"{type_name}-{sample.stem}", "sample": rel})
-    return plan
+def _pick_sample(type_name: str) -> Path | None:
+    """Prefer clean synthetic conformance material, falling back to samples/."""
+    for base in (MATERIAL / type_name, SAMPLES / type_name):
+        if not base.is_dir():
+            continue
+        candidates = sorted(
+            p for p in base.iterdir()
+            if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png")
+        )
+        if candidates:
+            return candidates[0]
+    return None
 
 
 def main() -> None:
@@ -68,44 +58,31 @@ def main() -> None:
     # Passing no image is not equivalent: `runtime` then feeds a synthetic grey
     # frame, which classifies as 'NONE' and short-circuits before OCR, so only
     # the head of the chain gets warm.
-    warmup = next(iter(sorted((SAMPLES / _TYPE_ORDER[0]).glob("*.jpg"))), None)
+    warmup = _pick_sample(_TYPE_ORDER[0])
     info = runtime.init_runtime(compute_device="auto", ocr_mode="accurate",
                                 warmup_image=warmup)
     if info.state != "ready":
         raise SystemExit(f"recognition runtime failed to start: {info.error}")
     print(f"[BUILD] {info.device} ready, warmed up on {warmup.name if warmup else 'nothing'}")
 
-    plan = _planned()
-
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
 
     manifest = []
-    for planned in plan:
-        slug = planned["slug"]
-        type_name = slug.split("-", 1)[0]
-
-        # A withdrawn entry keeps its place in the list and loses only its data.
-        # Dropping it instead would make the case disappear from conformance too,
-        # and a case that vanishes is indistinguishable from one that never was.
-        if planned.get("disabled"):
-            manifest.append(planned)
-            print(f"  {type_name:24} withdrawn, kept as a declared gap")
-            continue
-
-        sample = ROOT / planned["sample"]
-        if not sample.is_file():
-            print(f"  {type_name:24} sample {planned['sample']} is gone, skipped")
+    for type_name in _TYPE_ORDER:
+        sample = _pick_sample(type_name)
+        if sample is None:
+            print(f"  {type_name:24} no sample, skipped")
             continue
 
         payload, canvas = runtime.recognise(sample)
+        slug = f"{type_name}-{sample.stem}"
         entry_dir = OUT / slug
         entry_dir.mkdir()
 
-        # The original is NOT copied — it already lives in samples/ and the
-        # manifest records the path. Duplicating it would double the size of
-        # this fixture set for no benefit.
+        # The original is NOT copied — it already lives in conformance/material/
+        # or samples/ and the manifest records the path.
         if canvas is not None:
             # RGB in, BGR out — see repositories/artifacts.save_canvas for why
             # skipping this swaps red and blue in every rendered document.
@@ -127,12 +104,14 @@ def main() -> None:
             json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
 
         filename = f"sample-{type_name}-{sample.name}"
+        ext = sample.suffix.lower()
+        content_type = "image/png" if ext == ".png" else "image/jpeg"
         manifest.append({
             "slug": slug,
             "sample": str(sample.relative_to(ROOT)).replace("\\", "/"),
             "filename": filename,
             "original_ext": sample.suffix,
-            "content_type": "image/jpeg",
+            "content_type": content_type,
             "size_bytes": sample.stat().st_size,
             "search_text": build_search_text(filename, payload),
         })

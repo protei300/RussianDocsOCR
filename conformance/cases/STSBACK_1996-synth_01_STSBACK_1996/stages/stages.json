@@ -13,8 +13,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1499,
-        1177,
+        1500,
+        997,
         3
       ]
     },
@@ -29,8 +29,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1499,
-        1177,
+        1500,
+        997,
         3
       ]
     },
@@ -50,8 +50,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1476,
-        1058,
+        1392,
+        852,
         3
       ]
     },
@@ -61,8 +61,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1476,
-        1058,
+        1392,
+        852,
         3
       ]
     },
@@ -104,6 +104,11 @@
     {
       "stage": "words.Living_region_ru.bbox",
       "file": "words.Living_region_ru.bbox.json",
+      "kind": "json"
+    },
+    {
+      "stage": "words.Apartment_number.bbox",
+      "file": "words.Apartment_number.bbox.json",
       "kind": "json"
     },
     {
@@ -164,6 +169,11 @@
     {
       "stage": "ocr.Living_region_ru.words",
       "file": "ocr.Living_region_ru.words.json",
+      "kind": "json"
+    },
+    {
+      "stage": "ocr.Apartment_number.words",
+      "file": "ocr.Apartment_number.words.json",
       "kind": "json"
     },
     {

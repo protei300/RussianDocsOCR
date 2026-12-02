@@ -2,6 +2,8 @@
 import { computed, ref } from 'vue'
 import { useStore } from 'vuex'
 import AuthedImage from '@/components/AuthedImage.vue'
+import AuthenticityCard from '@/components/AuthenticityCard.vue'
+import BarcodeCard from '@/components/BarcodeCard.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import BoxOverlay from './components/BoxOverlay.vue'
 import { formatBytes, formatDate, formatMs, formatTime } from '@/utils/format'
@@ -49,6 +51,13 @@ function qualityClass(v: unknown): string {
     return GOOD.has(String(v)) ? 'q-good' : 'q-bad'
 }
 
+function authPillClass(status: string | null | undefined): string {
+    if (status === 'clean') return 'q-good'
+    if (status === 'review') return 'q-warn'
+    if (status === 'suspect') return 'q-bad'
+    return 'q-unknown'
+}
+
 const qualityFlags = computed(() =>
     Object.entries(d.value?.quality ?? {}).filter(([k]) => k !== 'DocConf'))
 
@@ -92,6 +101,11 @@ function copyJson(): void {
       </div>
     </div>
     <div class="topbar-right">
+      <span v-if="d?.authenticity && d.authenticity.status !== 'unavailable'"
+            :class="['q-pill', 'auth-top-pill', authPillClass(d.authenticity.status)]"
+            title="Document authenticity verdict">
+        {{ d.authenticity.status }}
+      </span>
       <span v-if="d" :class="['badge', 'badge-' + d.status]"><span class="bdot"></span>{{ d.status }}</span>
       <button v-if="canWrite && d && (d.status === 'done' || d.status === 'failed')"
               class="btn btn-outline btn-sm" @click="reprocess()">Reprocess</button>
@@ -139,7 +153,8 @@ function copyJson(): void {
           <template v-if="imageMode === 'canvas'">
             <BoxOverlay
               :image-url="imageUrl" :width="d.canvas.width" :height="d.canvas.height"
-              :boxes="d.boxes" :address="d.address" :active-keys="activeKeys"
+              :boxes="d.boxes" :address="d.address" :barcode="d.barcode"
+              :active-keys="activeKeys"
               :any-active="anyActive" :show-labels="showLabels" :hidden-labels="hiddenLabels"
               @HOVER="hover = $event" @PICK="pickBox($event)" />
 
@@ -243,6 +258,10 @@ function copyJson(): void {
           </table>
         </div>
 
+        <BarcodeCard :barcode="d.barcode" />
+
+        <AuthenticityCard :authenticity="d.authenticity" />
+
         <div class="card card-pad">
           <div class="card-head" style="padding:0 0 12px">Quality</div>
           <div class="kv-list">
@@ -303,4 +322,6 @@ function copyJson(): void {
 .kv-key{color:var(--color-text-sub);}
 .fld-norm{font-size:12px;color:var(--color-text-muted);margin-top:2px;}
 .kv-val{font-weight:600;color:var(--color-text);}
+.auth-top-pill{height:24px;padding:0 10px;border-radius:var(--radius-badge);font-size:11px;
+  text-transform:uppercase;letter-spacing:.04em;}
 </style>

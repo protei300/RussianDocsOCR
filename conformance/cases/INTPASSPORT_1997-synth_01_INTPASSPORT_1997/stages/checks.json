@@ -1,0 +1,81 @@
+{
+  "Issue_organization_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Issue_date": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
+  "Issue_organisation_code": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "PASS-4",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
+  "Last_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "First_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Middle_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Licence_number": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "PASS-1",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
+  "Sex_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Birth_date": {
+    "status": "mismatch",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "mismatch"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_place_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  }
+}

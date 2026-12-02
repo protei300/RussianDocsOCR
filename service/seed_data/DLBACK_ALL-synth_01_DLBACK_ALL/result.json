@@ -1,0 +1,126 @@
+{
+ "doc_type": "DLBACK_ALL",
+ "doc_type_base": "DLBACK",
+ "doc_type_era": "ALL",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 1370,
+  "height": 904,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [],
+ "fields": [],
+ "ocr": {},
+ "quality": {
+  "DocConf": 0.98,
+  "Glare": "good",
+  "Blur": "bad",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "REAL"
+ },
+ "timings": {
+  "_document_detector": 0.0246,
+  "_doctype_angle": 0.0067,
+  "_quality_and_borders": 0.0711,
+  "_glare": 0.0269,
+  "_blur": 0.03,
+  "_print_spoofing": 0.0268,
+  "_lcd_spoofing": 0.0242,
+  "_doc_detector": 0.0707,
+  "_register_pages": 0.0,
+  "_deskew": 0.0188,
+  "_fields_detector": 0.0254,
+  "_split_words": 0.0,
+  "total": 0.1466
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 926.3,
+   "doc_max_side": 1368.0,
+   "doc_conf": 0.98,
+   "blur_coef": 0.7667,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 426.95,
+   "photo_median": 152.0,
+   "photo_p95": 191.0,
+   "photo_std": 48.23,
+   "photo_dyn_range": 161.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 5.68,
+   "persp_opp_edge_ratio": 1.1278,
+   "quad_clipped_edges": 0
+  }
+ },
+ "authenticity": {
+  "status": "review",
+  "doc_type": "DLBACK_ALL",
+  "checks": {
+   "dl_back_pdf417_decoded": {
+    "status": "warn",
+    "reason": "код региона серии в PDF417 начинается с 00",
+    "detail": {
+     "encoding": "raw_pipe",
+     "licence_number": "00 66 045851",
+     "categories": [
+      "B",
+      "B1",
+      "BE",
+      "M"
+     ],
+     "strategy": "left_strip_rot90cw"
+    }
+   }
+  }
+ },
+ "barcode": {
+  "format": "PDF417",
+  "encoding": "raw_pipe",
+  "raw_text": "0066045851|20171211|20271211|ТЕРЕНТЬЕВ|АНАТОЛИЙ|АРКАДЬЕВИЧ|19720309|B,B1,BE,M|7730|006604585128",
+  "byte_length": 122,
+  "parsed": {
+   "licence_number": "00 66 045851",
+   "licence_number_digits": "0066045851",
+   "issue_date": "11.12.2017",
+   "expiration_date": "11.12.2027",
+   "last_name": "ТЕРЕНТЬЕВ",
+   "first_name": "АНАТОЛИЙ",
+   "middle_name": "АРКАДЬЕВИЧ",
+   "birth_date": "09.03.1972",
+   "categories": [
+    "B",
+    "B1",
+    "BE",
+    "M"
+   ],
+   "gibdd_code": "7730",
+   "tail": "006604585128"
+  },
+  "position": [
+   [
+    124,
+    815
+   ],
+   [
+    128,
+    83
+   ],
+   [
+    275,
+    82
+   ],
+   [
+    267,
+    815
+   ]
+  ],
+  "strategy": "left_strip_rot90cw"
+ }
+}

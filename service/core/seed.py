@@ -18,14 +18,22 @@ Three rules keep this from being a nuisance:
 * Only into an **empty** store. With a database configured the first run seeds
   and later runs find the rows already there, so nothing piles up and a deleted
   document stays deleted.
-* Only **anonymised repository samples** (``samples/``). Never a user upload,
-  never a local personal file — everything seeded here is visible to anyone who
-  can reach the UI.
+* Only **repository samples** (``samples/``), and only ones whose recognised
+  text may be published: a synthetic render, or a sample established to be
+  anonymised. Never a user upload, never a local personal file — everything
+  seeded here is visible to anyone who can reach the UI, and the payload is not
+  just the picture: ``result.json`` holds every field the library read, and
+  ``search_text`` holds the same words a second time.
 * **One per document type**, in a fixed order, so the log shows the breadth of
   what the library handles rather than nineteen driving licences.
 
 Re-run the builder after any change to the recognition library — otherwise the
 seeded rows quietly describe an older version's behaviour.
+
+All 17 supported document types use 100 % synthetic renders (``conformance/material/``
+from ``SynDocsGen`` plus the two synthetic birth certificates in ``samples/``), so
+every seeded row carries a full ``result.json``, ``canvas.jpg`` and ``thumb.jpg``
+with zero personal data.
 """
 from __future__ import annotations
 
@@ -56,14 +64,22 @@ SEED_DIR = _ROOT / "service" / "seed_data"
 #: same change that adds its sample.
 _TYPE_ORDER = (
     "INTPASSPORT_2011",
-    "DL_2011",
-    "SNILS_1996",
-    "EXTPASSPORTBIO_2007",
     "INTPASSPORT_1997",
+    "INTPASSPORTADDR_ALL",
+    "DL_2011",
     "DL_2020",
+    "DLBACK_ALL",
+    "SNILS_1996",
+    "SNILS_2019",
+    "EXTPASSPORTBIO_2007",
     "EXTPASSPORT_2003",
     "BIRTHCERT_1998",
     "BIRTHCERT_2018",
+    "STS_1996",
+    "STSBACK_1996",
+    "STS_2019",
+    "STSBACK_2019",
+    "MIGRATIONCARD_ALL",
 )
 
 SEED_PREFIX = "sample"
@@ -99,12 +115,6 @@ def seed_if_empty(db, *, limit: int | None = None) -> int:
 
     added = 0
     for entry in entries:
-        # A withdrawn entry keeps its slug in the manifest on purpose: the manifest
-        # is the record of what the demo set used to hold, and silence about a
-        # missing case reads exactly like a case that never existed.
-        if entry.get("disabled"):
-            log.info("[SEED] %s not seeded: %s", entry.get("slug"), entry["disabled"])
-            continue
         try:
             added += _seed_one(db, entry)
         except Exception:
@@ -117,7 +127,19 @@ def seed_if_empty(db, *, limit: int | None = None) -> int:
 
 def _seed_one(db, entry: dict) -> int:
     entry_dir = SEED_DIR / entry["slug"]
-    payload = json.loads((entry_dir / "result.json").read_text("utf-8"))
+    payload_file = entry_dir / "result.json"
+    if not payload_file.is_file():
+        # A manifest row deliberately outliving its payload. Only the two
+        # synthetic documents keep theirs (see the module docstring); the rest
+        # were removed with the recognised text they carried, while their rows
+        # stay because the conformance case list is derived from this manifest
+        # (conformance/cases.py) and dropping a row drops a case. An absent
+        # payload is therefore an expected state, not a broken fixture — say so
+        # at info level rather than letting the caller log a traceback.
+        log.info("[SEED] %s: no pre-computed result in the repository, skipping",
+                 entry["slug"])
+        return 0
+    payload = json.loads(payload_file.read_text("utf-8"))
 
     # The original is not duplicated into the fixture set — it is the repository
     # sample the result was computed from.

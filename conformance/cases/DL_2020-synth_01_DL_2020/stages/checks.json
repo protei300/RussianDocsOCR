@@ -1,0 +1,152 @@
+{
+  "Last_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Last_name_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Middle_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "First_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Middle_name_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "First_name_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Birth_date": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "DL-4",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_place_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Birth_place_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Expiration_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "DL-2",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "15.10.2031"
+      }
+    ],
+    "notes": []
+  },
+  "Issue_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "DL-4",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "DL-2",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "15.10.2021"
+      }
+    ],
+    "notes": []
+  },
+  "Issue_organization_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Issue_organization_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Issue_organisation_code": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Licence_number": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Living_region_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Living_region_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Driver_class": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  }
+}

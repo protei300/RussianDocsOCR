@@ -70,6 +70,12 @@ SETTINGS_SCHEMA: tuple[SettingDef, ...] = (
         group="Recognition", choices=("warn", "reject", "off"),
     ),
     SettingDef(
+        "authenticity_mode", "choice", "warn", "Document authenticity checks",
+        "'warn' evaluates Stage 1–3 authenticity checks (consistency, barcodes, "
+        "visual tamper signals); 'off' disables authenticity scoring.",
+        group="Recognition", choices=("warn", "off"),
+    ),
+    SettingDef(
         "job_timeout_sec", "int", "120", "Job timeout (seconds)",
         "Typical processing is well under one second; this is a wedge detector, "
         "not a performance limit.",

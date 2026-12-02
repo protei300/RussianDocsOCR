@@ -11,6 +11,8 @@
 import { computed, onBeforeUnmount, ref, shallowRef } from 'vue'
 import { useStore } from 'vuex'
 import $api from '@/api'
+import AuthenticityCard from '@/components/AuthenticityCard.vue'
+import BarcodeCard from '@/components/BarcodeCard.vue'
 import BoxOverlay from '@/views/pages/document-detail/components/BoxOverlay.vue'
 import { formatMs } from '@/utils/format'
 import type { RecognizeResult } from '@/types'
@@ -150,7 +152,7 @@ onBeforeUnmount(reset)
           <div class="res-view">
             <BoxOverlay v-if="canvasUrl" :src="canvasUrl" :image-url="null"
                         :width="result.canvas.width" :height="result.canvas.height"
-                        :boxes="result.boxes" :address="result.address"
+                        :boxes="result.boxes" :address="result.address" :barcode="result.barcode"
                         :active-keys="EMPTY" :any-active="false" :show-labels="false"
                         :hidden-labels="EMPTY" />
             <div v-else class="u-muted">No canvas was produced for this image.</div>
@@ -198,6 +200,9 @@ onBeforeUnmount(reset)
                 </tr>
               </tbody>
             </table>
+
+            <BarcodeCard :barcode="result.barcode" compact />
+            <AuthenticityCard :authenticity="result.authenticity" compact />
           </div>
         </div>
 

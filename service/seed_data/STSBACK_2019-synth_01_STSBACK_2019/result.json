@@ -1,0 +1,448 @@
+{
+ "doc_type": "STSBACK_2019",
+ "doc_type_base": "STSBACK",
+ "doc_type_era": "2019",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 1060,
+  "height": 1479,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 47,
+   "y1": 212,
+   "x2": 442,
+   "y2": 263,
+   "conf": 0.942,
+   "cls": 5,
+   "text": "99 81 594334",
+   "ambiguous": false
+  },
+  {
+   "id": "b1",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 170,
+   "y1": 356,
+   "x2": 331,
+   "y2": 394,
+   "conf": 0.939,
+   "cls": 1,
+   "text": "СМИРНОВ",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "Last_name_en",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 240,
+   "y1": 401,
+   "x2": 402,
+   "y2": 439,
+   "conf": 0.936,
+   "cls": 3,
+   "text": "SMIRNOV",
+   "ambiguous": false
+  },
+  {
+   "id": "b3",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 167,
+   "y1": 435,
+   "x2": 289,
+   "y2": 481,
+   "conf": 0.9,
+   "cls": 2,
+   "text": "ФЁДОР",
+   "ambiguous": false
+  },
+  {
+   "id": "b4",
+   "label": "First_name_en",
+   "display": "First name",
+   "kind": "text",
+   "x1": 239,
+   "y1": 478,
+   "x2": 358,
+   "y2": 517,
+   "conf": 0.932,
+   "cls": 4,
+   "text": "FEDOR",
+   "ambiguous": false
+  },
+  {
+   "id": "b5",
+   "label": "Middle_name_ru",
+   "display": "Middle name",
+   "kind": "text",
+   "x1": 167,
+   "y1": 516,
+   "x2": 375,
+   "y2": 562,
+   "conf": 0.905,
+   "cls": 17,
+   "text": "ДЕНИСОВИЧ",
+   "ambiguous": false
+  },
+  {
+   "id": "b6",
+   "label": "Living_region_ru",
+   "display": "Place of residence",
+   "kind": "text",
+   "x1": 166,
+   "y1": 635,
+   "x2": 567,
+   "y2": 681,
+   "conf": 0.912,
+   "cls": 15,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b7",
+   "label": "Living_region_ru",
+   "display": "Place of residence",
+   "kind": "text",
+   "x1": 497,
+   "y1": 694,
+   "x2": 727,
+   "y2": 745,
+   "conf": 0.903,
+   "cls": 15,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b8",
+   "label": "Living_region_ru",
+   "display": "Place of residence",
+   "kind": "text",
+   "x1": 227,
+   "y1": 747,
+   "x2": 544,
+   "y2": 801,
+   "conf": 0.925,
+   "cls": 15,
+   "text": "РОСТОВСКСЯ ОБЛАСТЬ Г ТАГАНТОГ УЛ СОНИ КРИВОЙ",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "House_number",
+   "display": "House_number",
+   "kind": "text",
+   "x1": 217,
+   "y1": 816,
+   "x2": 297,
+   "y2": 853,
+   "conf": 0.916,
+   "cls": 47,
+   "text": "79А",
+   "ambiguous": false
+  },
+  {
+   "id": "b10",
+   "label": "Apartment_number",
+   "display": "Apartment_number",
+   "kind": "text",
+   "x1": 329,
+   "y1": 916,
+   "x2": 364,
+   "y2": 953,
+   "conf": 0.853,
+   "cls": 48,
+   "text": "7",
+   "ambiguous": false
+  },
+  {
+   "id": "b11",
+   "label": "Special_marks",
+   "display": "Special_marks",
+   "kind": "text",
+   "x1": 160,
+   "y1": 1021,
+   "x2": 746,
+   "y2": 1055,
+   "conf": 0.854,
+   "cls": 46,
+   "text": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИН ДОГОВОРУ ЛИЗИНГА АЛ423050 3/07-21 ВРЕМ. УЧЕТ ДО 03.02.2030",
+   "ambiguous": false
+  },
+  {
+   "id": "b12",
+   "label": "Special_marks",
+   "display": "Special_marks",
+   "kind": "text",
+   "x1": 161,
+   "y1": 1047,
+   "x2": 746,
+   "y2": 1078,
+   "conf": 0.817,
+   "cls": 46,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b13",
+   "label": "Special_marks",
+   "display": "Special_marks",
+   "kind": "text",
+   "x1": 157,
+   "y1": 1071,
+   "x2": 748,
+   "y2": 1102,
+   "conf": 0.848,
+   "cls": 46,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b14",
+   "label": "Special_marks",
+   "display": "Special_marks",
+   "kind": "text",
+   "x1": 162,
+   "y1": 1096,
+   "x2": 451,
+   "y2": 1122,
+   "conf": 0.847,
+   "cls": 46,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b15",
+   "label": "Issue_organisation_code",
+   "display": "Authority code",
+   "kind": "text",
+   "x1": 684,
+   "y1": 1217,
+   "x2": 847,
+   "y2": 1254,
+   "conf": 0.901,
+   "cls": 20,
+   "text": "1161195",
+   "ambiguous": false
+  },
+  {
+   "id": "b16",
+   "label": "Issue_date",
+   "display": "Date of issue",
+   "kind": "text",
+   "x1": 416,
+   "y1": 1313,
+   "x2": 641,
+   "y2": 1348,
+   "conf": 0.922,
+   "cls": 6,
+   "text": "10.06.2026",
+   "ambiguous": false
+  }
+ ],
+ "fields": [
+  {
+   "name": "Apartment_number",
+   "display": "Apartment_number",
+   "value": "7",
+   "script": "ru",
+   "conf": 0.853,
+   "box_ids": [
+    "b10"
+   ]
+  },
+  {
+   "name": "First_name_en",
+   "display": "First name",
+   "value": "FEDOR",
+   "script": "en",
+   "conf": 0.932,
+   "box_ids": [
+    "b4"
+   ]
+  },
+  {
+   "name": "First_name_ru",
+   "display": "First name",
+   "value": "ФЁДОР",
+   "script": "ru",
+   "conf": 0.9,
+   "box_ids": [
+    "b3"
+   ]
+  },
+  {
+   "name": "House_number",
+   "display": "House_number",
+   "value": "79А",
+   "script": "ru",
+   "conf": 0.916,
+   "box_ids": [
+    "b9"
+   ]
+  },
+  {
+   "name": "Issue_date",
+   "display": "Date of issue",
+   "value": "10.06.2026",
+   "script": "num",
+   "conf": 0.922,
+   "box_ids": [
+    "b16"
+   ],
+   "normalized": "10.06.2026"
+  },
+  {
+   "name": "Issue_organisation_code",
+   "display": "Authority code",
+   "value": "1161195",
+   "script": "num",
+   "conf": 0.901,
+   "box_ids": [
+    "b15"
+   ]
+  },
+  {
+   "name": "Last_name_en",
+   "display": "Last name",
+   "value": "SMIRNOV",
+   "script": "en",
+   "conf": 0.936,
+   "box_ids": [
+    "b2"
+   ]
+  },
+  {
+   "name": "Last_name_ru",
+   "display": "Last name",
+   "value": "СМИРНОВ",
+   "script": "ru",
+   "conf": 0.939,
+   "box_ids": [
+    "b1"
+   ]
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "99 81 594334",
+   "script": "num",
+   "conf": 0.942,
+   "box_ids": [
+    "b0"
+   ]
+  },
+  {
+   "name": "Living_region_ru",
+   "display": "Place of residence",
+   "value": "РОСТОВСКСЯ ОБЛАСТЬ Г ТАГАНТОГ УЛ СОНИ КРИВОЙ",
+   "script": "ru",
+   "conf": 0.925,
+   "box_ids": [
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "Middle_name_ru",
+   "display": "Middle name",
+   "value": "ДЕНИСОВИЧ",
+   "script": "ru",
+   "conf": 0.905,
+   "box_ids": [
+    "b5"
+   ]
+  },
+  {
+   "name": "Special_marks",
+   "display": "Special_marks",
+   "value": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИН ДОГОВОРУ ЛИЗИНГА АЛ423050 3/07-21 ВРЕМ. УЧЕТ ДО 03.02.2030",
+   "script": "ru",
+   "conf": 0.854,
+   "box_ids": [
+    "b11",
+    "b12",
+    "b13",
+    "b14"
+   ]
+  }
+ ],
+ "ocr": {
+  "Licence_number": "99 81 594334",
+  "Last_name_ru": "СМИРНОВ",
+  "Last_name_en": "SMIRNOV",
+  "First_name_ru": "ФЁДОР",
+  "First_name_en": "FEDOR",
+  "Middle_name_ru": "ДЕНИСОВИЧ",
+  "Living_region_ru": "РОСТОВСКСЯ ОБЛАСТЬ Г ТАГАНТОГ УЛ СОНИ КРИВОЙ",
+  "House_number": "79А",
+  "Apartment_number": "7",
+  "Special_marks": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИН ДОГОВОРУ ЛИЗИНГА АЛ423050 3/07-21 ВРЕМ. УЧЕТ ДО 03.02.2030",
+  "Issue_organisation_code": "1161195",
+  "Issue_date": "10.06.2026"
+ },
+ "quality": {
+  "DocConf": 0.99,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "REAL"
+ },
+ "timings": {
+  "_document_detector": 0.0439,
+  "_doctype_angle": 0.0091,
+  "_quality_and_borders": 0.1431,
+  "_glare": 0.0826,
+  "_blur": 0.0821,
+  "_print_spoofing": 0.0813,
+  "_lcd_spoofing": 0.0825,
+  "_doc_detector": 0.1414,
+  "_register_pages": 1.5702,
+  "_deskew": 0.0,
+  "_fields_detector": 0.0512,
+  "_split_words": 0.1798,
+  "_ocr": 0.4819,
+  "total": 2.4792
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 1276.0,
+   "doc_max_side": 1575.5,
+   "doc_conf": 0.99,
+   "blur_coef": 0.9062,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 74.64,
+   "photo_median": 162.0,
+   "photo_p95": 196.0,
+   "photo_std": 27.07,
+   "photo_dyn_range": 93.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 5.43,
+   "persp_opp_edge_ratio": 1.1667,
+   "quad_clipped_edges": 0
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "STSBACK_2019",
+  "checks": {}
+ },
+ "barcode": null
+}

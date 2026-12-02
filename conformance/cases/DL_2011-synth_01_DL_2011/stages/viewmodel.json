@@ -1,0 +1,515 @@
+{
+  "doc_type": "DL_2011",
+  "doc_type_base": "DL",
+  "doc_type_era": "2011",
+  "recognised": true,
+  "device": "cpu",
+  "canvas": {
+    "width": 1225,
+    "height": 809,
+    "is_fallback": false
+  },
+  "coord_space": "canvas",
+  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+  "boxes": [
+    {
+      "id": "b0",
+      "label": "Last_name_ru",
+      "display": "Last name",
+      "kind": "text",
+      "x1": 492,
+      "y1": 146,
+      "x2": 642,
+      "y2": 183,
+      "conf": 0.907,
+      "cls": 1,
+      "text": "ОСИПОВ",
+      "ambiguous": false
+    },
+    {
+      "id": "b1",
+      "label": "Last_name_en",
+      "display": "Last name",
+      "kind": "text",
+      "x1": 492,
+      "y1": 181,
+      "x2": 619,
+      "y2": 216,
+      "conf": 0.917,
+      "cls": 3,
+      "text": "OSIPOV",
+      "ambiguous": false
+    },
+    {
+      "id": "b2",
+      "label": "Face",
+      "display": "Photo",
+      "kind": "visual",
+      "x1": 75,
+      "y1": 186,
+      "x2": 384,
+      "y2": 628,
+      "conf": 0.952,
+      "cls": 0,
+      "text": null,
+      "ambiguous": false
+    },
+    {
+      "id": "b3",
+      "label": "Middle_name_ru",
+      "display": "Middle name",
+      "kind": "text",
+      "x1": 582,
+      "y1": 230,
+      "x2": 826,
+      "y2": 271,
+      "conf": 0.917,
+      "cls": 17,
+      "text": "ГРИГОРЬЕВИЧ",
+      "ambiguous": false
+    },
+    {
+      "id": "b4",
+      "label": "Middle_name_en",
+      "display": "Middle name",
+      "kind": "text",
+      "x1": 582,
+      "y1": 269,
+      "x2": 809,
+      "y2": 306,
+      "conf": 0.906,
+      "cls": 21,
+      "text": "GRIGOR'EVICH",
+      "ambiguous": false
+    },
+    {
+      "id": "b5",
+      "label": "First_name_en",
+      "display": "First name",
+      "kind": "text",
+      "x1": 492,
+      "y1": 271,
+      "x2": 582,
+      "y2": 304,
+      "conf": 0.891,
+      "cls": 4,
+      "text": "OLEG",
+      "ambiguous": false
+    },
+    {
+      "id": "b6",
+      "label": "Birth_date",
+      "display": "Date of birth",
+      "kind": "text",
+      "x1": 491,
+      "y1": 317,
+      "x2": 672,
+      "y2": 356,
+      "conf": 0.907,
+      "cls": 10,
+      "text": "20.12.1993",
+      "ambiguous": false
+    },
+    {
+      "id": "b7",
+      "label": "Birth_place_ru",
+      "display": "Place of birth",
+      "kind": "text",
+      "x1": 490,
+      "y1": 357,
+      "x2": 805,
+      "y2": 398,
+      "conf": 0.907,
+      "cls": 11,
+      "text": "ТЮМЕНСКАЯ ОБЛ.",
+      "ambiguous": false
+    },
+    {
+      "id": "b8",
+      "label": "Birth_place_en",
+      "display": "Place of birth",
+      "kind": "text",
+      "x1": 492,
+      "y1": 390,
+      "x2": 840,
+      "y2": 430,
+      "conf": 0.903,
+      "cls": 12,
+      "text": "TIUMENSKAIA OBLAST'",
+      "ambiguous": false
+    },
+    {
+      "id": "b9",
+      "label": "Issue_date",
+      "display": "Date of issue",
+      "kind": "text",
+      "x1": 493,
+      "y1": 430,
+      "x2": 672,
+      "y2": 468,
+      "conf": 0.902,
+      "cls": 6,
+      "text": "28.11.2014",
+      "ambiguous": false
+    },
+    {
+      "id": "b10",
+      "label": "Expiration_date",
+      "display": "Valid until",
+      "kind": "text",
+      "x1": 853,
+      "y1": 431,
+      "x2": 1041,
+      "y2": 468,
+      "conf": 0.922,
+      "cls": 7,
+      "text": "28.11.2024",
+      "ambiguous": false
+    },
+    {
+      "id": "b11",
+      "label": "Issue_organization_ru",
+      "display": "Issuing authority",
+      "kind": "text",
+      "x1": 491,
+      "y1": 473,
+      "x2": 607,
+      "y2": 511,
+      "conf": 0.896,
+      "cls": 13,
+      "text": "ГИБДД",
+      "ambiguous": false
+    },
+    {
+      "id": "b12",
+      "label": "Issue_organisation_code",
+      "display": "Authority code",
+      "kind": "text",
+      "x1": 610,
+      "y1": 474,
+      "x2": 693,
+      "y2": 508,
+      "conf": 0.884,
+      "cls": 20,
+      "text": null,
+      "ambiguous": true
+    },
+    {
+      "id": "b13",
+      "label": "Issue_organization_en",
+      "display": "Issuing authority",
+      "kind": "text",
+      "x1": 490,
+      "y1": 511,
+      "x2": 589,
+      "y2": 545,
+      "conf": 0.872,
+      "cls": 14,
+      "text": "GIBDD",
+      "ambiguous": false
+    },
+    {
+      "id": "b14",
+      "label": "Issue_organisation_code",
+      "display": "Authority code",
+      "kind": "text",
+      "x1": 596,
+      "y1": 512,
+      "x2": 667,
+      "y2": 544,
+      "conf": 0.897,
+      "cls": 20,
+      "text": "7289",
+      "ambiguous": false
+    },
+    {
+      "id": "b15",
+      "label": "Licence_number",
+      "display": "Document number",
+      "kind": "text",
+      "x1": 489,
+      "y1": 548,
+      "x2": 707,
+      "y2": 590,
+      "conf": 0.92,
+      "cls": 5,
+      "text": "00 22 752718",
+      "ambiguous": false
+    },
+    {
+      "id": "b16",
+      "label": "Living_region_ru",
+      "display": "Place of residence",
+      "kind": "text",
+      "x1": 489,
+      "y1": 591,
+      "x2": 794,
+      "y2": 634,
+      "conf": 0.889,
+      "cls": 15,
+      "text": "ТЮМЕНСКАЯ ОБЛ.",
+      "ambiguous": false
+    },
+    {
+      "id": "b17",
+      "label": "Living_region_en",
+      "display": "Place of residence",
+      "kind": "text",
+      "x1": 488,
+      "y1": 627,
+      "x2": 765,
+      "y2": 664,
+      "conf": 0.923,
+      "cls": 16,
+      "text": "TIUMENSKAIA OBL.",
+      "ambiguous": false
+    },
+    {
+      "id": "b18",
+      "label": "Signature",
+      "display": "Signature",
+      "kind": "visual",
+      "x1": 120,
+      "y1": 642,
+      "x2": 307,
+      "y2": 726,
+      "conf": 0.865,
+      "cls": 9,
+      "text": null,
+      "ambiguous": false
+    },
+    {
+      "id": "b19",
+      "label": "Driver_class",
+      "display": "Categories",
+      "kind": "text",
+      "x1": 485,
+      "y1": 675,
+      "x2": 533,
+      "y2": 730,
+      "conf": 0.863,
+      "cls": 8,
+      "text": "B",
+      "ambiguous": false
+    }
+  ],
+  "fields": [
+    {
+      "name": "Last_name_ru",
+      "display": "Last name",
+      "value": "ОСИПОВ",
+      "script": "ru",
+      "conf": 0.907,
+      "box_ids": [
+        "b0"
+      ]
+    },
+    {
+      "name": "Last_name_en",
+      "display": "Last name",
+      "value": "OSIPOV",
+      "script": "en",
+      "conf": 0.917,
+      "box_ids": [
+        "b1"
+      ]
+    },
+    {
+      "name": "First_name_en",
+      "display": "First name",
+      "value": "OLEG",
+      "script": "en",
+      "conf": 0.891,
+      "box_ids": [
+        "b5"
+      ]
+    },
+    {
+      "name": "Middle_name_ru",
+      "display": "Middle name",
+      "value": "ГРИГОРЬЕВИЧ",
+      "script": "ru",
+      "conf": 0.917,
+      "box_ids": [
+        "b3"
+      ]
+    },
+    {
+      "name": "Middle_name_en",
+      "display": "Middle name",
+      "value": "GRIGOR'EVICH",
+      "script": "en",
+      "conf": 0.906,
+      "box_ids": [
+        "b4"
+      ]
+    },
+    {
+      "name": "Birth_date",
+      "display": "Date of birth",
+      "value": "20.12.1993",
+      "script": "num",
+      "conf": 0.907,
+      "box_ids": [
+        "b6"
+      ],
+      "normalized": "20.12.1993"
+    },
+    {
+      "name": "Birth_place_ru",
+      "display": "Place of birth",
+      "value": "ТЮМЕНСКАЯ ОБЛ.",
+      "script": "ru",
+      "conf": 0.907,
+      "box_ids": [
+        "b7"
+      ]
+    },
+    {
+      "name": "Birth_place_en",
+      "display": "Place of birth",
+      "value": "TIUMENSKAIA OBLAST'",
+      "script": "en",
+      "conf": 0.903,
+      "box_ids": [
+        "b8"
+      ]
+    },
+    {
+      "name": "Licence_number",
+      "display": "Document number",
+      "value": "00 22 752718",
+      "script": "num",
+      "conf": 0.92,
+      "box_ids": [
+        "b15"
+      ]
+    },
+    {
+      "name": "Issue_date",
+      "display": "Date of issue",
+      "value": "28.11.2014",
+      "script": "num",
+      "conf": 0.902,
+      "box_ids": [
+        "b9"
+      ],
+      "normalized": "28.11.2014"
+    },
+    {
+      "name": "Expiration_date",
+      "display": "Valid until",
+      "value": "28.11.2024",
+      "script": "num",
+      "conf": 0.922,
+      "box_ids": [
+        "b10"
+      ],
+      "normalized": "28.11.2024"
+    },
+    {
+      "name": "Issue_organization_ru",
+      "display": "Issuing authority",
+      "value": "ГИБДД",
+      "script": "ru",
+      "conf": 0.896,
+      "box_ids": [
+        "b11"
+      ]
+    },
+    {
+      "name": "Issue_organization_en",
+      "display": "Issuing authority",
+      "value": "GIBDD",
+      "script": "en",
+      "conf": 0.872,
+      "box_ids": [
+        "b13"
+      ]
+    },
+    {
+      "name": "Issue_organisation_code",
+      "display": "Authority code",
+      "value": "7289",
+      "script": "num",
+      "conf": 0.897,
+      "box_ids": [
+        "b12",
+        "b14"
+      ]
+    },
+    {
+      "name": "Living_region_ru",
+      "display": "Place of residence",
+      "value": "ТЮМЕНСКАЯ ОБЛ.",
+      "script": "ru",
+      "conf": 0.889,
+      "box_ids": [
+        "b16"
+      ]
+    },
+    {
+      "name": "Living_region_en",
+      "display": "Place of residence",
+      "value": "TIUMENSKAIA OBL.",
+      "script": "en",
+      "conf": 0.923,
+      "box_ids": [
+        "b17"
+      ]
+    },
+    {
+      "name": "Driver_class",
+      "display": "Categories",
+      "value": "B",
+      "script": "ru",
+      "conf": 0.863,
+      "box_ids": [
+        "b19"
+      ]
+    }
+  ],
+  "ocr": {
+    "Last_name_ru": "ОСИПОВ",
+    "Last_name_en": "OSIPOV",
+    "Middle_name_ru": "ГРИГОРЬЕВИЧ",
+    "Middle_name_en": "GRIGOR'EVICH",
+    "First_name_en": "OLEG",
+    "Birth_date": "20.12.1993",
+    "Birth_place_ru": "ТЮМЕНСКАЯ ОБЛ.",
+    "Birth_place_en": "TIUMENSKAIA OBLAST'",
+    "Issue_date": "28.11.2014",
+    "Expiration_date": "28.11.2024",
+    "Issue_organization_ru": "ГИБДД",
+    "Issue_organization_en": "GIBDD",
+    "Issue_organisation_code": "7289",
+    "Licence_number": "00 22 752718",
+    "Living_region_ru": "ТЮМЕНСКАЯ ОБЛ.",
+    "Living_region_en": "TIUMENSKAIA OBL.",
+    "Driver_class": "B"
+  },
+  "quality": {
+    "DocConf": 1.0,
+    "Glare": "good",
+    "Blur": "good",
+    "PrintSpoofing": "FAKE",
+    "LCDSpoofing": "FAKE"
+  },
+  "timings": {
+    "_document_detector": 0.1084,
+    "_doctype_angle": 0.0071,
+    "_quality_and_borders": 0.2323,
+    "_glare": 0.0277,
+    "_blur": 0.0261,
+    "_print_spoofing": 0.0077,
+    "_lcd_spoofing": 0.0078,
+    "_doc_detector": 0.2312,
+    "_register_pages": 0.0,
+    "_deskew": 0.0104,
+    "_fields_detector": 0.1159,
+    "_split_words": 0.2903,
+    "_ocr": 0.4237,
+    "total": 1.1881
+  },
+  "address": null
+}

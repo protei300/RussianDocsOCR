@@ -51,3 +51,63 @@ def test_an_ambiguous_or_unread_number_pairs_nothing():
             _side('STSBACK_2019', '99 87 786940'), _side('STSBACK_1996', None)]
     pair_sides(docs)
     assert [d.paired_with for d in docs] == [None, None, None, None]
+
+
+def test_is_spread_doctype_covers_internal_and_external_passports():
+    """GitHub issue #30: both internal and external passports allow two-page spreads."""
+    from document_processing.pipeline.pages import is_spread_doctype
+
+    for dt in (
+        'INTPASSPORT_1997',
+        'INTPASSPORT_2011',
+        'INTPASSPORTADDR_ALL',
+        'EXTPASSPORT_2003',
+        'EXTPASSPORTBIO_2007',
+    ):
+        assert is_spread_doctype(dt) is True, dt
+
+    for dt in ('DL_2020', 'DLBACK_ALL', 'STS_2019', 'SNILS_2019', 'BIRTHCERT_2018', 'NONE', '', None):
+        assert is_spread_doctype(dt) is False, dt
+
+
+def test_doc_detector_and_parallel_quality_pass_max_pages_2_for_extpassports():
+    """Both sequential _doc_detector and parallel _quality_and_borders_parallel pass max_pages=2."""
+    import numpy as np
+    from document_processing.pipeline.pipeline import Pipeline
+
+    seen = []
+
+    class _StubDocDetector:
+        model_name = 'DocDetector'
+
+        def predict_transform(self, img, stack='auto', max_pages=2):
+            seen.append(max_pages)
+            return {'DocDetector': {'warped_img': img, 'segm': []}}
+
+    class _StubQual:
+        def __init__(self, name):
+            self.model_name = name
+
+        def predict(self, img):
+            return {self.model_name: ('good', 0.99)}
+
+    p = Pipeline.__new__(Pipeline)
+    p.doc_detector = _StubDocDetector()
+    p.glare = _StubQual('Glare')
+    p.blur = _StubQual('Blur')
+    p.print_spoofing = _StubQual('PrintSpoofing')
+    p.lcd_spoofing = _StubQual('LCDSpoofing')
+
+    img = np.zeros((100, 100, 3), dtype=np.uint8)
+    for dt, expected in (
+        ('EXTPASSPORT_2003', 2),
+        ('EXTPASSPORTBIO_2007', 2),
+        ('INTPASSPORT_2011', 2),
+        ('DL_2020', 1),
+    ):
+        seen.clear()
+        p.results = PipelineResults()
+        p.results._meta_results['DocType'] = dt
+        p._doc_detector(img)
+        p._quality_and_borders_parallel(img)
+        assert seen == [expected, expected], (dt, seen)

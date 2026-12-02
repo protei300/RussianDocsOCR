@@ -41,6 +41,11 @@
     "checks": [],
     "notes": []
   },
+  "Citizenship": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
   "Birth_date": {
     "status": "unchecked",
     "checks": [
@@ -62,11 +67,6 @@
     ],
     "notes": []
   },
-  "Citizenship": {
-    "status": "unchecked",
-    "checks": [],
-    "notes": []
-  },
   "Visa_number": {
     "status": "unchecked",
     "checks": [],
@@ -82,16 +82,16 @@
     "checks": [],
     "notes": []
   },
-  "Stay_from": {
+  "Visit_purpose": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Stay_to": {
     "status": "unchecked",
     "checks": [
       {
         "id": "GEN-1",
-        "kind": "refuting",
-        "result": "ok"
-      },
-      {
-        "id": "GEN-2",
         "kind": "refuting",
         "result": "ok"
       },
@@ -103,11 +103,16 @@
     ],
     "notes": []
   },
-  "Stay_to": {
+  "Stay_from": {
     "status": "unchecked",
     "checks": [
       {
         "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
         "kind": "refuting",
         "result": "ok"
       },

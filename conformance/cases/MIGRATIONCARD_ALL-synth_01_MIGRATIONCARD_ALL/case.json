@@ -1,6 +1,6 @@
 {
   "slug": "MIGRATIONCARD_ALL-synth_01_MIGRATIONCARD_ALL",
-  "sample": "conformance/material/MIGRATIONCARD_ALL/synth_01_MIGRATIONCARD_ALL.png",
+  "sample": "conformance/material/MIGRATIONCARD_ALL/synth_01_MIGRATIONCARD_ALL.jpg",
   "doc_type": "MIGRATIONCARD_ALL",
   "args": {
     "device": "cpu",

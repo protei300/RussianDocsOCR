@@ -643,9 +643,11 @@ html.dark .fld-row.active>td{background:var(--color-primary-light)!important;}
 .q-pill{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:18px;
   padding:0 5px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.03em;}
 .q-good{background:#E3F5E4;color:#00720B;}
+.q-warn{background:#FCF3E5;color:#B45309;}
 .q-bad{background:#FDE7E5;color:#980800;}
 .q-unknown{background:var(--color-row-alt);color:var(--color-text-muted);}
 html.dark .q-good{background:rgba(0,152,15,.18);color:#5BD86A;}
+html.dark .q-warn{background:rgba(242,116,5,.20);color:#FBBF6A;}
 html.dark .q-bad{background:rgba(203,11,0,.18);color:#FF7A6E;}
 
 /* COMPONENT: raw JSON panel */

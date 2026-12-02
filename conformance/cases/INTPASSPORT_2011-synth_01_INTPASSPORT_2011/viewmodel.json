@@ -1,0 +1,424 @@
+{
+  "address": null,
+  "boxes": [
+    {
+      "ambiguous": true,
+      "cls": 13,
+      "conf": 0.917,
+      "display": "Issuing authority",
+      "id": "b0",
+      "kind": "text",
+      "label": "Issue_organization_ru",
+      "text": null,
+      "x1": 388,
+      "x2": 571,
+      "y1": 115,
+      "y2": 163
+    },
+    {
+      "ambiguous": false,
+      "cls": 13,
+      "conf": 0.925,
+      "display": "Issuing authority",
+      "id": "b1",
+      "kind": "text",
+      "label": "Issue_organization_ru",
+      "text": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
+      "x1": 307,
+      "x2": 591,
+      "y1": 158,
+      "y2": 207
+    },
+    {
+      "ambiguous": true,
+      "cls": 5,
+      "conf": 0.885,
+      "display": "Document number",
+      "id": "b2",
+      "kind": "text",
+      "label": "Licence_number",
+      "text": null,
+      "x1": 808,
+      "x2": 845,
+      "y1": 161,
+      "y2": 368
+    },
+    {
+      "ambiguous": false,
+      "cls": 6,
+      "conf": 0.914,
+      "display": "Date of issue",
+      "id": "b3",
+      "kind": "text",
+      "label": "Issue_date",
+      "text": "19.02.2023",
+      "x1": 205,
+      "x2": 331,
+      "y1": 251,
+      "y2": 294
+    },
+    {
+      "ambiguous": false,
+      "cls": 20,
+      "conf": 0.927,
+      "display": "Authority code",
+      "id": "b4",
+      "kind": "text",
+      "label": "Issue_organisation_code",
+      "text": "700-033",
+      "x1": 591,
+      "x2": 688,
+      "y1": 251,
+      "y2": 292
+    },
+    {
+      "ambiguous": false,
+      "cls": 9,
+      "conf": 0.802,
+      "display": "Signature",
+      "id": "b5",
+      "kind": "visual",
+      "label": "Signature",
+      "text": null,
+      "x1": 537,
+      "x2": 709,
+      "y1": 403,
+      "y2": 495
+    },
+    {
+      "ambiguous": false,
+      "cls": 1,
+      "conf": 0.912,
+      "display": "Last name",
+      "id": "b6",
+      "kind": "text",
+      "label": "Last_name_ru",
+      "text": "КУЗНЕЦОВ",
+      "x1": 502,
+      "x2": 634,
+      "y1": 743,
+      "y2": 777
+    },
+    {
+      "ambiguous": false,
+      "cls": 0,
+      "conf": 0.942,
+      "display": "Photo",
+      "id": "b7",
+      "kind": "visual",
+      "label": "Face",
+      "text": null,
+      "x1": 46,
+      "x2": 308,
+      "y1": 783,
+      "y2": 1095
+    },
+    {
+      "ambiguous": false,
+      "cls": 5,
+      "conf": 0.897,
+      "display": "Document number",
+      "id": "b8",
+      "kind": "text",
+      "label": "Licence_number",
+      "text": "99 22 965446",
+      "x1": 804,
+      "x2": 844,
+      "y1": 806,
+      "y2": 1006
+    },
+    {
+      "ambiguous": false,
+      "cls": 2,
+      "conf": 0.917,
+      "display": "First name",
+      "id": "b9",
+      "kind": "text",
+      "label": "First_name_ru",
+      "text": "ГЕННАДИЙ",
+      "x1": 503,
+      "x2": 638,
+      "y1": 832,
+      "y2": 867
+    },
+    {
+      "ambiguous": false,
+      "cls": 17,
+      "conf": 0.909,
+      "display": "Middle name",
+      "id": "b10",
+      "kind": "text",
+      "label": "Middle_name_ru",
+      "text": "ОЛЕГОВИЧ",
+      "x1": 500,
+      "x2": 641,
+      "y1": 874,
+      "y2": 913
+    },
+    {
+      "ambiguous": false,
+      "cls": 10,
+      "conf": 0.91,
+      "display": "Date of birth",
+      "id": "b11",
+      "kind": "text",
+      "label": "Birth_date",
+      "text": "30.06.2008",
+      "x1": 586,
+      "x2": 706,
+      "y1": 919,
+      "y2": 953
+    },
+    {
+      "ambiguous": false,
+      "cls": 18,
+      "conf": 0.891,
+      "display": "Sex",
+      "id": "b12",
+      "kind": "text",
+      "label": "Sex_ru",
+      "text": "М",
+      "x1": 363,
+      "x2": 434,
+      "y1": 920,
+      "y2": 954
+    },
+    {
+      "ambiguous": true,
+      "cls": 11,
+      "conf": 0.905,
+      "display": "Place of birth",
+      "id": "b13",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": null,
+      "x1": 472,
+      "x2": 673,
+      "y1": 959,
+      "y2": 999
+    },
+    {
+      "ambiguous": true,
+      "cls": 11,
+      "conf": 0.907,
+      "display": "Place of birth",
+      "id": "b14",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": null,
+      "x1": 446,
+      "x2": 700,
+      "y1": 1003,
+      "y2": 1044
+    },
+    {
+      "ambiguous": false,
+      "cls": 11,
+      "conf": 0.912,
+      "display": "Place of birth",
+      "id": "b15",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
+      "x1": 481,
+      "x2": 662,
+      "y1": 1046,
+      "y2": 1085
+    },
+    {
+      "ambiguous": false,
+      "cls": 26,
+      "conf": 0.761,
+      "display": "MRZ",
+      "id": "b16",
+      "kind": "text",
+      "label": "MRZ",
+      "text": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
+      "x1": 117,
+      "x2": 808,
+      "y1": 1141,
+      "y2": 1181
+    },
+    {
+      "ambiguous": true,
+      "cls": 26,
+      "conf": 0.747,
+      "display": "MRZ",
+      "id": "b17",
+      "kind": "text",
+      "label": "MRZ",
+      "text": null,
+      "x1": 95,
+      "x2": 786,
+      "y1": 1195,
+      "y2": 1236
+    }
+  ],
+  "canvas": {
+    "height": 1286,
+    "is_fallback": false,
+    "width": 892
+  },
+  "coord_space": "canvas",
+  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+  "device": "cpu",
+  "doc_type": "INTPASSPORT_2011",
+  "doc_type_base": "INTPASSPORT",
+  "doc_type_era": "2011",
+  "fields": [
+    {
+      "box_ids": [
+        "b6"
+      ],
+      "conf": 0.912,
+      "display": "Last name",
+      "name": "Last_name_ru",
+      "script": "ru",
+      "value": "КУЗНЕЦОВ"
+    },
+    {
+      "box_ids": [
+        "b9"
+      ],
+      "conf": 0.917,
+      "display": "First name",
+      "name": "First_name_ru",
+      "script": "ru",
+      "value": "ГЕННАДИЙ"
+    },
+    {
+      "box_ids": [
+        "b10"
+      ],
+      "conf": 0.909,
+      "display": "Middle name",
+      "name": "Middle_name_ru",
+      "script": "ru",
+      "value": "ОЛЕГОВИЧ"
+    },
+    {
+      "box_ids": [
+        "b12"
+      ],
+      "conf": 0.891,
+      "display": "Sex",
+      "name": "Sex_ru",
+      "script": "ru",
+      "value": "М"
+    },
+    {
+      "box_ids": [
+        "b11"
+      ],
+      "conf": 0.91,
+      "display": "Date of birth",
+      "name": "Birth_date",
+      "normalized": "30.06.2008",
+      "script": "num",
+      "value": "30.06.2008"
+    },
+    {
+      "box_ids": [
+        "b13",
+        "b14",
+        "b15"
+      ],
+      "conf": 0.912,
+      "display": "Place of birth",
+      "name": "Birth_place_ru",
+      "script": "ru",
+      "value": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ."
+    },
+    {
+      "box_ids": [
+        "b2",
+        "b8"
+      ],
+      "conf": 0.897,
+      "display": "Document number",
+      "name": "Licence_number",
+      "script": "num",
+      "value": "99 22 965446"
+    },
+    {
+      "box_ids": [
+        "b3"
+      ],
+      "conf": 0.914,
+      "display": "Date of issue",
+      "name": "Issue_date",
+      "normalized": "19.02.2023",
+      "script": "num",
+      "value": "19.02.2023"
+    },
+    {
+      "box_ids": [
+        "b0",
+        "b1"
+      ],
+      "conf": 0.925,
+      "display": "Issuing authority",
+      "name": "Issue_organization_ru",
+      "script": "ru",
+      "value": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ"
+    },
+    {
+      "box_ids": [
+        "b4"
+      ],
+      "conf": 0.927,
+      "display": "Authority code",
+      "name": "Issue_organisation_code",
+      "script": "num",
+      "value": "700-033"
+    },
+    {
+      "box_ids": [
+        "b16",
+        "b17"
+      ],
+      "conf": 0.761,
+      "display": "MRZ",
+      "name": "MRZ",
+      "script": "ru",
+      "value": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82"
+    }
+  ],
+  "ocr": {
+    "Birth_date": "30.06.2008",
+    "Birth_place_ru": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
+    "First_name_ru": "ГЕННАДИЙ",
+    "Issue_date": "19.02.2023",
+    "Issue_organisation_code": "700-033",
+    "Issue_organization_ru": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
+    "Last_name_ru": "КУЗНЕЦОВ",
+    "Licence_number": "99 22 965446",
+    "MRZ": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
+    "Middle_name_ru": "ОЛЕГОВИЧ",
+    "Sex_ru": "М"
+  },
+  "quality": {
+    "Blur": "good",
+    "DocConf": 0.98,
+    "Glare": "good",
+    "LCDSpoofing": "FAKE",
+    "PrintSpoofing": "FAKE"
+  },
+  "recognised": true,
+  "timings": {
+    "_blur": 0.0411,
+    "_deskew": 0.0,
+    "_doc_detector": 0.2605,
+    "_doctype_angle": 0.012,
+    "_document_detector": 0.1134,
+    "_fields_detector": 0.3585,
+    "_glare": 0.0359,
+    "_lcd_spoofing": 0.0082,
+    "_ocr": 0.6406,
+    "_print_spoofing": 0.0059,
+    "_quality_and_borders": 0.2615,
+    "_register_pages": 1.4329,
+    "_split_words": 0.2341,
+    "total": 3.053
+  }
+}

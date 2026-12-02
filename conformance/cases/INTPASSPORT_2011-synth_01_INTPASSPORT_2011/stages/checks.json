@@ -1,0 +1,179 @@
+{
+  "Issue_organization_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Issue_organisation_code": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "PASS-4",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-6",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "700-033"
+      }
+    ],
+    "notes": []
+  },
+  "Issue_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "PASS-7",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-5",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "19.02.2023"
+      }
+    ],
+    "notes": []
+  },
+  "Last_name_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-8",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "KUZNECOV"
+      }
+    ],
+    "notes": []
+  },
+  "First_name_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-8",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "GENNADIQ"
+      }
+    ],
+    "notes": []
+  },
+  "Middle_name_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-8",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "OLEGOVI3"
+      }
+    ],
+    "notes": []
+  },
+  "Licence_number": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "PASS-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-2",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "9922965446"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "PASS-7",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-3",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "30.06.2008"
+      }
+    ],
+    "notes": []
+  },
+  "Sex_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-7",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "M"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_place_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "MRZ": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-9",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-8",
+        "kind": "confirming",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  }
+}

@@ -1,27 +1,21 @@
 [
   {
-    "kind": "printed",
-    "p_handwritten": 0.0,
-    "text": "ОБЛ. ПСКОВСКАЯ",
-    "stamp": 0
-  },
-  {
-    "kind": "printed",
-    "p_handwritten": 0.0,
-    "text": "54 РЗДИНОВАЯ",
-    "stamp": 2
-  },
-  {
     "kind": "handwritten",
-    "p_handwritten": 0.9999790787696838,
+    "p_handwritten": 0.9995509386062622,
     "text": null,
     "stamp": 2
   },
   {
     "kind": "printed",
-    "p_handwritten": 0.0,
-    "text": "Г. ПСКОВ",
+    "p_handwritten": 8.940696716308594e-08,
+    "text": "ОБЛ. ПСКОВСКАЯ",
     "stamp": 0
+  },
+  {
+    "kind": "printed",
+    "p_handwritten": 6.854534149169922e-06,
+    "text": ".676,K6.60",
+    "stamp": 2
   },
   {
     "kind": "printed",
@@ -32,7 +26,7 @@
   {
     "kind": "printed",
     "p_handwritten": 0.0,
-    "text": "16 К 1, КВ. 76",
+    "text": "Д. 16 К. 1, КВ. 76",
     "stamp": 0
   }
 ]

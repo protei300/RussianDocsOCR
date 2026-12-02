@@ -1,0 +1,176 @@
+{
+ "doc_type": "INTPASSPORTADDR_ALL",
+ "doc_type_base": "INTPASSPORTADDR",
+ "doc_type_era": "ALL",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 1028,
+  "height": 692,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [],
+ "fields": [
+  {
+   "name": "Address",
+   "display": "Registration address",
+   "value": "[рукопись]\nОБЛ. ПСКОВСКАЯ\n.676,K6.60\nУЛ. РЕЧНАЯ\nД. 16 К. 1, КВ. 76",
+   "script": "ru",
+   "conf": null,
+   "box_ids": []
+  },
+  {
+   "name": "Address_has_handwritten",
+   "display": "Contains handwriting",
+   "value": "True",
+   "script": "ru",
+   "conf": null,
+   "box_ids": []
+  }
+ ],
+ "ocr": {
+  "Address": "[рукопись]\nОБЛ. ПСКОВСКАЯ\n.676,K6.60\nУЛ. РЕЧНАЯ\nД. 16 К. 1, КВ. 76",
+  "Address_has_handwritten": "True"
+ },
+ "quality": {
+  "DocConf": 0.23,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "FAKE"
+ },
+ "timings": {
+  "_document_detector": 0.0172,
+  "_doctype_angle": 0.005,
+  "_quality_and_borders": 0.0497,
+  "_glare": 0.0206,
+  "_blur": 0.0208,
+  "_print_spoofing": 0.0177,
+  "_lcd_spoofing": 0.016,
+  "_doc_detector": 0.0489,
+  "_register_pages": 0.0,
+  "_deskew": 0.0103,
+  "_fields_detector": 0.0155,
+  "_address_lines": 0.5078,
+  "_registration_stamps": 0.0424,
+  "_split_words": 0.0,
+  "total": 0.6479
+ },
+ "address": {
+  "aligned": true,
+  "lines": [
+   {
+    "id": "o0",
+    "kind": "handwritten",
+    "text": null,
+    "p_handwritten": 0.9995,
+    "obbox": {
+     "cx": 172.7732,
+     "cy": 144.414,
+     "w": 161.8249,
+     "h": 28.1346,
+     "angle_rad": 0.034844,
+     "conf": 0.861,
+     "label": "Living_region_ru"
+    }
+   },
+   {
+    "id": "o1",
+    "kind": "printed",
+    "text": "ОБЛ. ПСКОВСКАЯ",
+    "p_handwritten": 0.0,
+    "obbox": {
+     "cx": 695.5526,
+     "cy": 143.1978,
+     "w": 136.87,
+     "h": 23.4138,
+     "angle_rad": 0.02353,
+     "conf": 0.8311,
+     "label": "Living_region_ru"
+    }
+   },
+   {
+    "id": "o2",
+    "kind": "printed",
+    "text": ".676,K6.60",
+    "p_handwritten": 0.0,
+    "obbox": {
+     "cx": 167.2224,
+     "cy": 173.801,
+     "w": 153.9954,
+     "h": 27.9221,
+     "angle_rad": 0.031605,
+     "conf": 0.8589,
+     "label": "Living_region_ru"
+    }
+   },
+   {
+    "id": "o3",
+    "kind": "printed",
+    "text": "УЛ. РЕЧНАЯ",
+    "p_handwritten": 0.0,
+    "obbox": {
+     "cx": 675.7887,
+     "cy": 204.9718,
+     "w": 113.1298,
+     "h": 21.6295,
+     "angle_rad": 0.013413,
+     "conf": 0.6792,
+     "label": "Living_region_ru"
+    }
+   },
+   {
+    "id": "o4",
+    "kind": "printed",
+    "text": "Д. 16 К. 1, КВ. 76",
+    "p_handwritten": 0.0,
+    "obbox": {
+     "cx": 656.1221,
+     "cy": 224.4176,
+     "w": 171.1248,
+     "h": 20.9121,
+     "angle_rad": 0.007563,
+     "conf": 0.2923,
+     "label": "Living_region_ru"
+    }
+   }
+  ]
+ },
+ "quality_gate": {
+  "status": "reject",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [
+   {
+    "code": "low_doc_conf",
+    "severity": "reject",
+    "value": 0.23,
+    "threshold": 0.35
+   }
+  ],
+  "metrics": {
+   "doc_min_side": 691.2,
+   "doc_max_side": 1011.2,
+   "doc_conf": 0.23,
+   "blur_coef": 1.0,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 283.07,
+   "photo_median": 224.0,
+   "photo_p95": 228.0,
+   "photo_std": 25.08,
+   "photo_dyn_range": 56.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 11.59,
+   "persp_opp_edge_ratio": 1.2054,
+   "quad_clipped_edges": 0
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "INTPASSPORTADDR_ALL",
+  "checks": {}
+ },
+ "barcode": null
+}

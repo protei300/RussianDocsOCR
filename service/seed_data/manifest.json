@@ -1,96 +1,21 @@
 [
  {
-  "slug": "INTPASSPORT_2011-12_CR_INTPASSPORT_2011",
-  "sample": "samples/INTPASSPORT_2011/12_CR_INTPASSPORT_2011.jpg",
-  "disabled": "sample withdrawn from the public tree on 2026-08-25 (decision 35/36): it was a photograph of a real document. Awaiting a synthetic replacement."
- },
- {
-  "slug": "DL_2011-10_BG_DL_2010",
-  "sample": "samples/DL_2011/10_BG_DL_2010.jpg",
-  "disabled": "sample withdrawn from the public tree on 2026-08-25 (decision 35/36): it was a photograph of a real document. Awaiting a synthetic replacement."
- },
- {
-  "slug": "SNILS_1996-synth_01_SNILS_1996",
-  "sample": "conformance/material/SNILS_1996/synth_01_SNILS_1996.jpg",
-  "filename": "sample-SNILS_1996-synth_01_SNILS_1996.jpg",
+  "slug": "INTPASSPORT_2011-synth_01_INTPASSPORT_2011",
+  "sample": "conformance/material/INTPASSPORT_2011/synth_01_INTPASSPORT_2011.jpg",
+  "filename": "sample-INTPASSPORT_2011-synth_01_INTPASSPORT_2011.jpg",
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
-  "size_bytes": 280493,
-  "search_text": "sample-snils_1996-synth_01_snils_1996.jpg snils_1996 139-295-990 60 герасимов семён антонович 6 сентября 1955 года гор свердловск свердловская область м 1 мая 2013 года"
+  "size_bytes": 583635,
+  "search_text": "sample-intpassport_2011-synth_01_intpassport_2011.jpg intpassport_2011 умвдроссии по отомской области 700-033 19.02.2023 кузнецов геннадий олегович 99 22 965446 30.06.2008 м пос. заречный центрального р-на томская обл. pnruskuznecov<<gennadiq<olegovi3<<<<<<<<<<<<\n9929654464rus0806305m<<<<<<<2230219700033<82"
  },
  {
-  "slug": "EXTPASSPORTBIO_2007-10_BG_EXTPASSPORTBIO_2010_0",
-  "sample": "samples/EXTPASSPORTBIO_2007/10_BG_EXTPASSPORTBIO_2010_0.jpg",
-  "disabled": "sample withdrawn from the public tree on 2026-08-25 (decision 35/36): it was a photograph of a real document. Awaiting a synthetic replacement."
- },
- {
-  "slug": "INTPASSPORT_1997-15_CR_INTPASSPORT_2001",
-  "sample": "samples/INTPASSPORT_1997/15_CR_INTPASSPORT_2001.jpg",
-  "disabled": "sample withdrawn from the public tree on 2026-08-25 (decision 35/36): it was a photograph of a real document. Awaiting a synthetic replacement."
- },
- {
-  "slug": "DL_2020-10_CR_DL_2019",
-  "sample": "samples/DL_2020/10_CR_DL_2019.jpg",
-  "disabled": "sample withdrawn from the public tree on 2026-08-25 (decision 35/36): it was a photograph of a real document. Awaiting a synthetic replacement."
- },
- {
-  "slug": "EXTPASSPORT_2003-10_BG_EXTPASSPORT_2010_0",
-  "sample": "samples/EXTPASSPORT_2003/10_BG_EXTPASSPORT_2010_0.jpg",
-  "disabled": "sample withdrawn from the public tree on 2026-08-25 (decision 35/36): it was a photograph of a real document. Awaiting a synthetic replacement."
- },
- {
-  "slug": "BIRTHCERT_1998-2_SYN_BIRTHCERT_2010",
-  "sample": "samples/BIRTHCERT_1998/2_SYN_BIRTHCERT_2010.jpg",
-  "filename": "sample-BIRTHCERT_1998-2_SYN_BIRTHCERT_2010.jpg",
+  "slug": "INTPASSPORT_1997-synth_01_INTPASSPORT_1997",
+  "sample": "conformance/material/INTPASSPORT_1997/synth_01_INTPASSPORT_1997.jpg",
+  "filename": "sample-INTPASSPORT_1997-synth_01_INTPASSPORT_1997.jpg",
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
-  "size_bytes": 301378,
-  "search_text": "sample-birthcert_1998-2_syn_birthcert_2010.jpg birthcert_1998 борисова анастасия алексеевна 22.06.2010 2 иркутск, иркутская область, россия 2521 борисов алексей олегович борисова анна никитична отдел загс заводского района 2. иркутск правления по делам загс иркутской област 28 июля 2010 п-мю 715330"
- },
- {
-  "slug": "BIRTHCERT_2018-1_SYN_BIRTHCERT_2020",
-  "sample": "samples/BIRTHCERT_2018/1_SYN_BIRTHCERT_2020.jpg",
-  "filename": "sample-BIRTHCERT_2018-1_SYN_BIRTHCERT_2020.jpg",
-  "original_ext": ".jpg",
-  "content_type": "image/jpeg",
-  "size_bytes": 964550,
-  "search_text": "sample-birthcert_2018-1_syn_birthcert_2020.jpg birthcert_2018 казаков леонид вадимович 15 октября 2020 г. российская федерация, тюменская область, г. тюмень 110202778751843181007 казаков вадим антонович 20 декабря 1992 казакова ирина петровна 21 июня 1985 27787518 центральный отдел загс управления загс тюменской области 27787518 центральный отдел управления загс управления загс тюменской области 30 октября 2020 -тв 911395"
- },
- {
-  "slug": "STS_1996-synth_01_STS_1996",
-  "sample": "conformance/material/STS_1996/synth_01_STS_1996.jpg",
-  "filename": "sample-STS_1996-synth_01_STS_1996.jpg",
-  "original_ext": ".jpg",
-  "content_type": "image/jpeg",
-  "size_bytes": 752333,
-  "search_text": ""
- },
- {
-  "slug": "STSBACK_1996-synth_01_STSBACK_1996",
-  "sample": "conformance/material/STSBACK_1996/synth_01_STSBACK_1996.jpg",
-  "filename": "sample-STSBACK_1996-synth_01_STSBACK_1996.jpg",
-  "original_ext": ".jpg",
-  "content_type": "image/jpeg",
-  "size_bytes": 902845,
-  "search_text": ""
- },
- {
-  "slug": "STS_2019-synth_01_STS_2019",
-  "sample": "conformance/material/STS_2019/synth_01_STS_2019.jpg",
-  "filename": "sample-STS_2019-synth_01_STS_2019.jpg",
-  "original_ext": ".jpg",
-  "content_type": "image/jpeg",
-  "size_bytes": 1108342,
-  "search_text": ""
- },
- {
-  "slug": "STSBACK_2019-synth_01_STSBACK_2019",
-  "sample": "conformance/material/STSBACK_2019/synth_01_STSBACK_2019.jpg",
-  "filename": "sample-STSBACK_2019-synth_01_STSBACK_2019.jpg",
-  "original_ext": ".jpg",
-  "content_type": "image/jpeg",
-  "size_bytes": 674121,
-  "search_text": ""
+  "size_bytes": 479075,
+  "search_text": "sample-intpassport_1997-synth_01_intpassport_1997.jpg intpassport_1997 тпуфмс россии по республике башкортостан в октябрьскомр-н р-не 17.08.2009 020-087 орлов валерий владиславович 99 09 441448 м 16.h0%epl.1969 гор. уфа"
  },
  {
   "slug": "INTPASSPORTADDR_ALL-synth_01_INTPASSPORTADDR_ALL",
@@ -98,16 +23,133 @@
   "filename": "sample-INTPASSPORTADDR_ALL-synth_01_INTPASSPORTADDR_ALL.jpg",
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
-  "size_bytes": 253246,
-  "search_text": ""
+  "size_bytes": 286619,
+  "search_text": "sample-intpassportaddr_all-synth_01_intpassportaddr_all.jpg intpassportaddr_all [рукопись]\nобл. псковская\n.676,k6.60\nул. речная\nд. 16 к. 1, кв. 76 true  обл. псковская .676,k6.60 ул. речная д. 16 к. 1, кв. 76"
+ },
+ {
+  "slug": "DL_2011-synth_01_DL_2011",
+  "sample": "conformance/material/DL_2011/synth_01_DL_2011.jpg",
+  "filename": "sample-DL_2011-synth_01_DL_2011.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 491473,
+  "search_text": "sample-dl_2011-synth_01_dl_2011.jpg dl_2011 осипов osipov григорьевич grigor'evich oleg 20.12.1993 тюменская обл. tiumenskaia oblast' 28.11.2014 28.11.2024 гибдд gibdd 7289 00 22 752718 тюменская обл. tiumenskaia obl. b"
+ },
+ {
+  "slug": "DL_2020-synth_01_DL_2020",
+  "sample": "conformance/material/DL_2020/synth_01_DL_2020.jpg",
+  "filename": "sample-DL_2020-synth_01_DL_2020.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 424912,
+  "search_text": "sample-dl_2020-synth_01_dl_2020.jpg dl_2020 крылова krylova владиславовна жанна vladislavovna zhanna 05.08.1984 самарская обл. samarskaia oblast' 15.10.2031 15.10.2021 гибдд gibdd 6350 00 02 928315 самарская обл. samarskaia obl. a a1 b b1 m"
+ },
+ {
+  "slug": "DLBACK_ALL-synth_01_DLBACK_ALL",
+  "sample": "conformance/material/DLBACK_ALL/synth_01_DLBACK_ALL.jpg",
+  "filename": "sample-DLBACK_ALL-synth_01_DLBACK_ALL.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 653582,
+  "search_text": "sample-dlback_all-synth_01_dlback_all.jpg dlback_all"
+ },
+ {
+  "slug": "SNILS_1996-synth_01_SNILS_1996",
+  "sample": "conformance/material/SNILS_1996/synth_01_SNILS_1996.jpg",
+  "filename": "sample-SNILS_1996-synth_01_SNILS_1996.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 215916,
+  "search_text": "sample-snils_1996-synth_01_snils_1996.jpg snils_1996 067-038-480 65 луговая антонина петровна 12 февраля 1945 года гор. свердловск свердловская область ж 22 делабря 1999 года"
+ },
+ {
+  "slug": "SNILS_2019-synth_01_SNILS_2019",
+  "sample": "conformance/material/SNILS_2019/synth_01_SNILS_2019.jpg",
+  "filename": "sample-SNILS_2019-synth_01_SNILS_2019.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 257171,
+  "search_text": "sample-snils_2019-synth_01_snils_2019.jpg snils_2019 500-284-280 95 васильева зинаида валерьевна 26.10.1980 г. краснодар краснодарский край ж 29.09.1999"
+ },
+ {
+  "slug": "EXTPASSPORTBIO_2007-synth_01_EXTPASSPORTBIO_2007",
+  "sample": "conformance/material/EXTPASSPORTBIO_2007/synth_01_EXTPASSPORTBIO_2007.jpg",
+  "filename": "sample-EXTPASSPORTBIO_2007-synth_01_EXTPASSPORTBIO_2007.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 770363,
+  "search_text": "sample-extpassportbio_2007-synth_01_extpassportbio_2007.jpg extpassportbio_2007 99 9540951 кузнецов kuznetsov михайлович евгений evgenii 11.03.1958 ussr м свердловская обл. m 61196 мвд 28.05.2023 28.05.2033 p<ruskuznetsov<<evgenii<<<<<<<<<<<<<<<<<<<<<\n9995409515rus5803114m3305289<<<<<<<<<<<<<<08"
+ },
+ {
+  "slug": "EXTPASSPORT_2003-synth_01_EXTPASSPORT_2003",
+  "sample": "conformance/material/EXTPASSPORT_2003/synth_01_EXTPASSPORT_2003.jpg",
+  "filename": "sample-EXTPASSPORT_2003-synth_01_EXTPASSPORT_2003.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 990059,
+  "search_text": "sample-extpassport_2003-synth_01_extpassport_2003.jpg extpassport_2003 99 08567391 александрова aleksandrova алла игоревна alla 26.01.1980 г. псков ж ussr f 13.02.2018 13.02.2023 999 мвд p<rusaleksandrova<<alla<<<<<<<<<<<<<<<<<<<<<\n9985673917rus8001265f2302133<<<<<<<<<<<<<<06"
+ },
+ {
+  "slug": "BIRTHCERT_1998-synth_01_BIRTHCERT_1998",
+  "sample": "conformance/material/BIRTHCERT_1998/synth_01_BIRTHCERT_1998.jpg",
+  "filename": "sample-BIRTHCERT_1998-synth_01_BIRTHCERT_1998.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 946599,
+  "search_text": "sample-birthcert_1998-synth_01_birthcert_1998.jpg birthcert_1998 морозовя вероникя андреевиа 26.03.2014 г. самяра самарская область россия 2014годаипрелямесяца30 морозов андрей егорович морозова зииаила анатольевиа отдел загс леиииского районя гороля самары 15,сма2014 упп-чц 752530"
+ },
+ {
+  "slug": "BIRTHCERT_2018-synth_01_BIRTHCERT_2018",
+  "sample": "conformance/material/BIRTHCERT_2018/synth_01_BIRTHCERT_2018.jpg",
+  "filename": "sample-BIRTHCERT_2018-synth_01_BIRTHCERT_2018.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 1247432,
+  "search_text": "sample-birthcert_2018-synth_01_birthcert_2018.jpg birthcert_2018 поликов григории алеисвидрович 03 июия 2024 г, российския федерапия, иркутская область, г. иркутск 2024гомаиюлямесин01 119999981096693093009 поляков аленеиидр егорович 13 иоября 2002 поликова любовь леонидовна 93810966 отдел загс калииииского райоия управлеиия загс иркутской области 93810966 отдел загс калииииского райоия управлении загс иркутской области 16 июля 2024 у-аг 853326"
+ },
+ {
+  "slug": "STS_1996-synth_01_STS_1996",
+  "sample": "conformance/material/STS_1996/synth_01_STS_1996.jpg",
+  "filename": "sample-STS_1996-synth_01_STS_1996.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 593480,
+  "search_text": "sample-sts_1996-synth_01_sts_1996.jpg sts_1996 m788hy102 xdfa3ru65jtyzgnct мерседес-бенц е200 mercedes-benz e200 легковой седан b 2014 отсутствует xdfa3ru65jtyzgnct снежно-белый 135.3/184 третий 2192 1640 птс: 52те346370 99 64 783960"
+ },
+ {
+  "slug": "STSBACK_1996-synth_01_STSBACK_1996",
+  "sample": "conformance/material/STSBACK_1996/synth_01_STSBACK_1996.jpg",
+  "filename": "sample-STSBACK_1996-synth_01_STSBACK_1996.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 391306,
+  "search_text": "sample-stsback_1996-synth_01_stsback_1996.jpg stsback_1996 99 67 939892 киселёв kiselev евгений evgenii даниилович ростовская область г ростов-на-дону пер школьный 315 50а электронный птс 1161188 18 аптеля 2017"
+ },
+ {
+  "slug": "STS_2019-synth_01_STS_2019",
+  "sample": "conformance/material/STS_2019/synth_01_STS_2019.jpg",
+  "filename": "sample-STS_2019-synth_01_STS_2019.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 713330,
+  "search_text": "sample-sts_2019-synth_01_sts_2019.jpg sts_2019 t336py23 sl71b9e398lv3uy6h haval jolion легковой прочее b 2024 отсутствует sl71b9e398lv3uy6h желтый tcrue-de.ae95.36480 четвертый/4 1644 06917387251 1901 1478 99 86 876564"
+ },
+ {
+  "slug": "STSBACK_2019-synth_01_STSBACK_2019",
+  "sample": "conformance/material/STSBACK_2019/synth_01_STSBACK_2019.jpg",
+  "filename": "sample-STSBACK_2019-synth_01_STSBACK_2019.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 285130,
+  "search_text": "sample-stsback_2019-synth_01_stsback_2019.jpg stsback_2019 99 81 594334 смирнов smirnov фёдор fedor денисович ростовскся область г тагантог ул сони кривой 79а 7 лизингодатель ооо элемент лизин договору лизинга ал423050 3/07-21 врем. учет до 03.02.2030 1161195 10.06.2026"
  },
  {
   "slug": "MIGRATIONCARD_ALL-synth_01_MIGRATIONCARD_ALL",
-  "sample": "conformance/material/MIGRATIONCARD_ALL/synth_01_MIGRATIONCARD_ALL.png",
-  "filename": "sample-MIGRATIONCARD_ALL-synth_01_MIGRATIONCARD_ALL.png",
-  "original_ext": ".png",
-  "content_type": "image/png",
-  "size_bytes": 3096687,
-  "search_text": ""
+  "sample": "conformance/material/MIGRATIONCARD_ALL/synth_01_MIGRATIONCARD_ALL.jpg",
+  "filename": "sample-MIGRATIONCARD_ALL-synth_01_MIGRATIONCARD_ALL.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 224069,
+  "search_text": "sample-migrationcard_all-synth_01_migrationcard_all.jpg migrationcard_all 2320 1292323 хэ he мин м китай 18.11.2003 1092672 eq70856923 самарская обл. работа/етрйоутепь 15.03.2025 12.12.2024"
  }
 ]

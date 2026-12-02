@@ -11,7 +11,7 @@
         "id": "SNILS-2",
         "kind": "confirming",
         "result": "mismatch",
-        "reference": "16"
+        "reference": "71"
       }
     ],
     "notes": []
@@ -43,11 +43,6 @@
         "id": "GEN-2",
         "kind": "refuting",
         "result": "ok"
-      },
-      {
-        "id": "GEN-2",
-        "kind": "refuting",
-        "result": "ok"
       }
     ],
     "notes": []
@@ -63,22 +58,12 @@
     "notes": []
   },
   "Issue_date": {
-    "status": "unchecked",
+    "status": "mismatch",
     "checks": [
       {
         "id": "GEN-1",
         "kind": "refuting",
-        "result": "ok"
-      },
-      {
-        "id": "GEN-2",
-        "kind": "refuting",
-        "result": "ok"
-      },
-      {
-        "id": "GEN-2",
-        "kind": "refuting",
-        "result": "ok"
+        "result": "mismatch"
       }
     ],
     "notes": []

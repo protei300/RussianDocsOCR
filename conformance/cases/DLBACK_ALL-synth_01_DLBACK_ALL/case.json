@@ -1,0 +1,16 @@
+{
+  "slug": "DLBACK_ALL-synth_01_DLBACK_ALL",
+  "sample": "conformance/material/DLBACK_ALL/synth_01_DLBACK_ALL.jpg",
+  "doc_type": "DLBACK_ALL",
+  "args": {
+    "device": "cpu",
+    "ocr": "accurate",
+    "img_size": 1500,
+    "docconf": 0.5,
+    "model_format": "ONNX"
+  },
+  "expect": {
+    "doc_type": "DLBACK_ALL"
+  },
+  "note": "Goldens are CPU-generated; see spec/tolerances.md for the separate GPU numeric profile."
+}

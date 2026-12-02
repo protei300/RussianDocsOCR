@@ -1,0 +1,40 @@
+{
+  "doc_type": "DLBACK_ALL",
+  "doc_type_base": "DLBACK",
+  "doc_type_era": "ALL",
+  "recognised": true,
+  "device": "cpu",
+  "canvas": {
+    "width": 1370,
+    "height": 904,
+    "is_fallback": false
+  },
+  "coord_space": "canvas",
+  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+  "boxes": [],
+  "fields": [],
+  "ocr": {},
+  "quality": {
+    "DocConf": 0.98,
+    "Glare": "good",
+    "Blur": "bad",
+    "PrintSpoofing": "FAKE",
+    "LCDSpoofing": "REAL"
+  },
+  "timings": {
+    "_document_detector": 0.1047,
+    "_doctype_angle": 0.0073,
+    "_quality_and_borders": 0.2555,
+    "_glare": 0.0307,
+    "_blur": 0.0737,
+    "_print_spoofing": 0.0088,
+    "_lcd_spoofing": 0.0065,
+    "_doc_detector": 0.2545,
+    "_register_pages": 0.0,
+    "_deskew": 0.0152,
+    "_fields_detector": 0.1571,
+    "_split_words": 0.0,
+    "total": 0.5398
+  },
+  "address": null
+}

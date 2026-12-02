@@ -21,7 +21,7 @@
 import { computed, nextTick, ref } from 'vue'
 import AuthedImage from '@/components/AuthedImage.vue'
 import { colourForLabel, labelOrder, obbAnchor, obbPoints, pct } from '@/utils/boxes'
-import type { AddressBlock, Box } from '@/types'
+import type { AddressBlock, BarcodeData, Box } from '@/types'
 
 const props = defineProps<{
     imageUrl: string | null
@@ -29,6 +29,7 @@ const props = defineProps<{
     height: number | null
     boxes: Box[]
     address: AddressBlock | null
+    barcode?: BarcodeData | null
     activeKeys: Set<string>
     anyActive: boolean
     showLabels: boolean
@@ -73,6 +74,22 @@ const orientedLines = computed(() => {
     return props.address.lines.filter((l) => l.obbox)
 })
 
+const barcodePolygon = computed(() => {
+    const pos = props.barcode?.position
+    if (!Array.isArray(pos) || pos.length < 3) return null
+    const pts = pos.filter((p) => Array.isArray(p) && p.length >= 2)
+    if (pts.length < 3) return null
+    const xs = pts.map((p) => p[0])
+    const ys = pts.map((p) => p[1])
+    return {
+        points: pts.map((p) => `${p[0]},${p[1]}`).join(' '),
+        anchorX: Math.min(...xs),
+        anchorY: Math.min(...ys),
+        label: props.barcode?.format || 'Barcode',
+        title: `${props.barcode?.format || 'Barcode'}${props.barcode?.encoding ? ' (' + props.barcode.encoding + ')' : ''}`,
+    }
+})
+
 function colour(label: string): string {
     return colourForLabel(label, order.value)
 }
@@ -108,7 +125,7 @@ defineExpose({ mode, setMode })
     <span class="overlay-count">
       <template v-if="note">{{ note }}</template>
       <template v-else>
-        {{ visibleBoxes.length }} region{{ visibleBoxes.length === 1 ? '' : 's' }}
+        {{ visibleBoxes.length }} region{{ visibleBoxes.length === 1 ? '' : 's' }}<template v-if="barcodePolygon"> + barcode</template>
       </template>
       <!-- Non-breaking space: Vue collapses the whitespace between sibling
            <template> blocks, so a plain one disappears and the separator ends
@@ -144,6 +161,13 @@ defineExpose({ mode, setMode })
                  @click="emit('PICK', line.id)">
           <title>{{ line.kind }}{{ line.text ? ' — ' + line.text : ' (not recognised)' }}</title>
         </polygon>
+        <polygon v-if="barcodePolygon"
+                 :points="barcodePolygon.points"
+                 class="bx visual"
+                 style="--bx:#0D9488"
+                 vector-effect="non-scaling-stroke">
+          <title>{{ barcodePolygon.title }}</title>
+        </polygon>
       </svg>
 
       <div v-if="showLabels && width && height" class="doc-labels">
@@ -158,6 +182,13 @@ defineExpose({ mode, setMode })
                         top: pct(obbAnchor(line.obbox!).y, height),
                         '--bx': line.kind === 'handwritten' ? '#F27405' : '#0067F5' }">
           {{ line.kind }}
+        </span>
+        <span v-if="barcodePolygon"
+              class="bx-label"
+              :style="{ left: pct(barcodePolygon.anchorX, width),
+                        top: pct(barcodePolygon.anchorY, height),
+                        '--bx': '#0D9488' }">
+          {{ barcodePolygon.label }}
         </span>
       </div>
     </div>

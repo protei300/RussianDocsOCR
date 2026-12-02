@@ -77,6 +77,49 @@ export interface Field {
     box_ids: string[]
 }
 
+export type AuthenticityStatus = 'clean' | 'review' | 'suspect' | 'unavailable'
+export type AuthenticityCheckStatus = 'ok' | 'warn' | 'suspect' | 'not_applicable'
+
+export interface AuthenticityCheck {
+    status: AuthenticityCheckStatus
+    score?: number | null
+    reason?: string | null
+    detail?: Record<string, unknown> | null
+}
+
+export interface AuthenticityReport {
+    status: AuthenticityStatus
+    doc_type: string | null
+    checks: Record<string, AuthenticityCheck>
+}
+
+export interface BarcodeData {
+    format: string
+    encoding?: string | null
+    raw_text?: string | null
+    byte_length?: number | null
+    parsed?: Record<string, unknown> | null
+    /** Four [x, y] corners in CANVAS pixel coordinates, when detected on the canvas. */
+    position?: number[][] | null
+    strategy?: string | null
+    conflicting_barcodes?: boolean
+}
+
+export interface QualityGateReason {
+    code: string
+    severity: string
+    value: number | null
+    threshold: number | null
+}
+
+export interface QualityGateReport {
+    status: string
+    mode: string
+    stopped: boolean
+    reasons: QualityGateReason[]
+    metrics: Record<string, string | number | boolean | null>
+}
+
 export interface DocumentDetail extends DocumentRow {
     canvas: { url: string; width: number | null; height: number | null; is_fallback?: boolean }
     original: { url: string; width: number | null; height: number | null; content_type: string }
@@ -86,6 +129,9 @@ export interface DocumentDetail extends DocumentRow {
     fields: Field[]
     ocr: Record<string, string>
     quality: Record<string, string | number>
+    quality_gate?: QualityGateReport | null
+    authenticity?: AuthenticityReport | null
+    barcode?: BarcodeData | null
     timings: Record<string, number>
     address: AddressBlock | null
 }
@@ -202,6 +248,9 @@ export interface RecognizeResult {
     fields: Field[]
     ocr: Record<string, string>
     quality: Record<string, string | number>
+    quality_gate?: QualityGateReport | null
+    authenticity?: AuthenticityReport | null
+    barcode?: BarcodeData | null
     address: AddressBlock | null
     timings: Record<string, number>
     processing_ms: number

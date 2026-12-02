@@ -1,0 +1,85 @@
+{
+  "upto": null,
+  "stopped_early": false,
+  "stages": [
+    {
+      "stage": "documents",
+      "file": "documents.json",
+      "kind": "json"
+    },
+    {
+      "stage": "prepare",
+      "file": "prepare.digest.json",
+      "kind": "digest",
+      "dtype": "uint8",
+      "shape": [
+        1010,
+        1451,
+        3
+      ]
+    },
+    {
+      "stage": "doctype.label",
+      "file": "doctype.label.json",
+      "kind": "json"
+    },
+    {
+      "stage": "rotate",
+      "file": "rotate.digest.json",
+      "kind": "digest",
+      "dtype": "uint8",
+      "shape": [
+        1010,
+        1451,
+        3
+      ]
+    },
+    {
+      "stage": "quality",
+      "file": "quality.json",
+      "kind": "json"
+    },
+    {
+      "stage": "borders.segments",
+      "file": "borders.segments.json",
+      "kind": "json"
+    },
+    {
+      "stage": "borders.canvas",
+      "file": "borders.canvas.digest.json",
+      "kind": "digest",
+      "dtype": "uint8",
+      "shape": [
+        904,
+        1370,
+        3
+      ]
+    },
+    {
+      "stage": "deskew.canvas",
+      "file": "deskew.canvas.digest.json",
+      "kind": "digest",
+      "dtype": "uint8",
+      "shape": [
+        904,
+        1370,
+        3
+      ]
+    },
+    {
+      "stage": "fields.bbox",
+      "file": "fields.bbox.json",
+      "kind": "json"
+    },
+    {
+      "stage": "quads",
+      "file": "quads.json",
+      "kind": "json"
+    },
+    {
+      "stage": "viewmodel",
+      "file": "viewmodel.json",
+      "kind": "json"
+    }
+  ]
+}

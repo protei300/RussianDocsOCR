@@ -1,0 +1,16 @@
+{
+  "slug": "DL_2020-synth_01_DL_2020",
+  "sample": "conformance/material/DL_2020/synth_01_DL_2020.jpg",
+  "doc_type": "DL_2020",
+  "args": {
+    "device": "cpu",
+    "ocr": "accurate",
+    "img_size": 1500,
+    "docconf": 0.5,
+    "model_format": "ONNX"
+  },
+  "expect": {
+    "doc_type": "DL_2020"
+  },
+  "note": "Goldens are CPU-generated; see spec/tolerances.md for the separate GPU numeric profile."
+}

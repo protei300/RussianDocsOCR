@@ -100,6 +100,8 @@ def _detail(record) -> dict[str, Any]:
         "ocr": result.get("ocr") or {},
         "quality": result.get("quality") or {},
         "quality_gate": result.get("quality_gate"),
+        "authenticity": result.get("authenticity"),
+        "barcode": result.get("barcode"),
         "timings": result.get("timings") or {},
         "address": result.get("address"),
     })

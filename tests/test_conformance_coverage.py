@@ -19,10 +19,7 @@ from conformance.cases import load_cases
 REPO = Path(__file__).resolve().parents[1]
 CENTERS = REPO / 'document_processing' / 'models' / 'DocTypeAngles' / 'ONNX' / 'resources' / 'centers.npz'
 
-KNOWN_GAPS = {
-    'DLBACK_ALL': 'back of a driving licence: no material yet (the type reads no fields)',
-    'SNILS_2019': 'SNILS of the 2019 form: no sample yet',
-}
+KNOWN_GAPS: dict[str, str] = {}
 
 
 def recognised_types():

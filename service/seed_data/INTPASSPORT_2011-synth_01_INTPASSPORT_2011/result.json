@@ -1,0 +1,540 @@
+{
+ "doc_type": "INTPASSPORT_2011",
+ "doc_type_base": "INTPASSPORT",
+ "doc_type_era": "2011",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 892,
+  "height": 1286,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Issue_organization_ru",
+   "display": "Issuing authority",
+   "kind": "text",
+   "x1": 388,
+   "y1": 115,
+   "x2": 571,
+   "y2": 163,
+   "conf": 0.917,
+   "cls": 13,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b1",
+   "label": "Issue_organization_ru",
+   "display": "Issuing authority",
+   "kind": "text",
+   "x1": 307,
+   "y1": 158,
+   "x2": 590,
+   "y2": 207,
+   "conf": 0.925,
+   "cls": 13,
+   "text": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 807,
+   "y1": 160,
+   "x2": 845,
+   "y2": 368,
+   "conf": 0.883,
+   "cls": 5,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b3",
+   "label": "Issue_date",
+   "display": "Date of issue",
+   "kind": "text",
+   "x1": 205,
+   "y1": 251,
+   "x2": 331,
+   "y2": 294,
+   "conf": 0.914,
+   "cls": 6,
+   "text": "19.02.2023",
+   "ambiguous": false
+  },
+  {
+   "id": "b4",
+   "label": "Issue_organisation_code",
+   "display": "Authority code",
+   "kind": "text",
+   "x1": 591,
+   "y1": 251,
+   "x2": 688,
+   "y2": 292,
+   "conf": 0.927,
+   "cls": 20,
+   "text": "700-033",
+   "ambiguous": false
+  },
+  {
+   "id": "b5",
+   "label": "Signature",
+   "display": "Signature",
+   "kind": "visual",
+   "x1": 537,
+   "y1": 403,
+   "x2": 709,
+   "y2": 495,
+   "conf": 0.8,
+   "cls": 9,
+   "text": null,
+   "ambiguous": false
+  },
+  {
+   "id": "b6",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 502,
+   "y1": 743,
+   "x2": 634,
+   "y2": 777,
+   "conf": 0.913,
+   "cls": 1,
+   "text": "КУЗНЕЦОВ",
+   "ambiguous": false
+  },
+  {
+   "id": "b7",
+   "label": "Face",
+   "display": "Photo",
+   "kind": "visual",
+   "x1": 46,
+   "y1": 783,
+   "x2": 308,
+   "y2": 1095,
+   "conf": 0.941,
+   "cls": 0,
+   "text": null,
+   "ambiguous": false
+  },
+  {
+   "id": "b8",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 804,
+   "y1": 806,
+   "x2": 844,
+   "y2": 1006,
+   "conf": 0.896,
+   "cls": 5,
+   "text": "99 22 965446",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 503,
+   "y1": 832,
+   "x2": 638,
+   "y2": 867,
+   "conf": 0.917,
+   "cls": 2,
+   "text": "ГЕННАДИЙ",
+   "ambiguous": false
+  },
+  {
+   "id": "b10",
+   "label": "Middle_name_ru",
+   "display": "Middle name",
+   "kind": "text",
+   "x1": 500,
+   "y1": 874,
+   "x2": 641,
+   "y2": 913,
+   "conf": 0.909,
+   "cls": 17,
+   "text": "ОЛЕГОВИЧ",
+   "ambiguous": false
+  },
+  {
+   "id": "b11",
+   "label": "Birth_date",
+   "display": "Date of birth",
+   "kind": "text",
+   "x1": 585,
+   "y1": 919,
+   "x2": 706,
+   "y2": 954,
+   "conf": 0.91,
+   "cls": 10,
+   "text": "30.06.2008",
+   "ambiguous": false
+  },
+  {
+   "id": "b12",
+   "label": "Sex_ru",
+   "display": "Sex",
+   "kind": "text",
+   "x1": 363,
+   "y1": 920,
+   "x2": 434,
+   "y2": 954,
+   "conf": 0.891,
+   "cls": 18,
+   "text": "М",
+   "ambiguous": false
+  },
+  {
+   "id": "b13",
+   "label": "Birth_place_ru",
+   "display": "Place of birth",
+   "kind": "text",
+   "x1": 472,
+   "y1": 959,
+   "x2": 673,
+   "y2": 999,
+   "conf": 0.906,
+   "cls": 11,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b14",
+   "label": "Birth_place_ru",
+   "display": "Place of birth",
+   "kind": "text",
+   "x1": 446,
+   "y1": 1003,
+   "x2": 700,
+   "y2": 1044,
+   "conf": 0.907,
+   "cls": 11,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b15",
+   "label": "Birth_place_ru",
+   "display": "Place of birth",
+   "kind": "text",
+   "x1": 481,
+   "y1": 1046,
+   "x2": 662,
+   "y2": 1085,
+   "conf": 0.912,
+   "cls": 11,
+   "text": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
+   "ambiguous": false
+  },
+  {
+   "id": "b16",
+   "label": "MRZ",
+   "display": "MRZ",
+   "kind": "text",
+   "x1": 117,
+   "y1": 1141,
+   "x2": 808,
+   "y2": 1181,
+   "conf": 0.759,
+   "cls": 26,
+   "text": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
+   "ambiguous": false
+  },
+  {
+   "id": "b17",
+   "label": "MRZ",
+   "display": "MRZ",
+   "kind": "text",
+   "x1": 95,
+   "y1": 1195,
+   "x2": 786,
+   "y2": 1236,
+   "conf": 0.746,
+   "cls": 26,
+   "text": null,
+   "ambiguous": true
+  }
+ ],
+ "fields": [
+  {
+   "name": "Last_name_ru",
+   "display": "Last name",
+   "value": "КУЗНЕЦОВ",
+   "script": "ru",
+   "conf": 0.913,
+   "box_ids": [
+    "b6"
+   ]
+  },
+  {
+   "name": "First_name_ru",
+   "display": "First name",
+   "value": "ГЕННАДИЙ",
+   "script": "ru",
+   "conf": 0.917,
+   "box_ids": [
+    "b9"
+   ]
+  },
+  {
+   "name": "Middle_name_ru",
+   "display": "Middle name",
+   "value": "ОЛЕГОВИЧ",
+   "script": "ru",
+   "conf": 0.909,
+   "box_ids": [
+    "b10"
+   ]
+  },
+  {
+   "name": "Sex_ru",
+   "display": "Sex",
+   "value": "М",
+   "script": "ru",
+   "conf": 0.891,
+   "box_ids": [
+    "b12"
+   ]
+  },
+  {
+   "name": "Birth_date",
+   "display": "Date of birth",
+   "value": "30.06.2008",
+   "script": "num",
+   "conf": 0.91,
+   "box_ids": [
+    "b11"
+   ],
+   "normalized": "30.06.2008"
+  },
+  {
+   "name": "Birth_place_ru",
+   "display": "Place of birth",
+   "value": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
+   "script": "ru",
+   "conf": 0.912,
+   "box_ids": [
+    "b13",
+    "b14",
+    "b15"
+   ]
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "99 22 965446",
+   "script": "num",
+   "conf": 0.896,
+   "box_ids": [
+    "b2",
+    "b8"
+   ]
+  },
+  {
+   "name": "Issue_date",
+   "display": "Date of issue",
+   "value": "19.02.2023",
+   "script": "num",
+   "conf": 0.914,
+   "box_ids": [
+    "b3"
+   ],
+   "normalized": "19.02.2023"
+  },
+  {
+   "name": "Issue_organization_ru",
+   "display": "Issuing authority",
+   "value": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
+   "script": "ru",
+   "conf": 0.925,
+   "box_ids": [
+    "b0",
+    "b1"
+   ]
+  },
+  {
+   "name": "Issue_organisation_code",
+   "display": "Authority code",
+   "value": "700-033",
+   "script": "num",
+   "conf": 0.927,
+   "box_ids": [
+    "b4"
+   ]
+  },
+  {
+   "name": "MRZ",
+   "display": "MRZ",
+   "value": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
+   "script": "ru",
+   "conf": 0.759,
+   "box_ids": [
+    "b16",
+    "b17"
+   ]
+  }
+ ],
+ "ocr": {
+  "Issue_organization_ru": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
+  "Issue_organisation_code": "700-033",
+  "Issue_date": "19.02.2023",
+  "Last_name_ru": "КУЗНЕЦОВ",
+  "First_name_ru": "ГЕННАДИЙ",
+  "Middle_name_ru": "ОЛЕГОВИЧ",
+  "Licence_number": "99 22 965446",
+  "Birth_date": "30.06.2008",
+  "Sex_ru": "М",
+  "Birth_place_ru": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
+  "MRZ": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82"
+ },
+ "quality": {
+  "DocConf": 0.98,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "FAKE"
+ },
+ "timings": {
+  "_document_detector": 0.0154,
+  "_doctype_angle": 0.0065,
+  "_quality_and_borders": 0.0728,
+  "_glare": 0.022,
+  "_blur": 0.023,
+  "_print_spoofing": 0.0201,
+  "_lcd_spoofing": 0.0188,
+  "_doc_detector": 0.072,
+  "_register_pages": 1.0703,
+  "_deskew": 0.0,
+  "_fields_detector": 0.105,
+  "_split_words": 0.1486,
+  "_ocr": 0.7374,
+  "total": 2.156
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 1062.1,
+   "doc_max_side": 1497.3,
+   "doc_conf": 0.98,
+   "blur_coef": 1.0,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 190.01,
+   "photo_median": 198.0,
+   "photo_p95": 234.0,
+   "photo_std": 34.16,
+   "photo_dyn_range": 106.0,
+   "photo_bright250_frac": 0.0073,
+   "persp_max_angle_dev": 9.32,
+   "persp_opp_edge_ratio": 1.1248,
+   "quad_clipped_edges": 0
+  }
+ },
+ "authenticity": {
+  "status": "review",
+  "doc_type": "INTPASSPORT_2011",
+  "checks": {
+   "spread_numbers_match": {
+    "status": "ok",
+    "detail": {
+     "page2": "9922965446",
+     "page3": "9922965446",
+     "mrz": "9922965446"
+    }
+   },
+   "series_era_triangle": {
+    "status": "ok",
+    "detail": {
+     "era": "2011",
+     "blank_year": 2022,
+     "issue_year": 2023,
+     "blank_minus_issue_years": -1
+    }
+   },
+   "issuer_era_consistent": {
+    "status": "not_applicable",
+    "reason": "тип ведомства в органе выдачи не распознан"
+   },
+   "series_region_okato": {
+    "status": "ok",
+    "detail": {
+     "region_prefix": "99"
+    }
+   },
+   "fms_code_lookup": {
+    "status": "warn",
+    "reason": "код подразделения 700-033 не найден в справочнике ФМС",
+    "detail": {
+     "code": "700-033"
+    }
+   },
+   "grayscale_copy": {
+    "status": "ok",
+    "score": 27.0,
+    "detail": {
+     "chroma_p90": 52.0,
+     "rel_chroma_p90": 27.0,
+     "threshold": 10.0,
+     "rel_threshold": 11.0
+    }
+   },
+   "photo_red_pattern": {
+    "status": "ok",
+    "score": 0.2544,
+    "detail": {
+     "crimson_ratio": 0.2544,
+     "threshold_warn": 0.055,
+     "sides": {
+      "top": 0.3585,
+      "left": 0.2229,
+      "right": 0.0559
+     }
+    }
+   },
+   "guilloche_integrity": {
+    "status": "ok",
+    "score": 0.7018,
+    "detail": {
+     "ref_hp": 1.297,
+     "min_ratio": 0.7018,
+     "worst_field": "Middle_name_ru",
+     "fields": {
+      "Issue_organization_ru": 0.8171,
+      "Issue_date": 0.9143,
+      "Issue_organisation_code": 0.9514,
+      "Last_name_ru": 1.4322,
+      "First_name_ru": 0.9398,
+      "Middle_name_ru": 0.7018,
+      "Birth_date": 1.0723,
+      "Birth_place_ru": 1.0843
+     },
+     "ref_hp_p2": 1.367
+    }
+   },
+   "carrier_spoofing": {
+    "status": "warn",
+    "score": 0.0074,
+    "reason": "признаки пересъёмки носителя: распечатка (p_real=0.007), экран (p_real=0.045)",
+    "detail": {
+     "threshold_p_real_warn": 0.05,
+     "print_p_real": 0.0074,
+     "lcd_p_real": 0.0446
+    }
+   }
+  }
+ },
+ "barcode": null
+}

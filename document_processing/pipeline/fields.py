@@ -266,6 +266,7 @@ class FieldsStage:
         """
 
         self._date_lines = {}   # filled below; never carried over from the previous image
+        self._spread_licence_candidates = []
         bboxes, patches = text_fields.values()
         frames = self.results._meta_results.get('FieldFrames') or [None] * len(bboxes)
 
@@ -274,6 +275,20 @@ class FieldsStage:
         # highest-confidence one to avoid OCR'ing the same value twice.
         UNIQUE_FIELDS = ('Licence_number', 'Issue_organisation_code')
         drop = self._duplicate_field_indices(bboxes, UNIQUE_FIELDS)
+        # Keep every Licence_number detection (primary + dropped) so Stage 1
+        # authenticity can compare page 2 and page 3 numbers without altering
+        # WordsDetector, OCR, Quads or conformance stages.
+        licence_idxs = [i for i, b in enumerate(bboxes) if b[-1] == 'Licence_number']
+        if len(licence_idxs) > 1:
+            self._spread_licence_candidates = [
+                {
+                    'is_primary': i not in drop,
+                    'y_center': (float(bboxes[i][1]) + float(bboxes[i][3])) / 2.0,
+                    'conf': float(bboxes[i][4]),
+                    'patch': patches[i],
+                }
+                for i in licence_idxs
+            ]
         drop |= self._paired_duplicate_indices(bboxes)
         if drop:
             bboxes = [b for i, b in enumerate(bboxes) if i not in drop]

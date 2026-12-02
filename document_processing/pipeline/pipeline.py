@@ -17,13 +17,18 @@ from ..pipeline_modules.page_registration.geometry import PageGeometry
 # The stages of Pipeline, one module each; Pipeline below is the orchestrator
 # (construction, process_img / process_frame, _process_document) and inherits
 # the stage methods from these.
+from ..authenticity import (DEFAULT_AUTHENTICITY_MODE, cross_check_dl_sides,
+                            decode_birthcert_qr, decode_dl_pdf417,
+                            evaluate_authenticity, merge_authenticity_check,
+                            normalize_authenticity_mode)
+from ..validation.fields import family as _doc_family
 from ..validation.fields import field_checks
 from .date_fields import DateFieldsStage
 from .documents import DocumentsStage, pair_sides
 from .fields import FieldsStage
 from .input_guard import validate_encoded_header, validate_image_array
 from .mrz_reading import MrzReadingStage
-from .pages import PagesStage, _segments_payload
+from .pages import PagesStage, _segments_payload, is_spread_doctype
 from .quality import QualityStage
 from .quality_gate import (DEFAULT_QUALITY_GATE_MODE, evaluate_quality_gate,
                            normalize_quality_gate_mode)
@@ -387,6 +392,7 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
             docconf=0.5,
             img_size=1500,
             quality_gate: str = DEFAULT_QUALITY_GATE_MODE,
+            authenticity: str = DEFAULT_AUTHENTICITY_MODE,
 
         ) -> PipelineResults:
         """
@@ -405,6 +411,9 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                 attaches ``results.quality_gate`` and continues through OCR),
                 ``'reject'`` (stops before Fields/OCR when ``status == 'reject'``),
                 or ``'off'`` (skipped).
+            authenticity: Stage 1 document authenticity & consistency mode:
+                ``'warn'`` (default, attaches ``results.authenticity``) or
+                ``'off'`` (skipped).
 
         Returns:
             PipelineResults with extracted information. With documents found in
@@ -413,9 +422,10 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
             ``process_frame`` to read every document.
         """
         quality_gate = normalize_quality_gate_mode(quality_gate)
+        authenticity = normalize_authenticity_mode(authenticity)
         options = dict(ocr=ocr, get_doc_borders=get_doc_borders, find_text_fields=find_text_fields,
                        check_quality=check_quality, low_quality=low_quality, docconf=docconf,
-                       quality_gate=quality_gate)
+                       quality_gate=quality_gate, authenticity=authenticity)
         self._start_document()
         frame = self._load_image(img_path)
         documents = self._find_documents(frame, img_size)
@@ -432,6 +442,7 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
             docconf=0.5,
             img_size=1500,
             quality_gate: str = DEFAULT_QUALITY_GATE_MODE,
+            authenticity: str = DEFAULT_AUTHENTICITY_MODE,
     ) -> List[PipelineResults]:
         """Read EVERY document in the frame (issue #26), not only the largest.
 
@@ -447,9 +458,10 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         PipelineResults.meta_results).
         """
         quality_gate = normalize_quality_gate_mode(quality_gate)
+        authenticity = normalize_authenticity_mode(authenticity)
         options = dict(ocr=ocr, get_doc_borders=get_doc_borders, find_text_fields=find_text_fields,
                        check_quality=check_quality, low_quality=low_quality, docconf=docconf,
-                       quality_gate=quality_gate)
+                       quality_gate=quality_gate, authenticity=authenticity)
         self._start_document()
         frame = self._load_image(img_path)
         documents = self._find_documents(frame, img_size)
@@ -461,11 +473,14 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                 self._start_document(self.results._meta_results.get('image_path'))
             out.append(self._read_document(frame, documents, index, img_size, options))
         pair_sides(out)
+        if authenticity != 'off':
+            self._cross_check_paired_sides(out)
         return out
 
     def _process_document(self, img, ocr=True, get_doc_borders=True, find_text_fields=True,
                           check_quality=True, low_quality=True, docconf=0.5,
-                          quality_gate: str = DEFAULT_QUALITY_GATE_MODE) -> PipelineResults:
+                          quality_gate: str = DEFAULT_QUALITY_GATE_MODE,
+                          authenticity: str = DEFAULT_AUTHENTICITY_MODE) -> PipelineResults:
         """Everything after the image is prepared: type, borders, fields, reading."""
         self._emit('prepare', img)
 
@@ -505,15 +520,15 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                 self._model_call(self._doctype_angle,
                                  self.results.img_with_fixed_perspective)
                 doc_type = self.results.doctype
-                if 'intpassport' in doc_type.lower():
+                if is_spread_doctype(doc_type):
                     # The fallback crop above ran while the type was still
                     # unknown (max_pages=1), so a two-page passport spread
-                    # lost its second page before OCR could see it. Now that
-                    # the type is known, redo border detection on the same
-                    # pre-crop frame: _doc_detector reads the recovered type
-                    # and allows the two-page stitch. Type and angle stay as
-                    # classified on the single page (measured reliable there);
-                    # only the canvas is rebuilt.
+                    # (internal or external) lost its second page before OCR
+                    # could see it. Now that the type is known, redo border
+                    # detection on the same pre-crop frame: _doc_detector reads
+                    # the recovered type and allows the two-page stitch. Type
+                    # and angle stay as classified on the single page (measured
+                    # reliable there); only the canvas is rebuilt.
                     angle = self.results.angle
                     self._model_call(self._doc_detector, img)
                     img = self.results.img_with_fixed_perspective
@@ -663,12 +678,161 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         # finished reading, which it never changes. After BOTH reading paths - the
         # registration page reads its address lines without text fields, and its
         # fields must get their (unchecked) entries too.
-        if ocr and self.results._meta_results.get('OCR'):
+        has_ocr = bool(ocr and self.results._meta_results.get('OCR'))
+        if has_ocr:
             self.results._meta_results['FieldChecks'] = field_checks(
                 self.results._meta_results['OCR'], self.results.doctype or doc_type)
             self._emit('checks', self.results._meta_results['FieldChecks'])
 
+        resolved_type = self.results.doctype or doc_type
+        # Always decode 2D barcodes on types that carry one (DLBACK PDF417,
+        # BIRTHCERT_2018 QR) even when authenticity='off', so results.barcode
+        # and pair_sides (DL <-> DLBACK) keep working independently.
+        barcode = self._decode_barcode(img, resolved_type)
+        if barcode is not None:
+            self.results._meta_results['Barcode'] = barcode
+
+        authenticity_mode = normalize_authenticity_mode(authenticity)
+        if authenticity_mode != 'off':
+            spread_numbers = (
+                self._read_spread_licence_numbers(img, resolved_type)
+                if has_ocr else None
+            )
+            self.results._meta_results['Authenticity'] = evaluate_authenticity(
+                self.results._meta_results.get('OCR') or {},
+                resolved_type,
+                field_checks=self.results._meta_results.get('FieldChecks'),
+                spread_numbers=spread_numbers,
+                barcode=barcode,
+                canvas=img,
+                text_fields_meta=self.results.text_fields_meta,
+                quality=self.results._meta_results.get('Quality'),
+                quality_scores=self.results._meta_results.get('QualityScores'),
+            )
+
         return self.results
+
+    def _decode_barcode(self, canvas, doc_type: Optional[str]) -> Optional[dict]:
+        """Decode 2D barcode on document types that carry one (DLBACK PDF417, BIRTHCERT_2018 QR)."""
+        if canvas is None or not doc_type:
+            return None
+        upper = doc_type.upper()
+        decoder = None
+        if upper.startswith('DLBACK'):
+            decoder = decode_dl_pdf417
+        elif upper == 'BIRTHCERT_2018':
+            decoder = decode_birthcert_qr
+        if decoder is None:
+            return None
+        decoded = decoder(canvas)
+        if decoded is not None:
+            return decoded
+        # Fallback to pre-borders rotated image: Borders perspective warp can
+        # occasionally clip or soften edge PDF417 bars or corner QR modules.
+        rotated = self.results.rotated_image
+        if rotated is not None and rotated is not canvas:
+            decoded = decoder(rotated)
+            if decoded is not None:
+                decoded['position'] = None  # coordinates were in pre-borders space, not canvas
+                decoded['strategy'] = f"rotated_fallback:{decoded.get('strategy', '')}"
+                return decoded
+        return None
+
+    @staticmethod
+    def _cross_check_paired_sides(documents: List[PipelineResults]) -> None:
+        """Attach front-vs-back PDF417 cross-validation to paired DL documents.
+
+        Mirrors ``dl_back_pdf417_match`` onto both front (``DL_*``) and back
+        (``DLBACK_*``). Also handles the single-card two-sided scan case where
+        exactly one unpaired ``DL`` and one unpaired ``DLBACK`` (with decoded
+        barcode) lie in the same frame with differing licence numbers — so
+        forging the front licence number cannot evade cross-validation.
+        """
+        checked_pairs: list[tuple[PipelineResults, PipelineResults]] = []
+        for doc in documents:
+            if doc.paired_with is None or doc.paired_with >= len(documents):
+                continue
+            if _doc_family(doc.doctype) != 'DL':
+                continue
+            partner = documents[doc.paired_with]
+            if not (partner.doctype or '').upper().startswith('DLBACK'):
+                continue
+            checked_pairs.append((doc, partner))
+
+        unpaired_fronts = [
+            d for d in documents
+            if d.paired_with is None and _doc_family(d.doctype) == 'DL'
+        ]
+        unpaired_backs = [
+            d for d in documents
+            if d.paired_with is None
+            and (d.doctype or '').upper().startswith('DLBACK')
+            and d.barcode is not None
+        ]
+        if len(unpaired_fronts) == 1 and len(unpaired_backs) == 1:
+            checked_pairs.append((unpaired_fronts[0], unpaired_backs[0]))
+
+        for front, back in checked_pairs:
+            check = cross_check_dl_sides(front, back)
+            front._meta_results['Authenticity'] = merge_authenticity_check(
+                front._meta_results.get('Authenticity'),
+                'dl_back_pdf417_match',
+                check,
+                doc_type=front.doctype,
+            )
+            back._meta_results['Authenticity'] = merge_authenticity_check(
+                back._meta_results.get('Authenticity'),
+                'dl_back_pdf417_match',
+                check,
+                doc_type=back.doctype,
+            )
+
+    def _read_spread_licence_numbers(self, canvas, doc_type: Optional[str]) -> Optional[dict]:
+        """Read the secondary page's vertical series/number on an internal passport spread.
+
+        ``_split_words`` keeps only the highest-confidence ``Licence_number`` box for
+        ``OCR``, saving all candidates in ``_spread_licence_candidates``. Here we reuse
+        ``OCR['Licence_number']`` for whichever half of the spread held the primary box
+        and OCR only the opposite half's best box (page 2 = upper half, page 3 = lower
+        half) without mutating ``WordsDetector``, ``OCR``, ``Quads`` or probe stages.
+        """
+        if _doc_family(doc_type) != 'INTPASSPORT' or canvas is None:
+            return None
+        candidates = getattr(self, '_spread_licence_candidates', None) or []
+        if len(candidates) < 2:
+            return None
+        mid_y = canvas.shape[0] / 2.0
+        p2_cands = [c for c in candidates if c['y_center'] < mid_y]
+        p3_cands = [c for c in candidates if c['y_center'] >= mid_y]
+        if not p2_cands or not p3_cands:
+            return None
+
+        best_p2 = max(p2_cands, key=lambda c: c['conf'])
+        best_p3 = max(p3_cands, key=lambda c: c['conf'])
+        primary_text = (self.results._meta_results.get('OCR') or {}).get('Licence_number')
+
+        def read_cand(cand: dict) -> Optional[str]:
+            if cand['is_primary'] and primary_text:
+                return primary_text
+            patch = cand['patch']
+            if patch is None or getattr(patch, 'size', 0) == 0:
+                return None
+            det = self.words_detector.predict_transform(patch)[self.words_detector.model_name]
+            words = [w for w in (det.get('warped_img') or []) if w is not None and w.size > 0]
+            if not words:
+                words = [patch]
+            parts = []
+            for w in words:
+                raw = self.ocr_cyr.predict(w)[self.ocr_cyr.model_name]['ocr_output']
+                cleaned = self.ocr_cyr.fix_errors(field_type='Licence_number', text=raw)
+                if cleaned:
+                    parts.append(cleaned)
+            text = ' '.join(parts).replace('  ', ' ').strip()
+            return text or None
+
+        out = {'page2': read_cand(best_p2), 'page3': read_cand(best_p3)}
+        self.results._meta_results['SpreadLicenceNumbers'] = out
+        return out
 
     def _model_call(self, func, *args, **kwargs):
         """ Wrapper for making timing calculations."""

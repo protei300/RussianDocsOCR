@@ -2,6 +2,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from time import perf_counter
 
+from .pages import is_spread_doctype
+
 
 class QualityStage:
     """Pipeline methods: quality checks: glare, blur, print and screen spoofing.
@@ -54,9 +56,7 @@ class QualityStage:
         meta_results dict (particularly _doc_detector's top-level `|` rebind)
         are not safe to do from worker threads.
         """
-        doc_type = (self.results.doctype or '')
-        is_spread = 'intpassport' in doc_type.lower()
-        max_pages = 2 if is_spread else 1
+        max_pages = 2 if is_spread_doctype(self.results.doctype) else 1
 
         def timed(fn, *args, **kwargs):
             t0 = perf_counter()

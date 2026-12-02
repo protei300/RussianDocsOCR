@@ -13,8 +13,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1063,
-        1499,
+        1270,
+        955,
         3
       ]
     },
@@ -29,8 +29,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1499,
-        1063,
+        1270,
+        955,
         3
       ]
     },
@@ -50,8 +50,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1436,
-        991,
+        1151,
+        753,
         3
       ]
     },
@@ -61,8 +61,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1436,
-        991,
+        1151,
+        753,
         3
       ]
     },
@@ -102,13 +102,13 @@
       "kind": "json"
     },
     {
-      "stage": "words.Birth_date.bbox",
-      "file": "words.Birth_date.bbox.json",
+      "stage": "words.Citizenship.bbox",
+      "file": "words.Citizenship.bbox.json",
       "kind": "json"
     },
     {
-      "stage": "words.Citizenship.bbox",
-      "file": "words.Citizenship.bbox.json",
+      "stage": "words.Birth_date.bbox",
+      "file": "words.Birth_date.bbox.json",
       "kind": "json"
     },
     {
@@ -127,13 +127,18 @@
       "kind": "json"
     },
     {
-      "stage": "words.Stay_from.bbox",
-      "file": "words.Stay_from.bbox.json",
+      "stage": "words.Visit_purpose.bbox",
+      "file": "words.Visit_purpose.bbox.json",
       "kind": "json"
     },
     {
       "stage": "words.Stay_to.bbox",
       "file": "words.Stay_to.bbox.json",
+      "kind": "json"
+    },
+    {
+      "stage": "words.Stay_from.bbox",
+      "file": "words.Stay_from.bbox.json",
       "kind": "json"
     },
     {
@@ -172,13 +177,13 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.Birth_date.words",
-      "file": "ocr.Birth_date.words.json",
+      "stage": "ocr.Citizenship.words",
+      "file": "ocr.Citizenship.words.json",
       "kind": "json"
     },
     {
-      "stage": "ocr.Citizenship.words",
-      "file": "ocr.Citizenship.words.json",
+      "stage": "ocr.Birth_date.words",
+      "file": "ocr.Birth_date.words.json",
       "kind": "json"
     },
     {
@@ -197,13 +202,18 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.Stay_from.words",
-      "file": "ocr.Stay_from.words.json",
+      "stage": "ocr.Visit_purpose.words",
+      "file": "ocr.Visit_purpose.words.json",
       "kind": "json"
     },
     {
       "stage": "ocr.Stay_to.words",
       "file": "ocr.Stay_to.words.json",
+      "kind": "json"
+    },
+    {
+      "stage": "ocr.Stay_from.words",
+      "file": "ocr.Stay_from.words.json",
       "kind": "json"
     },
     {

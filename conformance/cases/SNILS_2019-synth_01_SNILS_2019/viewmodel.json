@@ -1,0 +1,261 @@
+{
+  "address": null,
+  "boxes": [
+    {
+      "ambiguous": false,
+      "cls": 5,
+      "conf": 0.754,
+      "display": "Document number",
+      "id": "b0",
+      "kind": "text",
+      "label": "Licence_number",
+      "text": "500-284-2809 95",
+      "x1": 454,
+      "x2": 593,
+      "y1": 345,
+      "y2": 379
+    },
+    {
+      "ambiguous": false,
+      "cls": 1,
+      "conf": 0.804,
+      "display": "Last name",
+      "id": "b1",
+      "kind": "text",
+      "label": "Last_name_ru",
+      "text": "ВАСИЛЬЕВА",
+      "x1": 456,
+      "x2": 577,
+      "y1": 383,
+      "y2": 418
+    },
+    {
+      "ambiguous": false,
+      "cls": 2,
+      "conf": 0.801,
+      "display": "First name",
+      "id": "b2",
+      "kind": "text",
+      "label": "First_name_ru",
+      "text": "ЗИНАИДА",
+      "x1": 457,
+      "x2": 554,
+      "y1": 422,
+      "y2": 456
+    },
+    {
+      "ambiguous": false,
+      "cls": 17,
+      "conf": 0.831,
+      "display": "Middle name",
+      "id": "b3",
+      "kind": "text",
+      "label": "Middle_name_ru",
+      "text": "ВАЛЕРЬЕВНА",
+      "x1": 458,
+      "x2": 583,
+      "y1": 457,
+      "y2": 494
+    },
+    {
+      "ambiguous": false,
+      "cls": 10,
+      "conf": 0.807,
+      "display": "Date of birth",
+      "id": "b4",
+      "kind": "text",
+      "label": "Birth_date",
+      "text": "26.10.1980",
+      "x1": 465,
+      "x2": 570,
+      "y1": 495,
+      "y2": 533
+    },
+    {
+      "ambiguous": true,
+      "cls": 11,
+      "conf": 0.766,
+      "display": "Place of birth",
+      "id": "b5",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": null,
+      "x1": 460,
+      "x2": 601,
+      "y1": 534,
+      "y2": 572
+    },
+    {
+      "ambiguous": false,
+      "cls": 11,
+      "conf": 0.836,
+      "display": "Place of birth",
+      "id": "b6",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": "Г. КРАСНОДАР КРАСНОДАРСКИЙ КРАЙ",
+      "x1": 454,
+      "x2": 677,
+      "y1": 567,
+      "y2": 609
+    },
+    {
+      "ambiguous": false,
+      "cls": 18,
+      "conf": 0.861,
+      "display": "Sex",
+      "id": "b7",
+      "kind": "text",
+      "label": "Sex_ru",
+      "text": "Ж",
+      "x1": 458,
+      "x2": 560,
+      "y1": 659,
+      "y2": 693
+    },
+    {
+      "ambiguous": false,
+      "cls": 6,
+      "conf": 0.832,
+      "display": "Date of issue",
+      "id": "b8",
+      "kind": "text",
+      "label": "Issue_date",
+      "text": "29.09.1999",
+      "x1": 464,
+      "x2": 573,
+      "y1": 696,
+      "y2": 733
+    }
+  ],
+  "canvas": {
+    "height": 1334,
+    "is_fallback": false,
+    "width": 951
+  },
+  "coord_space": "canvas",
+  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+  "device": "cpu",
+  "doc_type": "SNILS_2019",
+  "doc_type_base": "SNILS",
+  "doc_type_era": "2019",
+  "fields": [
+    {
+      "box_ids": [
+        "b1"
+      ],
+      "conf": 0.804,
+      "display": "Last name",
+      "name": "Last_name_ru",
+      "script": "ru",
+      "value": "ВАСИЛЬЕВА"
+    },
+    {
+      "box_ids": [
+        "b2"
+      ],
+      "conf": 0.801,
+      "display": "First name",
+      "name": "First_name_ru",
+      "script": "ru",
+      "value": "ЗИНАИДА"
+    },
+    {
+      "box_ids": [
+        "b3"
+      ],
+      "conf": 0.831,
+      "display": "Middle name",
+      "name": "Middle_name_ru",
+      "script": "ru",
+      "value": "ВАЛЕРЬЕВНА"
+    },
+    {
+      "box_ids": [
+        "b7"
+      ],
+      "conf": 0.861,
+      "display": "Sex",
+      "name": "Sex_ru",
+      "script": "ru",
+      "value": "Ж"
+    },
+    {
+      "box_ids": [
+        "b4"
+      ],
+      "conf": 0.807,
+      "display": "Date of birth",
+      "name": "Birth_date",
+      "normalized": "26.10.1980",
+      "script": "num",
+      "value": "26.10.1980"
+    },
+    {
+      "box_ids": [
+        "b5",
+        "b6"
+      ],
+      "conf": 0.836,
+      "display": "Place of birth",
+      "name": "Birth_place_ru",
+      "script": "ru",
+      "value": "Г. КРАСНОДАР КРАСНОДАРСКИЙ КРАЙ"
+    },
+    {
+      "box_ids": [
+        "b0"
+      ],
+      "conf": 0.754,
+      "display": "Document number",
+      "name": "Licence_number",
+      "script": "num",
+      "value": "500-284-2809 95"
+    },
+    {
+      "box_ids": [
+        "b8"
+      ],
+      "conf": 0.832,
+      "display": "Date of issue",
+      "name": "Issue_date",
+      "normalized": "29.09.1999",
+      "script": "num",
+      "value": "29.09.1999"
+    }
+  ],
+  "ocr": {
+    "Birth_date": "26.10.1980",
+    "Birth_place_ru": "Г. КРАСНОДАР КРАСНОДАРСКИЙ КРАЙ",
+    "First_name_ru": "ЗИНАИДА",
+    "Issue_date": "29.09.1999",
+    "Last_name_ru": "ВАСИЛЬЕВА",
+    "Licence_number": "500-284-2809 95",
+    "Middle_name_ru": "ВАЛЕРЬЕВНА",
+    "Sex_ru": "Ж"
+  },
+  "quality": {
+    "Blur": "bad",
+    "DocConf": 0.41,
+    "Glare": "good",
+    "LCDSpoofing": "REAL",
+    "PrintSpoofing": "FAKE"
+  },
+  "recognised": true,
+  "timings": {
+    "_blur": 0.0717,
+    "_deskew": 0.0177,
+    "_doc_detector": 0.5265,
+    "_doctype_angle": 0.0147,
+    "_document_detector": 0.1173,
+    "_fields_detector": 0.1282,
+    "_glare": 0.1107,
+    "_lcd_spoofing": 0.0087,
+    "_ocr": 0.1794,
+    "_print_spoofing": 0.0425,
+    "_quality_and_borders": 0.3099,
+    "_register_pages": 0.0,
+    "_split_words": 0.3263,
+    "total": 1.3117
+  }
+}

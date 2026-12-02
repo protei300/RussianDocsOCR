@@ -5,8 +5,8 @@
   "recognised": true,
   "device": "cpu",
   "canvas": {
-    "width": 1058,
-    "height": 1476,
+    "width": 852,
+    "height": 1392,
     "is_fallback": false
   },
   "coord_space": "canvas",
@@ -17,13 +17,13 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 113,
-      "y1": 182,
-      "x2": 485,
-      "y2": 241,
-      "conf": 0.942,
+      "x1": 61,
+      "y1": 175,
+      "x2": 330,
+      "y2": 220,
+      "conf": 0.943,
       "cls": 5,
-      "text": "71 75 107178",
+      "text": "99 67 939892",
       "ambiguous": false
     },
     {
@@ -31,13 +31,13 @@
       "label": "Last_name_ru",
       "display": "Last name",
       "kind": "text",
-      "x1": 219,
-      "y1": 341,
-      "x2": 354,
-      "y2": 382,
-      "conf": 0.929,
+      "x1": 138,
+      "y1": 313,
+      "x2": 273,
+      "y2": 349,
+      "conf": 0.923,
       "cls": 1,
-      "text": "ВЕТРОВ",
+      "text": "КИСЕЛЁВ",
       "ambiguous": false
     },
     {
@@ -45,13 +45,13 @@
       "label": "Last_name_en",
       "display": "Last name",
       "kind": "text",
-      "x1": 276,
-      "y1": 382,
-      "x2": 411,
-      "y2": 422,
-      "conf": 0.937,
+      "x1": 196,
+      "y1": 353,
+      "x2": 318,
+      "y2": 388,
+      "conf": 0.942,
       "cls": 3,
-      "text": "VETROV",
+      "text": "KISELEV",
       "ambiguous": false
     },
     {
@@ -59,13 +59,13 @@
       "label": "First_name_ru",
       "display": "First name",
       "kind": "text",
-      "x1": 220,
-      "y1": 424,
-      "x2": 363,
-      "y2": 465,
-      "conf": 0.925,
+      "x1": 138,
+      "y1": 391,
+      "x2": 270,
+      "y2": 428,
+      "conf": 0.924,
       "cls": 2,
-      "text": "МАКСИМ",
+      "text": "ЕВГЕНИЙ",
       "ambiguous": false
     },
     {
@@ -73,13 +73,13 @@
       "label": "First_name_en",
       "display": "First name",
       "kind": "text",
-      "x1": 287,
-      "y1": 465,
-      "x2": 417,
-      "y2": 505,
-      "conf": 0.931,
+      "x1": 195,
+      "y1": 430,
+      "x2": 311,
+      "y2": 465,
+      "conf": 0.924,
       "cls": 4,
-      "text": "MAKSIM",
+      "text": "EVGENII",
       "ambiguous": false
     },
     {
@@ -87,13 +87,13 @@
       "label": "Middle_name_ru",
       "display": "Middle name",
       "kind": "text",
-      "x1": 220,
-      "y1": 505,
-      "x2": 391,
-      "y2": 547,
-      "conf": 0.943,
+      "x1": 135,
+      "y1": 469,
+      "x2": 337,
+      "y2": 513,
+      "conf": 0.911,
       "cls": 17,
-      "text": "ОЛЕГОВИЧ",
+      "text": "ДАНИИЛОВИЧ",
       "ambiguous": false
     },
     {
@@ -101,11 +101,11 @@
       "label": "Living_region_ru",
       "display": "Place of residence",
       "kind": "text",
-      "x1": 183,
-      "y1": 622,
-      "x2": 451,
-      "y2": 676,
-      "conf": 0.944,
+      "x1": 111,
+      "y1": 579,
+      "x2": 372,
+      "y2": 615,
+      "conf": 0.91,
       "cls": 15,
       "text": null,
       "ambiguous": true
@@ -115,11 +115,11 @@
       "label": "Living_region_ru",
       "display": "Place of residence",
       "kind": "text",
-      "x1": 425,
-      "y1": 740,
-      "x2": 556,
-      "y2": 788,
-      "conf": 0.937,
+      "x1": 300,
+      "y1": 689,
+      "x2": 527,
+      "y2": 733,
+      "conf": 0.903,
       "cls": 15,
       "text": null,
       "ambiguous": true
@@ -129,41 +129,41 @@
       "label": "Living_region_ru",
       "display": "Place of residence",
       "kind": "text",
-      "x1": 314,
-      "y1": 798,
-      "x2": 493,
-      "y2": 848,
-      "conf": 0.947,
+      "x1": 214,
+      "y1": 745,
+      "x2": 418,
+      "y2": 790,
+      "conf": 0.937,
       "cls": 15,
-      "text": "ИРКУТСКАЯ ОБЛАСТЬ Г БРАТСК УЛ БЛЮХЕРА",
+      "text": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
       "ambiguous": false
     },
     {
       "id": "b9",
-      "label": "House_number",
-      "display": "House_number",
+      "label": "Apartment_number",
+      "display": "Apartment_number",
       "kind": "text",
-      "x1": 289,
-      "y1": 854,
-      "x2": 349,
-      "y2": 892,
-      "conf": 0.923,
-      "cls": 47,
-      "text": "191",
+      "x1": 590,
+      "y1": 804,
+      "x2": 646,
+      "y2": 839,
+      "conf": 0.928,
+      "cls": 48,
+      "text": "315",
       "ambiguous": false
     },
     {
       "id": "b10",
-      "label": "Special_marks",
-      "display": "Special_marks",
+      "label": "House_number",
+      "display": "House_number",
       "kind": "text",
-      "x1": 210,
-      "y1": 951,
-      "x2": 864,
-      "y2": 996,
-      "conf": 0.853,
-      "cls": 46,
-      "text": "ЛИЗИНГ \"\"\"ЛИЗИНГОДАТЕЛЬАО\"\"\"\"ВТБЛИЗИН\"\"\"\"\"\"\" ДОГОВОРДИЗИНГА28797 ОТ03.02.2012",
+      "x1": 206,
+      "y1": 808,
+      "x2": 266,
+      "y2": 842,
+      "conf": 0.924,
+      "cls": 47,
+      "text": "50А",
       "ambiguous": false
     },
     {
@@ -171,27 +171,27 @@
       "label": "Special_marks",
       "display": "Special_marks",
       "kind": "text",
-      "x1": 204,
-      "y1": 990,
-      "x2": 831,
-      "y2": 1035,
-      "conf": 0.849,
+      "x1": 114,
+      "y1": 904,
+      "x2": 415,
+      "y2": 933,
+      "conf": 0.876,
       "cls": 46,
-      "text": null,
-      "ambiguous": true
+      "text": "ЭЛЕКТРОННЫЙ ПТС",
+      "ambiguous": false
     },
     {
       "id": "b12",
       "label": "Issue_organisation_code",
       "display": "Authority code",
       "kind": "text",
-      "x1": 796,
-      "y1": 1158,
-      "x2": 920,
-      "y2": 1198,
-      "conf": 0.939,
+      "x1": 615,
+      "y1": 1094,
+      "x2": 722,
+      "y2": 1130,
+      "conf": 0.927,
       "cls": 20,
-      "text": "1138146",
+      "text": "1161188",
       "ambiguous": false
     },
     {
@@ -199,23 +199,33 @@
       "label": "Issue_date",
       "display": "Date of issue",
       "kind": "text",
-      "x1": 315,
-      "y1": 1271,
-      "x2": 909,
-      "y2": 1341,
-      "conf": 0.868,
+      "x1": 227,
+      "y1": 1252,
+      "x2": 750,
+      "y2": 1307,
+      "conf": 0.875,
       "cls": 6,
-      "text": "2.СЕНТЯБРЯ.0",
+      "text": "18 АПТЕЛЯ 2017",
       "ambiguous": false
     }
   ],
   "fields": [
     {
+      "name": "Apartment_number",
+      "display": "Apartment_number",
+      "value": "315",
+      "script": "ru",
+      "conf": 0.928,
+      "box_ids": [
+        "b9"
+      ]
+    },
+    {
       "name": "First_name_en",
       "display": "First name",
-      "value": "MAKSIM",
+      "value": "EVGENII",
       "script": "en",
-      "conf": 0.931,
+      "conf": 0.924,
       "box_ids": [
         "b4"
       ]
@@ -223,9 +233,9 @@
     {
       "name": "First_name_ru",
       "display": "First name",
-      "value": "МАКСИМ",
+      "value": "ЕВГЕНИЙ",
       "script": "ru",
-      "conf": 0.925,
+      "conf": 0.924,
       "box_ids": [
         "b3"
       ]
@@ -233,19 +243,19 @@
     {
       "name": "House_number",
       "display": "House_number",
-      "value": "191",
+      "value": "50А",
       "script": "ru",
-      "conf": 0.923,
+      "conf": 0.924,
       "box_ids": [
-        "b9"
+        "b10"
       ]
     },
     {
       "name": "Issue_date",
       "display": "Date of issue",
-      "value": "2.СЕНТЯБРЯ.0",
+      "value": "18 АПТЕЛЯ 2017",
       "script": "num",
-      "conf": 0.868,
+      "conf": 0.875,
       "box_ids": [
         "b13"
       ]
@@ -253,9 +263,9 @@
     {
       "name": "Issue_organisation_code",
       "display": "Authority code",
-      "value": "1138146",
+      "value": "1161188",
       "script": "num",
-      "conf": 0.939,
+      "conf": 0.927,
       "box_ids": [
         "b12"
       ]
@@ -263,9 +273,9 @@
     {
       "name": "Last_name_en",
       "display": "Last name",
-      "value": "VETROV",
+      "value": "KISELEV",
       "script": "en",
-      "conf": 0.937,
+      "conf": 0.942,
       "box_ids": [
         "b2"
       ]
@@ -273,9 +283,9 @@
     {
       "name": "Last_name_ru",
       "display": "Last name",
-      "value": "ВЕТРОВ",
+      "value": "КИСЕЛЁВ",
       "script": "ru",
-      "conf": 0.929,
+      "conf": 0.923,
       "box_ids": [
         "b1"
       ]
@@ -283,9 +293,9 @@
     {
       "name": "Licence_number",
       "display": "Document number",
-      "value": "71 75 107178",
+      "value": "99 67 939892",
       "script": "num",
-      "conf": 0.942,
+      "conf": 0.943,
       "box_ids": [
         "b0"
       ]
@@ -293,9 +303,9 @@
     {
       "name": "Living_region_ru",
       "display": "Place of residence",
-      "value": "ИРКУТСКАЯ ОБЛАСТЬ Г БРАТСК УЛ БЛЮХЕРА",
+      "value": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
       "script": "ru",
-      "conf": 0.947,
+      "conf": 0.937,
       "box_ids": [
         "b6",
         "b7",
@@ -305,9 +315,9 @@
     {
       "name": "Middle_name_ru",
       "display": "Middle name",
-      "value": "ОЛЕГОВИЧ",
+      "value": "ДАНИИЛОВИЧ",
       "script": "ru",
-      "conf": 0.943,
+      "conf": 0.911,
       "box_ids": [
         "b5"
       ]
@@ -315,50 +325,50 @@
     {
       "name": "Special_marks",
       "display": "Special_marks",
-      "value": "ЛИЗИНГ \"\"\"ЛИЗИНГОДАТЕЛЬАО\"\"\"\"ВТБЛИЗИН\"\"\"\"\"\"\" ДОГОВОРДИЗИНГА28797 ОТ03.02.2012",
+      "value": "ЭЛЕКТРОННЫЙ ПТС",
       "script": "ru",
-      "conf": 0.853,
+      "conf": 0.876,
       "box_ids": [
-        "b10",
         "b11"
       ]
     }
   ],
   "ocr": {
-    "Licence_number": "71 75 107178",
-    "Last_name_ru": "ВЕТРОВ",
-    "Last_name_en": "VETROV",
-    "First_name_ru": "МАКСИМ",
-    "First_name_en": "MAKSIM",
-    "Middle_name_ru": "ОЛЕГОВИЧ",
-    "Living_region_ru": "ИРКУТСКАЯ ОБЛАСТЬ Г БРАТСК УЛ БЛЮХЕРА",
-    "House_number": "191",
-    "Special_marks": "ЛИЗИНГ \"\"\"ЛИЗИНГОДАТЕЛЬАО\"\"\"\"ВТБЛИЗИН\"\"\"\"\"\"\" ДОГОВОРДИЗИНГА28797 ОТ03.02.2012",
-    "Issue_organisation_code": "1138146",
-    "Issue_date": "2.СЕНТЯБРЯ.0"
+    "Licence_number": "99 67 939892",
+    "Last_name_ru": "КИСЕЛЁВ",
+    "Last_name_en": "KISELEV",
+    "First_name_ru": "ЕВГЕНИЙ",
+    "First_name_en": "EVGENII",
+    "Middle_name_ru": "ДАНИИЛОВИЧ",
+    "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+    "Apartment_number": "315",
+    "House_number": "50А",
+    "Special_marks": "ЭЛЕКТРОННЫЙ ПТС",
+    "Issue_organisation_code": "1161188",
+    "Issue_date": "18 АПТЕЛЯ 2017"
   },
   "quality": {
-    "DocConf": 0.96,
+    "DocConf": 0.98,
     "Glare": "good",
     "Blur": "good",
-    "PrintSpoofing": "REAL",
+    "PrintSpoofing": "FAKE",
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.0924,
-    "_doctype_angle": 0.0075,
-    "_quality_and_borders": 0.3117,
-    "_glare": 0.0862,
-    "_blur": 0.1065,
-    "_print_spoofing": 0.0165,
-    "_lcd_spoofing": 0.018,
-    "_doc_detector": 0.2791,
-    "_register_pages": 1.9907,
-    "_deskew": 0.0,
-    "_fields_detector": 0.1326,
-    "_split_words": 0.2107,
-    "_ocr": 0.3207,
-    "total": 3.0663
+    "_document_detector": 0.1204,
+    "_doctype_angle": 0.0069,
+    "_quality_and_borders": 0.2511,
+    "_glare": 0.0325,
+    "_blur": 0.0649,
+    "_print_spoofing": 0.0076,
+    "_lcd_spoofing": 0.0464,
+    "_doc_detector": 0.2475,
+    "_register_pages": 1.4154,
+    "_deskew": 0.0158,
+    "_fields_detector": 0.1381,
+    "_split_words": 0.2359,
+    "_ocr": 0.3665,
+    "total": 2.5501
   },
   "address": null
 }

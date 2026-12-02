@@ -464,6 +464,7 @@ def lease_pipeline(timeout: float = LEASE_TIMEOUT_SEC) -> Iterator[Any]:
 def recognise(image_path: str | Path, *, include_debug: bool = False,
               docconf: float = 0.5, img_size: int = 1500,
               quality_gate: str = "warn",
+              authenticity: str = "warn",
               lease_timeout: float = LEASE_TIMEOUT_SEC) -> tuple[dict[str, Any], Any]:
     """Recognise one document. The whole public surface of this package.
 
@@ -482,11 +483,13 @@ def recognise(image_path: str | Path, *, include_debug: bool = False,
                 check_quality=True, low_quality=True,
                 docconf=docconf, img_size=img_size,
                 quality_gate=quality_gate,
+                authenticity=authenticity,
             )
         # Inside the lease, deliberately — see rule 3.
         payload = transform.build_viewmodel(results, device=pipeline.device,
                                             include_debug=include_debug,
-                                            include_quality_gate=True)
+                                            include_quality_gate=True,
+                                            include_authenticity=True)
         try:
             canvas = results.img_with_fixed_perspective
         except (KeyError, AttributeError):
@@ -540,9 +543,33 @@ def _discarded_stdout() -> Iterator[None]:
             buf.truncate(0)
 
 
+#: Per-document scratch attributes reset by ``documents.py::_start_document``
+#: that may hold pixel arrays or PII strings and must be wiped/cleared on exit
+#: in ``PROCESSING_MODE=memory``.
+_PIPELINE_SCRATCH_ATTRS = (
+    "results",
+    "_mrz_zone",
+    "_spread_licence_candidates",
+    "_date_lines",
+    "_field_lines",
+    "_address_line_obboxes",
+    "_doc_year",
+    "_input_frame_shape",
+)
+
+
+def _wipe_pipeline_state(pipeline: Any) -> None:
+    for attr in _PIPELINE_SCRATCH_ATTRS:
+        leftover = getattr(pipeline, attr, None)
+        if leftover is not None:
+            wipe_arrays(leftover)
+            setattr(pipeline, attr, None)
+
+
 def recognise_image(rgb: Any, *, docconf: float = 0.5, img_size: int = 1500,
                     with_canvas: bool = False,
                     quality_gate: str = "warn",
+                    authenticity: str = "warn",
                     lease_timeout: float = LEASE_TIMEOUT_SEC) -> tuple[dict[str, Any], bytearray | None]:
     """Recognise an already-decoded RGB image without touching the disk.
 
@@ -559,10 +586,12 @@ def recognise_image(rgb: Any, *, docconf: float = 0.5, img_size: int = 1500,
                     check_quality=True, low_quality=True,
                     docconf=docconf, img_size=img_size,
                     quality_gate=quality_gate,
+                    authenticity=authenticity,
                 )
             payload = transform.build_viewmodel(results, device=pipeline.device,
                                                 include_debug=False,
-                                                include_quality_gate=True)
+                                                include_quality_gate=True,
+                                                include_authenticity=True)
             png = None
             if with_canvas:
                 try:
@@ -571,20 +600,17 @@ def recognise_image(rgb: Any, *, docconf: float = 0.5, img_size: int = 1500,
                     canvas = None
                 if canvas is not None:
                     import cv2
-                    ok, buf = cv2.imencode(".png", cv2.cvtColor(canvas, cv2.COLOR_RGB2BGR))
-                    if ok:
-                        png = bytearray(buf.tobytes())
-                        buf.fill(0)
+                    bgr_canvas = cv2.cvtColor(canvas, cv2.COLOR_RGB2BGR)
+                    try:
+                        ok, buf = cv2.imencode(".png", bgr_canvas)
+                        if ok:
+                            png = bytearray(buf.reshape(-1))
+                            buf.fill(0)
+                    finally:
+                        bgr_canvas.fill(0)
             return payload, png
         finally:
-            # results and the per-image MRZ state are the two attributes the pipeline
-            # resets for every document (documents.py::_start_document) — i.e. the
-            # only per-document state it keeps between calls.
-            for attr in ("results", "_mrz_zone"):
-                leftover = getattr(pipeline, attr, None)
-                if leftover is not None:
-                    wipe_arrays(leftover)
-                    setattr(pipeline, attr, None)
+            _wipe_pipeline_state(pipeline)
 
 
 # --- registration page --------------------------------------------------------------------------
@@ -628,11 +654,7 @@ def recognise_registration(rgb: Any, *, docconf: float = 0.5, img_size: int = 15
             with _discarded_stdout():
                 cut = reader.cut(pipeline, rgb, docconf=docconf, img_size=img_size)
         finally:
-            for attr in ("results", "_mrz_zone"):
-                leftover = getattr(pipeline, attr, None)
-                if leftover is not None:
-                    wipe_arrays(leftover)
-                    setattr(pipeline, attr, None)
+            _wipe_pipeline_state(pipeline)
     try:
         return reader.read_stamps(cut)
     finally:

@@ -11,15 +11,23 @@ from .results import PipelineResults
 
 #: Front type -> back type of a two-sided document whose sides carry the same
 #: number. The vehicle registration certificate prints its series and number on
-#: both sides (read as Licence_number on each), so a front and a back lying in one
-#: frame - one sheet of a two-sided scan - pair up by it (issue #26). A licence back
-#: carries no number the pipeline reads, so it is not here.
-PAIRED_SIDES = {'STS': 'STSBACK'}
+#: both sides (read as Licence_number on each), and the driving licence back
+#: carries the same 10-digit number inside its PDF417 barcode (``results.barcode``),
+#: so a front and a back lying in one frame pair up by it (issue #26 + Stage 2
+#: authenticity).
+PAIRED_SIDES = {'STS': 'STSBACK', 'DL': 'DLBACK'}
 
 
 def _document_number(results: 'PipelineResults') -> str:
-    """Digits of the series and number read on a side; '' when nothing was read."""
-    return re.sub(r'\D', '', (results.ocr or {}).get('Licence_number', ''))
+    """Digits of the series and number read on a side (OCR or decoded PDF417); '' when absent."""
+    digits = re.sub(r'\D', '', (results.ocr or {}).get('Licence_number', ''))
+    if digits:
+        return digits
+    bc = getattr(results, 'barcode', None) or {}
+    parsed = bc.get('parsed') if isinstance(bc, dict) else None
+    if isinstance(parsed, dict):
+        return re.sub(r'\D', '', str(parsed.get('licence_number_digits') or parsed.get('licence_number') or ''))
+    return ''
 
 
 def pair_sides(documents: list) -> None:
@@ -70,6 +78,7 @@ class DocumentsStage:
         self._date_lines = {}
         self._field_lines = {}
         self._address_line_obboxes = []
+        self._spread_licence_candidates = []
         self._doc_year = None
         self._input_frame_shape = None
         self.ocr_options = OCROptionsClass()

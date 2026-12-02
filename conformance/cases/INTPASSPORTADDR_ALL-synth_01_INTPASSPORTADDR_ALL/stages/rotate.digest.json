@@ -2,10 +2,10 @@
   "stage": "rotate",
   "dtype": "uint8",
   "shape": [
-    749,
-    1066,
+    753,
+    1073,
     3
   ],
-  "sha256": "61bf29fb47374b46c1b3f956998b4414ffb0a9476b7eec505b0324cad2e7d3ee",
+  "sha256": "1f6f8f25c3ca5e23356626cd21cf5caf06a398331da80ed1f91a77acf88e57fd",
   "note": "pixels are not committed; regenerate with `python -m conformance.refcli regen --with-pixels` to compare magnitudes"
 }

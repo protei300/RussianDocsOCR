@@ -192,6 +192,25 @@ class PipelineResults:
         return deepcopy(gate) if gate is not None else None
 
     @property
+    def authenticity(self) -> Optional[dict]:
+        """Stage 1–2 document authenticity & consistency report, or None when skipped.
+
+        Separate accessor (like ``field_checks`` and ``quality_gate``) so
+        ``full_report`` and cross-port conformance goldens stay unchanged.
+        """
+        report = self._meta_results.get('Authenticity')
+        return deepcopy(report) if report is not None else None
+
+    @property
+    def barcode(self) -> Optional[dict]:
+        """Decoded 2D barcode payload (PDF417 on ``DLBACK_ALL``, QR on ``BIRTHCERT_2018``), or None.
+
+        Separate accessor so ``full_report`` and cross-port conformance goldens stay unchanged.
+        """
+        data = self._meta_results.get('Barcode')
+        return deepcopy(data) if data is not None else None
+
+    @property
     def rotated_image(self) -> Optional[np.ndarray]:
         """Gets image rotated by the Angle90 stage."""
         angle_meta = self._meta_results.get('Angle90')

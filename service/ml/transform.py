@@ -70,16 +70,28 @@ def _num(value: Any, precision: int = FLOAT_PRECISION) -> float | None:
 
 
 def _int(value: Any) -> int | None:
-    if value is None:
+    if value is None or isinstance(value, (bool, np.bool_)):
+        return None
+    if isinstance(value, (float, np.floating)) and not math.isfinite(float(value)):
         return None
     try:
         return int(value)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
+_MAX_SAFE_STR = 16384
+
+
+def _clean_str_val(text: str) -> str:
+    cleaned = text.replace("\x00", "")
+    if len(cleaned) > _MAX_SAFE_STR:
+        return cleaned[:_MAX_SAFE_STR]
+    return cleaned
+
+
 def _str(value: Any) -> str | None:
-    return None if value is None else str(value)
+    return None if value is None else _clean_str_val(str(value))
 
 
 def json_default(obj: Any) -> Any:
@@ -262,14 +274,16 @@ def _build_quality_gate(results: Any) -> dict[str, Any] | None:
         reasons.append({
             "code": _str(item.get("code")) or "",
             "severity": _str(item.get("severity")) or "",
-            "value": _int(raw_val) if isinstance(raw_val, (int, np.integer)) and not isinstance(raw_val, bool) else _num(raw_val),
-            "threshold": _int(raw_thr) if isinstance(raw_thr, (int, np.integer)) and not isinstance(raw_thr, bool) else _num(raw_thr),
+            "value": _int(raw_val) if isinstance(raw_val, (int, np.integer)) and not isinstance(raw_val, (bool, np.bool_)) else _num(raw_val),
+            "threshold": _int(raw_thr) if isinstance(raw_thr, (int, np.integer)) and not isinstance(raw_thr, (bool, np.bool_)) else _num(raw_thr),
         })
     metrics: dict[str, Any] = {}
     for k, v in (gate.get("metrics") or {}).items():
         if v is None:
             metrics[str(k)] = None
-        elif isinstance(v, (int, np.integer)) and not isinstance(v, bool):
+        elif isinstance(v, (bool, np.bool_)):
+            metrics[str(k)] = bool(v)
+        elif isinstance(v, (int, np.integer)):
             metrics[str(k)] = int(v)
         elif isinstance(v, (float, np.floating)):
             metrics[str(k)] = _num(v)
@@ -284,9 +298,62 @@ def _build_quality_gate(results: Any) -> dict[str, Any] | None:
     }
 
 
+def _json_safe(value: Any) -> Any:
+    """Recursively coerce numpy scalars/containers into plain JSON-safe types."""
+    if value is None:
+        return None
+    if isinstance(value, (bool, np.bool_)):
+        return bool(value)
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    if isinstance(value, (float, np.floating)):
+        return _num(value)
+    if isinstance(value, str):
+        return _clean_str_val(value)
+    if isinstance(value, dict):
+        return {str(k): _json_safe(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(v) for v in value]
+    s = _str(value)
+    return _clean_str_val(s) if s is not None else None
+
+
+def _build_authenticity(results: Any) -> dict[str, Any] | None:
+    """JSON-safe projection of ``PipelineResults.authenticity``, or ``None``."""
+    report = getattr(results, "authenticity", None)
+    if not isinstance(report, dict):
+        return None
+    checks: dict[str, Any] = {}
+    for check_id, item in (report.get("checks") or {}).items():
+        if not isinstance(item, dict):
+            continue
+        entry: dict[str, Any] = {"status": _str(item.get("status")) or "not_applicable"}
+        if item.get("score") is not None:
+            entry["score"] = _num(item.get("score"))
+        if item.get("reason") is not None:
+            entry["reason"] = _str(item.get("reason"))
+        if item.get("detail") is not None:
+            entry["detail"] = _json_safe(item.get("detail"))
+        checks[str(check_id)] = entry
+    return {
+        "status": _str(report.get("status")) or "unavailable",
+        "doc_type": _str(report.get("doc_type")),
+        "checks": checks,
+    }
+
+
+def _build_barcode(results: Any) -> dict[str, Any] | None:
+    """JSON-safe projection of ``PipelineResults.barcode``, or ``None``."""
+    data = getattr(results, "barcode", None)
+    if not isinstance(data, dict):
+        return None
+    return _json_safe(data)
+
+
 def build_viewmodel(results: Any, *, device: str | None = None,
                     include_debug: bool = False,
-                    include_quality_gate: bool = False) -> dict[str, Any]:
+                    include_quality_gate: bool = False,
+                    include_authenticity: bool = False) -> dict[str, Any]:
     """``PipelineResults`` -> the dict the service stores and serves.
 
     Must be called inside the pipeline lease (see module docstring).
@@ -297,33 +364,43 @@ def build_viewmodel(results: Any, *, device: str | None = None,
     """
     report = results.full_report
     doc_type = _str(report.get("DocType"))
-    ocr = {str(k): str(v) for k, v in (report.get("OCR") or {}).items()}
+    ocr = {
+        str(k): ("" if v is None else _clean_str_val(str(v)))
+        for k, v in (report.get("OCR") or {}).items()
+    }
     # Attribute access on purpose, not getattr with a default: if the library
     # ever stops producing the canonical dates, this must fail here rather than
     # quietly serve a view without them.
-    normalized = {str(k): str(v) for k, v in (results.ocr_normalized or {}).items()}
+    normalized = {
+        str(k): _clean_str_val(str(v))
+        for k, v in (results.ocr_normalized or {}).items()
+        if v is not None
+    }
 
     boxes = _build_boxes(results, ocr)
 
     quality: dict[str, Any] = {}
     for key, value in (report.get("Quality") or {}).items():
         # Glare/Blur/*Spoofing are the strings 'good'/'bad'; DocConf is a float.
-        quality[str(key)] = _num(value) if isinstance(value, (int, float, np.generic)) else _str(value)
+        if isinstance(value, (bool, np.bool_)):
+            quality[str(key)] = bool(value)
+        elif isinstance(value, (int, float, np.generic)):
+            quality[str(key)] = _num(value)
+        else:
+            quality[str(key)] = _str(value)
 
     timings = {str(k): _num(v) for k, v in (report.get("Timings") or {}).items()}
 
-    # Read once per document, deliberately. ``results.meta_results`` deep-copies
-    # the whole metadata tree on EVERY read -- images included, 4.0 ms and ~14 MB
-    # a time -- because that copy is what stops a caller writing into the
-    # pipeline's own state. Reading it per use cost two copies on the normal path
-    # and three with debug on; one binding costs one.
-    #
-    # This local must not outlive the request, and nothing here lets it: it is a
-    # function local, and every value that reaches ``payload`` is re-built as a
-    # plain int/float/str/list (``_num``, ``_str``, ``.tolist()``). The payload
-    # is JSON-serialised by the caller, which is the mechanical proof -- a live
-    # reference into the metadata carries numpy arrays and would not serialise.
-    meta_results = results.meta_results
+    # Avoid ``results.meta_results`` on live ``PipelineResults``: that property
+    # deep-copies every numpy image array (~20 MB of document pixels) solely to
+    # guard against caller mutation, leaving unwiped pixel copies in heap under
+    # ``PROCESSING_MODE=memory``. ``build_viewmodel`` is strictly read-only and
+    # copies only plain JSON scalars (``_num``/``_str``/``.tolist()``) inside
+    # the pipeline lease, so reading ``_meta_results`` directly avoids both the
+    # copy cost and the memory-wipe leak; stubs without ``_meta_results`` fall
+    # back to ``results.meta_results``.
+    raw_meta = getattr(results, "_meta_results", None)
+    meta_results = raw_meta if isinstance(raw_meta, dict) else results.meta_results
 
     canvas_w = canvas_h = None
     canvas_fallback = False
@@ -359,6 +436,10 @@ def build_viewmodel(results: Any, *, device: str | None = None,
 
     if include_quality_gate:
         payload["quality_gate"] = _build_quality_gate(results)
+
+    if include_authenticity:
+        payload["authenticity"] = _build_authenticity(results)
+        payload["barcode"] = _build_barcode(results)
 
     if include_debug:
         segm = (meta_results.get("DocDetector") or {}).get("segm")

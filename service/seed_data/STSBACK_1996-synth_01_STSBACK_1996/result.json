@@ -1,0 +1,402 @@
+{
+ "doc_type": "STSBACK_1996",
+ "doc_type_base": "STSBACK",
+ "doc_type_era": "1996",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 852,
+  "height": 1392,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 61,
+   "y1": 175,
+   "x2": 330,
+   "y2": 220,
+   "conf": 0.943,
+   "cls": 5,
+   "text": "99 67 939892",
+   "ambiguous": false
+  },
+  {
+   "id": "b1",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 138,
+   "y1": 313,
+   "x2": 273,
+   "y2": 349,
+   "conf": 0.923,
+   "cls": 1,
+   "text": "КИСЕЛЁВ",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "Last_name_en",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 196,
+   "y1": 353,
+   "x2": 318,
+   "y2": 388,
+   "conf": 0.942,
+   "cls": 3,
+   "text": "KISELEV",
+   "ambiguous": false
+  },
+  {
+   "id": "b3",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 138,
+   "y1": 391,
+   "x2": 270,
+   "y2": 428,
+   "conf": 0.924,
+   "cls": 2,
+   "text": "ЕВГЕНИЙ",
+   "ambiguous": false
+  },
+  {
+   "id": "b4",
+   "label": "First_name_en",
+   "display": "First name",
+   "kind": "text",
+   "x1": 195,
+   "y1": 430,
+   "x2": 311,
+   "y2": 465,
+   "conf": 0.924,
+   "cls": 4,
+   "text": "EVGENII",
+   "ambiguous": false
+  },
+  {
+   "id": "b5",
+   "label": "Middle_name_ru",
+   "display": "Middle name",
+   "kind": "text",
+   "x1": 135,
+   "y1": 469,
+   "x2": 337,
+   "y2": 513,
+   "conf": 0.911,
+   "cls": 17,
+   "text": "ДАНИИЛОВИЧ",
+   "ambiguous": false
+  },
+  {
+   "id": "b6",
+   "label": "Living_region_ru",
+   "display": "Place of residence",
+   "kind": "text",
+   "x1": 111,
+   "y1": 579,
+   "x2": 372,
+   "y2": 615,
+   "conf": 0.91,
+   "cls": 15,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b7",
+   "label": "Living_region_ru",
+   "display": "Place of residence",
+   "kind": "text",
+   "x1": 300,
+   "y1": 689,
+   "x2": 527,
+   "y2": 733,
+   "conf": 0.903,
+   "cls": 15,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b8",
+   "label": "Living_region_ru",
+   "display": "Place of residence",
+   "kind": "text",
+   "x1": 214,
+   "y1": 745,
+   "x2": 418,
+   "y2": 790,
+   "conf": 0.937,
+   "cls": 15,
+   "text": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "Apartment_number",
+   "display": "Apartment_number",
+   "kind": "text",
+   "x1": 590,
+   "y1": 804,
+   "x2": 646,
+   "y2": 839,
+   "conf": 0.928,
+   "cls": 48,
+   "text": "315",
+   "ambiguous": false
+  },
+  {
+   "id": "b10",
+   "label": "House_number",
+   "display": "House_number",
+   "kind": "text",
+   "x1": 206,
+   "y1": 808,
+   "x2": 266,
+   "y2": 842,
+   "conf": 0.924,
+   "cls": 47,
+   "text": "50А",
+   "ambiguous": false
+  },
+  {
+   "id": "b11",
+   "label": "Special_marks",
+   "display": "Special_marks",
+   "kind": "text",
+   "x1": 114,
+   "y1": 904,
+   "x2": 415,
+   "y2": 933,
+   "conf": 0.876,
+   "cls": 46,
+   "text": "ЭЛЕКТРОННЫЙ ПТС",
+   "ambiguous": false
+  },
+  {
+   "id": "b12",
+   "label": "Issue_organisation_code",
+   "display": "Authority code",
+   "kind": "text",
+   "x1": 615,
+   "y1": 1094,
+   "x2": 722,
+   "y2": 1130,
+   "conf": 0.927,
+   "cls": 20,
+   "text": "1161188",
+   "ambiguous": false
+  },
+  {
+   "id": "b13",
+   "label": "Issue_date",
+   "display": "Date of issue",
+   "kind": "text",
+   "x1": 227,
+   "y1": 1252,
+   "x2": 750,
+   "y2": 1307,
+   "conf": 0.875,
+   "cls": 6,
+   "text": "18 АПТЕЛЯ 2017",
+   "ambiguous": false
+  }
+ ],
+ "fields": [
+  {
+   "name": "Apartment_number",
+   "display": "Apartment_number",
+   "value": "315",
+   "script": "ru",
+   "conf": 0.928,
+   "box_ids": [
+    "b9"
+   ]
+  },
+  {
+   "name": "First_name_en",
+   "display": "First name",
+   "value": "EVGENII",
+   "script": "en",
+   "conf": 0.924,
+   "box_ids": [
+    "b4"
+   ]
+  },
+  {
+   "name": "First_name_ru",
+   "display": "First name",
+   "value": "ЕВГЕНИЙ",
+   "script": "ru",
+   "conf": 0.924,
+   "box_ids": [
+    "b3"
+   ]
+  },
+  {
+   "name": "House_number",
+   "display": "House_number",
+   "value": "50А",
+   "script": "ru",
+   "conf": 0.924,
+   "box_ids": [
+    "b10"
+   ]
+  },
+  {
+   "name": "Issue_date",
+   "display": "Date of issue",
+   "value": "18 АПТЕЛЯ 2017",
+   "script": "num",
+   "conf": 0.875,
+   "box_ids": [
+    "b13"
+   ]
+  },
+  {
+   "name": "Issue_organisation_code",
+   "display": "Authority code",
+   "value": "1161188",
+   "script": "num",
+   "conf": 0.927,
+   "box_ids": [
+    "b12"
+   ]
+  },
+  {
+   "name": "Last_name_en",
+   "display": "Last name",
+   "value": "KISELEV",
+   "script": "en",
+   "conf": 0.942,
+   "box_ids": [
+    "b2"
+   ]
+  },
+  {
+   "name": "Last_name_ru",
+   "display": "Last name",
+   "value": "КИСЕЛЁВ",
+   "script": "ru",
+   "conf": 0.923,
+   "box_ids": [
+    "b1"
+   ]
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "99 67 939892",
+   "script": "num",
+   "conf": 0.943,
+   "box_ids": [
+    "b0"
+   ]
+  },
+  {
+   "name": "Living_region_ru",
+   "display": "Place of residence",
+   "value": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+   "script": "ru",
+   "conf": 0.937,
+   "box_ids": [
+    "b6",
+    "b7",
+    "b8"
+   ]
+  },
+  {
+   "name": "Middle_name_ru",
+   "display": "Middle name",
+   "value": "ДАНИИЛОВИЧ",
+   "script": "ru",
+   "conf": 0.911,
+   "box_ids": [
+    "b5"
+   ]
+  },
+  {
+   "name": "Special_marks",
+   "display": "Special_marks",
+   "value": "ЭЛЕКТРОННЫЙ ПТС",
+   "script": "ru",
+   "conf": 0.876,
+   "box_ids": [
+    "b11"
+   ]
+  }
+ ],
+ "ocr": {
+  "Licence_number": "99 67 939892",
+  "Last_name_ru": "КИСЕЛЁВ",
+  "Last_name_en": "KISELEV",
+  "First_name_ru": "ЕВГЕНИЙ",
+  "First_name_en": "EVGENII",
+  "Middle_name_ru": "ДАНИИЛОВИЧ",
+  "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+  "Apartment_number": "315",
+  "House_number": "50А",
+  "Special_marks": "ЭЛЕКТРОННЫЙ ПТС",
+  "Issue_organisation_code": "1161188",
+  "Issue_date": "18 АПТЕЛЯ 2017"
+ },
+ "quality": {
+  "DocConf": 0.98,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "REAL"
+ },
+ "timings": {
+  "_document_detector": 0.0449,
+  "_doctype_angle": 0.007,
+  "_quality_and_borders": 0.1394,
+  "_glare": 0.08,
+  "_blur": 0.0791,
+  "_print_spoofing": 0.0782,
+  "_lcd_spoofing": 0.0782,
+  "_doc_detector": 0.1389,
+  "_register_pages": 1.2205,
+  "_deskew": 0.0084,
+  "_fields_detector": 0.0481,
+  "_split_words": 0.1204,
+  "_ocr": 0.2987,
+  "total": 1.8874
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 1051.8,
+   "doc_max_side": 1631.8,
+   "doc_conf": 0.98,
+   "blur_coef": 1.0,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 121.58,
+   "photo_median": 155.0,
+   "photo_p95": 219.0,
+   "photo_std": 31.35,
+   "photo_dyn_range": 115.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 13.79,
+   "persp_opp_edge_ratio": 1.1574,
+   "quad_clipped_edges": 0
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "STSBACK_1996",
+  "checks": {}
+ },
+ "barcode": null
+}

@@ -137,7 +137,8 @@ def _image_from_multipart(body: bytearray, boundary: bytes) -> bytearray:
 
 def _recognise_sync(image: bytearray, docconf: float, img_size: int,
                     with_canvas: bool,
-                    quality_gate: str = "warn") -> tuple[dict[str, Any], bytearray | None]:
+                    quality_gate: str = "warn",
+                    authenticity: str | None = None) -> tuple[dict[str, Any], bytearray | None]:
     """Decode, validate, recognise, wipe. Runs on the executor; every pixel
     buffer it creates is zeroed here, in ``finally``, even when validation or
     recognition fails or times out."""
@@ -152,10 +153,12 @@ def _recognise_sync(image: bytearray, docconf: float, img_size: int,
                            exc.detail, error_code=exc.code) from None
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
         bgr.fill(0)
+        extra = {"authenticity": authenticity} if authenticity is not None else {}
         return runtime.recognise_image(rgb, docconf=docconf, img_size=img_size,
                                        with_canvas=with_canvas,
                                        quality_gate=quality_gate,
-                                       lease_timeout=float(get_settings().recognize_wait_sec))
+                                       lease_timeout=float(get_settings().recognize_wait_sec),
+                                       **extra)
     finally:
         for arr in (bgr, rgb):
             if arr is not None:
@@ -184,6 +187,8 @@ def _response_body(payload: dict[str, Any], png: bytearray | None, ms: int) -> d
         # Same split as a stored document's row: DocConf on its own, the rest as quality.
         "quality": {k: v for k, v in (payload.get("quality") or {}).items() if k != "DocConf"},
         "quality_gate": payload.get("quality_gate"),
+        "authenticity": payload.get("authenticity"),
+        "barcode": payload.get("barcode"),
         "address": payload.get("address"),
         "timings": payload.get("timings") or {},
         "processing_ms": ms,
@@ -199,6 +204,7 @@ def _finish(outcome: str, status_code: int, started: float) -> int:
 
 
 _VALID_QUALITY_GATE_MODES = frozenset({"off", "warn", "reject"})
+_VALID_AUTHENTICITY_MODES = frozenset({"off", "warn"})
 
 
 @router.post("/recognize")
@@ -208,6 +214,10 @@ async def recognize(
     quality_gate: str | None = Query(
         None,
         description="Layer B quality gate mode: warn (default), reject, or off",
+    ),
+    authenticity: str | None = Query(
+        None,
+        description="Stage 1 document authenticity mode: warn (default) or off",
     ),
     db: DbSession = Depends(get_db),
     _identity=Depends(require_api_or_operator),
@@ -227,6 +237,18 @@ async def recognize(
                 )
         else:
             gate_mode = str(settings_repo.get_value(db, "quality_gate_mode", "warn"))
+        auth_mode: str | None = None
+        if authenticity is not None:
+            auth_mode = authenticity.strip().lower()
+            if auth_mode not in _VALID_AUTHENTICITY_MODES:
+                raise _Refused(
+                    status.HTTP_400_BAD_REQUEST,
+                    "authenticity must be one of: off, warn",
+                )
+        else:
+            configured_auth = str(settings_repo.get_value(db, "authenticity_mode", "warn")).strip().lower()
+            if configured_auth != "warn":
+                auth_mode = configured_auth
         body = await _read_body(request, limit)
         content_type = request.headers.get("content-type", "")
         if content_type.lower().startswith("multipart/form-data"):
@@ -260,7 +282,7 @@ async def recognize(
         loop = asyncio.get_running_loop()
         try:
             payload, png = await asyncio.wait_for(
-                loop.run_in_executor(_executor(), _recognise_sync, image, docconf, img_size, images, gate_mode),
+                loop.run_in_executor(_executor(), _recognise_sync, image, docconf, img_size, images, gate_mode, auth_mode),
                 timeout=timeout + settings.recognize_wait_sec)
         except PipelineBusy:
             raise _Refused(status.HTTP_503_SERVICE_UNAVAILABLE,
