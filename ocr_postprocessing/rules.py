@@ -310,14 +310,86 @@ def _center(words, pool):
     return None
 
 
-def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
+#: feminine adjective ending (streets like «СОВЕТСКАЯ», «БАЙКАЛЬСКАЯ» — never a masculine «РАЙОН»)
+_FEM_ADJ = re.compile(r'(?:СК|ЦК|Н|В|Ч|Ш|Щ|Ж|Т|Р|Л)(?:АЯ|ЯЯ)$')
+#: masculine city-district adjective («КИРОВСКИЙ», «НЕВСКИЙ», «ЦЕНТРАЛЬНЫЙ», «ФРУНЗЕНСКИЙ»)
+_MASC_DIST_ADJ = re.compile(r'(?:СК|ЦК|Н|В|Ч)(?:ИЙ|ЫЙ|ОМ|ОГО|ОМУ|ИИ|ИИЙ)$')
+#: city marker inside stamp issuer header («ОВД Г. ВОРОНЕЖА», «УФМС ПО Г. САМАРЕ»)
+_ISSUER_CITY_RE = re.compile(
+    r'(?<![А-Я0-9])(?:(?:В|ПО)\s+)?(?:Г\.|ГОР\.|ГОРОДА|ГОРОДЕ|ГОРОД|(?:В|ПО)\s+Г)\s*([А-Я]+(?:-[А-Я]+)*)'
+)
+_ISSUER_CITY_STOP = {'ОКРУГ', 'ОКРУГА', 'ОКРУГЕ', 'РАЙОН', 'РАЙОНА', 'РАЙОНЕ', 'РОССИИ', 'РОССИЯ',
+                     'УФМС', 'ОУФМС', 'ОВД', 'УВД', 'МВД', 'ГУ', 'ОТДЕЛ', 'ОТДЕЛЕНИЕ'}
+
+
+def issuer_place(issuer: str | None, d: Dicts, region: Place | None = None) -> tuple[Place | None, Place | None]:
+    """Region and city mentioned in the stamp's printed issuer header (for old-format stamps
+    where the city is printed on the stamp itself rather than written in the address lines)."""
+    if not issuer:
+        return None, None
+    txt = norm(issuer).replace('Ё', 'Е')
+    # 1) Federal city in issuer («ПО Г. МОСКВЕ», «САНКТ-ПЕТЕРБУРГА», «СЕВАСТОПОЛЯ») —
+    #    carefully excluding «МОСКОВСКОЙ ОБЛАСТИ» (oblast, not Moscow city).
+    feds = {r.key: r for r in d.regions if r.type == 'ГОРОД'}
+    fed_hit: Place | None = None
+    if '77' in feds and re.search(r'(?<![А-Я])МОСКВ[АЕЫУ](?![А-Я])', txt):
+        fed_hit = feds['77']
+    elif '78' in feds and re.search(r'(?<![А-Я])(?:САНКТ[\s-]*ПЕТЕРБУРГ|С[\s.-]*ПЕТЕРБУРГ|СПБ)[А-Я]*', txt):
+        fed_hit = feds['78']
+    elif '92' in feds and re.search(r'(?<![А-Я])СЕВАСТОПОЛ[А-Я]*', txt):
+        fed_hit = feds['92']
+    if fed_hit is not None:
+        fed_loc = next((x for x in d.locs(fed_hit.key) if x.key == fed_hit.key),
+                       Place(fed_hit.key, fed_hit.name, 'ГОРОД', 'locality'))
+        return fed_hit, fed_loc
+
+    # 2) Region named in issuer («ПО ИРКУТСКОЙ ОБЛАСТИ», «РЕСПУБЛИКИ ТАТАРСТАН»)
+    iss_reg = d.book.region_in_text(txt)
+    eff_reg = region or iss_reg
+
+    # 3) Explicit city marker («Г. ВОРОНЕЖА», «ГОР. САМАРЫ», «В Г. ТОЛЬЯТТИ»)
+    city_pool = ([x for x in d.locs(eff_reg.key) if x.type in ('ГОРОД', 'Г')]
+                 if eff_reg is not None else list(d.book.cities()))
+    cutoff = 85.0 if eff_reg is not None else 90.0
+    iss_city: Place | None = None
+    for m in _ISSUER_CITY_RE.finditer(txt):
+        raw_city = m.group(1)
+        if raw_city in _ISSUER_CITY_STOP or len(raw_city) < 3:
+            continue
+        k = _key(raw_city)
+        if len(k) < 3:
+            continue
+        p, sc = d.match(k, city_pool, cutoff)
+        if p is not None:
+            iss_city = p
+            break
+    if iss_reg is None and iss_city is not None:
+        iss_reg = d.region_by_key2(iss_city.key[:2])
+    return iss_reg, iss_city
+
+
+def _is_fem_adj(raw: str) -> bool:
+    ws = raw.split()
+    return bool(ws and _FEM_ADJ.search(ws[-1]))
+
+
+def _is_masc_dist_adj(raw: str) -> bool:
+    ws = raw.split()
+    return bool(ws and _MASC_DIST_ADJ.search(ws[-1]))
+
+
+def place_fields(reads: dict, code: str | None, d: Dicts, *, mixed_lines: bool = False,
+                 hint_region: Place | None = None) -> dict:
     """Region, district, locality from the ``place`` boxes: pieces (``segments``), each scored in the
     dictionary as a region, a district and a locality; assigned by the best match, the piece's type
     weighs more. A region missing from the stamp comes from the department code or the found city. A
     federal city (Moscow, Saint Petersburg) is both region and locality; an untyped piece after it is a
-    city district («Г. САНКТ-ПЕТЕРБУРГ НЕВСКИЙ»)."""
+    city district («Г. САНКТ-ПЕТЕРБУРГ НЕВСКИЙ»). When ``mixed_lines`` is True (address lines that may
+    contain untyped streets without «ул.»), untyped non-area pieces are not dumped into ``district``."""
     segs = segments([r['text'] for r in reads.get('place', [])])
     out, region = {}, None
+    used_raw: set[str] = set()
+    typed_loc_found = False
     feds = [x for x in d.regions if x.type == 'ГОРОД']
     # 0) a federal city - the region at once
     for sg in segs:
@@ -326,6 +398,9 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
             if p is not None and sc >= 85:
                 region, out['region'] = p, p.name
                 sg['fed'] = True
+                used_raw.add(sg['raw'])
+                if sg['kind'] == 'locality':
+                    typed_loc_found = True
                 break
     # 1) region
     best = (0.0, None, None)
@@ -346,15 +421,19 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
         # a region written as its abbreviation («КБР», «ЧР») is answered as written (the ground truth does)
         out['region'] = sg['raw'].replace(' ', '') if KEEP_ABBR and REGION_ABBR.get(sg['raw'].replace(' ', ''))             else region.name
         region_words = sg['words']
+        used_raw.add(sg['raw'])
         segs = [x for x in segs if x is not sg]
     elif region is None:
         typed = [x for x in segs if x['kind'] == 'region']
         if typed:
             out['region'] = typed[0]['raw']
             region_words = typed[0]['words']
+            used_raw.add(typed[0]['raw'])
             segs = [x for x in segs if x is not typed[0]]
     if region is None and code:
         region = d.region_by_key2(code[:2])
+    if region is None and hint_region is not None:
+        region = hint_region
     # 2) locality: the best piece (typed as a locality or untyped); of several typed ones the last, the
     #    smallest («Г. ЖЕЛЕЗНОВОДСК, П. ИНОЗЕМЦЕВО», «Г. МОСКВА П. ВНУКОВСКОЕ»); the city above it - district
     pool = d.locs(region.key) if region else d.book.cities()
@@ -364,6 +443,10 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
                                                                       and region.type == 'ГОРОД'):
             continue                               # in Moscow and Saint Petersburg an untyped piece is a city district
         p, sc = _match(sg, pool, d)
+        # In mixed_lines mode, an untyped bare street («СОВЕТСКАЯ», «ЛЕНИНА») must not match a tiny village/SNT
+        if mixed_lines and sg['kind'] is None and p is not None and p.type not in ('ГОРОД', 'Г'):
+            if _is_fem_adj(sg['raw']) or sc < 88:
+                p, sc = None, 0.0
         cand.append((sc + (10 if sg['kind'] == 'locality' else 0) + 0.01 * i, sg, p, sc))
     typed_locs = [c for c in cand if c[1]['kind'] == 'locality' and c[2] is not None and c[3] >= 75]
     typed_locs = list({c[2].key: c for c in typed_locs}.values())   # a repeated stamp line is one locality
@@ -382,9 +465,13 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
         elif sg['kind'] == 'locality' and not re.search(r'\d', sg['raw']):
             out['locality'] = sg['raw']            # untyped and not in the dictionary - not a locality (rather a district)
         if 'locality' in out:
+            used_raw.add(sg['raw'])
+            if sg['kind'] == 'locality':
+                typed_loc_found = True
             segs = [x for x in segs if x is not sg]
     if upper is not None:
         out['district'] = upper[2].name
+        used_raw.add(upper[1]['raw'])
         segs = [x for x in segs if x is not upper[1]]
     fed = any(x.get('fed') for x in segs)
     if fed and 'locality' not in out:
@@ -393,9 +480,24 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
     # 3) district: a piece typed as a district, else the best remaining one among the region's districts;
     #    in a city - a remaining untyped piece: a city district, absent from the districts dictionary
     apool = d.areas(region.key) if region else ()
+    local_street_keys: list[str] = []
+    if mixed_lines:
+        if loc is not None:
+            local_street_keys = [_key(s.name) for s in d.book.streets(loc)]
+        elif region is not None and region.type == 'ГОРОД':
+            local_street_keys = [_key(s.name) for s in d.book.children(region.key) if s.level == 'street']
+    has_explicit_street = bool(reads.get('street'))
     dc = []
     for sg in segs if 'district' not in out else ():
+        if mixed_lines and sg['kind'] is None and _is_fem_adj(sg['raw']):
+            continue                               # feminine adjective without «р-н» is a street («СОВЕТСКАЯ»), not a district
         p, sc = _match(sg, apool, d)
+        # In a regional city (not inside a rural district), an untyped piece matching a local street
+        # when no explicit street was read is a street, not a rural district of the same stem
+        if (mixed_lines and sg['kind'] is None and not has_explicit_street
+                and loc is not None and loc.key[2:5] == '000' and local_street_keys
+                and any(fuzz.ratio(sg['key'], sk) >= 85 for sk in local_street_keys)):
+            continue
         dc.append((sc + (20 if sg['kind'] == 'district' else 0), sg, p, sc))
     area = None
     if dc:
@@ -403,9 +505,21 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
         if p is not None and sc >= 85:
             out['district'] = p.name
             area = p
-        elif sg['kind'] == 'district' or (sg['kind'] is None and not re.search(r'\d', sg['raw'])
-                                          and len(sg['key']) >= 4):
+            used_raw.add(sg['raw'])
+        elif sg['kind'] == 'district':
             out['district'] = adj_nom(sg['raw'])
+            used_raw.add(sg['raw'])
+        elif sg['kind'] is None and not re.search(r'\d', sg['raw']) and len(sg['key']) >= 4:
+            if not mixed_lines:
+                out['district'] = adj_nom(sg['raw'])
+                used_raw.add(sg['raw'])
+            elif _is_masc_dist_adj(sg['raw']):
+                # Untyped masculine district adjective («КИРОВСКИЙ», «НЕВСКИЙ»): keep as city district only if
+                # it is not the stamp's sole street candidate matching the locality's streets
+                is_local_st = bool(local_street_keys and any(fuzz.ratio(sg['key'], sk) >= 85 for sk in local_street_keys))
+                if not is_local_st and (has_explicit_street or (region is not None and region.type == 'ГОРОД')):
+                    out['district'] = adj_nom(sg['raw'])
+                    used_raw.add(sg['raw'])
     # 4) no locality - the centre by the adjective of the district (found in the dictionary) or region
     if 'locality' not in out and region is not None:
         dwords = [w for x in segs if x['kind'] == 'district' for w in x['words']]
@@ -418,6 +532,8 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
     if 'region' not in out and region:
         out['region'] = region.name
     out['_region'], out['_loc'] = region, loc
+    out['_used'] = used_raw
+    out['_typed_loc'] = typed_loc_found
     return out
 
 
@@ -555,10 +671,12 @@ def code_by_place(cs: dict | None, region: Place | None, loc: Place | None, area
 
 
 def stamp_fields(reads: dict, d: Dicts, date: str | None = None, nums: dict | None = None,
-                 codes: dict | None = None, use_chain: bool = True) -> dict:
+                 codes: dict | None = None, use_chain: bool = True, *, mixed_lines: bool = False,
+                 issuer: str | None = None) -> dict:
     out = dict(numbers(reads, nums))
     code = code_field(reads, d)
-    pl = place_fields(reads, code, d)
+    iss_reg, iss_city = issuer_place(issuer, d)
+    pl = place_fields(reads, code, d, mixed_lines=mixed_lines, hint_region=iss_reg)
     if use_chain and not (pl.get('_region') is not None and pl['_region'].type == 'ГОРОД'):
         segs = segments([r['text'] for r in reads.get('place', [])])
         cur, creg = pl.get('_loc'), pl.get('_region')
@@ -573,11 +691,41 @@ def stamp_fields(reads: dict, d: Dicts, date: str | None = None, nums: dict | No
             if weak and (sl >= 80 if cur is None else sl >= 90):
                 pl['region'], pl['_region'] = region.name, region
                 pl['locality'], pl['_loc'] = L.name, L
+                pl.pop('_weak', None)
         if pl.get('_loc') is not None:
             area, city = parents(pl['_loc'], d)
             up = city or area
             if up is not None and not pl.get('district'):
                 pl['district'] = up.name                  # the district (or city) above the locality, from the dictionary
+    # Old-format stamps: city printed in the issuer header fills a missing (or weak-inferred) locality,
+    # or replaces an untyped village/street collision when the address line had no typed locality
+    if issuer:
+        _, iss_city_refined = issuer_place(issuer, d, region=pl.get('_region'))
+        cand_city = iss_city_refined or iss_city
+        if cand_city is not None:
+            reg = pl.get('_region')
+            # Check if an untyped 'locality' from place_fields was actually a street of cand_city
+            untyped_st_collision = (
+                mixed_lines and pl.get('locality') and not pl.get('_typed_loc')
+                and pl.get('_loc') is not None and pl['_loc'].name != cand_city.name
+                and any(fuzz.ratio(_key(pl['locality']), _key(s.name)) >= 85 for s in d.book.streets(cand_city))
+            )
+            if not pl.get('locality') or pl.get('_weak') or untyped_st_collision:
+                reg_ok = (reg is None or cand_city.key[:2] == reg.key[:2]
+                          or (not code and not any(sg['kind'] == 'region' for sg in segments([r['text'] for r in reads.get('place', [])]))))
+                if reg_ok:
+                    if untyped_st_collision and pl.get('locality'):
+                        # Free the collided street segment so _street() can pick it up
+                        pl['_used'] = {u for u in pl.get('_used', set())
+                                       if fuzz.ratio(_key(u), _key(pl['locality'])) < 85}
+                    pl['locality'] = cand_city.name
+                    pl['_loc'] = cand_city
+                    pl.pop('_weak', None)
+                    r2 = d.region_by_key2(cand_city.key[:2])
+                    if r2 is not None and (reg is None or cand_city.key[:2] != reg.key[:2]):
+                        pl['region'], pl['_region'] = r2.name, r2
+    if not pl.get('region') and iss_reg is not None:
+        pl['region'], pl['_region'] = iss_reg.name, iss_reg
     cfix = code_by_place((codes or {}), pl.get('_region'), pl.get('_loc'),
                          parents(pl['_loc'], d)[0] if pl.get('_loc') is not None else None, d)
     code = cfix or code

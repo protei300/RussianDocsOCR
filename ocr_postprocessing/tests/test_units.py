@@ -378,3 +378,93 @@ def test_postprocessor_and_crop_improver_on_mini_refs(mini_refs):
     assert imp.improve('date', _mat('18 09 2018 Г.'))['value'] == '18.09.2018'
     assert imp.improve('house', _mat('80 А'))['text'] == '80 А'
     assert imp.improve('code', _mat('380-050'))['text'] == '380-050'
+
+
+def test_address_pieces_trailing_glued_and_dangling_street_types():
+    # Trailing street type on its own street name
+    assert address_pieces('БАЙКАЛЬСКАЯ УЛ.') == [('street', 'БАЙКАЛЬСКАЯ УЛ')]
+    assert address_pieces('БАЙКАЛЬСКАЯ УЛ. Д. 5 КВ. 12') == [
+        ('street', 'БАЙКАЛЬСКАЯ УЛ'), ('house', '5'), ('flat', '12'),
+    ]
+    # Trailing street type AFTER a typed place stays dangling for the next line
+    assert address_pieces('Г. ИРКУТСК УЛ.') == [('place', 'Г ИРКУТСК'), ('street', 'УЛ')]
+    # Glued street prefixes split, while ordinary words starting with «УЛ» stay intact
+    assert address_pieces('УЛЛЕНИНА, Д. 3') == [('street', 'УЛ ЛЕНИНА'), ('house', '3')]
+    assert address_pieces('УЛЬЯНОВСКАЯ ОБЛ.') == [('place', 'УЛЬЯНОВСКАЯ ОБЛ')]
+
+
+def test_bare_street_not_swallowed_by_district_and_carried_type(mini_refs):
+    pp = OCRPostprocessor(ABC, refs=mini_refs, preload=False)
+
+    # 1) Bare street without «ул.» (both noun and feminine adjective) goes to street, NOT district
+    out_bare = pp.process_crops([
+        {'label': 'addr_line', 'probs': _mat('ИРКУТСКАЯ ОБЛ., Г. ИРКУТСК')},
+        {'label': 'addr_line', 'probs': _mat('БАЙКАЛЬСКАЯ, Д. 12, КВ. 4')},
+    ])
+    assert out_bare['stamp']['locality'] == 'ИРКУТСК'
+    assert out_bare['stamp']['street'] == 'БАЙКАЛЬСКАЯ'
+    assert 'district' not in out_bare['stamp']
+    assert out_bare['stamp']['house'] == '12'
+    assert out_bare['stamp']['flat'] == '4'
+
+    # 2) Street type at end of line 1 carried to street name on line 2
+    out_carry = pp.process_crops([
+        {'label': 'addr_line', 'probs': _mat('Г. ИРКУТСК УЛ.')},
+        {'label': 'addr_line', 'probs': _mat('ЛЕНИНА Д. 7')},
+    ])
+    assert out_carry['stamp']['locality'] == 'ИРКУТСК'
+    assert out_carry['stamp']['street'] == 'ЛЕНИНА'
+    assert out_carry['stamp']['house'] == '7'
+
+    # 3) Same-stem locality («ЧАПАЕВСК») must not block bare street «ЧАПАЕВА»
+    out_stem = pp.process_crops([
+        {'label': 'addr_line', 'probs': _mat('САМАРСКАЯ ОБЛ., Г. ЧАПАЕВСК')},
+        {'label': 'addr_line', 'probs': _mat('ЧАПАЕВА')},
+    ])
+    assert out_stem['stamp']['locality'] == 'ЧАПАЕВСК'
+    assert out_stem['stamp']['street'] == 'ЧАПАЕВА'
+    assert 'district' not in out_stem['stamp']
+
+
+def test_old_stamp_city_from_issuer_line_unlocks_streets(mini_refs, mini_dicts):
+    pp = OCRPostprocessor(ABC, refs=mini_refs, preload=False)
+
+    # Old stamp: city is printed on the stamp header (issuer_line), address has only street + house
+    out_old = pp.process_crops([
+        {'label': 'issuer_line', 'probs': _mat('ОВД Г. ИРКУТСКА')},
+        {'label': 'addr_line', 'probs': _mat('БАЙКАЛЬСКАЯ')},
+        {'label': 'house', 'probs': _mat('15')},
+    ])
+    assert out_old['stamp']['region'] == 'ИРКУТСКАЯ'
+    assert out_old['stamp']['locality'] == 'ИРКУТСК'
+    assert out_old['stamp']['street'] == 'БАЙКАЛЬСКАЯ'
+    assert 'district' not in out_old['stamp']
+
+    # Federal city in issuer_line fills both region and locality, and unlocks its streets
+    out_msk = pp.process_crops([
+        {'label': 'issuer_line', 'probs': _mat('ОВД ПО Г. МОСКВЕ')},
+        {'label': 'addr_line', 'probs': _mat('ТВЕРСКАЯ')},
+        {'label': 'house', 'probs': _mat('5')},
+    ])
+    assert out_msk['stamp']['region'] == 'МОСКВА'
+    assert out_msk['stamp']['locality'] == 'МОСКВА'
+    assert out_msk['stamp']['street'] == 'ТВЕРСКАЯ'
+
+    # «МОСКОВСКОЙ ОБЛАСТИ» must NOT be misclassified as federal city «МОСКВА»
+    reg_obl, city_obl = rules.issuer_place('УФМС РОССИИ ПО МОСКОВСКОЙ ОБЛАСТИ', mini_dicts)
+    assert reg_obl is None or reg_obl.key != '77'
+    assert city_obl is None
+
+    # Explicit locality in addr_line is NEVER overridden by a different city in issuer_line
+    out_explicit = pp.process_crops([
+        {'label': 'issuer_line', 'probs': _mat('ОВД Г. ТОЛЬЯТТИ')},
+        {'label': 'addr_line', 'probs': _mat('САМАРСКАЯ ОБЛ., Г. ЧАПАЕВСК')},
+        {'label': 'addr_line', 'probs': _mat('УЛ. ЧАПАЕВА')},
+    ])
+    assert out_explicit['stamp']['locality'] == 'ЧАПАЕВСК'
+    assert out_explicit['stamp']['street'] == 'ЧАПАЕВА'
+
+    # stamp_fields public dict must not leak internal '_' keys
+    sf = rules.stamp_fields({'place': [{'text': 'Г. ИРКУТСК'}]}, mini_dicts, mixed_lines=True,
+                            issuer='ОВД Г. ИРКУТСКА')
+    assert all(not k.startswith('_') for k in sf)

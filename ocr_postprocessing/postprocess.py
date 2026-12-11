@@ -161,12 +161,44 @@ def strict_date(raw: str) -> str | None:
 
 
 # ---------------------------------------------------------------------------------------- address
+_STREET_GLUE = ('ПР-КТ', 'ПР-Т', 'ПРОСП', 'Б-Р', 'МКР', 'УЛ')
+_UL_WORDS = ('УЛЬЯН', 'УЛАН', 'УЛИЦ', 'УЛУС', 'УЛЫБ', 'УЛОВ', 'УЛЬТ', 'УЛАД', 'УЛЕЙ', 'УЛУЧ')
+_PLACE_T = rules.REGION_T | rules.DISTRICT_T | rules.LOCALITY_T
+_STAMP_NOISE = {
+    'ЗАРЕГИСТРИРОВАН', 'ЗАРЕГИСТРИРОВАНА', 'РЕГИСТРАЦИЯ', 'МЕСТУ', 'ЖИТЕЛЬСТВА', 'ЖИТЕЛЬСТВО',
+    'СНЯТ', 'СНЯТА', 'УЧЕТА', 'УЧЕТ', 'АДРЕС', 'АДРЕСУ', 'ПРОПИСКА', 'ПРОПИСАН', 'ПРОПИСАНА',
+    'ОТДЕЛ', 'ОТДЕЛЕНИЕ', 'ОТДЕЛЕНИЕМ', 'ОВД', 'УВД', 'МВД', 'УФМС', 'ОУФМС', 'РОССИИ', 'РОССИЯ',
+    'ПОДПИСЬ', 'КОД', 'ПОДРАЗДЕЛЕНИЯ', 'МИГРАЦИИ', 'ВОПРОСАМ', 'ПАСПОРТНЫЙ', 'СТОЛ',
+}
+
+
+def _split_glued_street(toks: list[str]) -> list[str]:
+    """Split unambiguous glued street prefixes («УЛЛЕНИНА» -> «УЛ», «ЛЕНИНА»)."""
+    out = []
+    for t in toks:
+        if t in rules.ALL_T:
+            out.append(t)
+            continue
+        split = None
+        for p in _STREET_GLUE:
+            if t.startswith(p) and len(t) - len(p) >= 4:
+                if p == 'УЛ' and any(t.startswith(w) for w in _UL_WORDS):
+                    continue
+                split = (p, t[len(p):])
+                break
+        if split:
+            out.extend(split)
+        else:
+            out.append(t)
+    return out
+
+
 def address_pieces(text: str) -> list[tuple[str, str]]:
     """An address line -> pieces (kind, text): kind 'street', 'house' / 'flat' / 'building' /
     'structure' (the number), or 'place' (region, district, locality - the rules tell them apart)."""
     out = []
     for chunk in norm(text).split(','):
-        toks = rules.tokens(chunk)
+        toks = _split_glued_street(rules.tokens(chunk))
         if not toks:
             continue
         cur_kind, cur = None, []
@@ -174,20 +206,32 @@ def address_pieces(text: str) -> list[tuple[str, str]]:
         def flush(kind, items):
             if items:
                 out.append((kind or 'place', ' '.join(items)))
+
         for i, t in enumerate(toks):
             nxt = toks[i + 1] if i + 1 < len(toks) else ''
+            nxt2 = toks[i + 2] if i + 2 < len(toks) else ''
             if t in NUM_WORDS and (re.match(r'[\dОЗБ]', nxt) or t not in ('Д', 'К')):
                 flush(cur_kind, cur)
                 cur_kind, cur = NUM_WORDS[t], []          # «Д. 58», «КВ. 495»; «Д. ИВАНОВКА» is a village
                 continue
             if t in rules.STREET_T and cur_kind not in ('street',):
+                nxt_is_num = bool(nxt in NUM_WORDS and (re.match(r'[\dОЗБ]', nxt2) or nxt not in ('Д', 'К')))
+                nxt_closes = (not nxt) or nxt_is_num or (nxt in _PLACE_T)
+                # Trailing street type on its own name («СОВЕТСКАЯ УЛ.», «ПУШКИНА ПЕР. Д. 5»):
+                # only when ``cur`` is an untyped name (not «Г ИРКУТСК УЛ.», where «УЛ.» belongs to the next line)
+                if (cur_kind is None and cur and nxt_closes
+                        and not (set(cur) & _PLACE_T)
+                        and ''.join(cur) not in rules.REGION_ABBR):
+                    flush('street', cur + [t])
+                    cur_kind, cur = None, []
+                    continue
                 flush(cur_kind, cur)
                 cur_kind, cur = 'street', [t]
                 continue
             if cur_kind in NUM_WORDS.values() and cur:     # «Д. 5 КВ 7»: a number takes one token
                 flush(cur_kind, cur)
                 cur_kind, cur = None, []
-            if t in rules.REGION_T | rules.DISTRICT_T | rules.LOCALITY_T and cur_kind == 'street':
+            if t in _PLACE_T and cur_kind == 'street':
                 flush(cur_kind, cur)
                 cur_kind, cur = None, []
             cur.append(t)
@@ -307,11 +351,26 @@ class OCRPostprocessor:
                 codes, code_i = code_scores(read, [mats[i]], idx, self._codes), i
                 break
 
-        # address: the pieces of every line as the readings the rules know
+        # address: the pieces of every line as the readings the rules know;
+        # carry a dangling street type («Г. ИРКУТСК, УЛ.» / «ЛЕНИНА») across line breaks
         reads = defaultdict(list)
         street_lines = []
+        pending_street: str | None = None
         for i in by.get('addr_line', []):
-            for kind, txt in address_pieces(out[i]['raw']):
+            pcs = address_pieces(out[i]['raw'])
+            for pi, (kind, txt) in enumerate(pcs):
+                if (pending_street is not None and pi == 0 and kind == 'place'
+                        and rules.kind_of(txt) is None
+                        and txt.replace(' ', '') not in rules.REGION_ABBR):
+                    reads['street'].append({'text': f'{pending_street} {txt}'})
+                    street_lines.append(i)
+                    pending_street = None
+                    continue
+                if kind == 'street' and all(t in rules.STREET_T for t in rules.tokens(txt)):
+                    # Dangling type word with no name on this line — wait for the next addr_line
+                    pending_street = txt
+                    continue
+                pending_street = None
                 cls = 'place' if kind == 'place' else 'street' if kind == 'street' else kind
                 reads[cls].append({'text': txt})
                 if kind == 'street':
@@ -321,11 +380,8 @@ class OCRPostprocessor:
         # the unit name of the issuer lines names the region / city: an extra place hint, after the address
         issuer = ' '.join(out[i]['raw'] for i in by.get('issuer_line', []))
         reads['code'] = [{'text': codes['read']}] if codes else []
-        f = rules.stamp_fields(dict(reads), self.dicts, dates[0] if dates else None, None, codes)
-        if 'region' not in f and issuer:
-            r = self.dicts.book.region_in_text(issuer)
-            if r is not None:
-                f['region'] = r.name
+        f = rules.stamp_fields(dict(reads), self.dicts, dates[0] if dates else None, None, codes,
+                               mixed_lines=True, issuer=issuer)
         # street: dictionary names on the matrices of the lines that carry it
         self._street(f, reads, [mats[i] for i in dict.fromkeys(street_lines)], by, out, mats)
 
@@ -451,8 +507,8 @@ class OCRPostprocessor:
         d = self.dicts
         texts = rules.dedupe_texts([r['text'] for r in reads.get('street', [])])
         free = ' '.join(t for t in rules.tokens(' '.join(texts)) if t not in rules.STREET_T)
-        pl = rules.place_fields(dict(reads), f.get('code'), d)
-        loc, region = pl.get('_loc'), pl.get('_region')
+        pl = rules.place_fields(dict(reads), f.get('code'), d, mixed_lines=True)
+        loc, region = self._found_place(f, pl.get('_loc'), pl.get('_region'))
         local = []
         if loc is not None:
             local = [p.name for p in d.book.streets(loc)]
@@ -463,20 +519,91 @@ class OCRPostprocessor:
             if st:
                 f['street'] = st
             return
-        # no street type word: a handwritten line «ПУШКИНА» - a street of the found locality, if it is one
-        if not local:
-            return
+        # Track only the segments actually consumed by place_fields (so e.g. district «КИРОВСКИЙ» from FMS
+        # or city «ЧАПАЕВСК» never blocks a bare street «КИРОВА» or «ЧАПАЕВА» on another line)
+        used_raw = set(pl.get('_used') or ())
+        if pl.get('locality') and f.get('locality') and pl['locality'] != f['locality']:
+            used_raw = {u for u in used_raw if fuzz.ratio(rules._key(u), rules._key(pl['locality'])) < 85}
+        used_keys = [rules._key(u) for u in used_raw if rules._key(u)]
+        exact_place_keys = [rules._key(f.get(k, '')) for k in ('region', 'locality') if f.get(k)]
+
+        cands: list[tuple[int, str, str, bool, bool]] = []
         for i in by.get('addr_line', []):
-            if any(k != 'place' for k, _ in address_pieces(out[i]['raw'])):
-                continue
-            key = rules.name_key(out[i]['raw'], drop=rules.ALL_T).replace(' ', '')
-            if not key or any(fuzz.ratio(key, rules._key(f.get(k, ''))) >= 75 for k in ('region', 'district',
-                                                                                          'locality')):
-                continue
-            hit = process.extractOne(key, [rules._key(n) for n in local], scorer=fuzz.ratio)
-            if hit and hit[1] >= 80:
-                f['street'] = local[hit[2]]
+            pcs = address_pieces(out[i]['raw'])
+            has_num = any(k in ('house', 'flat', 'building', 'structure') for k, _ in pcs)
+            for kind, txt in pcs:
+                if kind != 'place':
+                    continue
+                ko = rules.kind_of(txt)
+                if ko in ('region', 'district') or txt.replace(' ', '') in rules.REGION_ABBR:
+                    continue
+                if ko == 'locality':
+                    # A 'locality'-typed piece may be either «Д. БЕДНОГО» (initial+surname street) or
+                    # «Г. ИРКУТСК ЛЕНИНА» (city+street without comma): check only if NOT consumed as locality
+                    raw_no_t = ' '.join(t for t in rules.tokens(txt) if t not in rules.ALL_T and t not in _STAMP_NOISE)
+                    rk = rules.name_key(raw_no_t, drop=rules.ALL_T).replace(' ', '')
+                    if not rk or any(fuzz.ratio(rk, uk) >= 85 for uk in used_keys + exact_place_keys):
+                        # Try stripping the matched locality token(s) to recover trailing «Г. ИРКУТСК ЛЕНИНА»
+                        loc_toks = {rules.stem(w) for w in rules.tokens(f.get('locality', '')) if len(w) >= 3}
+                        rem = [t for t in rules.tokens(raw_no_t) if rules.stem(t) not in loc_toks]
+                        if rem:
+                            clean = ' '.join(rem)
+                            key = rules.name_key(clean, drop=rules.ALL_T).replace(' ', '')
+                            if len(key) >= 4:
+                                cands.append((i, clean, key, has_num, True))
+                        continue
+                    cands.append((i, raw_no_t, rk, has_num, True))
+                    continue
+                toks = [t for t in rules.tokens(txt) if t not in rules.ALL_T and t not in _STAMP_NOISE]
+                if not toks:
+                    continue
+                clean = ' '.join(toks)
+                key = rules.name_key(clean, drop=rules.ALL_T).replace(' ', '')
+                if len(key) < 3:
+                    continue
+                if any(fuzz.ratio(key, uk) >= 90 for uk in used_keys):
+                    continue
+                if any(fuzz.ratio(key, pk) >= 92 for pk in exact_place_keys):
+                    continue
+                cands.append((i, clean, key, has_num, False))
+        if not cands:
+            return
+        # 1) Match against streets of the resolved locality (verified on the CTC matrix)
+        if local:
+            local_keys = [rules._key(n) for n in local]
+            best_hit = None
+            for idx_c, (i, clean, key, has_num, local_only) in enumerate(cands):
+                hit = process.extractOne(key, local_keys, scorer=fuzz.ratio)
+                need = 85 if local_only else 80
+                if hit and hit[1] >= need:
+                    sc = float(hit[1]) + (2.0 if has_num else 0.0) + 0.01 * idx_c
+                    if best_hit is None or sc > best_hit[0]:
+                        best_hit = (sc, local[hit[2]], i, clean)
+            if best_hit is not None:
+                _, name, line_i, clean = best_hit
+                st = street_choice(clean, [[all_mats[line_i]]], self._joiner, local, [], 1)
+                f['street'] = st or name
                 return
+        # 2) Fallback: common Russian street names (CTC-verified at >=78, or exact/near-exact >=85)
+        untyped_cands = [c for c in cands if not c[4]]
+        if self.common_streets and untyped_cands:
+            common_keys = [rules._key(n) for n in self.common_streets]
+            best_hit = None
+            for idx_c, (i, clean, key, has_num, _) in enumerate(untyped_cands):
+                hit = process.extractOne(key, common_keys, scorer=fuzz.ratio)
+                if hit and hit[1] >= 78:
+                    sc = float(hit[1]) + (2.0 if has_num else 0.0) + 0.01 * idx_c
+                    if best_hit is None or sc > best_hit[0]:
+                        best_hit = (sc, hit[1], self.common_streets[hit[2]], i, clean)
+            if best_hit is not None:
+                _, raw_sc, name, line_i, clean = best_hit
+                st = street_choice(clean, [[all_mats[line_i]]], self._joiner, [], self.common_streets, 1)
+                if st:
+                    f['street'] = st
+                    return
+                if raw_sc >= 85:
+                    f['street'] = name
+                    return
 
     # ---------------------------------------------------------------------------- boxes of fields_m
     def process_boxes(self, boxes: list[dict]) -> dict:
