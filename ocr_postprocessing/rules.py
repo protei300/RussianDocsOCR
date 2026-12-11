@@ -314,12 +314,57 @@ def _center(words, pool):
 _FEM_ADJ = re.compile(r'(?:СК|ЦК|Н|В|Ч|Ш|Щ|Ж|Т|Р|Л)(?:АЯ|ЯЯ)$')
 #: masculine city-district adjective («КИРОВСКИЙ», «НЕВСКИЙ», «ЦЕНТРАЛЬНЫЙ», «ФРУНЗЕНСКИЙ»)
 _MASC_DIST_ADJ = re.compile(r'(?:СК|ЦК|Н|В|Ч)(?:ИЙ|ЫЙ|ОМ|ОГО|ОМУ|ИИ|ИИЙ)$')
-#: city marker inside stamp issuer header («ОВД Г. ВОРОНЕЖА», «УФМС ПО Г. САМАРЕ»)
+#: city marker inside stamp issuer header («ОВД Г. ВОРОНЕЖА», «УФМС ПО Г. САМАРЕ»,
+#: «УВД ПО ГОРОДУ ЯКУТСКУ», «В Г.КОМСОМОЛЬСКЕ-НА-АМУРЕ», «В ГОР ЯКУТСКЕ»)
 _ISSUER_CITY_RE = re.compile(
-    r'(?<![А-Я0-9])(?:(?:В|ПО)\s+)?(?:Г\.|ГОР\.|ГОРОДА|ГОРОДЕ|ГОРОД|(?:В|ПО)\s+Г)\s*([А-Я]+(?:-[А-Я]+)*)'
+    r'(?<![А-Я0-9-])(?:(?:В|ПО)\s+)?'
+    r'(?:Г(?:ОР)?\s*\.\s*|(?<!\d\s)Г(?:ОР)?\s+|ГОРОД(?:А|У|Е)?\s+)'
+    r'([А-Я]+(?:-[А-Я]+)*(?:\s+[А-Я]+(?:-[А-Я]+)*)?)'
 )
 _ISSUER_CITY_STOP = {'ОКРУГ', 'ОКРУГА', 'ОКРУГЕ', 'РАЙОН', 'РАЙОНА', 'РАЙОНЕ', 'РОССИИ', 'РОССИЯ',
                      'УФМС', 'ОУФМС', 'ОВД', 'УВД', 'МВД', 'ГУ', 'ОТДЕЛ', 'ОТДЕЛЕНИЕ'}
+#: street type token -> KLADR Place.type for exact type-aware street verification
+STREET_KLADR_TYPE = {
+    'УЛ': 'УЛИЦА', 'УЛИЦА': 'УЛИЦА', 'УЛИЦЫ': 'УЛИЦА', 'УЛИЦЕ': 'УЛИЦА',
+    'ПР': 'ПРОСПЕКТ', 'ПР-Т': 'ПРОСПЕКТ', 'ПР-КТ': 'ПРОСПЕКТ', 'ПРОСП': 'ПРОСПЕКТ',
+    'ПРОСПЕКТ': 'ПРОСПЕКТ', 'ПРОСПЕКТА': 'ПРОСПЕКТ',
+    'ПЕР': 'ПЕРЕУЛОК', 'ПЕРЕУЛОК': 'ПЕРЕУЛОК', 'ПЕРЕУЛКА': 'ПЕРЕУЛОК',
+    'ПР-Д': 'ПРОЕЗД', 'ПРОЕЗД': 'ПРОЕЗД', 'ПРОЕЗДА': 'ПРОЕЗД',
+    'ПЛ': 'ПЛОЩАДЬ', 'ПЛОЩАДЬ': 'ПЛОЩАДЬ',
+    'Б-Р': 'БУЛЬВАР', 'БУЛЬВАР': 'БУЛЬВАР',
+    'Ш': 'ШОССЕ', 'ШОССЕ': 'ШОССЕ',
+    'НАБ': 'НАБЕРЕЖНАЯ', 'НАБЕРЕЖНАЯ': 'НАБЕРЕЖНАЯ',
+}
+_ORDINAL_RE = re.compile(r'\d+-(?:Я|Й|АЯ|ЫЙ|ОЙ)$')
+
+
+def street_norm_key(words: list[str]) -> tuple[str, ...]:
+    """Canonical token tuple for exact street comparison: normalizes anniversary names
+    («100 ЛЕТ ВЛАДИВОСТОКА» == «100-ЛЕТИЯ ВЛАДИВОСТОКА») and ordinal word order
+    («2-Я РОВНАЯ» == «РОВНАЯ 2-Я»)."""
+    if not words:
+        return ()
+    text = re.sub(r'^(\d+)(?: |-)ЛЕТ(?:ИЯ)?(?= )', r'\1-ЛЕТИЯ', ' '.join(words))
+    ws = text.split()
+    if len(ws) > 1 and _ORDINAL_RE.fullmatch(ws[0]):
+        return (*ws[1:], ws[0])
+    return tuple(ws)
+
+
+def match_street_exact(words: list[str], pool, street_type: str | None = None) -> Place | None:
+    """Unambiguous exact match in KLADR street ``pool`` using ``street_norm_key`` and optional type."""
+    if not words or not pool:
+        return None
+    target = street_norm_key(words)
+    hits = [p for p in pool
+            if (street_type is None or p.type == street_type)
+            and street_norm_key(tokens(p.name)) == target]
+    if not hits and street_type is not None:
+        # Retry without type filter only when the type word was omitted/mismatched in KLADR
+        hits = [p for p in pool if street_norm_key(tokens(p.name)) == target]
+    if hits and len({p.name for p in hits}) == 1:
+        return hits[0]
+    return None
 
 
 def issuer_place(issuer: str | None, d: Dicts, region: Place | None = None) -> tuple[Place | None, Place | None]:
@@ -347,21 +392,27 @@ def issuer_place(issuer: str | None, d: Dicts, region: Place | None = None) -> t
     iss_reg = d.book.region_in_text(txt)
     eff_reg = region or iss_reg
 
-    # 3) Explicit city marker («Г. ВОРОНЕЖА», «ГОР. САМАРЫ», «В Г. ТОЛЬЯТТИ»)
+    # 3) Explicit city marker («Г. ВОРОНЕЖА», «ГОР. САМАРЫ», «ПО ГОРОДУ ЯКУТСКУ», «В Г.КОМСОМОЛЬСКЕ-НА-АМУРЕ»)
     city_pool = ([x for x in d.locs(eff_reg.key) if x.type in ('ГОРОД', 'Г')]
                  if eff_reg is not None else list(d.book.cities()))
     cutoff = 85.0 if eff_reg is not None else 90.0
     iss_city: Place | None = None
     for m in _ISSUER_CITY_RE.finditer(txt):
-        raw_city = m.group(1)
-        if raw_city in _ISSUER_CITY_STOP or len(raw_city) < 3:
+        parts = m.group(1).split()
+        if not parts or parts[0] in _ISSUER_CITY_STOP or len(parts[0]) < 3:
             continue
-        k = _key(raw_city)
-        if len(k) < 3:
-            continue
-        p, sc = d.match(k, city_pool, cutoff)
-        if p is not None:
-            iss_city = p
+        # Try 2-word city name first («НИЖНЕГО НОВГОРОДА»), then 1-word («ЯКУТСКУ», «КОМСОМОЛЬСКЕ-НА-АМУРЕ»)
+        cands = [' '.join(parts)] if len(parts) > 1 and parts[1] not in _ISSUER_CITY_STOP else []
+        cands.append(parts[0])
+        for raw_city in cands:
+            k = _key(raw_city)
+            if len(k) < 3:
+                continue
+            p, sc = d.match(k, city_pool, cutoff)
+            if p is not None:
+                iss_city = p
+                break
+        if iss_city is not None:
             break
     if iss_reg is None and iss_city is not None:
         iss_reg = d.region_by_key2(iss_city.key[:2])
@@ -422,6 +473,7 @@ def place_fields(reads: dict, code: str | None, d: Dicts, *, mixed_lines: bool =
         out['region'] = sg['raw'].replace(' ', '') if KEEP_ABBR and REGION_ABBR.get(sg['raw'].replace(' ', ''))             else region.name
         region_words = sg['words']
         used_raw.add(sg['raw'])
+        out['_reg_raw'] = sg['raw']
         segs = [x for x in segs if x is not sg]
     elif region is None:
         typed = [x for x in segs if x['kind'] == 'region']
@@ -466,6 +518,7 @@ def place_fields(reads: dict, code: str | None, d: Dicts, *, mixed_lines: bool =
             out['locality'] = sg['raw']            # untyped and not in the dictionary - not a locality (rather a district)
         if 'locality' in out:
             used_raw.add(sg['raw'])
+            out['_loc_raw'] = sg['raw']
             if sg['kind'] == 'locality':
                 typed_loc_found = True
             segs = [x for x in segs if x is not sg]
@@ -551,7 +604,9 @@ def street_field(reads: dict, place: dict, d: Dicts) -> str | None:
     texts = dedupe_texts([r['text'] for r in reads.get('street', [])])
     if not texts:
         return None
-    toks = [t for t in tokens(' '.join(texts)) if t not in STREET_T]
+    all_toks = tokens(' '.join(texts))
+    st_type = next((STREET_KLADR_TYPE[t] for t in all_toks if t in STREET_KLADR_TYPE), None)
+    toks = [t for t in all_toks if t not in STREET_T]
     if len(toks) > 1 and len(toks[0]) == 1 and not toks[0].isdigit():
         toks = toks[1:]                                    # a scrap of a type: «У. ГОРЬКОГО», «П. НАГАТЫХ»
     raw = ' '.join(toks)
@@ -561,6 +616,9 @@ def street_field(reads: dict, place: dict, d: Dicts) -> str | None:
         pool = d.book.streets(loc)
     elif region is not None and region.type == 'ГОРОД':
         pool = tuple(p for p in d.book.children(region.key) if p.level == 'street')
+    exact = match_street_exact(toks, pool, st_type)
+    if exact is not None:
+        return exact.name
     p, s = d.match(name_key(raw, drop=STREET_T).replace(' ', ''), pool, 72)
     return p.name if p else raw
 
@@ -698,26 +756,34 @@ def stamp_fields(reads: dict, d: Dicts, date: str | None = None, nums: dict | No
             if up is not None and not pl.get('district'):
                 pl['district'] = up.name                  # the district (or city) above the locality, from the dictionary
     # Old-format stamps: city printed in the issuer header fills a missing (or weak-inferred) locality,
-    # or replaces an untyped village/street collision when the address line had no typed locality
+    # or replaces an untyped village/city guess when an address segment matches a street of the header city
+    # (e.g. header «Г. НОВОСИБИРСК» + bare street «БЕЛИНСКОГО» must not settle on approximate «БАРАБИНСК»)
     if issuer:
         _, iss_city_refined = issuer_place(issuer, d, region=pl.get('_region'))
         cand_city = iss_city_refined or iss_city
         if cand_city is not None:
             reg = pl.get('_region')
-            # Check if an untyped 'locality' from place_fields was actually a street of cand_city
-            untyped_st_collision = (
+            raw_segs = segments([r['text'] for r in reads.get('place', [])])
+            cand_streets = d.book.streets(cand_city) if mixed_lines else ()
+            untyped_st_pair = (
                 mixed_lines and pl.get('locality') and not pl.get('_typed_loc')
                 and pl.get('_loc') is not None and pl['_loc'].name != cand_city.name
-                and any(fuzz.ratio(_key(pl['locality']), _key(s.name)) >= 85 for s in d.book.streets(cand_city))
+                and (
+                    any(fuzz.ratio(_key(pl['locality']), _key(s.name)) >= 85 for s in cand_streets)
+                    or any(sg['kind'] is None and match_street_exact(sg['words'], cand_streets) is not None
+                           for sg in raw_segs)
+                )
             )
-            if not pl.get('locality') or pl.get('_weak') or untyped_st_collision:
+            if not pl.get('locality') or pl.get('_weak') or untyped_st_pair:
                 reg_ok = (reg is None or cand_city.key[:2] == reg.key[:2]
-                          or (not code and not any(sg['kind'] == 'region' for sg in segments([r['text'] for r in reads.get('place', [])]))))
+                          or (not code and not any(sg['kind'] == 'region' for sg in raw_segs)))
                 if reg_ok:
-                    if untyped_st_collision and pl.get('locality'):
-                        # Free the collided street segment so _street() can pick it up
-                        pl['_used'] = {u for u in pl.get('_used', set())
-                                       if fuzz.ratio(_key(u), _key(pl['locality'])) < 85}
+                    if untyped_st_pair:
+                        # Clear any stale district inferred from the replaced village/town or street segment
+                        if pl.get('district') and not any(sg['kind'] == 'district' for sg in raw_segs):
+                            pl.pop('district', None)
+                    elif pl.get('district') and match_street_exact(tokens(pl['district']), cand_streets) is not None:
+                        pl.pop('district', None)
                     pl['locality'] = cand_city.name
                     pl['_loc'] = cand_city
                     pl.pop('_weak', None)

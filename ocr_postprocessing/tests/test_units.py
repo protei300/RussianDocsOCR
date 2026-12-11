@@ -468,3 +468,24 @@ def test_old_stamp_city_from_issuer_line_unlocks_streets(mini_refs, mini_dicts):
     sf = rules.stamp_fields({'place': [{'text': 'Г. ИРКУТСК'}]}, mini_dicts, mixed_lines=True,
                             issuer='ОВД Г. ИРКУТСКА')
     assert all(not k.startswith('_') for k in sf)
+
+
+def test_street_norm_key_and_carried_flat_number(mini_refs):
+    assert rules.street_norm_key(['50', 'ЛЕТ', 'ОКТЯБРЯ']) == ('50-ЛЕТИЯ', 'ОКТЯБРЯ')
+    assert rules.street_norm_key(['50', 'ЛЕТИЯ', 'ОКТЯБРЯ']) == ('50-ЛЕТИЯ', 'ОКТЯБРЯ')
+    assert rules.street_norm_key(['2-Я', 'РОВНАЯ']) == ('РОВНАЯ', '2-Я')
+
+    pp = OCRPostprocessor(ABC, refs=mini_refs, preload=False)
+    out = pp.process_crops([
+        {'label': 'addr_line', 'probs': _mat('Г. ИРКУТСК, УЛ. ЛЕНИНА, Д. 10, КВ.')},
+        {'label': 'addr_line', 'probs': _mat('42А')},
+    ])
+    assert out['stamp']['house'] == '10'
+    assert out['stamp']['flat'] == '42А'
+
+    # Non-number line after trailing «КВ.» must not become a flat number
+    out_guard = pp.process_crops([
+        {'label': 'addr_line', 'probs': _mat('Г. ИРКУТСК, Д. 10, КВ.')},
+        {'label': 'addr_line', 'probs': _mat('50 ЛЕТ ОКТЯБРЯ')},
+    ])
+    assert 'flat' not in out_guard['stamp']

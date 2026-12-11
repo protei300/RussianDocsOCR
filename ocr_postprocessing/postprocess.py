@@ -352,11 +352,21 @@ class OCRPostprocessor:
                 break
 
         # address: the pieces of every line as the readings the rules know;
-        # carry a dangling street type («Г. ИРКУТСК, УЛ.» / «ЛЕНИНА») across line breaks
+        # carry dangling street types («Г. ИРКУТСК, УЛ.» / «ЛЕНИНА», «УЛ, ИМ» / «КРАВЧЕНКО»)
+        # and dangling number markers («Д. 12, КВ.» / «50») across adjacent addr_lines
         reads = defaultdict(list)
         street_lines = []
         pending_street: str | None = None
+        pending_num: str | None = None
         for i in by.get('addr_line', []):
+            raw_norm = norm(out[i]['raw']).strip()
+            if (pending_num is not None
+                    and re.fullmatch(r'\d+(?:\s*[-/]?\s*[А-Я])?(?:\s*/\s*\d+[А-Я]?)?[.,]?', raw_norm)):
+                reads[pending_num].append({'text': rules.num_value(raw_norm)})
+                pending_num = None
+                pending_street = None
+                continue
+            pending_num = None
             pcs = address_pieces(out[i]['raw'])
             for pi, (kind, txt) in enumerate(pcs):
                 if (pending_street is not None and pi == 0 and kind == 'place'
@@ -366,8 +376,8 @@ class OCRPostprocessor:
                     street_lines.append(i)
                     pending_street = None
                     continue
-                if kind == 'street' and all(t in rules.STREET_T for t in rules.tokens(txt)):
-                    # Dangling type word with no name on this line — wait for the next addr_line
+                if kind == 'street' and all(t in rules.STREET_T | {'ИМ', 'ИМЕНИ'} for t in rules.tokens(txt)):
+                    # Dangling type word (or «УЛ. ИМ.») with no name on this line — wait for the next addr_line
                     pending_street = txt
                     continue
                 pending_street = None
@@ -375,6 +385,11 @@ class OCRPostprocessor:
                 reads[cls].append({'text': txt})
                 if kind == 'street':
                     street_lines.append(i)
+            # Check for a trailing number marker with no number after it («Д. 12, КВ.» -> next line «50»)
+            tail_num = re.search(r'(?:^|[\s,])(КВ|КВАРТ|КВАРТИРА|ДОМ|КОРП|КОРПУС|СТР|СТРОЕНИЕ)[\s.,№:]*$', raw_norm)
+            if tail_num:
+                pending_num = NUM_WORDS[tail_num.group(1)]
+                pending_street = None
         for fld, vs in nums.items():
             reads[fld] += [{'text': v} for v in vs]
         # the unit name of the issuer lines names the region / city: an extra place hint, after the address
@@ -506,15 +521,25 @@ class OCRPostprocessor:
     def _street(self, f: dict, reads: dict, mats: list, by: dict, out: list, all_mats: list) -> None:
         d = self.dicts
         texts = rules.dedupe_texts([r['text'] for r in reads.get('street', [])])
-        free = ' '.join(t for t in rules.tokens(' '.join(texts)) if t not in rules.STREET_T)
+        all_st_toks = rules.tokens(' '.join(texts))
+        st_type = next((rules.STREET_KLADR_TYPE[t] for t in all_st_toks if t in rules.STREET_KLADR_TYPE), None)
+        free_toks = [t for t in all_st_toks if t not in rules.STREET_T]
+        free = ' '.join(free_toks)
         pl = rules.place_fields(dict(reads), f.get('code'), d, mixed_lines=True)
         loc, region = self._found_place(f, pl.get('_loc'), pl.get('_region'))
-        local = []
+        local_places = ()
         if loc is not None:
-            local = [p.name for p in d.book.streets(loc)]
+            local_places = d.book.streets(loc)
         elif region is not None and region.type == 'ГОРОД':
-            local = [p.name for p in d.book.children(region.key) if p.level == 'street']
+            local_places = tuple(p for p in d.book.children(region.key) if p.level == 'street')
+        local = [p.name for p in local_places]
         if free and mats:
+            # Prefer exact normalized KLADR match first (handles «2-Я РОВНАЯ» <-> «РОВНАЯ 2-Я»,
+            # «100 ЛЕТ ВЛАДИВОСТОКА» <-> «100-ЛЕТИЯ ВЛАДИВОСТОКА», and explicit type «ПР-КТ» / «ПЕР.»)
+            exact = rules.match_street_exact(free_toks, local_places, st_type)
+            if exact is not None:
+                f['street'] = exact.name
+                return
             st = street_choice(free, [[m] for m in mats], self._joiner, local, self.common_streets, 1)
             if st:
                 f['street'] = st
@@ -522,7 +547,10 @@ class OCRPostprocessor:
         # Track only the segments actually consumed by place_fields (so e.g. district «КИРОВСКИЙ» from FMS
         # or city «ЧАПАЕВСК» never blocks a bare street «КИРОВА» or «ЧАПАЕВА» on another line)
         used_raw = set(pl.get('_used') or ())
+        if pl.get('region') and f.get('region') and pl['region'] != f['region']:
+            used_raw.discard(pl.get('_reg_raw'))
         if pl.get('locality') and f.get('locality') and pl['locality'] != f['locality']:
+            used_raw.discard(pl.get('_loc_raw'))
             used_raw = {u for u in used_raw if fuzz.ratio(rules._key(u), rules._key(pl['locality'])) < 85}
         used_keys = [rules._key(u) for u in used_raw if rules._key(u)]
         exact_place_keys = [rules._key(f.get(k, '')) for k in ('region', 'locality') if f.get(k)]
@@ -568,8 +596,18 @@ class OCRPostprocessor:
                 cands.append((i, clean, key, has_num, False))
         if not cands:
             return
-        # 1) Match against streets of the resolved locality (verified on the CTC matrix)
-        if local:
+        # 1) Match against streets of the resolved locality: exact normalized key first
+        #    (handles «2-Я ЗАПАДНАЯ» <-> «ЗАПАДНАЯ 2-Я» and damaged prefix «АПРОЕЗД 2-Й ПОКРОВСКИЙ»),
+        #    then fuzzy + CTC matrix verification
+        if local_places:
+            for i, clean, _, _, _ in cands:
+                ws = rules.tokens(clean)
+                exact = rules.match_street_exact(ws, local_places)
+                if exact is None and len(ws) >= 3 and ws[0].isalpha() and rules._ORDINAL_RE.fullmatch(ws[1]):
+                    exact = rules.match_street_exact(ws[1:], local_places)
+                if exact is not None:
+                    f['street'] = exact.name
+                    return
             local_keys = [rules._key(n) for n in local]
             best_hit = None
             for idx_c, (i, clean, key, has_num, local_only) in enumerate(cands):

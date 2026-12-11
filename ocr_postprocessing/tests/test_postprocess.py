@@ -108,3 +108,60 @@ def test_model_output_shape_accepted(pp, imp):
     m = matrix('Г. ИРКУТСК')
     assert pp.process_crops([{'label': 'addr_line', 'probs': m[None]}])['fields'][0]['raw'] == 'Г. ИРКУТСК'
     assert imp.improve('addr_line', m[None])['raw'] == 'Г. ИРКУТСК'
+
+
+@pytest.mark.parametrize(('lines', 'locality', 'street'), [
+    ([('addr_line', 'Г. МОСКВА'), ('addr_line', 'ФЕОДОСИЙСКАЯ')], 'МОСКВА', 'ФЕОДОСИЙСКАЯ'),
+    ([('issuer_line', 'Г. НОВОСИБИРСК'), ('addr_line', 'БЕЛИНСКОГО')], 'НОВОСИБИРСК', 'БЕЛИНСКОГО'),
+    ([('issuer_line', 'Г. ВЛАДИВОСТОКА'), ('addr_line', 'ЯСЕНЕВАЯ')], 'ВЛАДИВОСТОК', 'ЯСЕНЕВАЯ'),
+    ([('issuer_line', 'УВДР. В Г. УССУРИЙСК'), ('addr_line', 'МУРАВЬЕВА')], 'УССУРИЙСК', 'МУРАВЬЕВА'),
+    ([('issuer_line', 'ПВО УВД Г. УССУРИЙСКА'), ('addr_line', '. ХМЕЛЬНИЦКОГО')], 'УССУРИЙСК', 'ХМЕЛЬНИЦКОГО'),
+    ([('issuer_line', 'В Г.КОМСОМОЛЬСКЕ-НА-АМУРЕ'), ('addr_line', 'ВОЛОГОДСКОГО')],
+     'КОМСОМОЛЬСК-НА-АМУРЕ', 'ВОЛОГОДСКОГО'),
+    ([('issuer_line', 'УВД ПО ГОРОДУ ЯКУТСКУ'), ('addr_line', 'КАЛЬВИЦА')], 'ЯКУТСК', 'КАЛЬВИЦА'),
+    ([('issuer_line', 'САХА (ЯКУТИЯ) В ГОР ЯКУТСКЕ'), ('addr_line', 'КАЛЬВИЦА')], 'ЯКУТСК', 'КАЛЬВИЦА'),
+])
+def test_bare_street_and_header_city_pairs(pp, lines, locality, street):
+    res = pp.process_crops([{'label': label, 'probs': matrix(text)} for label, text in lines])
+    assert res['stamp']['locality'] == locality
+    assert res['stamp']['street'] == street
+    assert 'district' not in res['stamp']
+
+
+def test_header_region_preserves_explicit_village_over_header_city(pp):
+    res = pp.process_crops([
+        {'label': 'issuer_line', 'probs': matrix('ПО АМУРСКОЙ ОБЛАСТИ В Г. БЛАГОВЕЩЕНСКЕ')},
+        {'label': 'addr_line', 'probs': matrix('С. ПЛОДОПИТОМНИК')},
+        {'label': 'addr_line', 'probs': matrix('МИЧУРИНА')},
+    ])
+    assert res['stamp']['region'] == 'АМУРСКАЯ'
+    assert res['stamp']['locality'] == 'ПЛОДОПИТОМНИК'
+    assert res['stamp']['street'] == 'МИЧУРИНА'
+
+
+@pytest.mark.parametrize(('lines', 'expected'), [
+    (['КРАЙ ПРИМОРСКИЙ', 'Г. ВЛАДИВОСТОК, ПР-КТ', '100 ЛЕТ ВЛАДИВОСТОКА,', 'Д. 18, КВ. 45'],
+     '100-ЛЕТИЯ ВЛАДИВОСТОКА'),
+    (['Г. НЕРЮНГРИ, УЛ, ИМ', 'КРАВЧЕНКО, Д. 12'], 'ИМ КРАВЧЕНКО'),
+    (['Г. ЧЕЛЯБИНСК, ПР-КТ.', 'ПОБЕДЫ, Д. 12, КВ. 5'], 'ПОБЕДЫ'),
+    (['Г. ЧЕЛЯБИНСК, ПЕР.', 'АЛМАЗНЫЙ, Д. 12'], 'АЛМАЗНЫЙ'),
+    (['ГОР. АСТРАХАНЬ', 'СОВЕТСКИЙ', 'УЛ.2-Я РОВНАЯ'], 'РОВНАЯ 2-Я'),
+    (['ОБЛ МОСКОВСКАЯ', 'ГОР. КОТЕЛЬНИКИ', 'АПРОЕЗД 2-Й ПОКРОВСКИЙ', 'ДОМ 12'], '2-Й ПОКРОВСКИЙ'),
+])
+def test_numbered_anniversary_and_split_streets(pp, lines, expected):
+    res = pp.process_crops([{'label': 'addr_line', 'probs': matrix(line)} for line in lines])
+    assert res['stamp']['street'] == expected
+
+
+@pytest.mark.parametrize(('marker', 'line', 'expected'), [
+    ('КВ.', '50', '50'),
+    ('КВАРТИРА', '50А', '50А'),
+    ('КВ.', 'СТР. 50', None),
+    ('КВ.', '50 ЛЕТ ОКТЯБРЯ', None),
+    ('', '50', None),
+])
+def test_flat_number_carried_to_next_address_line(pp, marker, line, expected):
+    lines = [f'Г. НАХОДКА, УЛ. ГАГАРИНА, Д. 12, {marker}', line]
+    res = pp.process_crops([{'label': 'addr_line', 'probs': matrix(t)} for t in lines])
+    assert res['stamp']['house'] == '12'
+    assert res['stamp'].get('flat') == expected
