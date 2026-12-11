@@ -187,6 +187,21 @@ def test_typed_street_label_spans_two_fields(pp, marker, street):
     assert result['parse_sources']['street']['field_index'] == 1
 
 
+@pytest.mark.parametrize(('marker', 'line', 'expected'), [
+    ('КВ.', '50', '50'),
+    ('КВАРТИРА', '50А', '50А'),
+    ('КВ.', 'СТР. 50', None),
+    ('КВ.', '50 ЛЕТ ОКТЯБРЯ', None),
+    ('', '50', None),
+])
+def test_flat_number_on_next_address_line(pp, marker, line, expected):
+    lines = [f'Г. НАХОДКА, УЛ. ГАГАРИНА, Д. 12, {marker}', line]
+    result = pp.process_crops([{'label': 'addr_line', 'probs': matrix(text)} for text in lines])
+
+    assert result['stamp']['house'] == '12'
+    assert result['stamp'].get('flat') == expected
+
+
 @pytest.mark.parametrize('marker', ['ПР-КТ', 'ПЕР.'])
 def test_split_non_street_label_does_not_match_a_street(pp, marker):
     parsed = {'region': 'ПРИМОРСКИЙ', 'locality': 'ВЛАДИВОСТОК'}

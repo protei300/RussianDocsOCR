@@ -196,6 +196,22 @@ def address_pieces(text: str) -> list[tuple[str, str]]:
     return out
 
 
+def address_line_pieces(lines):
+    previous_index, previous_text = -2, ''
+    for index, text in lines:
+        number = norm(text)
+        # Пометка квартиры может остаться в конце предыдущего блока.
+        # Продолжением считаем только соседний блок, целиком состоящий из номера.
+        if (index == previous_index + 1
+                and re.search(r'\b(?:КВ|КВАРТИРА)[\s.,№:]*$', norm(previous_text))
+                and re.fullmatch(r'\d+(?:\s*-?\s*[А-Я])?(?:\s*/\s*\d+[А-Я]?)?[.,]?', number)):
+            yield index, 'flat', rules.num_value(number)
+        else:
+            for kind, value in address_pieces(text):
+                yield index, kind, value
+        previous_index, previous_text = index, text
+
+
 def _replace_words(raw: str, names: list[str], mat: np.ndarray | None = None, index: dict | None = None,
                    cutoff: float = 80, margin: float = 6.0) -> str:
     """Words of ``raw`` that are misreadings of the dictionary ``names`` -> the dictionary's word.
@@ -311,12 +327,11 @@ class OCRPostprocessor:
         # address: the pieces of every line as the readings the rules know
         reads = defaultdict(list)
         street_lines = []
-        for i in by.get('addr_line', []):
-            for kind, txt in address_pieces(out[i]['raw']):
-                cls = 'place' if kind == 'place' else 'street' if kind == 'street' else kind
-                reads[cls].append({'text': txt, 'source': i})
-                if kind == 'street':
-                    street_lines.append(i)
+        address_lines = [(i, out[i]['raw']) for i in by.get('addr_line', [])]
+        for i, kind, txt in address_line_pieces(address_lines):
+            reads[kind].append({'text': txt, 'source': i})
+            if kind == 'street':
+                street_lines.append(i)
         for fld, vs in nums.items():
             reads[fld] += [{'text': v} for v in vs]
         # the unit name of the issuer lines names the region / city: an extra place hint, after the address
@@ -330,7 +345,6 @@ class OCRPostprocessor:
             if r is not None:
                 f['region'] = r.name
         # street: dictionary names on the matrices of the lines that carry it
-        address_lines = [(i, out[i]['raw']) for i in by.get('addr_line', [])]
         if not self._verify_address_street(address_lines, f, sources):
             self._street(f, reads, [mats[i] for i in dict.fromkeys(street_lines)], by, out, mats)
         # back to the fields: code, address and issuer lines with dictionary words
@@ -473,9 +487,8 @@ class OCRPostprocessor:
                         break
             lines.append(part)
         entries = list(enumerate(lines))
-        for index, text in entries:
-            for kind, value in address_pieces(text):
-                reads[kind].append({'text': value, 'source': index})
+        for index, kind, value in address_line_pieces(entries):
+            reads[kind].append({'text': value, 'source': index})
         sources = {}
         parsed = rules.stamp_fields(dict(reads), self.dicts, None, None, None, provenance=sources)
         if sources.get('locality', {}).get('method') != 'exact':
