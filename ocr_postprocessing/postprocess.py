@@ -36,6 +36,7 @@ import os
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 
 import numpy as np
@@ -313,7 +314,7 @@ class OCRPostprocessor:
         for i in by.get('addr_line', []):
             for kind, txt in address_pieces(out[i]['raw']):
                 cls = 'place' if kind == 'place' else 'street' if kind == 'street' else kind
-                reads[cls].append({'text': txt})
+                reads[cls].append({'text': txt, 'source': i})
                 if kind == 'street':
                     street_lines.append(i)
         for fld, vs in nums.items():
@@ -321,14 +322,17 @@ class OCRPostprocessor:
         # the unit name of the issuer lines names the region / city: an extra place hint, after the address
         issuer = ' '.join(out[i]['raw'] for i in by.get('issuer_line', []))
         reads['code'] = [{'text': codes['read']}] if codes else []
-        f = rules.stamp_fields(dict(reads), self.dicts, dates[0] if dates else None, None, codes)
+        sources = {}
+        f = rules.stamp_fields(dict(reads), self.dicts, dates[0] if dates else None, None, codes,
+                               provenance=sources)
         if 'region' not in f and issuer:
             r = self.dicts.book.region_in_text(issuer)
             if r is not None:
                 f['region'] = r.name
         # street: dictionary names on the matrices of the lines that carry it
-        self._street(f, reads, [mats[i] for i in dict.fromkeys(street_lines)], by, out, mats)
-
+        address_lines = [(i, out[i]['raw']) for i in by.get('addr_line', [])]
+        if not self._verify_address_street(address_lines, f, sources):
+            self._street(f, reads, [mats[i] for i in dict.fromkeys(street_lines)], by, out, mats)
         # back to the fields: code, address and issuer lines with dictionary words
         if code_i is not None and f.get('code'):
             out[code_i]['text'] = out[code_i]['value'] = f['code']
@@ -342,9 +346,860 @@ class OCRPostprocessor:
         if self.crops is not None:
             for i in by.get('addr_line', []) + by.get('issuer_line', []):
                 out[i]['text'] = self.crops.words(out[i]['text'], mats[i])
+        street_hint = None
+        if not f.get('street') and not street_lines:
+            # Используем исправленный текст и сохраняем исходный индекс блока,
+            # чтобы исключить подтверждённую улицу при разборе административных полей.
+            corrected = [
+                {'text': text, 'source': i}
+                for i in by.get('addr_line', [])
+                for kind, text in address_pieces(out[i]['text']) if kind == 'place'
+            ]
+            match = self._exact_street(corrected, out)
+            locality_source = 'addr_line'
+            if match is None and len(by.get('addr_line', [])) == 1 and len(corrected) == 1:
+                # На старых штампах город может быть напечатан в шапке,
+                # а в адресной части могут остаться только улица и отдельные номера.
+                match = self._street_from_header(corrected[0], by.get('issuer_line', []), out)
+                locality_source = 'issuer_line'
+            if match is not None:
+                street_line, locality_line, locality, street = match
+                # Повторяем разбор населённого пункта без строки улицы, чтобы сохранить
+                # район, подтверждённый другими строками или справочником.
+                place_reads = {**reads, 'place': [p for p in reads['place'] if p['source'] != street_line['source']]}
+                place = rules.stamp_fields(place_reads, self.dicts, dates[0] if dates else None, None, codes)
+                region = self.dicts.region_by_key2(locality.key[:2])
+                f.update(region=region.name, locality=locality.name, street=street.name)
+                if place.get('region') == region.name and place.get('locality') == locality.name and place.get('district'):
+                    f['district'] = place['district']
+                elif not place.get('district') or locality_source == 'issuer_line':
+                    f.pop('district', None)
+                sources['street'] = {
+                    'field_index': street_line['source'],
+                    'locality_index': locality_line['source'],
+                    'locality_source': locality_source,
+                    'street_key': street.key,
+                }
+                sources['locality'] = {'method': 'exact_pair', 'source': locality_source,
+                                       'field_index': locality_line['source'], 'text': out[locality_line['source']]['raw']}
+
+        if not f.get('street'):
+            exact, street_hint = self._pair_in_header_region(by.get('addr_line', []), by.get('issuer_line', []), out)
+            if exact:
+                previous = dict(sources.get('locality', {}), value=f.get('locality'), region=f.get('region'))
+                f.update(region=exact['region'], locality=exact['locality'], street=exact['street'])
+                sources['locality'] = {
+                    'method': 'exact_pair_in_header_region', 'source': 'addr_line',
+                    'field_index': exact['locality_index'], 'text': out[exact['locality_index']]['raw'],
+                    'region_source': 'issuer_line', 'region_text': exact['region_text'], 'previous': previous,
+                }
+                sources['street'] = {k: exact[k] for k in (
+                    'field_index', 'locality_index', 'locality_source', 'street_key', 'raw_text', 'matched_text',
+                )}
+
+        # Улица может быть уже найдена, а город ещё отсутствовать.
+        # Перед подстановкой города из шапки сверяем пару со справочником.
+        if not f.get('street') or not f.get('locality'):
+            pair = self._confirm_address_pair(by.get('addr_line', []), by.get('issuer_line', []), out, f)
+            if pair:
+                street_index, locality_index, source, locality, street = pair
+                region = self.dicts.region_by_key2(locality.key[:2])
+                if not f.get('street'):
+                    # Значение района могло появиться из блока с улицей.
+                    # Проверяем остальные блоки, прежде чем сохранять район.
+                    other_reads = {**reads, 'place': [
+                        item for item in reads['place'] if item['source'] != street_index
+                    ]}
+                    other = rules.stamp_fields(other_reads, self.dicts, dates[0] if dates else None, None, codes)
+                    if not other.get('district'):
+                        f.pop('district', None)
+                f.setdefault('street', street.name)
+                f.update(locality=locality.name, region=region.name)
+                sources['street'] = {
+                    'field_index': street_index, 'locality_index': locality_index,
+                    'locality_source': source, 'street_key': street.key,
+                }
+                sources['locality'] = {'method': 'exact_pair', 'source': source, 'field_index': locality_index,
+                                       'text': out[locality_index]['raw']}
+
+        if not f.get('street'):
+            match, remaining_hint = self._remaining_street(by.get('addr_line', []), out, f)
+            if match:
+                f['street'] = match['street']
+                sources['street'] = {k: v for k, v in match.items() if k != 'street'}
+            elif street_hint is None:
+                street_hint = remaining_hint or self._street_by_shared_word(by.get('addr_line', []), by.get('issuer_line', []), out)
+        # Ищем улицу в подтверждённом населённом пункте после основных правил.
+        if not f.get('street'):
+            lines = [(i, out[i]['text']) for i in by.get('addr_line', []) if out[i]['text']]
+            street_hint = self._apply_confirmed_street(lines, f, sources, street_hint)
+        if not f.get('street'):
+            street_hint = self._street_from_unmarked_district(address_lines, f, sources, street_hint)
+        if f.get('street'):
+            street_hint = None
+
         for o in out:
             o['changed'] = o['text'] != o['raw']
-        return {'fields': out, 'stamp': {k: f[k] for k in STAMP_FIELDS if f.get(k)}}
+        result = {'fields': out, 'stamp': {k: f[k] for k in STAMP_FIELDS if f.get(k)}}
+        if sources:
+            result['parse_sources'] = sources
+        if street_hint:
+            result['street_hint'] = street_hint
+        locality_hint = self._locality_hint_from_header(by.get('issuer_line', []), out, f, sources)
+        if locality_hint:
+            result['locality_hint'] = locality_hint
+        corrected_address = [(i, out[i]['text']) for i, _ in address_lines]
+        address_search = self._search_ocr_address(address_lines, f, sources, locality_hint, street_hint,
+                                                  corrected_address=corrected_address)
+        if address_search:
+            result['address_search'] = address_search
+        return result
+
+    def search_address_text(self, query, context=None):
+        """Ищет адрес в том же справочнике, который используется для текста штампа."""
+        parts = [part.strip() for part in re.split(r'[,;\n]+', query) if part.strip()]
+        lines = []
+        reads = defaultdict(list)
+        for part in parts:
+            words = rules.tokens(part)
+            # Свободный ввод допускает пробел между городом и названием улицы.
+            start = 1 if words and words[0] in rules.LOCALITY_T else 0
+            if ' '.join(words[start:]) not in self._localities_by_name:
+                for end in range(len(words) - 1, start, -1):
+                    name = ' '.join(words[start:end])
+                    if name in self._localities_by_name and words[end] not in rules.NUM_T:
+                        lines.append(' '.join(words[:end]))
+                        part = ' '.join(words[end:])
+                        break
+            lines.append(part)
+        entries = list(enumerate(lines))
+        for index, text in entries:
+            for kind, value in address_pieces(text):
+                reads[kind].append({'text': value, 'source': index})
+        sources = {}
+        parsed = rules.stamp_fields(dict(reads), self.dicts, None, None, None, provenance=sources)
+        if sources.get('locality', {}).get('method') != 'exact':
+            # Для ручного ввода один однозначный населённый пункт не требует названия региона.
+            explicit_cities = {'Г', 'ГОР', 'ГОРОД'}
+            matches = {}
+            for reading in reads['place']:
+                words = rules.tokens(reading['text'])
+                if not words:
+                    continue
+                marker = words[0] if words[0] in rules.LOCALITY_T else None
+                name = ' '.join(words[1:] if marker else words)
+                for place in self._localities_by_name.get(name, {}).values():
+                    if marker in explicit_cities and place.type != 'ГОРОД':
+                        continue
+                    if marker in ('С', 'СЕЛО') and place.type != 'СЕЛО':
+                        continue
+                    matches[place.key] = place
+            if len(matches) == 1:
+                place = next(iter(matches.values()))
+                region = self.dicts.region_by_key2(place.key[:2])
+                if region:
+                    parsed.update(locality=place.name, region=region.name)
+                    sources['locality'] = {'method': 'exact'}
+        locality_hint = None
+        if context and not any(
+                words[0] in rules.LOCALITY_T
+                for _, text in entries if (words := rules.tokens(text))):
+            places = self._localities_by_name.get(norm(context.get('locality')), {}).values()
+            regions = {region.name for place in places
+                       if (region := self.dicts.region_by_key2(place.key[:2]))
+                       and norm(region.name) == norm(context.get('region'))}
+            if regions:
+                locality_hint = {'locality': norm(context.get('locality')), 'region': next(iter(regions))}
+        return self._search_ocr_address(entries, parsed, sources, locality_hint) or {'query': query}
+
+    def _search_ocr_address(self, lines, parsed, sources, locality_hint, street_hint=None, *, corrected_address=None):
+        if not lines:
+            return None
+        # Строка для оператора сохраняет порядок блоков и подписи числовых полей.
+        parts = [' '.join(text.split()).strip(' ,') for _, text in lines if text.strip(' ,')]
+        pieces = {kind for _, text in lines for kind, _ in address_pieces(text)}
+        numbers = {'house': 'Д.', 'building': 'КОРП.', 'structure': 'СТР.', 'flat': 'КВ.'}
+        parts.extend(f'{label} {parsed[key]}' for key, label in numbers.items()
+                     if parsed.get(key) and key not in pieces)
+        if not parts:
+            return None
+        result = {'query': ', '.join(parts)}
+        locality_source = sources.get('locality') or {}
+        city = {key: parsed[key] for key in ('locality', 'region') if parsed.get(key)}
+        if locality_source.get('source') == 'issuer_line' and city.get('locality'):
+            # Подтверждённый город из шапки тоже нужен при отдельном поиске по строке OCR.
+            result['city_from_header'] = city
+        if locality_source.get('method') not in ('exact', 'exact_pair', 'exact_pair_in_header_region'):
+            village = self._verify_village_address(corrected_address or lines, parsed.get('region'))
+            if village:
+                result['candidates'] = [
+                    {**village, **{k: parsed[k] for k in numbers if parsed.get(k)}}]
+                return result
+            if not locality_hint:
+                return result
+            city = {key: locality_hint[key] for key in ('locality', 'region')}
+            locality_source = {'method': 'exact'}
+            result['city_from_header'] = city
+        checked = city.copy()
+        evidence = {'locality': locality_source}
+        if self._verify_address_street(lines, checked, evidence):
+            entries = [{'street': checked['street'], 'type': evidence['street']['type']}]
+        else:
+            match, alternatives = self._street_in_confirmed_place(lines, city, locality_source)
+            entries = [{'street': match['street']}] if match else []
+            if alternatives and alternatives.get('alternatives'):
+                entries = alternatives['alternatives']
+        # Подсказка по сохранившемуся слову дополняет поиск в том же городе.
+        if not entries and street_hint and street_hint.get('street') and (
+                norm(street_hint.get('locality')) == norm(city.get('locality'))):
+            entries = [{**{k: street_hint[k] for k in ('street', 'street_key', 'type') if street_hint.get(k)},
+                        'suggested': True}]
+        if entries:
+            result['candidates'] = [
+                {**city, **entry, **{k: parsed[k] for k in numbers if parsed.get(k)}} for entry in entries]
+        return result
+
+    def _verify_village_address(self, lines, region_name):
+        # Запись села должна быть дочерней для явно указанного города.
+        cities = {}
+        villages = []
+        for index, text in lines:
+            marker, *words = rules.tokens(self._street_line_name(text)) or ['']
+            if marker in ('Г', 'ГОР', 'ГОРОД'):
+                for city in self._localities_by_name.get(' '.join(words), {}).values():
+                    region = self.dicts.region_by_key2(city.key[:2])
+                    if city.type == 'ГОРОД' and region and norm(region.name) == norm(region_name):
+                        cities[city.key] = (index, region)
+            elif marker in ('С', 'СЕЛО') and words:
+                villages.append((index, ' '.join(words)))
+        if len(cities) != 1 or len(villages) != 1:
+            return None
+        city_key, (city_index, region) = next(iter(cities.items()))
+        village_index, village_name = villages[0]
+        if village_index <= city_index:
+            return None
+        places = [place for place in self.dicts.book.children(city_key)
+                  if place.type == 'СЕЛО' and norm(place.name) == village_name]
+        if len(places) != 1:
+            return None
+        place = places[0]
+        names = set()
+        for index, text in lines:
+            if index <= village_index:
+                continue
+            words = rules.tokens(self._street_line_name(text))
+            if words and words[0] in ('УЛ', 'УЛИЦА'):
+                words = words[1:]
+            if words and not set(words) & (rules.ALL_T | rules.NUM_T):
+                names.add(self._verified_street_key(words))
+        matches = [street for street in self.dicts.book.streets(place)
+                   if self._verified_street_key(rules.tokens(street.name)) in names]
+        if len({(street.name, street.type) for street in matches}) != 1:
+            return None
+        street = matches[0]
+        return {'locality': place.name, 'region': region.name, 'street': street.name, 'type': street.type}
+
+    def _locality_hint_from_header(self, indices, fields, parsed, sources):
+        # Шапка может указывать место выдачи, поэтому найденный город остаётся подсказкой.
+        if (sources.get('locality') or {}).get('method') in ('exact', 'exact_pair', 'exact_pair_in_header_region'):
+            return None
+        candidates = {city.key: (index, city) for index, city in self._header_cities(indices, fields)}
+        if len(candidates) != 1:
+            return None
+        index, city = next(iter(candidates.values()))
+        if norm(parsed.get('locality')) == norm(city.name):
+            return None
+        region = self.dicts.region_by_key2(city.key[:2])
+        if region is None:
+            return None
+        return {'locality': city.name, 'region': region.name, 'method': 'explicit_city_in_header',
+                'field_index': index, 'locality_key': city.key, 'text': fields[index]['text']}
+
+    @cached_property
+    def _localities_by_name(self):
+        names = defaultdict(dict)
+        for region in self.dicts.regions:
+            places = self.dicts.locs(region.key)
+            if region.type == 'ГОРОД':
+                places = (*places, region)
+            for place in places:
+                names[norm(place.name)][place.key] = place
+        return names
+
+    @staticmethod
+    def _street_line_name(text):
+        # В одном блоке с улицей могут быть номера дома и квартиры.
+        return re.split(
+            r'[,;]|\s+(?:Д\.?|ДОМ|К\.?|КОРП\.?|КОРПУС|КВ\.?|КВАРТИРА|СТР\.?)\s*\d',
+            norm(text), maxsplit=1,
+        )[0].strip(' .')
+
+    def _verify_address_street(self, lines, parsed, sources):
+        # Составной результат может содержать два явно указанных адреса.
+        if '/' in parsed.get('street', ''):
+            return False
+        # Явный тип населённого пункта ограничивает поиск одноимённых записей.
+        locality = norm(parsed.get('locality'))
+        if not locality or sources.get('locality', {}).get('method') not in (
+                'exact', 'exact_pair', 'exact_pair_in_header_region'):
+            return False
+        city_markers = {'Г', 'ГОР', 'ГОРОД'}
+        city_name = rules.tokens(locality)
+        city_lines = [
+            i for i, text in lines if (words := rules.tokens(text))
+            and words[0] in city_markers and words[1:1 + len(city_name)] == city_name
+        ]
+        places = [place for place in self._localities_by_name.get(locality, {}).values()
+                  if (region := self.dicts.region_by_key2(place.key[:2]))
+                  and norm(region.name) == norm(parsed.get('region'))
+                  and (not city_lines or place.type == 'ГОРОД')]
+        if len(places) != 1:
+            return False
+        types = {'УЛ': 'УЛИЦА', 'УЛИЦА': 'УЛИЦА', 'ПР-КТ': 'ПРОСПЕКТ',
+                 'ПЕР': 'ПЕРЕУЛОК', 'ПР-Д': 'ПРОЕЗД', 'ПРОЕЗД': 'ПРОЕЗД'}
+        candidates = []
+        pending = None
+        for i, text in lines:
+            words = rules.tokens(self._street_line_name(text))
+            if pending:
+                marker_index, kind, prefix = pending
+                if words and words[0] not in rules.ALL_T | rules.NUM_T:
+                    candidates.append((2, i, marker_index, kind, prefix + words))
+                pending = None
+            for kind, piece in address_pieces(text):
+                label, *name = rules.tokens(piece)
+                if kind == 'street' and label in types and name and name not in (['ИМ'], ['ИМЕНИ']):
+                    candidates.append((2, i, i, types[label], name))
+            label_tail = re.search(
+                r'(?:^|[\s,])(УЛ|УЛИЦА|ПР-КТ|ПЕР|ПР-Д|ПРОЕЗД)[\s.,]*(?:(ИМ(?:ЕНИ)?)[\s.,]*)?$', norm(text))
+            if label_tail:
+                label, prefix = label_tail.groups()
+                pending = (i, types[label], [prefix] if prefix else [])
+            if city_lines and i > city_lines[-1] and len(words) >= 3 and words[0].isalpha():
+                # Перед полным нумерованным названием может стоять повреждённая пометка.
+                if re.fullmatch(r'\d+-(?:Я|Й|АЯ|ЫЙ|ОЙ)', words[1]) and words[0] not in rules.ALL_T | rules.NUM_T:
+                    candidates.append((1, i, None, None, words[1:]))
+        if not candidates:
+            return False
+        hits = []
+        for priority, i, marker_index, kind, words in candidates:
+            for street in self.dicts.book.streets(places[0]):
+                if (kind is None or street.type == kind) and (
+                        self._verified_street_key(words) == self._verified_street_key(rules.tokens(street.name))):
+                    hits.append((priority, i, marker_index, street))
+        if not hits:
+            return False
+        highest = max(hit[0] for hit in hits)
+        matches = [hit for hit in hits if hit[0] == highest]
+        if len({(hit[3].name, hit[3].type) for hit in matches}) != 1:
+            return False
+        _, index, marker_index, street = matches[0]
+        keys = sorted({hit[3].key for hit in matches})
+        parsed['street'] = street.name
+        # Убираем район только при совпадении со строкой улицы и отсутствии отдельного подтверждения.
+        district = parsed.get('district')
+        if district and rules._key(district) == rules._key(street.name) and not any(
+                rules._key(seg['raw']) == rules._key(district)
+                for i, text in lines if i != index for seg in rules.segments([text])):
+            parsed.pop('district', None)
+        method = 'split_label' if marker_index is not None and marker_index != index else 'verified_address'
+        sources['street'] = {'method': method, 'field_index': index, 'marker_index': marker_index,
+                             'type': street.type}
+        sources['street'].update({'street_key': keys[0]} if len(keys) == 1 else {'street_keys': keys})
+        return True
+
+    def _verified_street_key(self, words):
+        # Сверяем варианты юбилейного названия, сохраняя число и остальные слова.
+        name = re.sub(r'^(\d+)(?: |-)ЛЕТ(?:ИЯ)?(?= )', r'\1-ЛЕТИЯ', ' '.join(words))
+        return self._numbered_street_key(name.split())
+
+    def _street_from_unmarked_district(self, lines, parsed, sources, hint):
+        district = parsed.get('district')
+        if not district or not (parsed.get('house') or parsed.get('flat')) or (hint or {}).get('alternatives'):
+            return hint
+        # Явный район сохраняем, даже если его название есть в справочнике улиц.
+        if any(seg['kind'] == 'district' and rules._key(seg['raw']) == rules._key(district)
+               for seg in rules.segments([text for _, text in lines])):
+            return hint
+        key = self._verified_street_key(rules.tokens(district))
+        index = next((i for i, text in lines
+                      if self._verified_street_key(rules.tokens(self._street_line_name(text))) == key), None)
+        if index is None:
+            return hint
+        # Строки с явной пометкой другого типа уже проверены отдельным правилом.
+        if any(next_index == index and re.search(
+                r'(?:^|[\s,])(?:УЛ|УЛИЦА|ПР-КТ|ПЕР|ПР-Д|ПРОЕЗД)[\s.,]*$', norm(text))
+               for (_, text), (next_index, _) in zip(lines, lines[1:])):
+            return hint
+        locality = parsed.get('locality')
+        if not locality:
+            return hint or {'street': district, 'field_index': index, 'method': 'unmarked_district_candidate'}
+        if sources.get('locality', {}).get('method') not in ('exact', 'exact_pair', 'exact_pair_in_header_region'):
+            return hint
+        places = [place for place in self._localities_by_name.get(norm(locality), {}).values()
+                  if (region := self.dicts.region_by_key2(place.key[:2]))
+                  and norm(region.name) == norm(parsed.get('region'))]
+        if len(places) != 1:
+            return hint
+        entries = [street for street in self.dicts.book.streets(places[0])
+                   if self._verified_street_key(rules.tokens(street.name)) == key]
+        if not entries or {entry.type for entry in entries} != {'УЛИЦА'} or len({entry.name for entry in entries}) != 1:
+            return hint
+        keys = sorted({entry.key for entry in entries})
+        parsed['street'] = entries[0].name
+        parsed.pop('district')
+        sources['street'] = {'method': 'confirmed_unmarked_district', 'field_index': index}
+        sources['street'].update({'street_key': keys[0]} if len(keys) == 1 else {'street_keys': keys})
+        return None
+
+    def _apply_confirmed_street(self, lines, parsed, sources, hint):
+        if parsed.get('street'):
+            return hint
+        match, late_hint = self._street_in_confirmed_place(lines, parsed, sources.get('locality'))
+        if not match:
+            # Дополняем прежнюю подсказку, если полное имя указывает на ту же запись.
+            if hint and late_hint and late_hint.get('street_key') == hint.get('street_key'):
+                return {**hint, **late_hint}
+            # Показываем все точные совпадения, если прежняя подсказка даёт один вариант.
+            if late_hint and late_hint.get('alternatives'):
+                return late_hint
+            return hint or late_hint
+        parsed['street'] = match['street']
+        district = parsed.get('district')
+        if district and rules._key(district) == rules._key(match['street']):
+            # Сохраняем явно обозначенный район, даже если его название совпадает с улицей.
+            typed = rules.segments([text for _, text in lines])
+            if not any(seg['kind'] == 'district' and rules._key(seg['raw']) == rules._key(district) for seg in typed):
+                parsed.pop('district', None)
+        sources['street'] = {key: value for key, value in match.items() if key != 'street'}
+        return None
+
+    def _street_in_confirmed_place(self, lines, parsed, locality_source):
+        """Сверяет улицу со справочником подтверждённого населённого пункта."""
+        # Приблизительно найденный город может дать улицу по другому адресу.
+        # Требуем единственную запись населённого пункта в выбранном регионе.
+        if (locality_source or {}).get('method') not in ('exact', 'exact_pair', 'exact_pair_in_header_region'):
+            return None, None
+        places = [p for p in self._localities_by_name.get(norm(parsed.get('locality')), {}).values()
+                  if (region := self.dicts.region_by_key2(p.key[:2]))
+                  and norm(region.name) == norm(parsed.get('region'))]
+        if len(places) != 1:
+            return None, None
+        place = places[0]
+        streets = self.dicts.book.streets(place)
+        place_name = norm(place.name)
+        place_indices = [
+            i for i, text in lines
+            if norm(text).strip(' .,') == place_name
+            or any(seg['kind'] == 'locality' and norm(seg['raw']) == place_name for seg in rules.segments([text]))
+        ]
+        place_index = max(place_indices, default=-1)
+
+        # На старом штампе «ул.», «пр-кт» или «пер.» могут стоять в конце блока,
+        # а название — в следующем блоке.
+        # Сверяем название только с записями указанного типа.
+        split_types = {'УЛ': 'УЛИЦА', 'УЛИЦА': 'УЛИЦА', 'ПР-КТ': 'ПРОСПЕКТ', 'ПЕР': 'ПЕРЕУЛОК'}
+        split_matches = {}
+        non_street_indices = set()
+        for (marker_index, text), (i, continuation) in zip(lines, lines[1:]):
+            marker = re.search(r'(?:^|[\s,])(УЛ|УЛИЦА|ПР-КТ|ПЕР)[\s.,]*(?:(ИМ(?:ЕНИ)?)[\s.,]*)?$', norm(text))
+            if not marker:
+                continue
+            label, prefix = marker.groups()
+            street_type = split_types[label]
+            if street_type != 'УЛИЦА':
+                non_street_indices.add(i)
+            name = self._street_line_name(continuation)
+            if not name or not name[0].isalpha():
+                continue
+            if prefix:
+                name = f'{prefix} {name}'
+            for street in streets:
+                if street.type == street_type and rules.tokens(street.name) == rules.tokens(name):
+                    split_matches[street.key] = {
+                        'street': street.name, 'field_index': i, 'marker_index': marker_index,
+                        'street_key': street.key, 'method': 'split_label',
+                    }
+        if split_matches:
+            return (next(iter(split_matches.values())) if len(split_matches) == 1 else None), None
+
+        candidates = []
+        markers = rules.ALL_T | rules.NUM_T
+        for i, text in lines:
+            if i <= place_index:
+                # Строка без пометки перед населённым пунктом может обозначать район.
+                continue
+            if i in non_street_indices:
+                # После «пр-кт» или «пер.» не ищем совпадения среди объектов другого типа.
+                continue
+            words = rules.tokens(self._street_line_name(text))
+            if (words and not markers.intersection(words)
+                    and ' '.join(words) != norm(place.name) and not any(word.isdigit() for word in words)):
+                candidates.append((i, words))
+
+        # Без пометки типа одно имя может совпасть и с улицей, и с площадью.
+        matches = {}
+        for i, words in candidates:
+            for street in streets:
+                if rules.tokens(street.name) == words:
+                    matches[street.key] = (i, street)
+        if len(matches) == 1:
+            i, street = next(iter(matches.values()))
+            return {'street': street.name, 'field_index': i, 'street_key': street.key,
+                    'method': 'confirmed_locality'}, None
+        if matches:
+            variants = [{'street': s.name, 'type': s.type, 'street_key': s.key}
+                        for _, s in sorted(matches.values(), key=lambda item: (item[1].type, item[1].name))]
+            return None, {'locality': place.name, 'method': 'ambiguous_street', 'alternatives': variants}
+
+        # Для подсказки требуем совпадения двух целых слов и сравниваем название полностью.
+        similar = {}
+        for i, words in candidates:
+            if len(words) < 2:
+                continue
+            for street in streets:
+                street_words = rules.tokens(street.name)
+                if len(set(words) & set(street_words)) < 2:
+                    continue
+                distance = Levenshtein.distance(' '.join(words), ' '.join(street_words))
+                if street.key not in similar or distance < similar[street.key][0]:
+                    similar[street.key] = (distance, i, street)
+        ranked = sorted(similar.values(), key=lambda item: item[0])
+        # Допускаем до двух правок. Следующий кандидат должен требовать ещё хотя бы две.
+        if ranked and ranked[0][0] <= 2 and (len(ranked) == 1 or ranked[1][0] >= ranked[0][0] + 2):
+            distance, i, street = ranked[0]
+            return None, {'street': street.name, 'type': street.type, 'locality': place.name,
+                          'street_key': street.key, 'field_index': i, 'distance': distance,
+                          'method': 'similar_full_street'}
+        return None, None
+
+    def _explicit_regions(self, words):
+        """Ищет название региона рядом с обозначением его типа."""
+        for region in self.dicts.regions:
+            if region.type == 'ГОРОД':
+                continue
+            width = len(rules.tokens(region.name))
+            key = rules._key(region.name)
+            for start in range(len(words) - width + 1):
+                end = start + width
+                typed = ((start > 0 and words[start - 1] in rules.REGION_T)
+                         or (end < len(words) and words[end] in rules.REGION_T))
+                if typed and rules._key(' '.join(words[start:end])) == key:
+                    yield region
+                    break
+
+    def _pair_in_header_region(self, address_indices, header_indices, fields):
+        """Сверяет населённый пункт с указанным типом и отдельную строку улицы по региону из шапки."""
+        if len(address_indices) < 2 or not header_indices:
+            return None, None
+        header = ' '.join(fields[i]['raw'] for i in header_indices)
+        regions = list(self._explicit_regions(rules.tokens(header)))
+        if len(regions) != 1:
+            return None, None
+        region = regions[0]
+        lines = {i: rules.tokens(fields[i]['raw']) for i in address_indices}
+        address_regions = {r.key for r in self._explicit_regions([word for words in lines.values() for word in words])}
+        if address_regions - {region.key}:
+            return None, None
+
+        locality_types = {
+            'Г': {'ГОРОД'}, 'ГОР': {'ГОРОД'}, 'ГОРОД': {'ГОРОД'},
+            'С': {'СЕЛО'}, 'СЕЛО': {'СЕЛО'}, 'Д': {'ДЕРЕВНЯ'}, 'ДЕР': {'ДЕРЕВНЯ'},
+            'ПОС': {'ПОСЕЛОК', 'ПОСЕЛЕНИЕ', 'ПОСЕЛОК ГОРОДСКОГО ТИПА'},
+        }
+        place_lines = [(i, ' '.join(words[1:]), locality_types[words[0]])
+                       for i, words in lines.items() if len(words) > 1 and words[0] in locality_types]
+        if len(place_lines) != 1:
+            return None, None
+        locality_index, name, types = place_lines[0]
+        markers = rules.REGION_T | rules.DISTRICT_T | rules.LOCALITY_T | rules.NUM_T
+        street_lines = {i: words[1:] if words[0] in ('УЛ', 'УЛИЦА') else words
+                        for i, words in lines.items()
+                        if i > locality_index and words and not markers.intersection(words)}
+        if not street_lines:
+            return None, None
+        street_variants = {}
+        for i, words in street_lines.items():
+            street_variants[i] = {tuple(words): fields[i]['raw']}
+            corrected = rules.tokens(fields[i]['text'])
+            if corrected and corrected[0] in ('УЛ', 'УЛИЦА'):
+                corrected = corrected[1:]
+            # Постобработка могла исправить один символ («МЯЧУРИНА» → «МИЧУРИНА»).
+            # Для сверки сохраняем оба варианта.
+            raw_name, corrected_name = ' '.join(words), ' '.join(corrected)
+            if len(raw_name) == len(corrected_name) and Levenshtein.distance(raw_name, corrected_name) == 1:
+                street_variants[i][tuple(corrected)] = fields[i]['text']
+
+        exact, approximate = {}, {}
+        for place in self.dicts.locs(region.key):
+            if norm(place.type) not in types:
+                continue
+            distance = Levenshtein.distance(name, norm(place.name), score_cutoff=2)
+            if distance and (distance > 2 or len(name) < 7 or len(place.name) < 7):
+                continue
+            for street in self.dicts.book.streets(place):
+                if street.type != 'УЛИЦА':
+                    continue
+                street_words = tuple(rules.tokens(street.name))
+                for index, variants in street_variants.items():
+                    if street_words in variants:
+                        matches = approximate if distance else exact
+                        matches[(place.key, street.key)] = {
+                            'field_index': index, 'locality_index': locality_index,
+                            'locality_source': 'addr_line', 'street_key': street.key,
+                            'street': street.name, 'locality': place.name, 'region': region.name,
+                            'region_text': header, 'method': 'approximate_locality' if distance else 'exact_pair',
+                            'raw_text': fields[index]['raw'], 'matched_text': variants[street_words],
+                        }
+        if len(exact) == 1:
+            return next(iter(exact.values())), None
+        if not exact and len(approximate) == 1:
+            return None, next(iter(approximate.values()))
+        return None, None
+
+    def _remaining_street(self, indices, fields, parsed):
+        """Проверяет строку целиком, если штатный разбор оставил улицу пустой."""
+        if len(indices) < 2:
+            return None, None
+        street_index = indices[-1]
+        street_words = rules.tokens(fields[street_index]['text'])
+        if not street_words or set(street_words) & (rules.REGION_T | rules.DISTRICT_T):
+            return None, None
+
+        locality_name = norm(parsed.get('locality'))
+        region_name = norm(parsed.get('region'))
+        locations = {}
+        for index in indices[:-1]:
+            words = rules.tokens(fields[index]['text'])
+            if not words:
+                continue
+            marker = words[0] if words[0] in rules.LOCALITY_T else None
+            name = ' '.join(words[1:] if marker else words)
+            corrected_city = False
+            if not name or (not marker and locality_name and name != locality_name):
+                # Допускаем один лишний символ с любого края названия города («НМОСКВА»).
+                # Замены внутри названия оставляют совпадение неоднозначным.
+                if not locality_name or len(name) != len(locality_name) + 1 or locality_name not in (name[1:], name[:-1]):
+                    continue
+                name = locality_name
+                corrected_city = True
+            for place in self._localities_by_name.get(name, {}).values():
+                if marker in ('Г', 'ГОР', 'ГОРОД') and place.type != 'ГОРОД':
+                    continue
+                if corrected_city and place.type != 'ГОРОД':
+                    continue
+                region = self.dicts.region_by_key2(place.key[:2])
+                if region_name and region and norm(region.name) != region_name:
+                    continue
+                locations[place.key] = (index, marker, place)
+        if len(locations) != 1:
+            return None, None
+
+        index, marker, place = next(iter(locations.values()))
+        # При расхождении типа со справочником оставляем результат подсказкой.
+        conflict = marker in ('С', 'СЕЛО') and place.type != 'СЕЛО'
+        key = self._numbered_street_key(street_words)
+        exact, hints = {}, {}
+        for street in self.dicts.book.streets(place):
+            if street.type != 'УЛИЦА':
+                continue
+            candidate = rules.tokens(street.name)
+            evidence = {'field_index': street_index, 'locality_index': index,
+                        'locality_source': 'addr_line', 'street_key': street.key, 'street': street.name}
+            if self._numbered_street_key(candidate) == key:
+                exact[street.key] = evidence
+            elif (len(street_words) == len(candidate) == 2
+                  and street_words[0][:1] == candidate[0][:1]
+                  and min(len(street_words[1]), len(candidate[1])) >= 5
+                  and Levenshtein.distance(street_words[1], candidate[1]) <= 2
+                  and (street_words[1] == candidate[1] or min(len(street_words[0]), len(candidate[0])) == 1)):
+                hints[street.key] = {**evidence, 'locality': place.name}
+        if len(exact) == 1 and not conflict:
+            return next(iter(exact.values())), None
+        if not exact and len(hints) == 1:
+            return None, next(iter(hints.values()))
+        return None, None
+
+    @staticmethod
+    def _numbered_street_key(words):
+        if len(words) > 1 and re.fullmatch(r'\d+-(?:Я|Й|АЯ|ЫЙ|ОЙ)', words[0]):
+            return (*words[1:], words[0])
+        return tuple(words)
+
+    def _exact_street(self, places, fields):
+        """Ищет единственную улицу в населённом пункте, явно указанном строкой выше."""
+        markers = rules.REGION_T | rules.DISTRICT_T | rules.LOCALITY_T | rules.STREET_T | rules.NUM_T
+        localities, candidates, region_keys = [], [], set()
+        for line in places:
+            tokens = rules.tokens(line['text'])
+            if not tokens:
+                continue
+            if set(tokens) & rules.REGION_T:
+                name = ' '.join(t for t in tokens if t not in rules.REGION_T)
+                region_keys.update(r.key for r in self.dicts.regions if norm(r.name) == name)
+            elif len(tokens) > 1 and tokens[0] in rules.LOCALITY_T and not markers.intersection(tokens[1:]):
+                localities.append((line, tokens[0], ' '.join(tokens[1:])))
+            elif not markers.intersection(tokens):
+                raw = fields[line['source']]['raw']
+                if len(address_pieces(raw)) == 1 and not markers.intersection(rules.tokens(raw)):
+                    candidates.append((line, ' '.join(tokens)))
+        if len(localities) != 1 or not candidates:
+            return None
+        locality_line, marker, name = localities[0]
+        hits = {}
+        for locality in self._localities_by_name.get(name, {}).values():
+            if region_keys and locality.key[:2] not in region_keys:
+                continue
+            if marker in ('Г', 'ГОР', 'ГОРОД') and locality.type != 'ГОРОД':
+                continue
+            for street in self.dicts.book.streets(locality):
+                for line, text in candidates:
+                    if line['source'] > locality_line['source'] and street.type == 'УЛИЦА' and norm(street.name) == text:
+                        hits[(line['source'], street.key)] = (line, locality_line, locality, street)
+        return next(iter(hits.values())) if len(hits) == 1 else None
+
+    @cached_property
+    def _cities_by_stem(self):
+        cities = defaultdict(dict)
+        for places in self._localities_by_name.values():
+            for place in places.values():
+                if place.type == 'ГОРОД':
+                    cities[rules._key(place.name)][place.key] = place
+        return cities
+
+    def _street_from_header(self, line, header_indices, fields):
+        """Сверяет улицу без пометки с городом, явно указанным в шапке."""
+        # Убираем случайную точку или кавычку по краям блока.
+        # Пунктуацию внутри названия учитываем при точной сверке со справочником.
+        address = norm(fields[line['source']]['text']).strip(' .,;:!"()')
+        raw = fields[line['source']]['raw']
+        markers = rules.ALL_T | rules.NUM_T
+        if (len(address_pieces(raw)) != 1
+                or markers.intersection(rules.tokens(raw) + rules.tokens(address))
+                or not re.fullmatch(r'[А-Я-]+(?: [А-Я-]+)*', address)):
+            return None
+
+        hits = {}
+        for i, locality in self._header_cities(header_indices, fields):
+            for street in self.dicts.book.streets(locality):
+                if street.type == 'УЛИЦА' and norm(street.name) == address:
+                    hits[(locality.key, street.key)] = (line, {'source': i}, locality, street)
+        return next(iter(hits.values())) if len(hits) == 1 else None
+
+    def _header_cities(self, indices, fields):
+        for i in indices:
+            # Маркер города может стоять после ведомства, как в «ПВО УВД Г. УССУРИЙСКА».
+            # Читаем название города до знака препинания или конца строки с учётом склонения.
+            for city in re.finditer(
+                r'(?<![А-Я0-9-])(?:Г(?:ОР)?\s*\.\s*|Г(?:ОР)?\s+|ГОРОД(?:А|У|Е)?\s+)([А-Я-]+(?: [А-Я-]+)*)(?=\s*[.,;:!"()]|$)',
+                norm(fields[i]['text']),
+            ):
+                # Возвращаем название к словарной форме по основе («ЧЕЛЯБИНСКА» → «ЧЕЛЯБИНСК»).
+                # Прилагательные в названиях районов обрабатывает adj_nom().
+                for locality in self._cities_by_stem.get(rules._key(city[1]), {}).values():
+                    yield i, locality
+
+    def _confirm_address_pair(self, address_indices, header_indices, fields, parsed):
+        """Ищет точное совпадение улицы в городе, подтверждённом другим блоком."""
+        city_markers = {'Г', 'ГОР', 'ГОРОД', 'ГОРОДА', 'ГОРОДУ', 'ГОРОДЕ'}
+        city_lines = {}
+        city_crop_indices = set()
+        for i in address_indices:
+            for segment in rules.segments([fields[i]['text']]):
+                if segment['kind'] == 'locality':
+                    city_crop_indices.add(i)
+            words = rules.tokens(fields[i]['text'])
+            if not words:
+                continue
+            marked = words[0] in city_markers
+            name = ' '.join(words[1:] if marked else words)
+            for city in self._localities_by_name.get(name, {}).values():
+                if city.type == 'ГОРОД':
+                    city_lines[city.key] = (i, city)
+
+        if city_lines:
+            locations, source = city_lines, 'addr_line'
+        else:
+            locations = {city.key: (i, city) for i, city in self._header_cities(header_indices, fields)}
+            source = 'issuer_line'
+        if len(locations) != 1:
+            return None
+
+        city_index, city = next(iter(locations.values()))
+        type_names = {
+            'УЛ': 'УЛИЦА', 'УЛИЦА': 'УЛИЦА', 'ПР': 'ПРОСПЕКТ', 'ПР-КТ': 'ПРОСПЕКТ',
+            'ПР-Т': 'ПРОСПЕКТ', 'ПРОСП': 'ПРОСПЕКТ', 'ПРОСПЕКТ': 'ПРОСПЕКТ',
+            'ПЕР': 'ПЕРЕУЛОК', 'ПЕРЕУЛОК': 'ПЕРЕУЛОК', 'ПР-Д': 'ПРОЕЗД', 'ПРОЕЗД': 'ПРОЕЗД',
+        }
+        hits = {}
+        known_street = rules.tokens(parsed.get('street') or '')
+        for i in address_indices:
+            if i == city_index or (source == 'addr_line' and i < city_index):
+                continue
+            for text in dict.fromkeys((fields[i]['text'], fields[i]['raw'])):
+                words = rules.tokens(text)
+                if not words or set(words) & (rules.REGION_T | rules.DISTRICT_T):
+                    continue
+                street_type = type_names.get(words[0])
+                name = words[1:] if street_type else words
+                # Начало слова «ГОРЬКОГО» можно ошибочно принять за маркер города.
+                # В таком случае проверяем весь блок целиком.
+                if i in city_crop_indices and words[0] in rules.LOCALITY_T:
+                    continue
+                if not name or (known_street and name != known_street):
+                    continue
+                for street in self.dicts.book.streets(city):
+                    if (street_type is None or street_type == street.type) and rules.tokens(street.name) == name:
+                        hits[(i, street.key)] = (i, city_index, source, city, street)
+        return next(iter(hits.values())) if len(hits) == 1 else None
+
+    def _street_by_shared_word(self, address_indices, header_indices, fields):
+        """Предлагает одну улицу из справочника по целому распознанному слову."""
+        if not address_indices:
+            return None
+        street_index = address_indices[-1]
+        words = rules.tokens(fields[street_index]['text'])
+        markers = rules.ALL_T | rules.NUM_T
+        if len(words) < 2 or markers.intersection(words) or any(not word.isalpha() for word in words):
+            return None
+        shared_candidates = {word for word in words if len(word) >= 4}
+        if not shared_candidates:
+            return None
+
+        places = [s for i in address_indices for s in rules.segments([fields[i]['text']])]
+        city_lines = [
+            (i, tokens) for i in address_indices[:-1]
+            if (tokens := rules.tokens(fields[i]['text'])) and tokens[0] in ('Г', 'ГОР', 'ГОРОД')
+        ]
+        if len(city_lines) == 1:
+            i, tokens = city_lines[0]
+            regions = {norm(s['raw']) for s in places if s['kind'] == 'region'}
+            locations = {
+                p.key: (i, p) for p in self._localities_by_name.get(' '.join(tokens[1:]), {}).values()
+                if p.type == 'ГОРОД'
+                and (not regions or norm(self.dicts.region_by_key2(p.key[:2]).name) in regions)
+            }
+            source = 'addr_line'
+        elif len(address_indices) == 1:
+            locations = {p.key: (i, p) for i, p in self._header_cities(header_indices, fields)}
+            source = 'issuer_line'
+        else:
+            return None
+        if len(locations) != 1:
+            return None
+
+        index, locality = next(iter(locations.values()))
+        hits = {}
+        for street in self.dicts.book.streets(locality):
+            candidate = rules.tokens(street.name)
+            common = shared_candidates.intersection(candidate)
+            if street.type == 'УЛИЦА' and common and candidate != words:
+                hits[street.key] = {
+                    'field_index': street_index, 'locality_index': index,
+                    'locality_source': source, 'street_key': street.key,
+                    'locality': locality.name, 'street': street.name, 'matched_words': sorted(common),
+                }
+        return next(iter(hits.values())) if len(hits) == 1 else None
 
     # ---------------------------------------------------------------------------- place on the matrix
     #: fields chosen on the matrices of the place boxes, in this order (each narrows the next)

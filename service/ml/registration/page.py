@@ -259,6 +259,14 @@ class RegistrationReader:
                      'fields': fields, 'ocr': dict(res['fields']), 'boxes': boxes}
             if 'parsed' in res:
                 entry['parsed'] = res['parsed']
+            if 'parse_sources' in res:
+                entry['parse_sources'] = res['parse_sources']
+            if 'street_hint' in res:
+                entry['street_hint'] = res['street_hint']
+            if 'locality_hint' in res:
+                entry['locality_hint'] = res['locality_hint']
+            if 'address_search' in res:
+                entry['address_search'] = res['address_search']
             stamps.append(entry)
         order_by = self._order_and_links(stamps)
         notes = []

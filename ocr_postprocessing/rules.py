@@ -326,6 +326,8 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
             if p is not None and sc >= 85:
                 region, out['region'] = p, p.name
                 sg['fed'] = True
+                federal_source = {'method': 'exact' if tokens(sg['raw']) == tokens(p.name) else 'approximate',
+                                  'text': sg['raw'], 'score': sc}
                 break
     # 1) region
     best = (0.0, None, None)
@@ -377,10 +379,13 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
         if p is not None and sc >= 75:
             loc = p
             out['locality'] = p.name
+            out['_locality_source'] = {'method': 'exact' if tokens(sg['raw']) == tokens(p.name) else 'approximate',
+                                       'text': sg['raw'], 'score': sc}
             if region is None:
                 region = d.region_by_key2(p.key[:2])
         elif sg['kind'] == 'locality' and not re.search(r'\d', sg['raw']):
             out['locality'] = sg['raw']            # untyped and not in the dictionary - not a locality (rather a district)
+            out['_locality_source'] = {'method': 'ocr_only', 'text': sg['raw']}
         if 'locality' in out:
             segs = [x for x in segs if x is not sg]
     if upper is not None:
@@ -389,6 +394,7 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
     fed = any(x.get('fed') for x in segs)
     if fed and 'locality' not in out:
         out['locality'] = region.name
+        out['_locality_source'] = federal_source
     segs = [x for x in segs if not x.get('fed')]
     # 3) district: a piece typed as a district, else the best remaining one among the region's districts;
     #    in a city - a remaining untyped piece: a city district, absent from the districts dictionary
@@ -413,6 +419,7 @@ def place_fields(reads: dict, code: str | None, d: Dicts) -> dict:
             c = _center(ws, pool)
             if c is not None:
                 out['locality'], loc = c.name, c
+                out['_locality_source'] = {'method': 'inferred', 'text': ' '.join(ws)}
                 out['_weak'] = True                  # inferred, not read: the chain may replace it
                 break
     if 'region' not in out and region:
@@ -555,7 +562,7 @@ def code_by_place(cs: dict | None, region: Place | None, loc: Place | None, area
 
 
 def stamp_fields(reads: dict, d: Dicts, date: str | None = None, nums: dict | None = None,
-                 codes: dict | None = None, use_chain: bool = True) -> dict:
+                 codes: dict | None = None, use_chain: bool = True, provenance: dict | None = None) -> dict:
     out = dict(numbers(reads, nums))
     code = code_field(reads, d)
     pl = place_fields(reads, code, d)
@@ -573,6 +580,7 @@ def stamp_fields(reads: dict, d: Dicts, date: str | None = None, nums: dict | No
             if weak and (sl >= 80 if cur is None else sl >= 90):
                 pl['region'], pl['_region'] = region.name, region
                 pl['locality'], pl['_loc'] = L.name, L
+                pl['_locality_source'] = {'method': 'inferred', 'source': 'address_chain', 'score': sl}
         if pl.get('_loc') is not None:
             area, city = parents(pl['_loc'], d)
             up = city or area
@@ -590,6 +598,8 @@ def stamp_fields(reads: dict, d: Dicts, date: str | None = None, nums: dict | No
     if date:
         out['date'] = date
     fms_fill(out, pl, d)
+    if provenance is not None and out.get('locality'):
+        provenance['locality'] = pl.get('_locality_source') or {'method': 'inferred', 'source': 'department_code'}
     return out
 
 

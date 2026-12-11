@@ -92,6 +92,10 @@ class StampReader:
 
             postprocessor = getattr(self, 'postprocessor', None)
             parsed = None
+            parse_sources = None
+            street_hint = None
+            locality_hint = None
+            address_search = None
             if postprocessor is not None and entries:
                 pp_res = postprocessor.process_crops([
                     {'label': e['field'], 'probs': e['probs'], 'idx': i}
@@ -99,6 +103,10 @@ class StampReader:
                 ])
                 texts_by_idx = {f['idx']: f['text'] for f in pp_res['fields']}
                 parsed = dict(pp_res.get('stamp') or {})
+                parse_sources = pp_res.get('parse_sources')
+                street_hint = pp_res.get('street_hint')
+                locality_hint = pp_res.get('locality_hint')
+                address_search = pp_res.get('address_search')
                 texts = [texts_by_idx.get(i, '') for i in range(len(entries))]
             else:
                 texts = [greedy(e['probs'], self.ocr.abc) for e in entries]
@@ -122,4 +130,12 @@ class StampReader:
         }
         if parsed is not None:
             out['parsed'] = parsed
+        if parse_sources:
+            out['parse_sources'] = parse_sources
+        if street_hint:
+            out['street_hint'] = street_hint
+        if locality_hint:
+            out['locality_hint'] = locality_hint
+        if address_search:
+            out['address_search'] = address_search
         return out
