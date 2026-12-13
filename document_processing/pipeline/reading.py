@@ -4,6 +4,13 @@ import re
 
 from ..pipeline_modules import AddressLinesDetector
 from ..geometry import corners
+from .mixed_script import (
+    decode_birthcert_series,
+    drop_birthcert_num_sign,
+    resolve_sts_body_number,
+    resolve_sts_chassis_number,
+    resolve_sts_type_approval,
+)
 from .sts_marks import glue_torn_words, parse_leasing
 
 
@@ -283,8 +290,32 @@ class ReadingStage:
                 words['ocr'].append(result)
                 ocred_words.append(result)
 
+            if ('birthcert' in doc_type.lower() and field_name == 'Licence_number'
+                    and len(words['patches']) >= 2 and ocred_words):
+                series, fired = decode_birthcert_series(
+                    words['patches'][0], self.ocr_cyr, self.ocr_lat, ocred_words[0],
+                )
+                if fired:
+                    ocred_words[0] = series
+                    if words['ocr']:
+                        words['ocr'][0] = series
+                    ocred_words = drop_birthcert_num_sign(ocred_words, True)
+
             ocred_words = self._glue_torn(field_name, ocred_words)
             self._join_field(ocr_dict, field_name, doc_type, ocred_words)
+            if doc_type.upper().startswith('STS') and field_name in ocr_dict:
+                if field_name == 'Body_number':
+                    ocr_dict[field_name] = resolve_sts_body_number(
+                        ocr_dict[field_name], words['patches'], self.ocr_cyr,
+                    )
+                elif field_name == 'Chassis_number':
+                    ocr_dict[field_name] = resolve_sts_chassis_number(
+                        ocr_dict[field_name], words['patches'], self.ocr_lat,
+                    )
+                elif field_name == 'Type_approval':
+                    ocr_dict[field_name] = resolve_sts_type_approval(
+                        ocr_dict[field_name], words['patches'], self.ocr_cyr,
+                    )
             # Per-field rather than per-word, under the same name on both paths,
             # so a dump is comparable regardless of which path produced it.
             self._emit(f'ocr.{field_name}.words', ocred_words)

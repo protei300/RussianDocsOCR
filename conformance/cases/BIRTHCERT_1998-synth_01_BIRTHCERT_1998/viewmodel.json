@@ -205,7 +205,7 @@
       "id": "b14",
       "kind": "text",
       "label": "Licence_number",
-      "text": "УПП-ЧЦ 752530",
+      "text": "VII-ЧЦ 752530",
       "x1": 391,
       "x2": 650,
       "y1": 1276,
@@ -326,7 +326,7 @@
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
-      "value": "УПП-ЧЦ 752530"
+      "value": "VII-ЧЦ 752530"
     },
     {
       "box_ids": [
@@ -359,7 +359,7 @@
     "Issue_date": "15,СМА2014",
     "Issue_organization_ru": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНЯ ГОРОЛЯ САМАРЫ",
     "Last_name_ru": "МОРОЗОВА",
-    "Licence_number": "УПП-ЧЦ 752530",
+    "Licence_number": "VII-ЧЦ 752530",
     "Mother_first_middle_ru": "ЗИИАИЛА АНАТОЛЬЕВИА",
     "Mother_last_name_ru": "МОРОЗОВА"
   },
@@ -372,19 +372,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0265,
-    "_deskew": 0.0162,
-    "_doc_detector": 0.2154,
-    "_doctype_angle": 0.0065,
-    "_document_detector": 0.102,
-    "_fields_detector": 0.1229,
-    "_glare": 0.0225,
-    "_lcd_spoofing": 0.0091,
-    "_ocr": 0.406,
-    "_print_spoofing": 0.0209,
-    "_quality_and_borders": 0.2432,
+    "_blur": 0.0551,
+    "_deskew": 0.0652,
+    "_doc_detector": 0.4354,
+    "_doctype_angle": 0.0105,
+    "_document_detector": 0.1357,
+    "_fields_detector": 0.2441,
+    "_glare": 0.0491,
+    "_lcd_spoofing": 0.0304,
+    "_ocr": 1.1922,
+    "_print_spoofing": 0.1082,
+    "_quality_and_borders": 0.5279,
     "_register_pages": 0.0,
-    "_split_words": 0.3701,
-    "total": 1.2669
+    "_split_words": 0.4608,
+    "total": 2.6364
   }
 }

@@ -149,7 +149,7 @@
       "id": "b10",
       "kind": "text",
       "label": "Type_approval",
-      "text": "TCRUE-DE.AE95.36480",
+      "text": "ТС RU E-DE.AE95.36480",
       "x1": 577,
       "x2": 1034,
       "y1": 1004,
@@ -326,7 +326,7 @@
       "display": "Type_approval",
       "name": "Type_approval",
       "script": "ru",
-      "value": "TCRUE-DE.AE95.36480"
+      "value": "ТС RU E-DE.AE95.36480"
     },
     {
       "box_ids": [
@@ -408,7 +408,7 @@
     "Max_mass": "1901",
     "PTS_number": "1644 06917З87251",
     "Reg_number": "T336PY23",
-    "Type_approval": "TCRUE-DE.AE95.36480",
+    "Type_approval": "ТС RU E-DE.AE95.36480",
     "VIN": "SL71B9E398LV3UY6H",
     "Vehicle_category": "B",
     "Vehicle_color": "ЖЕЛТЫЙ",
@@ -426,19 +426,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0696,
-    "_deskew": 0.0216,
-    "_doc_detector": 0.2355,
-    "_doctype_angle": 0.0071,
-    "_document_detector": 0.1072,
-    "_fields_detector": 0.1353,
-    "_glare": 0.0373,
-    "_lcd_spoofing": 0.0154,
-    "_ocr": 0.4744,
-    "_print_spoofing": 0.009,
-    "_quality_and_borders": 0.2528,
-    "_register_pages": 1.1735,
-    "_split_words": 0.2573,
-    "total": 2.4292
+    "_blur": 0.072,
+    "_deskew": 0.0297,
+    "_doc_detector": 0.3876,
+    "_doctype_angle": 0.0155,
+    "_document_detector": 0.0965,
+    "_fields_detector": 0.2393,
+    "_glare": 0.0262,
+    "_lcd_spoofing": 0.0687,
+    "_ocr": 1.0022,
+    "_print_spoofing": 0.0071,
+    "_quality_and_borders": 0.393,
+    "_register_pages": 1.455,
+    "_split_words": 0.2186,
+    "total": 3.4498
   }
 }

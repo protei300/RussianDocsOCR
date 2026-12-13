@@ -247,7 +247,7 @@
       "id": "b17",
       "kind": "text",
       "label": "Licence_number",
-      "text": "У-АГ 853326",
+      "text": "V-АГ 853326",
       "x1": 414,
       "x2": 599,
       "y1": 1281,
@@ -399,7 +399,7 @@
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
-      "value": "У-АГ 853326"
+      "value": "V-АГ 853326"
     },
     {
       "box_ids": [
@@ -435,7 +435,7 @@
     "Issue_organization_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
     "Issue_place_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕНИИ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
     "Last_name_ru": "ПОЛИКОВ",
-    "Licence_number": "У-АГ 853326",
+    "Licence_number": "V-АГ 853326",
     "Mother_first_middle_ru": "ЛЮБОВЬ ЛЕОНИДОВНА",
     "Mother_last_name_ru": "ПОЛИКОВА"
   },
@@ -448,19 +448,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0197,
-    "_deskew": 0.0161,
-    "_doc_detector": 0.2093,
-    "_doctype_angle": 0.0067,
-    "_document_detector": 0.1016,
-    "_fields_detector": 0.1159,
-    "_glare": 0.057,
-    "_lcd_spoofing": 0.0129,
-    "_ocr": 0.6157,
-    "_print_spoofing": 0.0103,
-    "_quality_and_borders": 0.2293,
+    "_blur": 0.049,
+    "_deskew": 0.0197,
+    "_doc_detector": 0.4165,
+    "_doctype_angle": 0.0105,
+    "_document_detector": 0.1409,
+    "_fields_detector": 0.1091,
+    "_glare": 0.1285,
+    "_lcd_spoofing": 0.0062,
+    "_ocr": 0.7338,
+    "_print_spoofing": 0.0086,
+    "_quality_and_borders": 0.417,
     "_register_pages": 0.0,
-    "_split_words": 0.4363,
-    "total": 1.5216
+    "_split_words": 0.3759,
+    "total": 1.8069
   }
 }

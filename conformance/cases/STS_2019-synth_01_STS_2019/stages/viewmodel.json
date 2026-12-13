@@ -163,7 +163,7 @@
       "y2": 1040,
       "conf": 0.898,
       "cls": 49,
-      "text": "TCRUE-DE.AE95.36480",
+      "text": "ТС RU E-DE.AE95.36480",
       "ambiguous": false
     },
     {
@@ -321,7 +321,7 @@
     {
       "name": "Type_approval",
       "display": "Type_approval",
-      "value": "TCRUE-DE.AE95.36480",
+      "value": "ТС RU E-DE.AE95.36480",
       "script": "ru",
       "conf": 0.898,
       "box_ids": [
@@ -410,7 +410,7 @@
     "Chassis_number": "ОТСУТСТВУЕТ",
     "Body_number": "SL71B9E398LV3UY6H",
     "Vehicle_color": "ЖЕЛТЫЙ",
-    "Type_approval": "TCRUE-DE.AE95.36480",
+    "Type_approval": "ТС RU E-DE.AE95.36480",
     "Eco_class": "ЧЕТВЕРТЫЙ/4",
     "PTS_number": "1644 06917З87251",
     "Max_mass": "1901",
@@ -425,20 +425,20 @@
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.1072,
-    "_doctype_angle": 0.0071,
-    "_quality_and_borders": 0.2528,
-    "_glare": 0.0373,
-    "_blur": 0.0696,
-    "_print_spoofing": 0.009,
-    "_lcd_spoofing": 0.0154,
-    "_doc_detector": 0.2355,
-    "_register_pages": 1.1735,
-    "_deskew": 0.0216,
-    "_fields_detector": 0.1353,
-    "_split_words": 0.2573,
-    "_ocr": 0.4744,
-    "total": 2.4292
+    "_document_detector": 0.0965,
+    "_doctype_angle": 0.0155,
+    "_quality_and_borders": 0.393,
+    "_glare": 0.0262,
+    "_blur": 0.072,
+    "_print_spoofing": 0.0071,
+    "_lcd_spoofing": 0.0687,
+    "_doc_detector": 0.3876,
+    "_register_pages": 1.455,
+    "_deskew": 0.0297,
+    "_fields_detector": 0.2393,
+    "_split_words": 0.2186,
+    "_ocr": 1.0022,
+    "total": 3.4498
   },
   "address": null
 }

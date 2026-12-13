@@ -296,7 +296,7 @@ class OCROptionsSTS(OCROptionsClass):
     `service/ml/labels.py`; the ports follow after this type lands (decision
     #132), so until then only the Python reference produces these fields."""
 
-    needed_split = ["Vehicle_make_ru", "Vehicle_make_en", "Vehicle_type",
+    needed_split = ["Last_name_ru", "Vehicle_make_ru", "Vehicle_make_en", "Vehicle_type",
                     "Special_marks", "Living_region_ru", "Licence_number",
                     "Issue_date", "PTS_number", "Eco_class", "Vehicle_color",
                     "Issue_organization_ru"]

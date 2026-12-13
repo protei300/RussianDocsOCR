@@ -219,7 +219,7 @@
       "y2": 1301,
       "conf": 0.91,
       "cls": 5,
-      "text": "УПП-ЧЦ 752530",
+      "text": "VII-ЧЦ 752530",
       "ambiguous": false
     }
   ],
@@ -321,7 +321,7 @@
     {
       "name": "Licence_number",
       "display": "Document number",
-      "value": "УПП-ЧЦ 752530",
+      "value": "VII-ЧЦ 752530",
       "script": "num",
       "conf": 0.91,
       "box_ids": [
@@ -361,7 +361,7 @@
     "Mother_first_middle_ru": "ЗИИАИЛА АНАТОЛЬЕВИА",
     "Issue_organization_ru": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНЯ ГОРОЛЯ САМАРЫ",
     "Issue_date": "15,СМА2014",
-    "Licence_number": "УПП-ЧЦ 752530"
+    "Licence_number": "VII-ЧЦ 752530"
   },
   "quality": {
     "DocConf": 0.23,
@@ -371,20 +371,20 @@
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.102,
-    "_doctype_angle": 0.0065,
-    "_quality_and_borders": 0.2432,
-    "_glare": 0.0225,
-    "_blur": 0.0265,
-    "_print_spoofing": 0.0209,
-    "_lcd_spoofing": 0.0091,
-    "_doc_detector": 0.2154,
+    "_document_detector": 0.1357,
+    "_doctype_angle": 0.0105,
+    "_quality_and_borders": 0.5279,
+    "_glare": 0.0491,
+    "_blur": 0.0551,
+    "_print_spoofing": 0.1082,
+    "_lcd_spoofing": 0.0304,
+    "_doc_detector": 0.4354,
     "_register_pages": 0.0,
-    "_deskew": 0.0162,
-    "_fields_detector": 0.1229,
-    "_split_words": 0.3701,
-    "_ocr": 0.406,
-    "total": 1.2669
+    "_deskew": 0.0652,
+    "_fields_detector": 0.2441,
+    "_split_words": 0.4608,
+    "_ocr": 1.1922,
+    "total": 2.6364
   },
   "address": null
 }

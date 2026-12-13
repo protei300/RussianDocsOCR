@@ -261,7 +261,7 @@
       "y2": 1303,
       "conf": 0.909,
       "cls": 5,
-      "text": "У-АГ 853326",
+      "text": "V-АГ 853326",
       "ambiguous": false
     }
   ],
@@ -394,7 +394,7 @@
     {
       "name": "Licence_number",
       "display": "Document number",
-      "value": "У-АГ 853326",
+      "value": "V-АГ 853326",
       "script": "num",
       "conf": 0.909,
       "box_ids": [
@@ -437,7 +437,7 @@
     "Issue_organization_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
     "Issue_place_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕНИИ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
     "Issue_date": "16 ИЮЛЯ 2024",
-    "Licence_number": "У-АГ 853326"
+    "Licence_number": "V-АГ 853326"
   },
   "quality": {
     "DocConf": 0.78,
@@ -447,20 +447,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.1016,
-    "_doctype_angle": 0.0067,
-    "_quality_and_borders": 0.2293,
-    "_glare": 0.057,
-    "_blur": 0.0197,
-    "_print_spoofing": 0.0103,
-    "_lcd_spoofing": 0.0129,
-    "_doc_detector": 0.2093,
+    "_document_detector": 0.1409,
+    "_doctype_angle": 0.0105,
+    "_quality_and_borders": 0.417,
+    "_glare": 0.1285,
+    "_blur": 0.049,
+    "_print_spoofing": 0.0086,
+    "_lcd_spoofing": 0.0062,
+    "_doc_detector": 0.4165,
     "_register_pages": 0.0,
-    "_deskew": 0.0161,
-    "_fields_detector": 0.1159,
-    "_split_words": 0.4363,
-    "_ocr": 0.6157,
-    "total": 1.5216
+    "_deskew": 0.0197,
+    "_fields_detector": 0.1091,
+    "_split_words": 0.3759,
+    "_ocr": 0.7338,
+    "total": 1.8069
   },
   "address": null
 }
