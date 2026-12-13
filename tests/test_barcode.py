@@ -179,6 +179,24 @@ def test_decode_dl_pdf417_recovers_blurred_bars_with_accurate_position():
     assert 0 <= min(xs) < max(xs) < canvas.shape[1] * 0.45
 
 
+def test_decode_dl_pdf417_recovers_tilted_low_contrast_bars_with_deskew():
+    b64_utf8 = base64.b64encode(SAMPLE_PIPE.encode('utf-8')).decode('ascii')
+    canvas = _make_dlback_canvas_with_pdf417(b64_utf8, right_side=False)
+    # Apply 5-degree tilt + soft focus + low-contrast illumination gradient on left strip
+    h, w = canvas.shape[:2]
+    rot = cv2.getRotationMatrix2D((w * 0.18, h * 0.5), 5.0, 1.0)
+    tilted = cv2.warpAffine(canvas, rot, (w, h), flags=cv2.INTER_CUBIC, borderValue=(240, 240, 240))
+    degraded = cv2.GaussianBlur(tilted, (0, 0), sigmaX=0.7, sigmaY=1.0)
+    grad = np.linspace(0.65, 1.0, h, dtype=np.float32)[:, None, None]
+    degraded = np.clip(degraded.astype(np.float32) * grad + 40.0, 0, 255).astype(np.uint8)
+    decoded = decode_dl_pdf417(degraded)
+    assert decoded is not None
+    assert decoded['parsed']['licence_number_digits'] == '9914174662'
+    assert decoded['position'] is not None
+    xs = [pt[0] for pt in decoded['position']]
+    assert 0 <= min(xs) < max(xs) < w * 0.45
+
+
 def test_decode_dl_pdf417_blank_and_unavailable(monkeypatch):
     blank = np.full((600, 900, 3), 240, dtype=np.uint8)
     assert decode_dl_pdf417(blank) is None

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import math
 import re
 from datetime import date
 from typing import Any, Dict, List, Mapping, Optional, Tuple
@@ -358,11 +359,122 @@ def _enhance_barcode_gray(gray: np.ndarray) -> np.ndarray:
     return cv2.addWeighted(eq, 1.5, blur, -0.5, 0)
 
 
-def _rotate_small(gray: np.ndarray, angle_deg: float) -> np.ndarray:
-    """Apply a small in-plane deskew rotation (degrees) around the crop center."""
-    h, w = gray.shape[:2]
-    mat = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), angle_deg, 1.0)
-    return cv2.warpAffine(gray, mat, (w, h), flags=cv2.INTER_CUBIC, borderValue=255)
+def _estimate_bar_angle_deg(gray_horiz: np.ndarray) -> Tuple[float, float]:
+    """Estimate PDF417 bar tilt angle (deg) via Scharr structure tensor (~1.5 ms)."""
+    h, w = gray_horiz.shape[:2]
+    if w > 520:
+        sc = 520.0 / float(w)
+        work = cv2.resize(gray_horiz, (520, max(16, int(round(h * sc)))), interpolation=cv2.INTER_AREA)
+    else:
+        work = gray_horiz
+    gx = cv2.Scharr(work, cv2.CV_32F, 1, 0)
+    gy = cv2.Scharr(work, cv2.CV_32F, 0, 1)
+    mag2 = gx * gx + gy * gy
+    thr = float(np.percentile(mag2, 88))
+    mask = (mag2 >= thr) & (np.abs(gx) > np.abs(gy) * 2.5)
+    if int(mask.sum()) < 40:
+        return 0.0, 0.0
+    ang = np.arctan2(gy[mask], gx[mask])
+    wt = mag2[mask]
+    c2 = float(np.sum(wt * np.cos(2.0 * ang)))
+    s2 = float(np.sum(wt * np.sin(2.0 * ang)))
+    coh = math.hypot(c2, s2) / max(float(np.sum(wt)), 1e-6)
+    return math.degrees(0.5 * math.atan2(s2, c2)), coh
+
+
+def _compute_1d_envelopes_fast(
+    gray: np.ndarray,
+    *,
+    kw_frac: float = 0.075,
+    v_blur: int = 5,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Fast (~2 ms) 1D horizontal min/max morphological envelopes at half scale.
+
+    Covers wider than the 8-module PDF417 start bar so uneven illumination or glare
+    does not hollow out the start pattern under ZXing's LocalAverage binarizer.
+    """
+    work = cv2.GaussianBlur(gray, (1, v_blur), 0) if v_blur >= 3 else gray
+    h, w = work.shape[:2]
+    dw = max(32, w // 2)
+    dh = max(16, h // 2)
+    small = cv2.resize(work, (dw, dh), interpolation=cv2.INTER_AREA)
+    kw = max(13, int(round(dw * kw_frac)) | 1)
+    kern = np.ones((3, kw), np.uint8)
+    smooth_k = max(3, (kw // 2) | 1)
+    lo_s = cv2.blur(cv2.erode(small, kern).astype(np.float32), (smooth_k, 3))
+    hi_s = cv2.blur(cv2.dilate(small, kern).astype(np.float32), (smooth_k, 3))
+    lo = cv2.resize(lo_s, (w, h), interpolation=cv2.INTER_LINEAR)
+    hi = cv2.resize(hi_s, (w, h), interpolation=cv2.INTER_LINEAR)
+    return work.astype(np.float32), lo, hi
+
+
+def _threshold_from_envelopes(
+    work_f: np.ndarray,
+    lo: np.ndarray,
+    hi: np.ndarray,
+    *,
+    bias: float = 0.43,
+    min_span: float = 20.0,
+) -> np.ndarray:
+    span = hi - lo
+    thr = lo + bias * span
+    return np.where((work_f < thr) & (span > min_span), 0, 255).astype(np.uint8)
+
+
+def _map_deskewed_position_to_canvas(
+    position: Any,
+    *,
+    x_off: int,
+    scale_x: float,
+    scale_y: float,
+    pad_x: int,
+    pad_y: int,
+    inv_m: Optional[np.ndarray],
+    rot_code: int,
+    crop_w: int,
+    crop_h: int,
+    canvas_w: int,
+    canvas_h: int,
+    extra_inv_m: Optional[np.ndarray] = None,
+) -> Optional[List[List[int]]]:
+    """Map zxing ``Position`` corners from a deskewed/scaled crop back to canvas pixels."""
+    if position is None:
+        return None
+    try:
+        pts = [
+            (float(position.top_left.x), float(position.top_left.y)),
+            (float(position.top_right.x), float(position.top_right.y)),
+            (float(position.bottom_right.x), float(position.bottom_right.y)),
+            (float(position.bottom_left.x), float(position.bottom_left.y)),
+        ]
+    except AttributeError:
+        return None
+
+    mapped: List[List[int]] = []
+    for px, py in pts:
+        sx_p = px - pad_x
+        sy_p = py - pad_y
+        if extra_inv_m is not None:
+            nx = float(extra_inv_m[0, 0] * sx_p + extra_inv_m[0, 1] * sy_p + extra_inv_m[0, 2])
+            ny = float(extra_inv_m[1, 0] * sx_p + extra_inv_m[1, 1] * sy_p + extra_inv_m[1, 2])
+            sx_p, sy_p = nx, ny
+        bx = sx_p / scale_x
+        by = sy_p / scale_y
+        if inv_m is not None:
+            rx = float(inv_m[0, 0] * bx + inv_m[0, 1] * by + inv_m[0, 2])
+            ry = float(inv_m[1, 0] * bx + inv_m[1, 1] * by + inv_m[1, 2])
+        else:
+            rx, ry = bx, by
+        if rot_code == cv2.ROTATE_90_CLOCKWISE:
+            cx, cy = ry, (crop_h - 1) - rx
+        elif rot_code == cv2.ROTATE_90_COUNTERCLOCKWISE:
+            cx, cy = (crop_w - 1) - ry, rx
+        else:
+            cx, cy = rx, ry
+        gx = int(round(min(max(cx + x_off, 0.0), float(canvas_w - 1))))
+        gy = int(round(min(max(cy, 0.0), float(canvas_h - 1))))
+        mapped.append([gx, gy])
+    return mapped
 
 
 def _sharpen_pdf417_bars(
@@ -452,11 +564,14 @@ def _run_zxing(
 def decode_dl_pdf417(canvas: Optional[np.ndarray]) -> Optional[Dict[str, Any]]:
     """Locate and decode the vertical PDF417 barcode on a rectified ``DLBACK_ALL`` canvas.
 
-    Uses a fast-first decoding ladder:
-    1. Left vertical strip (38% width) rotated 90° CW / CCW;
-    2. Left strip 2x upscaled (bicubic) + optional CLAHE/sharpen;
-    3. Full canvas (0°, 90° CW, 90° CCW);
-    4. Right vertical strip (for 180°-inverted backs) + full 2x enhanced fallback.
+    Uses a fast-first decoding ladder (zero overhead when Pass-1 decodes):
+    1. Left vertical strip (38% width) rotated 90° CW / CCW (1x);
+    2. Scharr structure-tensor deskew of the left strip + Lanczos4 adaptive resize
+       (`1600..2200 px`), 1D bar-aware sharpening, half-res 1D morphological envelope
+       binarization (`BoolCast`, biases `0.43/0.37/0.48`), residual `±1.8°` tilt,
+       and a secondary `1250 px` sharpened scale;
+    3. Fast 1x right-strip checks (180°-inverted cards + dual-barcode conflict check);
+    4. Full canvas (`try_rotate=True`) and 2x right-strip fallbacks.
 
     Returns a JSON-serializable dict or ``None`` when ``zxing-cpp`` is absent or
     no PDF417 barcode could be decoded.
@@ -475,48 +590,36 @@ def decode_dl_pdf417(canvas: Optional[np.ndarray]) -> Optional[Dict[str, Any]]:
     right_x0 = max(0, w - strip_w)
     right_crop = gray[:, right_x0:]
 
-    # Each step: (name, crop, x_off, y_off, rot_code, scale, enhance_mode, tilt_deg)
-    # enhance_mode: None | 'clahe' | 'sharp1d_2x' | 'sharp1d_3x'
-    steps: List[Tuple[str, np.ndarray, int, int, Optional[int], float, Optional[str], float]] = [
-        ('left_strip_rot90cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 1.0, None, 0.0),
-        ('left_strip_rot90ccw', left_crop, 0, 0, cv2.ROTATE_90_COUNTERCLOCKWISE, 1.0, None, 0.0),
-        ('left_strip_2x_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 2.0, None, 0.0),
-        ('left_strip_2x_clahe_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 2.0, 'clahe', 0.0),
-        ('left_strip_2x_1dsharp_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 2.0, 'sharp1d_2x', 0.0),
-        ('left_strip_2x_tilt_m2_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 2.0, None, -2.0),
-        ('left_strip_2x_tilt_p2_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 2.0, None, 2.0),
-        ('left_strip_2x_ccw', left_crop, 0, 0, cv2.ROTATE_90_COUNTERCLOCKWISE, 2.0, 'clahe', 0.0),
-    ]
-    if max(left_crop.shape[:2]) < 1500:
-        steps.append(('left_strip_3x_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 3.0, None, 0.0))
-        steps.append(('left_strip_3x_clahe_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 3.0, 'clahe', 0.0))
-        steps.append(('left_strip_3x_1dsharp_cw', left_crop, 0, 0, cv2.ROTATE_90_CLOCKWISE, 3.0, 'sharp1d_3x', 0.0))
-    steps.extend([
-        ('right_strip_1x_ccw', right_crop, right_x0, 0, cv2.ROTATE_90_COUNTERCLOCKWISE, 1.0, None, 0.0),
-        ('right_strip_1x_cw', right_crop, right_x0, 0, cv2.ROTATE_90_CLOCKWISE, 1.0, None, 0.0),
-        ('full_rot0', gray, 0, 0, None, 1.0, None, 0.0),
-        ('full_rot90cw', gray, 0, 0, cv2.ROTATE_90_CLOCKWISE, 1.0, None, 0.0),
-        ('full_rot90ccw', gray, 0, 0, cv2.ROTATE_90_COUNTERCLOCKWISE, 1.0, None, 0.0),
-        ('right_strip_2x_ccw', right_crop, right_x0, 0, cv2.ROTATE_90_COUNTERCLOCKWISE, 2.0, None, 0.0),
-        ('right_strip_2x_cw', right_crop, right_x0, 0, cv2.ROTATE_90_CLOCKWISE, 2.0, 'clahe', 0.0),
-    ])
-
     best: Optional[Dict[str, Any]] = None
     best_from_left = False
     fallback_binary: Optional[Dict[str, Any]] = None
     seen_payloads: set[Tuple[str, bytes]] = set()
 
-    for name, crop, x_off, y_off, rot_code, scale, enhance_mode, tilt_deg in steps:
-        # Once a parsed barcode is found in the left strip, skip remaining heavy
-        # left/full/2x steps and run only the fast 1x right-strip checks (~1-2 ms)
-        # to catch a second conflicting PDF417 planted on the opposite edge.
-        if best is not None:
-            if not best_from_left:
-                break
-            if name not in ('right_strip_1x_ccw', 'right_strip_1x_cw'):
-                if name.startswith('left_strip_'):
-                    continue
-                break
+    def _record_hits(hits: List[Any], strategy: str, pos_fn) -> None:
+        nonlocal best, best_from_left, fallback_binary
+        for hit in hits:
+            raw_bytes = getattr(hit, 'bytes', None)
+            raw_text = getattr(hit, 'text', None)
+            seen_payloads.add((raw_text or '', bytes(raw_bytes or b'')))
+            if best is not None:
+                continue
+            result = parse_dl_pdf417(raw_bytes=raw_bytes, raw_text=raw_text)
+            result['position'] = pos_fn(getattr(hit, 'position', None))
+            result['strategy'] = strategy
+            if result['parsed'] is not None:
+                best = result
+                best_from_left = strategy.startswith('left_')
+            elif fallback_binary is None:
+                fallback_binary = result
+
+    def _run_crop(
+        name: str,
+        crop: np.ndarray,
+        x_off: int,
+        rot_code: Optional[int],
+        scale: float = 1.0,
+        enhance: Optional[str] = None,
+    ) -> None:
         ch, cw = crop.shape[:2]
         work = cv2.rotate(crop, rot_code) if rot_code is not None else crop
         eff_scale = scale
@@ -528,53 +631,161 @@ def decode_dl_pdf417(canvas: Optional[np.ndarray]) -> Optional[Dict[str, Any]]:
             )
         else:
             eff_scale = 1.0
-        pad = 0
-        if enhance_mode == 'clahe':
+        if enhance == 'clahe':
             work = _enhance_barcode_gray(work)
-        elif enhance_mode == 'sharp1d_2x':
-            pad = 40
-            work = _sharpen_pdf417_bars(work, pad=pad, vertical_ksize=3, sigma_x=1.8, alpha=2.5)
-        elif enhance_mode == 'sharp1d_3x':
-            pad = 48
-            work = _sharpen_pdf417_bars(work, pad=pad, vertical_ksize=5, sigma_x=2.2, alpha=2.8)
-        if tilt_deg:
-            work = _rotate_small(work, tilt_deg)
-
-        hits = _run_zxing(
-            work,
-            zx,
-            fmt,
-            try_rotate=(rot_code is None),
-        )
-        if not hits:
-            continue
-
-        for hit in hits:
-            raw_bytes = getattr(hit, 'bytes', None)
-            raw_text = getattr(hit, 'text', None)
-            key = (raw_text or '', bytes(raw_bytes or b''))
-            seen_payloads.add(key)
-            if best is not None:
-                continue
-            result = parse_dl_pdf417(raw_bytes=raw_bytes, raw_text=raw_text)
-            result['position'] = _map_position_to_canvas(
-                getattr(hit, 'position', None),
-                x_off=x_off,
-                y_off=y_off,
-                scale=eff_scale,
-                rot_code=rot_code,
-                crop_w=cw,
-                crop_h=ch,
-                canvas_w=w,
-                canvas_h=h,
-                pad=pad,
+        hits = _run_zxing(work, zx, fmt, try_rotate=(rot_code is None))
+        if hits:
+            _record_hits(
+                hits,
+                name,
+                lambda pos: _map_position_to_canvas(
+                    pos,
+                    x_off=x_off,
+                    y_off=0,
+                    scale=eff_scale,
+                    rot_code=rot_code,
+                    crop_w=cw,
+                    crop_h=ch,
+                    canvas_w=w,
+                    canvas_h=h,
+                    pad=0,
+                ),
             )
-            result['strategy'] = name
-            if result['parsed'] is not None:
-                best = result
-                best_from_left = name.startswith('left_strip_')
-            elif fallback_binary is None:
-                fallback_binary = result
+
+    # Pass 1: fast 1x left strip (0 ms added overhead when Pass 1 decodes)
+    _run_crop('left_strip_rot90cw', left_crop, 0, cv2.ROTATE_90_CLOCKWISE)
+    if best is None:
+        _run_crop('left_strip_rot90ccw', left_crop, 0, cv2.ROTATE_90_COUNTERCLOCKWISE)
+
+    # Deskewed left strip (full 38% width) + Lanczos4 + 1D sharpen + 1D envelope binarizer
+    if best is None:
+        lch, lcw = left_crop.shape[:2]
+        horiz = cv2.rotate(left_crop, cv2.ROTATE_90_CLOCKWISE)
+        hh, hw = horiz.shape[:2]
+
+        ang, coh = _estimate_bar_angle_deg(horiz[:max(20, int(round(hh * 0.80))), :])
+        if coh < 0.70:
+            ang, coh = _estimate_bar_angle_deg(horiz)
+
+        inv_m: Optional[np.ndarray] = None
+        if coh >= 0.70 and 0.25 <= abs(ang) <= 12.0:
+            rot_m = cv2.getRotationMatrix2D((hw / 2.0, hh / 2.0), ang, 1.0)
+            deskewed = cv2.warpAffine(horiz, rot_m, (hw, hh), flags=cv2.INTER_CUBIC, borderValue=255)
+            inv_m = cv2.invertAffineTransform(rot_m)
+        else:
+            deskewed = horiz
+
+        tw_main = min(2200, max(1600, int(round(hw * 2.0))))
+        sc_main = tw_main / float(max(hw, 1))
+        nh_main = max(24, int(round(hh * sc_main)))
+        s_main = cv2.resize(deskewed, (tw_main, nh_main), interpolation=cv2.INTER_LANCZOS4)
+        sx_m = tw_main / float(hw)
+        sy_m = nh_main / float(hh)
+
+        def _try_deskewed(
+            name: str,
+            work: np.ndarray,
+            px: int,
+            py: int,
+            sx: float,
+            sy: float,
+            binarizer=None,
+            extra_inv_m: Optional[np.ndarray] = None,
+        ) -> None:
+            hits = _run_zxing(work, zx, fmt, try_rotate=False, binarizer=binarizer)
+            if hits:
+                _record_hits(
+                    hits,
+                    name,
+                    lambda pos: _map_deskewed_position_to_canvas(
+                        pos,
+                        x_off=0,
+                        scale_x=sx,
+                        scale_y=sy,
+                        pad_x=px,
+                        pad_y=py,
+                        inv_m=inv_m,
+                        extra_inv_m=extra_inv_m,
+                        rot_code=cv2.ROTATE_90_CLOCKWISE,
+                        crop_w=lcw,
+                        crop_h=lch,
+                        canvas_w=w,
+                        canvas_h=h,
+                    ),
+                )
+
+        px, py = 44, 32
+        _try_deskewed(
+            'left_deskew_raw',
+            cv2.copyMakeBorder(s_main, py, py, px, px, cv2.BORDER_CONSTANT, value=255),
+            px, py, sx_m, sy_m,
+        )
+
+        sharp_main: Optional[np.ndarray] = None
+        if best is None:
+            sig = 2.0 if tw_main <= 1700 else 2.2
+            sharp_main = _sharpen_pdf417_bars(s_main, pad=0, vertical_ksize=5, sigma_x=sig, alpha=2.8)
+            _try_deskewed(
+                'left_deskew_1dsharp',
+                cv2.copyMakeBorder(sharp_main, 44, 44, 44, 44, cv2.BORDER_CONSTANT, value=255),
+                44, 44, sx_m, sy_m,
+            )
+
+        if best is None:
+            wf, lo, hi = _compute_1d_envelopes_fast(s_main, kw_frac=0.075, v_blur=5)
+            for bias in (0.43, 0.37, 0.48):
+                if best is not None:
+                    break
+                eb = _threshold_from_envelopes(wf, lo, hi, bias=bias)
+                _try_deskewed(
+                    f'left_deskew_envbin_{int(round(bias * 100))}',
+                    cv2.copyMakeBorder(eb, py, py, px, px, cv2.BORDER_CONSTANT, value=255),
+                    px, py, sx_m, sy_m, binarizer=zx.Binarizer.BoolCast,
+                )
+
+        if best is None and sharp_main is not None:
+            wf_s, lo_s, hi_s = _compute_1d_envelopes_fast(sharp_main, kw_frac=0.075, v_blur=1)
+            eb_s = _threshold_from_envelopes(wf_s, lo_s, hi_s, bias=0.45)
+            _try_deskewed(
+                'left_deskew_sharp_envbin',
+                cv2.copyMakeBorder(eb_s, py, py, px, px, cv2.BORDER_CONSTANT, value=255),
+                px, py, sx_m, sy_m, binarizer=zx.Binarizer.BoolCast,
+            )
+
+        if best is None:
+            sh_h, sh_w = s_main.shape[:2]
+            for dt in (-1.8, 1.8):
+                if best is not None:
+                    break
+                mt = cv2.getRotationMatrix2D((sh_w / 2.0, sh_h / 2.0), dt, 1.0)
+                rt = cv2.warpAffine(s_main, mt, (sh_w, sh_h), flags=cv2.INTER_CUBIC, borderValue=255)
+                _try_deskewed(
+                    f'left_deskew_tilt_{dt:+.1f}',
+                    cv2.copyMakeBorder(rt, py, py, px, px, cv2.BORDER_CONSTANT, value=255),
+                    px, py, sx_m, sy_m, extra_inv_m=cv2.invertAffineTransform(mt),
+                )
+
+        if best is None:
+            tw2 = 1250
+            sc2 = tw2 / float(max(hw, 1))
+            nh2 = max(24, int(round(hh * sc2)))
+            s2 = cv2.resize(deskewed, (tw2, nh2), interpolation=cv2.INTER_LANCZOS4)
+            sh2 = _sharpen_pdf417_bars(s2, pad=44, vertical_ksize=5, sigma_x=1.8, alpha=2.8)
+            _try_deskewed('left_deskew_1250_1dsharp', sh2, 44, 44, tw2 / float(hw), nh2 / float(hh))
+
+    # Always run fast 1x right-strip checks (~2 ms; 180°-inverted cards + dual-barcode conflict check)
+    if best is None or best_from_left:
+        _run_crop('right_strip_1x_ccw', right_crop, right_x0, cv2.ROTATE_90_COUNTERCLOCKWISE)
+        if best is None or best_from_left:
+            _run_crop('right_strip_1x_cw', right_crop, right_x0, cv2.ROTATE_90_CLOCKWISE)
+
+    # Final fallback if still undecoded
+    if best is None:
+        _run_crop('full_rot0', gray, 0, None)
+    if best is None:
+        _run_crop('right_strip_2x_ccw', right_crop, right_x0, cv2.ROTATE_90_COUNTERCLOCKWISE, 2.0)
+    if best is None:
+        _run_crop('right_strip_2x_cw', right_crop, right_x0, cv2.ROTATE_90_CLOCKWISE, 2.0, 'clahe')
 
     chosen = best or fallback_binary
     if chosen is not None and len(seen_payloads) > 1:

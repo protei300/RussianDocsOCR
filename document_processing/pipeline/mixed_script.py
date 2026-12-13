@@ -378,3 +378,60 @@ def resolve_sts_type_approval(lat_text: str, patches: list[np.ndarray], ocr_cyr)
     if re.match(r'^EA[3E9B8S]C$', prefix_lat):
         return f'ЕАЭС RU {body}'
     return lat_text
+
+
+# ---------------------------------------------------------------------------
+# STS CTC quote-run & legal-form cleanup (pure post-join string helper)
+# ---------------------------------------------------------------------------
+
+_STS_DQUOTE_RUN = re.compile(r'"{2,}')
+# Single unsplit word with leading + trailing quote runs and interior quote(s):
+# BiLSTM boundary hallucination on unsplit '<PREFIX> "<NAME>"'.
+_STS_UNSPLIT_QUOTED = re.compile(r'^"{2,}([^"\s]+)"+([^"\s]+)"{2,}$')
+_STS_OOO_TOKEN = re.compile(r'(?<!\S)[О0]{3}(?!\S)')
+_STS_OOO_BEFORE_QUOTE = re.compile(r'(?<!\S)[О0]{3}(?=\s+")')
+
+
+def clean_sts_ocr_field(field_name: str, text: str) -> str:
+    """Clean STS CTC quote-run oscillations and ``ООО`` digit-zero confusions.
+
+    Scoped to STS documents only (must not run before BIRTHCERT ruler cleanup).
+    """
+    if not text or not isinstance(text, str):
+        return text
+
+    if field_name == 'Issue_date':
+        if '"' in text:
+            return re.sub(r'\s+', ' ', text.replace('"', ' ')).strip()
+        return text
+
+    raw_words = text.split()
+    if not raw_words:
+        return text
+
+    cleaned: list[str] = []
+    for w in raw_words:
+        m = _STS_UNSPLIT_QUOTED.match(w)
+        if m:
+            cleaned.append(f'{m.group(1)} "{m.group(2)}"')
+        else:
+            cleaned.append(_STS_DQUOTE_RUN.sub('"', w))
+
+    # Merge inner boundary when adjacent raw words BOTH carried facing quote runs
+    # (multi-word quoted legal name split by WordsDetector).
+    for i in range(len(raw_words) - 1):
+        if (re.search(r'"{2,}$', raw_words[i])
+                and re.search(r'^"{2,}', raw_words[i + 1])
+                and cleaned[i].endswith('"')
+                and cleaned[i + 1].startswith('"')
+                and len(cleaned[i]) > 1
+                and len(cleaned[i + 1]) > 1):
+            cleaned[i] = cleaned[i][:-1]
+            cleaned[i + 1] = cleaned[i + 1][1:]
+
+    out = ' '.join(cleaned)
+    if field_name == 'Last_name_ru':
+        out = _STS_OOO_TOKEN.sub(lambda m: 'ООО' if '0' in m.group(0) else m.group(0), out)
+    elif field_name == 'Special_marks':
+        out = _STS_OOO_BEFORE_QUOTE.sub(lambda m: 'ООО' if '0' in m.group(0) else m.group(0), out)
+    return re.sub(r'\s+', ' ', out).strip()

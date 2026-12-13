@@ -43,7 +43,7 @@ from rapidfuzz import fuzz, process
 from rapidfuzz.distance import Levenshtein
 
 from . import rules
-from .ctc import CTCAlphabet, MatrixJoiner, as_matrix, greedy, join
+from .ctc import CTCAlphabet, MatrixJoiner, as_matrix, greedy, join, min_char_prob
 from .decode import best_number, code_scores, street_choice
 from .dictionaries import AddressBook, DepartmentCodes
 from .textnorm import MONTHS_GEN, RE_DATE_NUM, RE_DATE_WORD, digits_fixed, norm
@@ -173,6 +173,8 @@ _STAMP_NOISE = {
 
 
 _NUM_GLUE_RE = re.compile(r'^(ДОМ|Д|КВ|КВАРТ|КОРП|КОРПУС|СТР)(\d+[А-Я]?(?:/\d+[А-Я]?)?)$')
+_BARE_NUM_RE = re.compile(r'^\d{1,4}(?:\s*[-/]?\s*[А-Я])?(?:\s*/\s*\d{1,3}[А-Я]?)?$')
+_STRICT_NUM_RE = re.compile(r'\d{1,4}(?:\s?-?\s?[А-Я])?(?:\s?/\s?\d{1,4}[А-Я]?)?')
 
 
 def _split_glued_street(toks: list[str]) -> list[str]:
@@ -244,6 +246,15 @@ def address_pieces(text: str) -> list[tuple[str, str]]:
                 cur_kind, cur = None, []
             cur.append(t)
         flush(cur_kind, cur)
+    # When «Д.» is printed on the stamp form outside the crop, «<house>, КВ. <flat>» arrives as
+    # [('place', '<house>'), ('flat', '<flat>')]: reclassify the bare number as 'house'.
+    if not any(k == 'house' for k, _ in out):
+        for i in range(len(out) - 1):
+            k0, t0 = out[i]
+            k1, _ = out[i + 1]
+            if k0 == 'place' and k1 in ('flat', 'building', 'structure') and _BARE_NUM_RE.fullmatch(t0.strip()):
+                out[i] = ('house', t0)
+                break
     return out
 
 
@@ -335,15 +346,20 @@ class OCRPostprocessor:
             )
             out[i]['text'] = strip_date_year_suffix(raw_or_fmt)
             dates.append(v)
-        # numbers of their own fields
+        # numbers of their own fields (confidence-gated greedy-first skips 1000-way WildCTC on clean crops)
         nums = {'house': [], 'building': [], 'flat': []}
         for lab, fld in NUM_LABEL.items():
             for i in by.get(lab, []):
                 raw = out[i]['raw']
                 v = None
                 if re.search(r'\d', raw):
-                    r = best_number([mats[i]], idx, rules.num_value(raw))
-                    v = r[0] if r else None
+                    t_norm = norm(raw).strip()
+                    greedy_val = rules.num_value(raw)
+                    if _STRICT_NUM_RE.fullmatch(t_norm) and greedy_val and min_char_prob(mats[i]) >= 0.85:
+                        v = greedy_val
+                    else:
+                        r = best_number([mats[i]], idx, greedy_val)
+                        v = r[0] if r else None
                 v = v or raw
                 out[i]['value'] = v
                 # the stamp's own form of the same number stays («11-А», not «11А»)
@@ -422,6 +438,8 @@ class OCRPostprocessor:
         if self.crops is not None:
             for i in by.get('addr_line', []) + by.get('issuer_line', []):
                 out[i]['text'] = self.crops.words(out[i]['text'], mats[i])
+            for i in by.get('issuer_line', []):
+                out[i]['text'] = self.crops.rescore_issuer_beam(out[i]['text'], mats[i], unit)
         for o in out:
             o['changed'] = o['text'] != o['raw']
         return {'fields': out, 'stamp': {k: f[k] for k in STAMP_FIELDS if f.get(k)}}

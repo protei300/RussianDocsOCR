@@ -31,7 +31,7 @@ from rapidfuzz import fuzz, process
 from rapidfuzz.distance import Levenshtein
 
 from . import rules
-from .ctc import CTCAlphabet, as_matrix, greedy
+from .ctc import CTCAlphabet, as_matrix, exact_logprob, greedy, prefix_beam_search
 from .decode import best_number, code_candidates
 from .dictionaries import AddressBook, DepartmentCodes
 from .postprocess import References, date_init, date_text, strict_date, strip_date_year_suffix
@@ -42,6 +42,28 @@ NUMBER_LABELS = {'house', 'flat', 'korp', 'building'}
 LINE_LABELS = {'addr_line', 'issuer_line', 'place', 'street'}
 RE_NUMBER = re.compile(r'\d{1,4}(?:\s?-?\s?[А-Я])?(?:\s?/\s?\d{1,4}[А-Я]?)?')
 RE_CODE = re.compile(r'\d{3}-\d{3}')
+_ISSUER_WORD_RE = re.compile(r'[А-Я]+(?:-[А-Я]+)?')
+#: Standard Russian FMS / OVD / MVD issuer terms & abbreviations (including 3-char tokens).
+STANDARD_FMS_TERMS = frozenset({
+    'ОВД', 'УВД', 'МВД', 'УФМС', 'ОУФМС', 'ОМВД', 'УМВД', 'ГУВД', 'ГУ', 'ТП', 'МО', 'РО',
+    'ОТП', 'МРО', 'ФМС', 'ГОВД', 'РОВД', 'ЛУВД', 'МРЭО', 'УВМ', 'ОВМ', 'ПВС', 'ПВО',
+    'ОМ', 'ОП', 'РУВД', 'МУ', 'РФ', 'РБ', 'РТ', 'РД', 'РМ', 'ЧР', 'КБР', 'КЧР', 'УР',
+    'ОТДЕЛ', 'ОТДЕЛОМ', 'ОТДЕЛЕНИЕ', 'ОТДЕЛЕНИЕМ', 'ОТДЕЛЕНИЯ', 'ПУНКТ', 'ПУНКТОМ', 'ПУНКТА',
+    'УПРАВЛЕНИЕ', 'УПРАВЛЕНИЕМ', 'УПРАВЛЕНИЯ', 'МЕЖРАЙОННЫЙ', 'МЕЖРАЙОННЫМ', 'МЕЖРАЙОННОГО',
+    'ТЕРРИТОРИАЛЬНЫЙ', 'ТЕРРИТОРИАЛЬНЫМ', 'ТЕРРИТОРИАЛЬНОГО', 'МИГРАЦИОННЫЙ', 'МИГРАЦИОННОГО',
+    'ПО', 'ВОПРОСАМ', 'МИГРАЦИИ', 'РОССИИ', 'РОССИЙСКОЙ', 'ФЕДЕРАЦИИ', 'ВНУТРЕННИХ', 'ДЕЛ',
+    'МИЛИЦИИ', 'ПОЛИЦИИ', 'ПАСПОРТНЫЙ', 'ПАСПОРТНЫМ', 'СТОЛ', 'СТОЛОМ', 'ПАСПОРТНО', 'ВИЗОВОЙ',
+    'СЛУЖБЫ', 'СЛУЖБОЙ', 'АДМИНИСТРАЦИЯ', 'АДМИНИСТРАЦИЕЙ', 'СЕЛЬСОВЕТ', 'СЕЛЬСОВЕТОМ',
+    'ПОССОВЕТ', 'ПОССОВЕТОМ', 'РАЙОН', 'РАЙОНА', 'РАЙОНЕ', 'РАЙОНУ', 'РАЙОНОМ', 'РАЙОНОВ',
+    'ОКРУГ', 'ОКРУГА', 'ОКРУГЕ', 'ОКРУГУ', 'ОКРУГОМ', 'ОБЛАСТЬ', 'ОБЛАСТИ', 'ОБЛАСТЬЮ',
+    'КРАЙ', 'КРАЯ', 'КРАЮ', 'КРАЕ', 'РЕСПУБЛИКА', 'РЕСПУБЛИКИ', 'РЕСПУБЛИКЕ', 'АВТОНОМНОГО',
+    'АВТОНОМНЫЙ', 'АВТОНОМНОМ', 'ГОРОД', 'ГОРОДА', 'ГОРОДУ', 'ГОРОДЕ', 'ГОРОДСКОГО', 'ГОРОДСКОМУ',
+    'ГОРОДСКОМ', 'ПОСЕЛЕНИЯ', 'ПОСЕЛЕНИЕ', 'СЕЛЬСКОГО', 'МУНИЦИПАЛЬНОГО', 'МУНИЦИПАЛЬНОМУ',
+    'ЦЕНТР', 'ЦЕНТРОМ', 'ЦЕНТРА', 'СЕКТОР', 'СЕКТОРОМ', 'ГРУППА', 'ГРУППОЙ', 'ФИЛИАЛ',
+    'ОБЛ', 'ГОР', 'РЕСП', 'КР', 'АО', 'Р-Н', 'Р-НА', 'Р-НЕ', 'Р-НУ', 'Г', 'В', 'НА', 'И', 'С',
+    'П', 'ПОС', 'Д', 'СТ', 'Х', 'ЗАРЕГИСТРИРОВАН', 'ЗАРЕГИСТРИРОВАНА', 'МЕСТУ', 'ЖИТЕЛЬСТВА',
+    'СНЯТ', 'СНЯТА', 'УЧЕТА', 'РЕГИСТРАЦИОННОГО', 'КОД', 'ПОДРАЗДЕЛЕНИЯ',
+})
 
 
 class CropImprover:
@@ -66,6 +88,8 @@ class CropImprover:
         self._codes = list(self.codes._load())
         self.vocab: list[str] = []
         self._vocab_set: set[str] = set()
+        self._issuer_valid: set[str] = set()
+        self._issuer_stems: set[str] = set()
         if vocabulary:
             self._build_vocab()
 
@@ -75,6 +99,7 @@ class CropImprover:
         book = AddressBook(self.refs.addressru)
         book.preload(key=rules._key)
         words = set()
+        fms_words = set(STANDARD_FMS_TERMS)
 
         def add(text):
             words.update(w for w in re.findall(r'[А-ЯЁ]+', norm(text)) if len(w) >= 4)
@@ -96,11 +121,18 @@ class CropImprover:
         for names in self.codes._load().values():
             for n in names:
                 add(n)
+                fms_words.update(_ISSUER_WORD_RE.findall(norm(n).replace('Ё', 'Е')))
         self._vocab_set = words
         self.vocab = sorted(words)
         self._by_len: dict[int, list[str]] = {}
         for w in self.vocab:
             self._by_len.setdefault(len(w), []).append(w)
+        self._issuer_valid = (
+            fms_words
+            | {w.replace('Ё', 'Е') for w in words}
+            | {w.replace('Ё', 'Е') for w in rules.ALL_T | rules.NUM_T}
+        )
+        self._issuer_stems = {rules.stem(w) for w in self._issuer_valid if len(w) >= 4}
 
     # ------------------------------------------------------------------------------------ public
     def improve(self, label: str, probs: np.ndarray) -> dict:
@@ -167,6 +199,68 @@ class CropImprover:
     def words(self, text: str, m: np.ndarray) -> str:
         """The vocabulary correction of a line already improved otherwise (the matrix judges against it)."""
         return self._words(text, m) if self.vocab and 'words' in self.rules_on else text
+
+    def _issuer_oov(self, text: str, min_len: int = 3) -> list[str]:
+        t = norm(text).replace('Ё', 'Е')
+        out = []
+        for w in _ISSUER_WORD_RE.findall(t):
+            if len(w) < min_len:
+                continue
+            if w in self._issuer_valid:
+                continue
+            if len(w) >= 5 and rules.stem(w) in self._issuer_stems:
+                continue
+            out.append(w)
+        return out
+
+    def rescore_issuer_beam(
+        self,
+        text: str,
+        m: np.ndarray,
+        unit_names: list[str] | tuple[str, ...] = (),
+        beam_size: int = 20,
+        margin: float = 4.0,
+        min_len: int = 3,
+    ) -> str:
+        """Lazy CTC prefix beam + FMS/KLADR lexicon rescoring for issuer_line.
+
+        Triggered only when ``text`` still contains at least one OOV word of length >= ``min_len``;
+        picks the highest-CTC beam candidate that reduces OOV count within ``margin`` log-prob of
+        ``text``.
+        """
+        if not self._issuer_valid or 'words' not in self.rules_on:
+            return text
+        if not self._issuer_oov(text, min_len=min_len):
+            return text
+
+        unit_words = {
+            w for n in unit_names
+            for w in _ISSUER_WORD_RE.findall(norm(n).replace('Ё', 'Е'))
+            if len(w) >= min_len
+        }
+        beam_cands = prefix_beam_search(m, self.abc, beam_size=beam_size, top_k_frame=5, min_prob=1e-4)
+        beam_map = dict(beam_cands)
+        base_score = beam_map.get(text)
+        if base_score is None:
+            base_score = exact_logprob(m, text, self.abc.index)
+
+        def metric(s: str) -> tuple[int, int, int]:
+            oovs = self._issuer_oov(s, min_len=min_len)
+            toks = set(_ISSUER_WORD_RE.findall(norm(s).replace('Ё', 'Е'))) if unit_words else set()
+            return (len(oovs), sum(len(w) for w in oovs), -len(toks & unit_words))
+
+        base_met = metric(text)
+        eligible = []
+        for cand_txt, cand_sc in beam_cands:
+            if cand_txt == text:
+                continue
+            c_met = metric(cand_txt)
+            if c_met < base_met and cand_sc >= base_score - margin:
+                eligible.append((cand_sc, c_met, cand_txt))
+        if not eligible:
+            return text
+        eligible.sort(key=lambda x: (-x[0], x[1]))
+        return eligible[0][2]
 
     def _words(self, raw: str, m: np.ndarray) -> str:
         vs = self._vocab_set

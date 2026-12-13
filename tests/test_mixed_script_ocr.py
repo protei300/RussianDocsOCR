@@ -20,6 +20,7 @@ from document_processing.pipeline.mixed_script import (
     _ctc_best_2char_suffix,
     _make_regret_logp,
     _roman_ctc_viterbi,
+    clean_sts_ocr_field,
     drop_birthcert_num_sign,
     looks_like_absent_cyr,
     looks_like_absent_lat,
@@ -156,6 +157,31 @@ def test_absent_predicates():
     assert looks_like_absent_lat('OTCYTCTBYET')
     assert looks_like_absent_lat('0TCYTCTBYET')
     assert not looks_like_absent_lat('XTA210990123456')
+
+
+@pytest.mark.parametrize('field,src,expected', [
+    ('Last_name_ru', 'ООО """""""РОМАШКА"""""""', 'ООО "РОМАШКА"'),
+    ('Last_name_ru', 'ПАО """ЭНЕРГОСБЫТ"""""""', 'ПАО "ЭНЕРГОСБЫТ"'),
+    ('Last_name_ru', '"""АО""""УРАЛСТРОЙ"""""""', 'АО "УРАЛСТРОЙ"'),
+    ('Last_name_ru', '"""ООО""""РОМАШКА"""""""', 'ООО "РОМАШКА"'),
+    ('Last_name_ru', 'О00 """""""РОМАШКА"""""""', 'ООО "РОМАШКА"'),
+    ('Last_name_ru', '000 """"""АВТОТРЕЙД"""""""', 'ООО "АВТОТРЕЙД"'),
+    ('Last_name_ru', 'О0О """""""РОМАШКА"""""""', 'ООО "РОМАШКА"'),
+    ('Last_name_ru', '000 РОМАШКА', 'ООО РОМАШКА'),
+    ('Last_name_ru', '000 """""""АЛЬФА""" """ЛИЗИНГ"""""""', 'ООО "АЛЬФА ЛИЗИНГ"'),
+    ('Special_marks', 'ЛИЗИНГОДАТЕЛЬ ООО """""""ГАЗПРОМБАНК""" """ЛИЗИНГ""""""" ДОГОВОР',
+     'ЛИЗИНГОДАТЕЛЬ ООО "ГАЗПРОМБАНК ЛИЗИНГ" ДОГОВОР'),
+    ('Special_marks', 'СОБСТВЕННИК ТС 000 """""""АЛЬФА-ЛИЗИНГ"""""" ЛИЗИНГОПОЛУЧАТЕЛЬ',
+     'СОБСТВЕННИК ТС ООО "АЛЬФА-ЛИЗИНГ" ЛИЗИНГОПОЛУЧАТЕЛЬ'),
+    ('Special_marks', 'ДОГОВОР 000 ОТ 01.01.2020', 'ДОГОВОР 000 ОТ 01.01.2020'),
+    ('Last_name_ru', 'ГК "А" """""""РОМАШКА"""""""', 'ГК "А" "РОМАШКА"'),
+    ('Issue_date', '"""28""2019', '28 2019'),
+    ('Issue_date', '05.03.2025', '05.03.2025'),
+    ('Last_name_ru', 'ИВАНОВ', 'ИВАНОВ'),
+    ('Last_name_en', '"OOO""ROMASHKA"""', '"OOO"ROMASHKA"'),
+])
+def test_clean_sts_ocr_field(field, src, expected):
+    assert clean_sts_ocr_field(field, src) == expected
 
 
 # ---------------------------------------------------------------------------

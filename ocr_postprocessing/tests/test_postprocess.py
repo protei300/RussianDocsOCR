@@ -192,3 +192,75 @@ def test_glued_and_dangling_house_numbers(pp):
         {'label': 'addr_line', 'probs': matrix('15А')},
     ])
     assert res['stamp']['house'] == '15А'
+
+
+def test_bare_house_number_before_flat_or_building():
+    assert address_pieces('12, КВ. 45') == [('house', '12'), ('flat', '45')]
+    assert address_pieces('УЛ. ЛЕНИНА, 12А, КОРП. 2') == [
+        ('street', 'УЛ ЛЕНИНА'), ('house', '12А'), ('building', '2'),
+    ]
+    # Already has explicit house -> do not touch an earlier numeric place piece
+    assert address_pieces('620000, Д. 10, КВ. 5') == [
+        ('place', '620000'), ('house', '10'), ('flat', '5'),
+    ]
+
+
+def test_ctc_beam_and_issuer_rescoring(pp):
+    from ocr_postprocessing.ctc import exact_logprob, min_char_prob, prefix_beam_search
+
+    # Build a synthetic CTC matrix where greedy reads OOV "ОЗД" (З slightly > В),
+    # while valid FMS word "ОВД" has close probability within margin.
+    m = matrix('ОЗД РОССИИ')
+    assert min_char_prob(m) >= 0.89
+    z_col = pp.abc.index['З']
+    v_col = pp.abc.index['В']
+    z_frames = [t for t in range(len(m)) if m[t].argmax() == z_col]
+    assert z_frames
+    for t in z_frames:
+        m[t, :] = 1e-4
+        m[t, z_col] = 0.55
+        m[t, v_col] = 0.44
+        m[t] /= m[t].sum()
+    assert 0.50 < min_char_prob(m) < 0.60
+
+    cands = prefix_beam_search(m, pp.abc, beam_size=10)
+    cand_texts = [t for t, _ in cands]
+    assert 'ОЗД РОССИИ' in cand_texts
+    assert 'ОВД РОССИИ' in cand_texts
+    assert exact_logprob(m, 'ОВД РОССИИ', pp.abc.index) > exact_logprob(m, 'ОЗД РОССИИ', pp.abc.index) - 4.0
+
+    # Lazy beam rescoring fixes OOV "ОЗД РОССИИ" -> "ОВД РОССИИ"
+    assert pp.crops.rescore_issuer_beam('ОЗД РОССИИ', m) == 'ОВД РОССИИ'
+    # Clean in-vocab issuer is untouched immediately (lazy guard)
+    assert pp.crops.rescore_issuer_beam('ОВД РОССИИ', matrix('ОВД РОССИИ')) == 'ОВД РОССИИ'
+
+
+def test_confidence_gated_number_skips_best_number(pp, monkeypatch):
+    import ocr_postprocessing.postprocess as pp_mod
+
+    called = {'n': 0}
+    orig = pp_mod.best_number
+
+    def spy(*args, **kwargs):
+        called['n'] += 1
+        return orig(*args, **kwargs)
+
+    monkeypatch.setattr(pp_mod, 'best_number', spy)
+    # High-confidence valid hyphenated house number skips best_number and preserves form
+    res = pp.process_crops([{'label': 'house', 'probs': matrix('11-А')}])
+    assert called['n'] == 0
+    assert res['fields'][0]['text'] == '11-А'
+    assert res['stamp']['house'] == '11А'
+
+    # Low-confidence house number still invokes best_number
+    low = matrix('12')
+    c2 = pp.abc.index['2']
+    for t in range(len(low)):
+        if low[t].argmax() == c2:
+            low[t, :] = 1e-4
+            low[t, c2] = 0.60
+            low[t, pp.abc.index['3']] = 0.39
+            low[t] /= low[t].sum()
+    pp.process_crops([{'label': 'house', 'probs': low}])
+    assert called['n'] == 1
+

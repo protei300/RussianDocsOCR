@@ -5,6 +5,7 @@ import re
 from ..pipeline_modules import AddressLinesDetector
 from ..geometry import corners
 from .mixed_script import (
+    clean_sts_ocr_field,
     decode_birthcert_series,
     drop_birthcert_num_sign,
     resolve_sts_body_number,
@@ -316,6 +317,7 @@ class ReadingStage:
                     ocr_dict[field_name] = resolve_sts_type_approval(
                         ocr_dict[field_name], words['patches'], self.ocr_cyr,
                     )
+                ocr_dict[field_name] = clean_sts_ocr_field(field_name, ocr_dict[field_name])
             # Per-field rather than per-word, under the same name on both paths,
             # so a dump is comparable regardless of which path produced it.
             self._emit(f'ocr.{field_name}.words', ocred_words)
