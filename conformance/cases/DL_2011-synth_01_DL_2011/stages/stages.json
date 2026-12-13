@@ -87,6 +87,11 @@
       "kind": "json"
     },
     {
+      "stage": "words.First_name_ru.bbox",
+      "file": "words.First_name_ru.bbox.json",
+      "kind": "json"
+    },
+    {
       "stage": "words.Middle_name_en.bbox",
       "file": "words.Middle_name_en.bbox.json",
       "kind": "json"
@@ -122,6 +127,11 @@
       "kind": "json"
     },
     {
+      "stage": "words.Issue_organisation_code.bbox",
+      "file": "words.Issue_organisation_code.bbox.json",
+      "kind": "json"
+    },
+    {
       "stage": "words.Issue_organization_ru.bbox",
       "file": "words.Issue_organization_ru.bbox.json",
       "kind": "json"
@@ -129,11 +139,6 @@
     {
       "stage": "words.Issue_organization_en.bbox",
       "file": "words.Issue_organization_en.bbox.json",
-      "kind": "json"
-    },
-    {
-      "stage": "words.Issue_organisation_code.bbox",
-      "file": "words.Issue_organisation_code.bbox.json",
       "kind": "json"
     },
     {
@@ -177,6 +182,11 @@
       "kind": "json"
     },
     {
+      "stage": "ocr.First_name_ru.words",
+      "file": "ocr.First_name_ru.words.json",
+      "kind": "json"
+    },
+    {
       "stage": "ocr.Middle_name_en.words",
       "file": "ocr.Middle_name_en.words.json",
       "kind": "json"
@@ -212,6 +222,11 @@
       "kind": "json"
     },
     {
+      "stage": "ocr.Issue_organisation_code.words",
+      "file": "ocr.Issue_organisation_code.words.json",
+      "kind": "json"
+    },
+    {
       "stage": "ocr.Issue_organization_ru.words",
       "file": "ocr.Issue_organization_ru.words.json",
       "kind": "json"
@@ -219,11 +234,6 @@
     {
       "stage": "ocr.Issue_organization_en.words",
       "file": "ocr.Issue_organization_en.words.json",
-      "kind": "json"
-    },
-    {
-      "stage": "ocr.Issue_organisation_code.words",
-      "file": "ocr.Issue_organisation_code.words.json",
       "kind": "json"
     },
     {

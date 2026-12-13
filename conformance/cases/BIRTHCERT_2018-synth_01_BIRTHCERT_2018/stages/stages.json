@@ -127,6 +127,11 @@
       "kind": "json"
     },
     {
+      "stage": "words.Mother_birth_date.bbox",
+      "file": "words.Mother_birth_date.bbox.json",
+      "kind": "json"
+    },
+    {
       "stage": "words.Issue_organization_ru.bbox",
       "file": "words.Issue_organization_ru.bbox.json",
       "kind": "json"
@@ -204,6 +209,11 @@
     {
       "stage": "ocr.Mother_first_middle_ru.words",
       "file": "ocr.Mother_first_middle_ru.words.json",
+      "kind": "json"
+    },
+    {
+      "stage": "ocr.Mother_birth_date.words",
+      "file": "ocr.Mother_birth_date.words.json",
       "kind": "json"
     },
     {

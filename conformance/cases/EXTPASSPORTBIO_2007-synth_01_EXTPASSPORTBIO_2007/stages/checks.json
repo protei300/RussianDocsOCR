@@ -87,6 +87,18 @@
     "checks": [],
     "notes": []
   },
+  "Sex_en": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-7",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "M"
+      }
+    ],
+    "notes": []
+  },
   "Sex_ru": {
     "status": "verified",
     "checks": [
@@ -102,18 +114,6 @@
   "Birth_place_ru": {
     "status": "unchecked",
     "checks": [],
-    "notes": []
-  },
-  "Sex_en": {
-    "status": "verified",
-    "checks": [
-      {
-        "id": "MRZ-7",
-        "kind": "confirming",
-        "result": "ok",
-        "reference": "M"
-      }
-    ],
     "notes": []
   },
   "Issue_organisation_code": {
@@ -164,23 +164,17 @@
         "id": "EXT-3",
         "kind": "confirming",
         "result": "ok"
-      },
-      {
-        "id": "MRZ-4",
-        "kind": "confirming",
-        "result": "ok",
-        "reference": "28.05.2033"
       }
     ],
     "notes": []
   },
   "MRZ": {
-    "status": "verified",
+    "status": "mismatch",
     "checks": [
       {
         "id": "MRZ-1",
         "kind": "refuting",
-        "result": "ok"
+        "result": "mismatch"
       },
       {
         "id": "MRZ-9",

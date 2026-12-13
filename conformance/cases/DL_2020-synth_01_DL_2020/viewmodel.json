@@ -4,35 +4,35 @@
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.903,
+      "conf": 0.894,
       "display": "Last name",
       "id": "b0",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "КРЫЛОВА",
-      "x1": 491,
-      "x2": 680,
-      "y1": 174,
-      "y2": 215
+      "x1": 493,
+      "x2": 679,
+      "y1": 175,
+      "y2": 213
     },
     {
       "ambiguous": false,
       "cls": 0,
-      "conf": 0.951,
+      "conf": 0.963,
       "display": "Photo",
       "id": "b1",
       "kind": "visual",
       "label": "Face",
       "text": null,
-      "x1": 81,
-      "x2": 386,
-      "y1": 187,
-      "y2": 649
+      "x1": 88,
+      "x2": 377,
+      "y1": 195,
+      "y2": 645
     },
     {
       "ambiguous": false,
       "cls": 3,
-      "conf": 0.937,
+      "conf": 0.904,
       "display": "Last name",
       "id": "b2",
       "kind": "text",
@@ -40,13 +40,13 @@
       "text": "KRYLOVA",
       "x1": 493,
       "x2": 628,
-      "y1": 210,
+      "y1": 211,
       "y2": 244
     },
     {
       "ambiguous": false,
       "cls": 17,
-      "conf": 0.926,
+      "conf": 0.901,
       "display": "Middle name",
       "id": "b3",
       "kind": "text",
@@ -54,13 +54,13 @@
       "text": "ВЛАДИСЛАВОВНА",
       "x1": 631,
       "x2": 964,
-      "y1": 252,
+      "y1": 253,
       "y2": 295
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.912,
+      "conf": 0.898,
       "display": "First name",
       "id": "b4",
       "kind": "text",
@@ -69,33 +69,33 @@
       "x1": 493,
       "x2": 631,
       "y1": 255,
-      "y2": 294
+      "y2": 293
+    },
+    {
+      "ambiguous": false,
+      "cls": 4,
+      "conf": 0.904,
+      "display": "First name",
+      "id": "b5",
+      "kind": "text",
+      "label": "First_name_en",
+      "text": "ZHANNA",
+      "x1": 492,
+      "x2": 620,
+      "y1": 295,
+      "y2": 329
     },
     {
       "ambiguous": false,
       "cls": 21,
-      "conf": 0.921,
+      "conf": 0.904,
       "display": "Middle name",
-      "id": "b5",
+      "id": "b6",
       "kind": "text",
       "label": "Middle_name_en",
       "text": "VLADISLAVOVNA",
       "x1": 619,
       "x2": 856,
-      "y1": 293,
-      "y2": 331
-    },
-    {
-      "ambiguous": false,
-      "cls": 4,
-      "conf": 0.902,
-      "display": "First name",
-      "id": "b6",
-      "kind": "text",
-      "label": "First_name_en",
-      "text": "ZHANNA",
-      "x1": 493,
-      "x2": 619,
       "y1": 295,
       "y2": 330
     },
@@ -109,14 +109,14 @@
       "label": "Birth_date",
       "text": "05.08.1984",
       "x1": 495,
-      "x2": 679,
-      "y1": 337,
-      "y2": 376
+      "x2": 677,
+      "y1": 338,
+      "y2": 375
     },
     {
       "ambiguous": false,
       "cls": 11,
-      "conf": 0.918,
+      "conf": 0.894,
       "display": "Place of birth",
       "id": "b8",
       "kind": "text",
@@ -124,33 +124,33 @@
       "text": "САМАРСКАЯ ОБЛ.",
       "x1": 493,
       "x2": 808,
-      "y1": 378,
-      "y2": 421
+      "y1": 379,
+      "y2": 420
     },
     {
       "ambiguous": false,
       "cls": 12,
-      "conf": 0.913,
+      "conf": 0.876,
       "display": "Place of birth",
       "id": "b9",
       "kind": "text",
       "label": "Birth_place_en",
       "text": "SAMARSKAIA OBLAST'",
-      "x1": 492,
-      "x2": 801,
-      "y1": 415,
-      "y2": 454
+      "x1": 493,
+      "x2": 800,
+      "y1": 417,
+      "y2": 453
     },
     {
       "ambiguous": false,
       "cls": 7,
-      "conf": 0.918,
+      "conf": 0.922,
       "display": "Valid until",
       "id": "b10",
       "kind": "text",
       "label": "Expiration_date",
       "text": "15.10.2031",
-      "x1": 857,
+      "x1": 856,
       "x2": 1039,
       "y1": 455,
       "y2": 493
@@ -158,142 +158,142 @@
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.92,
+      "conf": 0.897,
       "display": "Date of issue",
       "id": "b11",
       "kind": "text",
       "label": "Issue_date",
       "text": "15.10.2021",
-      "x1": 495,
-      "x2": 675,
+      "x1": 496,
+      "x2": 674,
       "y1": 456,
-      "y2": 495
+      "y2": 494
     },
     {
       "ambiguous": false,
       "cls": 13,
-      "conf": 0.9,
+      "conf": 0.913,
       "display": "Issuing authority",
       "id": "b12",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": "ГИБДД",
       "x1": 495,
-      "x2": 621,
-      "y1": 501,
-      "y2": 542
-    },
-    {
-      "ambiguous": true,
-      "cls": 20,
-      "conf": 0.883,
-      "display": "Authority code",
-      "id": "b13",
-      "kind": "text",
-      "label": "Issue_organisation_code",
-      "text": null,
-      "x1": 620,
-      "x2": 706,
-      "y1": 504,
+      "x2": 618,
+      "y1": 502,
       "y2": 541
     },
     {
       "ambiguous": false,
-      "cls": 14,
-      "conf": 0.903,
-      "display": "Issuing authority",
-      "id": "b14",
-      "kind": "text",
-      "label": "Issue_organization_en",
-      "text": "GIBDD",
-      "x1": 495,
-      "x2": 592,
-      "y1": 542,
-      "y2": 577
-    },
-    {
-      "ambiguous": false,
       "cls": 20,
-      "conf": 0.889,
+      "conf": 0.899,
       "display": "Authority code",
-      "id": "b15",
+      "id": "b13",
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": "6350",
-      "x1": 592,
-      "x2": 670,
-      "y1": 543,
-      "y2": 577
+      "x1": 620,
+      "x2": 706,
+      "y1": 504,
+      "y2": 539
+    },
+    {
+      "ambiguous": true,
+      "cls": 20,
+      "conf": 0.899,
+      "display": "Authority code",
+      "id": "b14",
+      "kind": "text",
+      "label": "Issue_organisation_code",
+      "text": null,
+      "x1": 593,
+      "x2": 671,
+      "y1": 544,
+      "y2": 576
+    },
+    {
+      "ambiguous": false,
+      "cls": 14,
+      "conf": 0.909,
+      "display": "Issuing authority",
+      "id": "b15",
+      "kind": "text",
+      "label": "Issue_organization_en",
+      "text": "GIBDD",
+      "x1": 496,
+      "x2": 589,
+      "y1": 545,
+      "y2": 576
     },
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.924,
+      "conf": 0.896,
       "display": "Document number",
       "id": "b16",
       "kind": "text",
       "label": "Licence_number",
       "text": "00 02 928315",
-      "x1": 493,
+      "x1": 494,
       "x2": 717,
       "y1": 577,
-      "y2": 620
+      "y2": 619
     },
     {
       "ambiguous": false,
       "cls": 15,
-      "conf": 0.903,
+      "conf": 0.898,
       "display": "Place of residence",
       "id": "b17",
       "kind": "text",
       "label": "Living_region_ru",
       "text": "САМАРСКАЯ ОБЛ.",
-      "x1": 494,
-      "x2": 811,
-      "y1": 621,
-      "y2": 665
+      "x1": 493,
+      "x2": 810,
+      "y1": 623,
+      "y2": 664
     },
     {
       "ambiguous": false,
       "cls": 16,
-      "conf": 0.928,
+      "conf": 0.895,
       "display": "Place of residence",
       "id": "b18",
       "kind": "text",
       "label": "Living_region_en",
       "text": "SAMARSKAIA OBL.",
-      "x1": 493,
-      "x2": 749,
-      "y1": 661,
-      "y2": 696
+      "x1": 494,
+      "x2": 750,
+      "y1": 662,
+      "y2": 695
     },
     {
       "ambiguous": false,
       "cls": 9,
-      "conf": 0.89,
+      "conf": 0.931,
       "display": "Signature",
       "id": "b19",
       "kind": "visual",
       "label": "Signature",
       "text": null,
-      "x1": 130,
-      "x2": 310,
-      "y1": 662,
-      "y2": 755
+      "x1": 138,
+      "x2": 305,
+      "y1": 665,
+      "y2": 748
     },
     {
       "ambiguous": false,
       "cls": 8,
-      "conf": 0.896,
+      "conf": 0.916,
       "display": "Categories",
       "id": "b20",
       "kind": "text",
       "label": "Driver_class",
       "text": "A A1 B B1 M",
-      "x1": 488,
-      "x2": 796,
-      "y1": 718,
-      "y2": 773
+      "x1": 504,
+      "x2": 787,
+      "y1": 724,
+      "y2": 769
     }
   ],
   "canvas": {
@@ -312,7 +312,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.903,
+      "conf": 0.894,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -322,7 +322,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.937,
+      "conf": 0.904,
       "display": "Last name",
       "name": "Last_name_en",
       "script": "en",
@@ -332,7 +332,7 @@
       "box_ids": [
         "b4"
       ],
-      "conf": 0.912,
+      "conf": 0.898,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -340,9 +340,9 @@
     },
     {
       "box_ids": [
-        "b6"
+        "b5"
       ],
-      "conf": 0.902,
+      "conf": 0.904,
       "display": "First name",
       "name": "First_name_en",
       "script": "en",
@@ -352,7 +352,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.926,
+      "conf": 0.901,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -360,9 +360,9 @@
     },
     {
       "box_ids": [
-        "b5"
+        "b6"
       ],
-      "conf": 0.921,
+      "conf": 0.904,
       "display": "Middle name",
       "name": "Middle_name_en",
       "script": "en",
@@ -383,7 +383,7 @@
       "box_ids": [
         "b8"
       ],
-      "conf": 0.918,
+      "conf": 0.894,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
@@ -393,7 +393,7 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.913,
+      "conf": 0.876,
       "display": "Place of birth",
       "name": "Birth_place_en",
       "script": "en",
@@ -403,7 +403,7 @@
       "box_ids": [
         "b16"
       ],
-      "conf": 0.924,
+      "conf": 0.896,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -413,7 +413,7 @@
       "box_ids": [
         "b11"
       ],
-      "conf": 0.92,
+      "conf": 0.897,
       "display": "Date of issue",
       "name": "Issue_date",
       "normalized": "15.10.2021",
@@ -424,7 +424,7 @@
       "box_ids": [
         "b10"
       ],
-      "conf": 0.918,
+      "conf": 0.922,
       "display": "Valid until",
       "name": "Expiration_date",
       "normalized": "15.10.2031",
@@ -435,7 +435,7 @@
       "box_ids": [
         "b12"
       ],
-      "conf": 0.9,
+      "conf": 0.913,
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
@@ -443,9 +443,9 @@
     },
     {
       "box_ids": [
-        "b14"
+        "b15"
       ],
-      "conf": 0.903,
+      "conf": 0.909,
       "display": "Issuing authority",
       "name": "Issue_organization_en",
       "script": "en",
@@ -454,9 +454,9 @@
     {
       "box_ids": [
         "b13",
-        "b15"
+        "b14"
       ],
-      "conf": 0.889,
+      "conf": 0.899,
       "display": "Authority code",
       "name": "Issue_organisation_code",
       "script": "num",
@@ -466,7 +466,7 @@
       "box_ids": [
         "b17"
       ],
-      "conf": 0.903,
+      "conf": 0.898,
       "display": "Place of residence",
       "name": "Living_region_ru",
       "script": "ru",
@@ -476,7 +476,7 @@
       "box_ids": [
         "b18"
       ],
-      "conf": 0.928,
+      "conf": 0.895,
       "display": "Place of residence",
       "name": "Living_region_en",
       "script": "en",
@@ -486,7 +486,7 @@
       "box_ids": [
         "b20"
       ],
-      "conf": 0.896,
+      "conf": 0.916,
       "display": "Categories",
       "name": "Driver_class",
       "script": "ru",
@@ -522,19 +522,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0631,
-    "_deskew": 0.011,
-    "_doc_detector": 0.1866,
-    "_doctype_angle": 0.0058,
-    "_document_detector": 0.1045,
-    "_fields_detector": 0.1238,
-    "_glare": 0.021,
-    "_lcd_spoofing": 0.0369,
-    "_ocr": 0.4044,
-    "_print_spoofing": 0.006,
-    "_quality_and_borders": 0.2136,
+    "_blur": 0.1751,
+    "_deskew": 0.0176,
+    "_doc_detector": 0.5398,
+    "_doctype_angle": 0.0105,
+    "_document_detector": 0.2303,
+    "_fields_detector": 0.2085,
+    "_glare": 0.099,
+    "_lcd_spoofing": 0.0054,
+    "_ocr": 0.6791,
+    "_print_spoofing": 0.0055,
+    "_quality_and_borders": 0.5404,
     "_register_pages": 0.0,
-    "_split_words": 0.2686,
-    "total": 1.1317
+    "_split_words": 0.2298,
+    "total": 1.9162
   }
 }

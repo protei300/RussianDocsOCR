@@ -1,6 +1,6 @@
 {
-  "models_version": "v14",
-  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v14/",
+  "models_version": "v16",
+  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v16/",
   "release_url": "https://github.com/protei300/RussianDocsOCR/releases/download/{release}/",
   "networks": {
     "AddressLines": "v4",
@@ -8,7 +8,7 @@
     "Blur": "v4",
     "Borders": "v7",
     "DocDetect": "v10",
-    "DocTypeAngles": "v11",
+    "DocTypeAngles": "v16",
     "Glare": "v4",
     "LCDSpoofing": "v4",
     "MigrationPipeline/DocTypeAngles": "v13",
@@ -17,12 +17,12 @@
     "OCR/cyrillic_fast": "v4",
     "OCR/latin_accurate": "v4",
     "OCR/latin_fast": "v4",
-    "OCR/stamp_v4": "v14",
+    "OCR/stamp_v4": "v16",
     "PrintSpoofing": "v4",
     "RegistrationRefs": "v14",
     "RegistrationStamps": "v11",
     "StampFields": "v14",
-    "TextFields": "v10",
+    "TextFields": "v15",
     "Words": "v6"
   },
   "files": [
@@ -105,17 +105,17 @@
     },
     {
       "path": "DocTypeAngles/ONNX/model.onnx",
-      "asset": "DocTypeAngles__ONNX__model.d32e6688eff9.onnx",
-      "size": 9967217,
-      "sha256": "d32e6688eff92bb39e23db4c02d804cce8ae45985a0c752c77a5dada877b85e8",
-      "release": "models-v11"
+      "asset": "DocTypeAngles__ONNX__model.4b80a211d563.onnx",
+      "size": 9967439,
+      "sha256": "4b80a211d56313296ffb378207fe745d1f358f8797a228f2942d4a53bbb73a0d",
+      "release": "models-v16"
     },
     {
       "path": "DocTypeAngles/ONNX/resources/centers.npz",
-      "asset": "DocTypeAngles__ONNX__resources__centers.a7b4aedac1bf.npz",
+      "asset": "DocTypeAngles__ONNX__resources__centers.cb7945d7e2ee.npz",
       "size": 72448,
-      "sha256": "a7b4aedac1bf2dbd2dd90c5b1764397749e8eaaabcb0887407d839b4a2896d5e",
-      "release": "models-v11"
+      "sha256": "cb7945d7e2eeec96be35b38044e43e75e8b6ff5fddd04587dbf2e8c5202bd1e2",
+      "release": "models-v16"
     },
     {
       "path": "Glare/ONNX/model.json",
@@ -245,10 +245,10 @@
     },
     {
       "path": "OCR/stamp_v4/ONNX/model.onnx",
-      "asset": "OCR__stamp_v4__ONNX__model.d5ba676925bb.onnx",
-      "size": 21427886,
-      "sha256": "d5ba676925bbc797571a7fabf0246f5f9fea8af43fd5ed8ed0fafeddd919a001",
-      "release": "models-v14"
+      "asset": "OCR__stamp_v4__ONNX__model.14404635cfb0.onnx",
+      "size": 21426220,
+      "sha256": "14404635cfb03ea9f2acbd07ea0cf51ea530ebcb3b8ae9e11e7ebf77eebfd3ff",
+      "release": "models-v16"
     },
     {
       "path": "PrintSpoofing/ONNX/model.json",
@@ -322,10 +322,10 @@
     },
     {
       "path": "TextFields/ONNX/model.onnx",
-      "asset": "TextFields__ONNX__model.6751d001c629.onnx",
-      "size": 41400942,
-      "sha256": "6751d001c6296911a3f9804bbfacf810f570a46766cd11c6a476a1df59a8b149",
-      "release": "models-v10"
+      "asset": "TextFields__ONNX__model.144a306dc76d.onnx",
+      "size": 38081460,
+      "sha256": "144a306dc76d44e27a123fa38bb00f81f72d136eda7bb05334149400d592d0a0",
+      "release": "models-v15"
     },
     {
       "path": "Words/ONNX/model.json",

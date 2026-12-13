@@ -11,7 +11,22 @@
   },
   "coord_space": "canvas",
   "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
-  "boxes": [],
+  "boxes": [
+    {
+      "id": "b0",
+      "label": "Licence_number",
+      "display": "Document number",
+      "kind": "text",
+      "x1": 677,
+      "y1": 790,
+      "x2": 1249,
+      "y2": 863,
+      "conf": 0.616,
+      "cls": 5,
+      "text": null,
+      "ambiguous": false
+    }
+  ],
   "fields": [],
   "ocr": {},
   "quality": {
@@ -22,19 +37,19 @@
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.1047,
-    "_doctype_angle": 0.0073,
-    "_quality_and_borders": 0.2555,
-    "_glare": 0.0307,
-    "_blur": 0.0737,
-    "_print_spoofing": 0.0088,
-    "_lcd_spoofing": 0.0065,
-    "_doc_detector": 0.2545,
+    "_document_detector": 0.1772,
+    "_doctype_angle": 0.0081,
+    "_quality_and_borders": 0.4707,
+    "_glare": 0.0797,
+    "_blur": 0.0196,
+    "_print_spoofing": 0.0196,
+    "_lcd_spoofing": 0.0113,
+    "_doc_detector": 0.4701,
     "_register_pages": 0.0,
-    "_deskew": 0.0152,
-    "_fields_detector": 0.1571,
+    "_deskew": 0.0452,
+    "_fields_detector": 0.0988,
     "_split_words": 0.0,
-    "total": 0.5398
+    "total": 0.8
   },
   "address": null
 }

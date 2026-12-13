@@ -14,6 +14,11 @@
     "checks": [],
     "notes": []
   },
+  "First_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
   "Middle_name_en": {
     "status": "unchecked",
     "checks": [],
@@ -109,17 +114,17 @@
     ],
     "notes": []
   },
+  "Issue_organisation_code": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
   "Issue_organization_ru": {
     "status": "unchecked",
     "checks": [],
     "notes": []
   },
   "Issue_organization_en": {
-    "status": "unchecked",
-    "checks": [],
-    "notes": []
-  },
-  "Issue_organisation_code": {
     "status": "unchecked",
     "checks": [],
     "notes": []

@@ -112,6 +112,11 @@
       "kind": "json"
     },
     {
+      "stage": "words.Sex_en.bbox",
+      "file": "words.Sex_en.bbox.json",
+      "kind": "json"
+    },
+    {
       "stage": "words.Sex_ru.bbox",
       "file": "words.Sex_ru.bbox.json",
       "kind": "json"
@@ -119,11 +124,6 @@
     {
       "stage": "words.Birth_place_ru.bbox",
       "file": "words.Birth_place_ru.bbox.json",
-      "kind": "json"
-    },
-    {
-      "stage": "words.Sex_en.bbox",
-      "file": "words.Sex_en.bbox.json",
       "kind": "json"
     },
     {
@@ -197,6 +197,11 @@
       "kind": "json"
     },
     {
+      "stage": "ocr.Sex_en.words",
+      "file": "ocr.Sex_en.words.json",
+      "kind": "json"
+    },
+    {
       "stage": "ocr.Sex_ru.words",
       "file": "ocr.Sex_ru.words.json",
       "kind": "json"
@@ -204,11 +209,6 @@
     {
       "stage": "ocr.Birth_place_ru.words",
       "file": "ocr.Birth_place_ru.words.json",
-      "kind": "json"
-    },
-    {
-      "stage": "ocr.Sex_en.words",
-      "file": "ocr.Sex_en.words.json",
       "kind": "json"
     },
     {

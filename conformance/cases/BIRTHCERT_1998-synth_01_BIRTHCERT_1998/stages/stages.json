@@ -97,6 +97,11 @@
       "kind": "json"
     },
     {
+      "stage": "words.Act_number.bbox",
+      "file": "words.Act_number.bbox.json",
+      "kind": "json"
+    },
+    {
       "stage": "words.Father_last_name_ru.bbox",
       "file": "words.Father_last_name_ru.bbox.json",
       "kind": "json"
@@ -159,6 +164,11 @@
     {
       "stage": "ocr.Act_date.words",
       "file": "ocr.Act_date.words.json",
+      "kind": "json"
+    },
+    {
+      "stage": "ocr.Act_number.words",
+      "file": "ocr.Act_number.words.json",
       "kind": "json"
     },
     {

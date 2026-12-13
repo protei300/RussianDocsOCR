@@ -87,13 +87,13 @@
       "kind": "json"
     },
     {
-      "stage": "words.First_name_ru.bbox",
-      "file": "words.First_name_ru.bbox.json",
+      "stage": "words.Middle_name_ru.bbox",
+      "file": "words.Middle_name_ru.bbox.json",
       "kind": "json"
     },
     {
-      "stage": "words.Middle_name_ru.bbox",
-      "file": "words.Middle_name_ru.bbox.json",
+      "stage": "words.First_name_ru.bbox",
+      "file": "words.First_name_ru.bbox.json",
       "kind": "json"
     },
     {
@@ -172,13 +172,13 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.First_name_ru.words",
-      "file": "ocr.First_name_ru.words.json",
+      "stage": "ocr.Middle_name_ru.words",
+      "file": "ocr.Middle_name_ru.words.json",
       "kind": "json"
     },
     {
-      "stage": "ocr.Middle_name_ru.words",
-      "file": "ocr.Middle_name_ru.words.json",
+      "stage": "ocr.First_name_ru.words",
+      "file": "ocr.First_name_ru.words.json",
       "kind": "json"
     },
     {

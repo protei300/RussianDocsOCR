@@ -4,19 +4,19 @@
     "checks": [],
     "notes": []
   },
-  "Issue_organisation_code": {
+  "Licence_number": {
     "status": "verified",
     "checks": [
       {
-        "id": "PASS-4",
+        "id": "PASS-1",
         "kind": "refuting",
         "result": "ok"
       },
       {
-        "id": "MRZ-6",
+        "id": "MRZ-2",
         "kind": "confirming",
         "result": "ok",
-        "reference": "700-033"
+        "reference": "9922965446"
       }
     ],
     "notes": []
@@ -53,6 +53,23 @@
     ],
     "notes": []
   },
+  "Issue_organisation_code": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "PASS-4",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-6",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "700-033"
+      }
+    ],
+    "notes": []
+  },
   "Last_name_ru": {
     "status": "verified",
     "checks": [
@@ -85,23 +102,6 @@
         "kind": "confirming",
         "result": "ok",
         "reference": "OLEGOVI3"
-      }
-    ],
-    "notes": []
-  },
-  "Licence_number": {
-    "status": "verified",
-    "checks": [
-      {
-        "id": "PASS-1",
-        "kind": "refuting",
-        "result": "ok"
-      },
-      {
-        "id": "MRZ-2",
-        "kind": "confirming",
-        "result": "ok",
-        "reference": "9922965446"
       }
     ],
     "notes": []

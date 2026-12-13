@@ -5,7 +5,13 @@
       {
         "id": "SNILS-1",
         "kind": "refuting",
-        "result": "mismatch"
+        "result": "ok"
+      },
+      {
+        "id": "SNILS-2",
+        "kind": "confirming",
+        "result": "mismatch",
+        "reference": "34"
       }
     ],
     "notes": []

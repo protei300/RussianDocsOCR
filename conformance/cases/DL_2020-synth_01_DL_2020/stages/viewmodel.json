@@ -17,11 +17,11 @@
       "label": "Last_name_ru",
       "display": "Last name",
       "kind": "text",
-      "x1": 491,
-      "y1": 174,
-      "x2": 680,
-      "y2": 215,
-      "conf": 0.903,
+      "x1": 493,
+      "y1": 175,
+      "x2": 679,
+      "y2": 213,
+      "conf": 0.894,
       "cls": 1,
       "text": "КРЫЛОВА",
       "ambiguous": false
@@ -31,11 +31,11 @@
       "label": "Face",
       "display": "Photo",
       "kind": "visual",
-      "x1": 81,
-      "y1": 187,
-      "x2": 386,
-      "y2": 649,
-      "conf": 0.951,
+      "x1": 88,
+      "y1": 195,
+      "x2": 377,
+      "y2": 645,
+      "conf": 0.963,
       "cls": 0,
       "text": null,
       "ambiguous": false
@@ -46,10 +46,10 @@
       "display": "Last name",
       "kind": "text",
       "x1": 493,
-      "y1": 210,
+      "y1": 211,
       "x2": 628,
       "y2": 244,
-      "conf": 0.937,
+      "conf": 0.904,
       "cls": 3,
       "text": "KRYLOVA",
       "ambiguous": false
@@ -60,10 +60,10 @@
       "display": "Middle name",
       "kind": "text",
       "x1": 631,
-      "y1": 252,
+      "y1": 253,
       "x2": 964,
       "y2": 295,
-      "conf": 0.926,
+      "conf": 0.901,
       "cls": 17,
       "text": "ВЛАДИСЛАВОВНА",
       "ambiguous": false
@@ -76,38 +76,38 @@
       "x1": 493,
       "y1": 255,
       "x2": 631,
-      "y2": 294,
-      "conf": 0.912,
+      "y2": 293,
+      "conf": 0.898,
       "cls": 2,
       "text": "ЖАННА",
       "ambiguous": false
     },
     {
       "id": "b5",
-      "label": "Middle_name_en",
-      "display": "Middle name",
+      "label": "First_name_en",
+      "display": "First name",
       "kind": "text",
-      "x1": 619,
-      "y1": 293,
-      "x2": 856,
-      "y2": 331,
-      "conf": 0.921,
-      "cls": 21,
-      "text": "VLADISLAVOVNA",
+      "x1": 492,
+      "y1": 295,
+      "x2": 620,
+      "y2": 329,
+      "conf": 0.904,
+      "cls": 4,
+      "text": "ZHANNA",
       "ambiguous": false
     },
     {
       "id": "b6",
-      "label": "First_name_en",
-      "display": "First name",
+      "label": "Middle_name_en",
+      "display": "Middle name",
       "kind": "text",
-      "x1": 493,
+      "x1": 619,
       "y1": 295,
-      "x2": 619,
+      "x2": 856,
       "y2": 330,
-      "conf": 0.902,
-      "cls": 4,
-      "text": "ZHANNA",
+      "conf": 0.904,
+      "cls": 21,
+      "text": "VLADISLAVOVNA",
       "ambiguous": false
     },
     {
@@ -116,9 +116,9 @@
       "display": "Date of birth",
       "kind": "text",
       "x1": 495,
-      "y1": 337,
-      "x2": 679,
-      "y2": 376,
+      "y1": 338,
+      "x2": 677,
+      "y2": 375,
       "conf": 0.912,
       "cls": 10,
       "text": "05.08.1984",
@@ -130,10 +130,10 @@
       "display": "Place of birth",
       "kind": "text",
       "x1": 493,
-      "y1": 378,
+      "y1": 379,
       "x2": 808,
-      "y2": 421,
-      "conf": 0.918,
+      "y2": 420,
+      "conf": 0.894,
       "cls": 11,
       "text": "САМАРСКАЯ ОБЛ.",
       "ambiguous": false
@@ -143,11 +143,11 @@
       "label": "Birth_place_en",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 492,
-      "y1": 415,
-      "x2": 801,
-      "y2": 454,
-      "conf": 0.913,
+      "x1": 493,
+      "y1": 417,
+      "x2": 800,
+      "y2": 453,
+      "conf": 0.876,
       "cls": 12,
       "text": "SAMARSKAIA OBLAST'",
       "ambiguous": false
@@ -157,11 +157,11 @@
       "label": "Expiration_date",
       "display": "Valid until",
       "kind": "text",
-      "x1": 857,
+      "x1": 856,
       "y1": 455,
       "x2": 1039,
       "y2": 493,
-      "conf": 0.918,
+      "conf": 0.922,
       "cls": 7,
       "text": "15.10.2031",
       "ambiguous": false
@@ -171,11 +171,11 @@
       "label": "Issue_date",
       "display": "Date of issue",
       "kind": "text",
-      "x1": 495,
+      "x1": 496,
       "y1": 456,
-      "x2": 675,
-      "y2": 495,
-      "conf": 0.92,
+      "x2": 674,
+      "y2": 494,
+      "conf": 0.897,
       "cls": 6,
       "text": "15.10.2021",
       "ambiguous": false
@@ -186,10 +186,10 @@
       "display": "Issuing authority",
       "kind": "text",
       "x1": 495,
-      "y1": 501,
-      "x2": 621,
-      "y2": 542,
-      "conf": 0.9,
+      "y1": 502,
+      "x2": 618,
+      "y2": 541,
+      "conf": 0.913,
       "cls": 13,
       "text": "ГИБДД",
       "ambiguous": false
@@ -202,38 +202,38 @@
       "x1": 620,
       "y1": 504,
       "x2": 706,
-      "y2": 541,
-      "conf": 0.883,
+      "y2": 539,
+      "conf": 0.899,
+      "cls": 20,
+      "text": "6350",
+      "ambiguous": false
+    },
+    {
+      "id": "b14",
+      "label": "Issue_organisation_code",
+      "display": "Authority code",
+      "kind": "text",
+      "x1": 593,
+      "y1": 544,
+      "x2": 671,
+      "y2": 576,
+      "conf": 0.899,
       "cls": 20,
       "text": null,
       "ambiguous": true
     },
     {
-      "id": "b14",
+      "id": "b15",
       "label": "Issue_organization_en",
       "display": "Issuing authority",
       "kind": "text",
-      "x1": 495,
-      "y1": 542,
-      "x2": 592,
-      "y2": 577,
-      "conf": 0.903,
+      "x1": 496,
+      "y1": 545,
+      "x2": 589,
+      "y2": 576,
+      "conf": 0.909,
       "cls": 14,
       "text": "GIBDD",
-      "ambiguous": false
-    },
-    {
-      "id": "b15",
-      "label": "Issue_organisation_code",
-      "display": "Authority code",
-      "kind": "text",
-      "x1": 592,
-      "y1": 543,
-      "x2": 670,
-      "y2": 577,
-      "conf": 0.889,
-      "cls": 20,
-      "text": "6350",
       "ambiguous": false
     },
     {
@@ -241,11 +241,11 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 493,
+      "x1": 494,
       "y1": 577,
       "x2": 717,
-      "y2": 620,
-      "conf": 0.924,
+      "y2": 619,
+      "conf": 0.896,
       "cls": 5,
       "text": "00 02 928315",
       "ambiguous": false
@@ -255,11 +255,11 @@
       "label": "Living_region_ru",
       "display": "Place of residence",
       "kind": "text",
-      "x1": 494,
-      "y1": 621,
-      "x2": 811,
-      "y2": 665,
-      "conf": 0.903,
+      "x1": 493,
+      "y1": 623,
+      "x2": 810,
+      "y2": 664,
+      "conf": 0.898,
       "cls": 15,
       "text": "САМАРСКАЯ ОБЛ.",
       "ambiguous": false
@@ -269,11 +269,11 @@
       "label": "Living_region_en",
       "display": "Place of residence",
       "kind": "text",
-      "x1": 493,
-      "y1": 661,
-      "x2": 749,
-      "y2": 696,
-      "conf": 0.928,
+      "x1": 494,
+      "y1": 662,
+      "x2": 750,
+      "y2": 695,
+      "conf": 0.895,
       "cls": 16,
       "text": "SAMARSKAIA OBL.",
       "ambiguous": false
@@ -283,11 +283,11 @@
       "label": "Signature",
       "display": "Signature",
       "kind": "visual",
-      "x1": 130,
-      "y1": 662,
-      "x2": 310,
-      "y2": 755,
-      "conf": 0.89,
+      "x1": 138,
+      "y1": 665,
+      "x2": 305,
+      "y2": 748,
+      "conf": 0.931,
       "cls": 9,
       "text": null,
       "ambiguous": false
@@ -297,11 +297,11 @@
       "label": "Driver_class",
       "display": "Categories",
       "kind": "text",
-      "x1": 488,
-      "y1": 718,
-      "x2": 796,
-      "y2": 773,
-      "conf": 0.896,
+      "x1": 504,
+      "y1": 724,
+      "x2": 787,
+      "y2": 769,
+      "conf": 0.916,
       "cls": 8,
       "text": "A A1 B B1 M",
       "ambiguous": false
@@ -313,7 +313,7 @@
       "display": "Last name",
       "value": "КРЫЛОВА",
       "script": "ru",
-      "conf": 0.903,
+      "conf": 0.894,
       "box_ids": [
         "b0"
       ]
@@ -323,7 +323,7 @@
       "display": "Last name",
       "value": "KRYLOVA",
       "script": "en",
-      "conf": 0.937,
+      "conf": 0.904,
       "box_ids": [
         "b2"
       ]
@@ -333,7 +333,7 @@
       "display": "First name",
       "value": "ЖАННА",
       "script": "ru",
-      "conf": 0.912,
+      "conf": 0.898,
       "box_ids": [
         "b4"
       ]
@@ -343,9 +343,9 @@
       "display": "First name",
       "value": "ZHANNA",
       "script": "en",
-      "conf": 0.902,
+      "conf": 0.904,
       "box_ids": [
-        "b6"
+        "b5"
       ]
     },
     {
@@ -353,7 +353,7 @@
       "display": "Middle name",
       "value": "ВЛАДИСЛАВОВНА",
       "script": "ru",
-      "conf": 0.926,
+      "conf": 0.901,
       "box_ids": [
         "b3"
       ]
@@ -363,9 +363,9 @@
       "display": "Middle name",
       "value": "VLADISLAVOVNA",
       "script": "en",
-      "conf": 0.921,
+      "conf": 0.904,
       "box_ids": [
-        "b5"
+        "b6"
       ]
     },
     {
@@ -384,7 +384,7 @@
       "display": "Place of birth",
       "value": "САМАРСКАЯ ОБЛ.",
       "script": "ru",
-      "conf": 0.918,
+      "conf": 0.894,
       "box_ids": [
         "b8"
       ]
@@ -394,7 +394,7 @@
       "display": "Place of birth",
       "value": "SAMARSKAIA OBLAST'",
       "script": "en",
-      "conf": 0.913,
+      "conf": 0.876,
       "box_ids": [
         "b9"
       ]
@@ -404,7 +404,7 @@
       "display": "Document number",
       "value": "00 02 928315",
       "script": "num",
-      "conf": 0.924,
+      "conf": 0.896,
       "box_ids": [
         "b16"
       ]
@@ -414,7 +414,7 @@
       "display": "Date of issue",
       "value": "15.10.2021",
       "script": "num",
-      "conf": 0.92,
+      "conf": 0.897,
       "box_ids": [
         "b11"
       ],
@@ -425,7 +425,7 @@
       "display": "Valid until",
       "value": "15.10.2031",
       "script": "num",
-      "conf": 0.918,
+      "conf": 0.922,
       "box_ids": [
         "b10"
       ],
@@ -436,7 +436,7 @@
       "display": "Issuing authority",
       "value": "ГИБДД",
       "script": "ru",
-      "conf": 0.9,
+      "conf": 0.913,
       "box_ids": [
         "b12"
       ]
@@ -446,9 +446,9 @@
       "display": "Issuing authority",
       "value": "GIBDD",
       "script": "en",
-      "conf": 0.903,
+      "conf": 0.909,
       "box_ids": [
-        "b14"
+        "b15"
       ]
     },
     {
@@ -456,10 +456,10 @@
       "display": "Authority code",
       "value": "6350",
       "script": "num",
-      "conf": 0.889,
+      "conf": 0.899,
       "box_ids": [
         "b13",
-        "b15"
+        "b14"
       ]
     },
     {
@@ -467,7 +467,7 @@
       "display": "Place of residence",
       "value": "САМАРСКАЯ ОБЛ.",
       "script": "ru",
-      "conf": 0.903,
+      "conf": 0.898,
       "box_ids": [
         "b17"
       ]
@@ -477,7 +477,7 @@
       "display": "Place of residence",
       "value": "SAMARSKAIA OBL.",
       "script": "en",
-      "conf": 0.928,
+      "conf": 0.895,
       "box_ids": [
         "b18"
       ]
@@ -487,7 +487,7 @@
       "display": "Categories",
       "value": "A A1 B B1 M",
       "script": "ru",
-      "conf": 0.896,
+      "conf": 0.916,
       "box_ids": [
         "b20"
       ]
@@ -498,16 +498,16 @@
     "Last_name_en": "KRYLOVA",
     "Middle_name_ru": "ВЛАДИСЛАВОВНА",
     "First_name_ru": "ЖАННА",
-    "Middle_name_en": "VLADISLAVOVNA",
     "First_name_en": "ZHANNA",
+    "Middle_name_en": "VLADISLAVOVNA",
     "Birth_date": "05.08.1984",
     "Birth_place_ru": "САМАРСКАЯ ОБЛ.",
     "Birth_place_en": "SAMARSKAIA OBLAST'",
     "Expiration_date": "15.10.2031",
     "Issue_date": "15.10.2021",
     "Issue_organization_ru": "ГИБДД",
-    "Issue_organization_en": "GIBDD",
     "Issue_organisation_code": "6350",
+    "Issue_organization_en": "GIBDD",
     "Licence_number": "00 02 928315",
     "Living_region_ru": "САМАРСКАЯ ОБЛ.",
     "Living_region_en": "SAMARSKAIA OBL.",
@@ -521,20 +521,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.1045,
-    "_doctype_angle": 0.0058,
-    "_quality_and_borders": 0.2136,
-    "_glare": 0.021,
-    "_blur": 0.0631,
-    "_print_spoofing": 0.006,
-    "_lcd_spoofing": 0.0369,
-    "_doc_detector": 0.1866,
+    "_document_detector": 0.2303,
+    "_doctype_angle": 0.0105,
+    "_quality_and_borders": 0.5404,
+    "_glare": 0.099,
+    "_blur": 0.1751,
+    "_print_spoofing": 0.0055,
+    "_lcd_spoofing": 0.0054,
+    "_doc_detector": 0.5398,
     "_register_pages": 0.0,
-    "_deskew": 0.011,
-    "_fields_detector": 0.1238,
-    "_split_words": 0.2686,
-    "_ocr": 0.4044,
-    "total": 1.1317
+    "_deskew": 0.0176,
+    "_fields_detector": 0.2085,
+    "_split_words": 0.2298,
+    "_ocr": 0.6791,
+    "total": 1.9162
   },
   "address": null
 }

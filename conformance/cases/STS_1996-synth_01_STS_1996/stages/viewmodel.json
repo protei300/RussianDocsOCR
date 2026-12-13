@@ -21,7 +21,7 @@
       "y1": 249,
       "x2": 730,
       "y2": 283,
-      "conf": 0.947,
+      "conf": 0.939,
       "cls": 31,
       "text": "M788HY102",
       "ambiguous": false
@@ -32,10 +32,10 @@
       "display": "VIN",
       "kind": "text",
       "x1": 90,
-      "y1": 351,
+      "y1": 352,
       "x2": 408,
       "y2": 386,
-      "conf": 0.944,
+      "conf": 0.933,
       "cls": 32,
       "text": "XDFA3RU65JTYZGNCT",
       "ambiguous": false
@@ -47,9 +47,9 @@
       "kind": "text",
       "x1": 435,
       "y1": 391,
-      "x2": 765,
+      "x2": 766,
       "y2": 431,
-      "conf": 0.884,
+      "conf": 0.9,
       "cls": 33,
       "text": "МЕРСЕДЕС-БЕНЦ Е200",
       "ambiguous": false
@@ -60,10 +60,10 @@
       "display": "Vehicle_make_en",
       "kind": "text",
       "x1": 437,
-      "y1": 427,
-      "x2": 754,
-      "y2": 459,
-      "conf": 0.901,
+      "y1": 428,
+      "x2": 753,
+      "y2": 458,
+      "conf": 0.879,
       "cls": 34,
       "text": "MERCEDES-BENZ E200",
       "ambiguous": false
@@ -73,11 +73,11 @@
       "label": "Vehicle_type",
       "display": "Vehicle_type",
       "kind": "text",
-      "x1": 281,
-      "y1": 449,
+      "x1": 282,
+      "y1": 450,
       "x2": 545,
       "y2": 498,
-      "conf": 0.938,
+      "conf": 0.925,
       "cls": 35,
       "text": "ЛЕГКОВОЙ СЕДАН",
       "ambiguous": false
@@ -88,10 +88,10 @@
       "display": "Vehicle_category",
       "kind": "text",
       "x1": 737,
-      "y1": 502,
+      "y1": 501,
       "x2": 767,
-      "y2": 533,
-      "conf": 0.922,
+      "y2": 534,
+      "conf": 0.869,
       "cls": 36,
       "text": "B",
       "ambiguous": false
@@ -101,11 +101,11 @@
       "label": "Vehicle_year",
       "display": "Vehicle_year",
       "kind": "text",
-      "x1": 436,
+      "x1": 435,
       "y1": 547,
       "x2": 508,
       "y2": 581,
-      "conf": 0.928,
+      "conf": 0.929,
       "cls": 37,
       "text": "2014",
       "ambiguous": false
@@ -115,10 +115,10 @@
       "label": "Chassis_number",
       "display": "Chassis_number",
       "kind": "text",
-      "x1": 454,
+      "x1": 456,
       "y1": 590,
       "x2": 665,
-      "y2": 624,
+      "y2": 623,
       "conf": 0.931,
       "cls": 38,
       "text": "ОТСУТСТВУЕТ",
@@ -129,11 +129,11 @@
       "label": "Body_number",
       "display": "Body_number",
       "kind": "text",
-      "x1": 90,
-      "y1": 683,
-      "x2": 404,
+      "x1": 92,
+      "y1": 684,
+      "x2": 403,
       "y2": 718,
-      "conf": 0.927,
+      "conf": 0.853,
       "cls": 39,
       "text": "XDFA3RU65JTYZGNCT",
       "ambiguous": false
@@ -143,11 +143,11 @@
       "label": "Vehicle_color",
       "display": "Vehicle_color",
       "kind": "text",
-      "x1": 207,
-      "y1": 723,
-      "x2": 460,
-      "y2": 768,
-      "conf": 0.932,
+      "x1": 208,
+      "y1": 724,
+      "x2": 458,
+      "y2": 767,
+      "conf": 0.928,
       "cls": 40,
       "text": "СНЕЖНО-БЕЛЫЙ",
       "ambiguous": false
@@ -157,11 +157,11 @@
       "label": "Engine_power",
       "display": "Engine_power",
       "kind": "text",
-      "x1": 726,
+      "x1": 725,
       "y1": 785,
-      "x2": 877,
+      "x2": 878,
       "y2": 819,
-      "conf": 0.928,
+      "conf": 0.937,
       "cls": 41,
       "text": "135.3/184",
       "ambiguous": false
@@ -171,11 +171,11 @@
       "label": "Eco_class",
       "display": "Eco_class",
       "kind": "text",
-      "x1": 530,
+      "x1": 529,
       "y1": 824,
-      "x2": 657,
+      "x2": 655,
       "y2": 867,
-      "conf": 0.941,
+      "conf": 0.925,
       "cls": 42,
       "text": "ТРЕТИЙ",
       "ambiguous": false
@@ -186,10 +186,10 @@
       "display": "Max_mass",
       "kind": "text",
       "x1": 819,
-      "y1": 879,
+      "y1": 880,
       "x2": 891,
       "y2": 912,
-      "conf": 0.934,
+      "conf": 0.925,
       "cls": 43,
       "text": "2192",
       "ambiguous": false
@@ -201,9 +201,9 @@
       "kind": "text",
       "x1": 820,
       "y1": 926,
-      "x2": 891,
+      "x2": 892,
       "y2": 959,
-      "conf": 0.924,
+      "conf": 0.926,
       "cls": 44,
       "text": "1640",
       "ambiguous": false
@@ -213,11 +213,11 @@
       "label": "PTS_number",
       "display": "PTS_number",
       "kind": "text",
-      "x1": 87,
+      "x1": 86,
       "y1": 1068,
       "x2": 329,
-      "y2": 1104,
-      "conf": 0.939,
+      "y2": 1103,
+      "conf": 0.93,
       "cls": 45,
       "text": "ПТС: 52ТЕ346370",
       "ambiguous": false
@@ -228,24 +228,10 @@
       "display": "Document number",
       "kind": "text",
       "x1": 362,
-      "y1": 1145,
+      "y1": 1146,
       "x2": 648,
-      "y2": 1188,
-      "conf": 0.947,
-      "cls": 5,
-      "text": null,
-      "ambiguous": true
-    },
-    {
-      "id": "b16",
-      "label": "Licence_number",
-      "display": "Document number",
-      "kind": "text",
-      "x1": 403,
-      "y1": 1200,
-      "x2": 605,
-      "y2": 1238,
-      "conf": 0.95,
+      "y2": 1187,
+      "conf": 0.945,
       "cls": 5,
       "text": "99 64 783960",
       "ambiguous": false
@@ -257,7 +243,7 @@
       "display": "Body_number",
       "value": "XDFA3RU65JTYZGNCT",
       "script": "ru",
-      "conf": 0.927,
+      "conf": 0.853,
       "box_ids": [
         "b8"
       ]
@@ -277,7 +263,7 @@
       "display": "Curb_mass",
       "value": "1640",
       "script": "ru",
-      "conf": 0.924,
+      "conf": 0.926,
       "box_ids": [
         "b13"
       ]
@@ -287,7 +273,7 @@
       "display": "Eco_class",
       "value": "ТРЕТИЙ",
       "script": "ru",
-      "conf": 0.941,
+      "conf": 0.925,
       "box_ids": [
         "b11"
       ]
@@ -297,7 +283,7 @@
       "display": "Engine_power",
       "value": "135.3/184",
       "script": "ru",
-      "conf": 0.928,
+      "conf": 0.937,
       "box_ids": [
         "b10"
       ]
@@ -307,10 +293,9 @@
       "display": "Document number",
       "value": "99 64 783960",
       "script": "num",
-      "conf": 0.95,
+      "conf": 0.945,
       "box_ids": [
-        "b15",
-        "b16"
+        "b15"
       ]
     },
     {
@@ -318,7 +303,7 @@
       "display": "Max_mass",
       "value": "2192",
       "script": "ru",
-      "conf": 0.934,
+      "conf": 0.925,
       "box_ids": [
         "b12"
       ]
@@ -328,7 +313,7 @@
       "display": "PTS_number",
       "value": "ПТС: 52ТЕ346370",
       "script": "ru",
-      "conf": 0.939,
+      "conf": 0.93,
       "box_ids": [
         "b14"
       ]
@@ -338,7 +323,7 @@
       "display": "Reg_number",
       "value": "M788HY102",
       "script": "ru",
-      "conf": 0.947,
+      "conf": 0.939,
       "box_ids": [
         "b0"
       ]
@@ -348,7 +333,7 @@
       "display": "VIN",
       "value": "XDFA3RU65JTYZGNCT",
       "script": "ru",
-      "conf": 0.944,
+      "conf": 0.933,
       "box_ids": [
         "b1"
       ]
@@ -358,7 +343,7 @@
       "display": "Vehicle_category",
       "value": "B",
       "script": "ru",
-      "conf": 0.922,
+      "conf": 0.869,
       "box_ids": [
         "b5"
       ]
@@ -368,7 +353,7 @@
       "display": "Vehicle_color",
       "value": "СНЕЖНО-БЕЛЫЙ",
       "script": "ru",
-      "conf": 0.932,
+      "conf": 0.928,
       "box_ids": [
         "b9"
       ]
@@ -378,7 +363,7 @@
       "display": "Vehicle_make_en",
       "value": "MERCEDES-BENZ E200",
       "script": "en",
-      "conf": 0.901,
+      "conf": 0.879,
       "box_ids": [
         "b3"
       ]
@@ -388,7 +373,7 @@
       "display": "Vehicle_make_ru",
       "value": "МЕРСЕДЕС-БЕНЦ Е200",
       "script": "ru",
-      "conf": 0.884,
+      "conf": 0.9,
       "box_ids": [
         "b2"
       ]
@@ -398,7 +383,7 @@
       "display": "Vehicle_type",
       "value": "ЛЕГКОВОЙ СЕДАН",
       "script": "ru",
-      "conf": 0.938,
+      "conf": 0.925,
       "box_ids": [
         "b4"
       ]
@@ -408,7 +393,7 @@
       "display": "Vehicle_year",
       "value": "2014",
       "script": "ru",
-      "conf": 0.928,
+      "conf": 0.929,
       "box_ids": [
         "b6"
       ]
@@ -440,20 +425,20 @@
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.1152,
-    "_doctype_angle": 0.0072,
-    "_quality_and_borders": 0.2995,
-    "_glare": 0.0251,
-    "_blur": 0.0665,
-    "_print_spoofing": 0.009,
-    "_lcd_spoofing": 0.0134,
-    "_doc_detector": 0.2971,
-    "_register_pages": 1.6554,
-    "_deskew": 0.0159,
-    "_fields_detector": 0.1275,
-    "_split_words": 0.2574,
-    "_ocr": 0.4487,
-    "total": 2.9268
+    "_document_detector": 0.096,
+    "_doctype_angle": 0.0077,
+    "_quality_and_borders": 0.3357,
+    "_glare": 0.0793,
+    "_blur": 0.0432,
+    "_print_spoofing": 0.0067,
+    "_lcd_spoofing": 0.0106,
+    "_doc_detector": 0.3285,
+    "_register_pages": 1.5013,
+    "_deskew": 0.0116,
+    "_fields_detector": 0.0829,
+    "_split_words": 0.1892,
+    "_ocr": 0.4415,
+    "total": 2.6659
   },
   "address": null
 }
