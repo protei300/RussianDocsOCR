@@ -165,3 +165,30 @@ def test_flat_number_carried_to_next_address_line(pp, marker, line, expected):
     res = pp.process_crops([{'label': 'addr_line', 'probs': matrix(t)} for t in lines])
     assert res['stamp']['house'] == '12'
     assert res['stamp'].get('flat') == expected
+
+
+@pytest.mark.parametrize(('header', 'expected_region'), [
+    ('ОВД В КИРОВСКОМ РАЙОНЕ Г. САМАРЫ', None),
+    ('ОВД В КИРОВСКОМ РАЙОНЕ Г. НОВОСИБИРСКА', 'НОВОСИБИРСКАЯ'),
+    ('УФМС РОССИИ ПО РЕСПУБЛИКЕ КОМИ', 'КОМИ'),
+    ('УФМС РОССИИ ПО РЕСПУБЛИКЕ САХА (ЯКУТИЯ)', 'САХА /ЯКУТИЯ/'),
+    ('УФМС РОССИИ ПО ХАНТЫ-МАНСИЙСКОМУ АО', 'ХАНТЫ-МАНСИЙСКИЙ АВТОНОМНЫЙ ОКРУГ - ЮГРА'),
+    ('УФМС РОССИИ ПО ЧЕЛЯБННСКОЙ ОБЛАСТИ', 'ЧЕЛЯБИНСКАЯ'),
+    ('УФМС РОССИИ ПО АЛТАЙСКОМУ КРАЮ', 'АЛТАЙСКИЙ'),
+    ('УФМС РОССИИ ПО РЕСПУБЛИКЕ АЛТАЙ', 'АЛТАЙ'),
+    ('УФМС РОССИИ ПО РЕСПУБЛИКЕ КРЫМ', 'КРЫМ'),
+])
+def test_region_in_text_typed_aliases_and_district_guard(pp, header, expected_region):
+    got = pp.dicts.book.region_in_text(header)
+    assert (got.name if got else None) == expected_region
+
+
+def test_glued_and_dangling_house_numbers(pp):
+    assert address_pieces('УЛ. ЛЕНИНА, Д5, КВ12') == [
+        ('street', 'УЛ ЛЕНИНА'), ('house', '5'), ('flat', '12'),
+    ]
+    res = pp.process_crops([
+        {'label': 'addr_line', 'probs': matrix('Г. ИРКУТСК, УЛ. ЛЕНИНА, Д.')},
+        {'label': 'addr_line', 'probs': matrix('15А')},
+    ])
+    assert res['stamp']['house'] == '15А'

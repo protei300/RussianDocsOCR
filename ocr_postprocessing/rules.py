@@ -242,13 +242,13 @@ def segments(texts: list[str]) -> list[dict]:
                 else:
                     toks.append(w)
             toks.append(',')
-    segs, cur = [], {'kind': None, 'words': []}
+    segs, cur = [], {'kind': None, 'words': [], 'sub': None}
 
     def close():
         nonlocal cur
         if cur['words'] or cur['kind']:
             segs.append(cur)
-        cur = {'kind': None, 'words': []}
+        cur = {'kind': None, 'words': [], 'sub': None}
     for w in toks:
         if w == ',':
             if cur['words']:
@@ -260,11 +260,13 @@ def segments(texts: list[str]) -> list[dict]:
             if cur['words'] and k in ('region', 'district') and (cur['kind'] is None
                                                                   or ADJ.search(cur['words'][-1])):
                 cur['kind'] = k                          # a type after the name: «ОМСКОЙ ОБЛАСТИ»
+                cur['sub'] = w
                 close()
             else:
                 if cur['words']:
                     close()
                 cur['kind'] = k
+                cur['sub'] = w
         elif w not in FILLER:
             cur['words'].append(w)
     close()
@@ -488,6 +490,21 @@ def place_fields(reads: dict, code: str | None, d: Dicts, *, mixed_lines: bool =
         region = hint_region
     # 2) locality: the best piece (typed as a locality or untyped); of several typed ones the last, the
     #    smallest («Г. ЖЕЛЕЗНОВОДСК, П. ИНОЗЕМЦЕВО», «Г. МОСКВА П. ВНУКОВСКОЕ»); the city above it - district
+    loc_sub_types = {
+        'Г': {'ГОРОД', 'Г'}, 'ГОР': {'ГОРОД', 'Г'}, 'ГОРОД': {'ГОРОД', 'Г'},
+        'ГОРОДА': {'ГОРОД', 'Г'}, 'ГОРОДЕ': {'ГОРОД', 'Г'},
+        'С': {'СЕЛО'}, 'СЕЛО': {'СЕЛО'}, 'СЕЛА': {'СЕЛО'}, 'СЕЛЕ': {'СЕЛО'},
+        'Д': {'ДЕРЕВНЯ'}, 'ДЕР': {'ДЕРЕВНЯ'}, 'ДЕРЕВНЯ': {'ДЕРЕВНЯ'}, 'ДЕРЕВНИ': {'ДЕРЕВНЯ'},
+        'П': {'ПОСЕЛОК', 'ПОСЕЛОК ГОРОДСКОГО ТИПА', 'РАБОЧИЙ ПОСЕЛОК', 'ПОСЕЛЕНИЕ'},
+        'ПОС': {'ПОСЕЛОК', 'ПОСЕЛОК ГОРОДСКОГО ТИПА', 'РАБОЧИЙ ПОСЕЛОК', 'ПОСЕЛЕНИЕ'},
+        'ПОСЕЛОК': {'ПОСЕЛОК', 'ПОСЕЛОК ГОРОДСКОГО ТИПА', 'РАБОЧИЙ ПОСЕЛОК', 'ПОСЕЛЕНИЕ'},
+        'ПОСЕЛКА': {'ПОСЕЛОК', 'ПОСЕЛОК ГОРОДСКОГО ТИПА', 'РАБОЧИЙ ПОСЕЛОК', 'ПОСЕЛЕНИЕ'},
+        'ПГТ': {'ПОСЕЛОК ГОРОДСКОГО ТИПА', 'ПОСЕЛОК', 'РАБОЧИЙ ПОСЕЛОК'},
+        'РП': {'РАБОЧИЙ ПОСЕЛОК', 'ПОСЕЛОК ГОРОДСКОГО ТИПА', 'ПОСЕЛОК'},
+        'СТ': {'СТАНИЦА'}, 'СТ-ЦА': {'СТАНИЦА'}, 'СТАНИЦА': {'СТАНИЦА'}, 'СТАНИЦЫ': {'СТАНИЦА'},
+        'Х': {'ХУТОР'}, 'ХУТОР': {'ХУТОР'}, 'ХУТОРА': {'ХУТОР'},
+        'АУЛ': {'АУЛ'}, 'АУЛА': {'АУЛ'},
+    }
     pool = d.locs(region.key) if region else d.book.cities()
     cand = []
     for i, sg in enumerate(segs):
@@ -495,6 +512,13 @@ def place_fields(reads: dict, code: str | None, d: Dicts, *, mixed_lines: bool =
                                                                       and region.type == 'ГОРОД'):
             continue                               # in Moscow and Saint Petersburg an untyped piece is a city district
         p, sc = _match(sg, pool, d)
+        want_types = loc_sub_types.get(sg.get('sub') or '')
+        if want_types and (p is None or p.type not in want_types):
+            sub_pool = [x for x in pool if x.type in want_types]
+            if sub_pool:
+                ps, scs = _match(sg, sub_pool, d)
+                if ps is not None and scs >= 75 and (p is None or scs >= sc - 5):
+                    p, sc = ps, scs
         # In mixed_lines mode, an untyped bare street («СОВЕТСКАЯ», «ЛЕНИНА») must not match a tiny village/SNT
         if mixed_lines and sg['kind'] is None and p is not None and p.type not in ('ГОРОД', 'Г'):
             if _is_fem_adj(sg['raw']) or sc < 88:

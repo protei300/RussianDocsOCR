@@ -185,10 +185,81 @@ class AddressBook:
         return self._locs['__cities__']
 
     def region_in_text(self, text: str) -> Place | None:
-        """A region named in free text, any case form («ПО ВЛАДИМИРСКОЙ ОБЛАСТИ» -> ВЛАДИМИРСКАЯ):
-        a word sharing the first 6 letters with a region name. Only an unambiguous hit counts."""
-        words = {w for w in re.findall(r'[А-Я]{6,}', norm(text))}
-        hits = {r for r in self.regions() for w in words
+        """A region named in free text, any case form («ПО ВЛАДИМИРСКОЙ ОБЛАСТИ» -> ВЛАДИМИРСКАЯ,
+        «ПО РЕСПУБЛИКЕ КОМИ» -> КОМИ, «ПО ЧЕЛЯБННСКОЙ ОБЛАСТИ» -> ЧЕЛЯБИНСКАЯ).
+
+        Prefers phrases next to an explicit region type («ОБЛАСТИ», «КРАЮ», «РЕСПУБЛИКЕ», «АО»)
+        and ignores adjectives immediately preceding «РАЙОНЕ»/«Р-НЕ» so «В КИРОВСКОМ РАЙОНЕ»
+        never triggers «КИРОВСКАЯ ОБЛАСТЬ»."""
+        t = norm(text).replace('Ё', 'Е')
+        if not t:
+            return None
+        regions = self.regions()
+        if not regions:
+            return None
+
+        # Quick aliases for compound / short KLADR region names whose first 6 chars contain punctuation
+        aliases = (
+            (r'(?<![А-Я])(?:ЯКУТИ[ЯИЮЕЙ]|РЕСП\.?\s+САХА|САХА\s*\(?ЯКУТ)', '14'),
+            (r'(?<![А-Я])(?:ЧУВАШ[А-Я]*|ЧР\b)', '21'),
+            (r'(?<![А-Я])(?:ХАНТЫ[\s-]*МАНСИЙСК[А-Я]*|ЮГР[АЕЫУ]|ХМАО\b)', '86'),
+            (r'(?<![А-Я])(?:ЯМАЛО[\s-]*НЕНЕЦК[А-Я]*|ЯНАО\b)', '89'),
+            (r'(?<![А-Я])(?:СЕВЕРН[А-Я]*\s+ОСЕТИ[А-Я]*|АЛАНИ[ЯИЮЕ]|РСО\b)', '15'),
+            (r'(?<![А-Я])(?:МАРИЙ[\s-]*ЭЛ|РМЭ\b)', '12'),
+            (r'(?<![А-Я])(?:КАБАРДИНО[\s-]*БАЛКАР[А-Я]*|КБР\b)', '07'),
+            (r'(?<![А-Я])(?:КАРАЧАЕВО[\s-]*ЧЕРКЕСС?[А-Я]*|КЧР\b)', '09'),
+            (r'(?<![А-Я])(?:РЕСП(?:УБЛИК[АИЕУ])?\.?\s+КОМИ|КОМИ\s+РЕСП)', '11'),
+            (r'(?<![А-Я])(?:РЕСП(?:УБЛИК[АИЕУ])?\.?\s+КРЫМ|КРЫМ\s+РЕСП)', '91'),
+            (r'(?<![А-Я])(?:РЕСП(?:УБЛИК[АИЕУ])?\.?\s+ТЫВА|ТЫВА\s+РЕСП|ТУВ[АЕЫУ]\b)', '17'),
+            (r'(?<![А-Я])(?:РЕСП(?:УБЛИК[АИЕУ])?\.?\s+АЛТАЙ|АЛТАЙ\s+РЕСП)', '04'),
+            (r'(?<![А-Я])(?:АЛТАЙСК[А-Я]+\s+КРА[ЙЯЮЕ])', '22'),
+        )
+        for pat, code2 in aliases:
+            if re.search(pat, t):
+                # Avoid matching «ЧР» as Chuvashia (21) when Chechnya (20) is standard in REGION_ABBR
+                if code2 == '21' and not re.search(r'(?<![А-Я])ЧУВАШ', t):
+                    continue
+                r = self.region(code2)
+                if r is not None:
+                    return r
+
+        # 1) Typed region phrase: «<NAME> ОБЛАСТИ/КРАЮ» or «РЕСПУБЛИКЕ <NAME>»
+        typed_hits: list[tuple[float, Place]] = []
+        reg_type_pats = (
+            (r'([А-Я]{4,}(?:-[А-Я]{3,})?)\s+(?:ОБЛ\.?|ОБЛАСТ[ИЬЕЮ])\b', ('ОБЛАСТЬ', 'АВТОНОМНАЯ ОБЛАСТЬ')),
+            (r'([А-Я]{4,}(?:-[А-Я]{3,})?)\s+(?:КРА[ЙЯЮЕ]|КР\.)\b', ('КРАЙ',)),
+            (r'(?:РЕСП\.?|РЕСПУБЛИК[АИЕУ])\s+([А-Я]{4,}(?:-[А-Я]{3,})?)', ('РЕСПУБЛИКА',)),
+            (r'([А-Я]{4,}(?:-[А-Я]{3,})?)\s+(?:РЕСП\.?|РЕСПУБЛИК[АИЕУ])\b', ('РЕСПУБЛИКА',)),
+            (r'([А-Я]{4,}(?:-[А-Я]{3,})?)\s+(?:АО|АВТОНОМН[А-Я]+\s+ОКРУГ[АЕУ]?)\b', ('АВТОНОМНЫЙ ОКРУГ',)),
+        )
+        for pat, rtypes in reg_type_pats:
+            pool = [r for r in regions if r.type in rtypes]
+            for m in re.finditer(pat, t):
+                cand = m.group(1)
+                if cand in ('РОССИИ', 'РОССИЯ', 'ФЕДЕРАЛЬНОЙ', 'МИГРАЦИОННОЙ'):
+                    continue
+                # Compare stems/prefixes (cut Russian case endings of 2-3 letters)
+                q = cand[:-3] if len(cand) >= 7 else cand[:-1] if len(cand) >= 5 else cand
+                for r in pool:
+                    rn = r.name.split()[0]
+                    rk = rn[:-3] if len(rn) >= 7 else rn[:-1] if len(rn) >= 5 else rn
+                    if len(q) >= 4 and len(rk) >= 4:
+                        sc = (fuzz.ratio(q, rk) if fuzz is not None
+                              else difflib.SequenceMatcher(None, q, rk).ratio() * 100.0)
+                        if sc >= 82.0:
+                            typed_hits.append((sc, r))
+        if typed_hits:
+            typed_hits.sort(key=lambda x: -x[0])
+            best_sc, best_r = typed_hits[0]
+            # Accept if unambiguous (only one region key at top or clear margin >= 5)
+            other = [sc for sc, r in typed_hits if r.key != best_r.key]
+            if not other or best_sc >= other[0] + 5.0:
+                return best_r
+
+        # 2) Fallback: untyped 6-letter prefix, excluding words right before «РАЙОН*» / «Р-Н*»
+        cleaned = re.sub(r'[А-Я]{4,}(?:-[А-Я]{3,})?\s+(?:РАЙОН[АЕУ]?|Р-?Н[АЕУ]?)\b', ' ', t)
+        words = {w for w in re.findall(r'[А-Я]{6,}', cleaned)}
+        hits = {r for r in regions for w in words
                 if len(r.name) >= 6 and w[:6] == r.name[:6]}
         return hits.pop() if len(hits) == 1 else None
 

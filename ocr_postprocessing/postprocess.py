@@ -172,12 +172,20 @@ _STAMP_NOISE = {
 }
 
 
+_NUM_GLUE_RE = re.compile(r'^(ДОМ|Д|КВ|КВАРТ|КОРП|КОРПУС|СТР)(\d+[А-Я]?(?:/\d+[А-Я]?)?)$')
+
+
 def _split_glued_street(toks: list[str]) -> list[str]:
-    """Split unambiguous glued street prefixes («УЛЛЕНИНА» -> «УЛ», «ЛЕНИНА»)."""
+    """Split unambiguous glued street prefixes («УЛЛЕНИНА» -> «УЛ», «ЛЕНИНА»)
+    and glued number prefixes («Д5» -> «Д», «5», «КВ12» -> «КВ», «12»)."""
     out = []
     for t in toks:
         if t in rules.ALL_T:
             out.append(t)
+            continue
+        m_num = _NUM_GLUE_RE.match(t)
+        if m_num:
+            out.extend((m_num.group(1), m_num.group(2)))
             continue
         split = None
         for p in _STREET_GLUE:
@@ -385,8 +393,9 @@ class OCRPostprocessor:
                 reads[cls].append({'text': txt})
                 if kind == 'street':
                     street_lines.append(i)
-            # Check for a trailing number marker with no number after it («Д. 12, КВ.» -> next line «50»)
-            tail_num = re.search(r'(?:^|[\s,])(КВ|КВАРТ|КВАРТИРА|ДОМ|КОРП|КОРПУС|СТР|СТРОЕНИЕ)[\s.,№:]*$', raw_norm)
+            # Check for a trailing number marker with no number after it («Д. 12, КВ.» -> next line «50»,
+            # or «УЛ. ЛЕНИНА, Д.» -> next line «12»)
+            tail_num = re.search(r'(?:^|[\s,])(КВ|КВАРТ|КВАРТИРА|ДОМ|Д|КОРП|КОРПУС|СТР|СТРОЕНИЕ)[\s.,№:]*$', raw_norm)
             if tail_num:
                 pending_num = NUM_WORDS[tail_num.group(1)]
                 pending_street = None
