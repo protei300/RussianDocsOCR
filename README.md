@@ -150,10 +150,13 @@
 
 ## Требования
 
-- **Python 3.10–3.12.**
-- Зависимости — **[`requirements.txt`](requirements.txt)**: проверенный набор (numpy 2.2,
-  onnxruntime 1.21, opencv 4.12, scikit-learn 1.7 и другие). Набор проверен целиком в чистом
-  окружении: все тесты и `process_img` на процессоре и на видеокарте дают одинаковый результат.
+- **Python 3.10–3.14.**
+- Зависимости — **[`requirements.txt`](requirements.txt)**. На Python 3.10–3.13 это набор,
+  на котором сняты эталоны сверки (numpy 2.2, onnxruntime 1.21, opencv 4.12, scikit-learn 1.7).
+  У этих сборок нет колёс для 3.14, а новые numpy 2.3 и onnxruntime 1.24 не публикуют колёса
+  для 3.10, поэтому на 3.14 `requirements.txt` ставит отдельные версии (numpy 2.3.5,
+  onnxruntime 1.24.1, opencv 4.13, scikit-learn 1.7.2). Набор 3.10–3.13 проверен целиком
+  в чистом окружении: все тесты и `process_img` на процессоре и на видеокарте дают одинаковый результат.
   До 4.6.0 этот файл назывался `requirements2026.txt`, старое имя пока работает. Прежний набор
   2023 года (numpy 1.26, onnxruntime 1.16) удалён: в нём были известные уязвимости. Если он всё же
   нужен, возьмите его из версий до 4.6.0.
@@ -176,7 +179,7 @@ rdocs-fetch-models   # скачает модели (около 415 МБ) в ус
 Импорт — `from document_processing import Pipeline`. Обёртки `russian_docs_ocr.` из версий 3.x
 больше нет. В пакет входит только библиотека; сервис и сверка живут в этом репозитории,
 а порты на Go, .NET и Kotlin — в [RussianDocsOCR-ports](https://github.com/protei300/RussianDocsOCR-ports). Для видеокарты после установки:
-`pip uninstall onnxruntime -y && pip install onnxruntime-gpu==1.21.1`.
+`pip uninstall onnxruntime -y && pip install onnxruntime-gpu==1.21.1` (на Python 3.14 — `onnxruntime-gpu==1.24.1`).
 
 ### Из копии репозитория (разработка, сервис, тесты)
 
@@ -191,6 +194,7 @@ python scripts/fetch_models.py
 # 3. зависимости (для процессора)
 pip install -r requirements.txt
 #    для видеокарты: pip uninstall onnxruntime -y && pip install onnxruntime-gpu==1.21.1
+#    на Python 3.14 та же команда с onnxruntime-gpu==1.24.1
 ```
 
 **Почему модели не в git.** Это сотни мегабайт файлов, которые скачивались бы при каждом
@@ -371,9 +375,10 @@ if quads is not None:
 
 Если ты ИИ-помощник и тебя попросили «подключить RussianDocsOCR к этому проекту»:
 
-1. **Проверь окружение:** Python 3.10–3.12. Установи зависимости из `requirements.txt`
-   (до 4.6.0 он назывался `requirements2026.txt`).
-   Для видеокарты замени `onnxruntime` на `onnxruntime-gpu==1.21.1`.
+1. **Проверь окружение:** Python 3.10–3.14. Установи зависимости из `requirements.txt`
+   (до 4.6.0 он назывался `requirements2026.txt`; на 3.14 файл сам выбирает более новые пины).
+   Для видеокарты замени `onnxruntime` на `onnxruntime-gpu` той же версии: `1.21.1` до Python 3.14
+   и `1.24.1` на 3.14.
 2. **Сделай пакет доступным для импорта:** добавь корень репозитория в `sys.path` или скопируй
    каталог `document_processing/` (с `models/`) в проект. Проверь, что в `models/` есть файлы
    `.onnx` — без них ничего не загрузится (`python scripts/fetch_models.py --check`).
