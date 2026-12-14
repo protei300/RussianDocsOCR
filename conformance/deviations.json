@@ -16,85 +16,17 @@
     {
       "id": "D-03-page-registration-line-refine-not-bitwise",
       "kind": "deviation",
-      "ports": ["go", "dotnet"],
-      "cases": ["INTPASSPORT_1997-15_CR_INTPASSPORT_2001", "INTPASSPORT_2011-12_CR_INTPASSPORT_2011"],
+      "ports": ["go", "dotnet", "java"],
+      "cases": [
+        "INTPASSPORT_1997-synth_01_INTPASSPORT_1997",
+        "INTPASSPORT_2011-synth_01_INTPASSPORT_2011"
+      ],
       "stages": ["fields.bbox", "words.*.bbox", "quads", "ocr.*.words", "join", "viewmodel"],
-      "reason": "The ports carry the passport page registration (page_registration/: template locator, quad fit, line refinement, line dewarp) and reproduce the canvas of both internal-passport cases exactly (borders.canvas and deskew.canvas match). What does not converge bitwise is the line refinement. Its line evidence is the same since 2026-10-08: both ports call the reference's cv::createLineSegmentDetector (.NET through OpenCvSharp's LineSegmentDetector, which the first port had missed; Go through a small C++ shim, gocv 0.43 does not bind it), raw segments equal to the reference's; until then they used Canny+HoughLinesP. What remains is the 4-parameter IRLS fit on a hand-written Levenberg-Marquardt instead of scipy.optimize.least_squares (trf) and a RANSAC that does not draw NumPy's PCG64 samples - with LSD in place and the platform-free keypoint order of 4.7.1 (which moved the goldens of both passports) both cases still differ on Go and .NET by 1-3 px in the field boxes (.NET: 947 differences on the two cases). A slightly different refinement homography moves the field boxes by 1-7 px on Go (median 1, p90 3) and 1-10 px on .NET, shifts detector confidences by up to 0.03, and on each case flips one character of one field where the crop edge crosses a glyph (Birth_date '03.ABTYCT' vs '03.ABRYCT' on 1997; Birth_place_ru 'С.' vs 'С' on 2011 for .NET). Measured 2026-09-21 on the models-v6 goldens; both ports are deterministic run to run (RANSAC seeded). D-01 (MRZ re-read ladder) retired the same day: all three ports carry the ladder now and the entry matched nothing. In this tree both passport cases are withdrawn (W-01, W-04), so this entry records the ports' state and matches nothing here until a synthetic replacement returns the cases.",
-      "basis": "user decision of 2026-09-19 (release 4.5.0 in one window with the ports; a residual that cannot be made pixel-exact is declared with its measured size rather than left to hold the release); measured on the ports' conformance reports of 2026-09-21",
+      "reason": "The ports carry the passport page registration (page_registration/: template locator, quad fit, line refinement, line dewarp) and produce the same canvas shape (borders.canvas and deskew.canvas match shape). What does not converge bitwise is the line refinement: raw cv::createLineSegmentDetector segments match, while the 4-parameter IRLS fit uses a hand-written Levenberg-Marquardt instead of scipy.optimize.least_squares (trf) and quad_fit RANSAC does not draw NumPy's PCG64 samples. On the v4.13+/v4.14.0 synthetic passport cases (models-v16), this shifts field boxes by 1-3 px on Go and .NET (both cases) and on Kotlin (INTPASSPORT_1997; INTPASSPORT_2011 is 35/35 CLEAN on Kotlin, retiring D-05), with minor downstream word-box/quad/OCR boundary shifts; all 15 non-passport cases are 100% CLEAN on all three ports and all 17 cases are 100% CLEAN on Python. Withdrawals W-01..W-06 retired alongside this update because synthetic replacements replaced all six withdrawn real-document samples in v4.13.0.",
+      "basis": "user decision of 2026-09-19 (a residual in page_registration that cannot be made pixel-exact is declared with its measured size rather than left to hold port updates), reaffirmed 2026-12-14 for v4.14.0 synthetic cases",
       "declared": "2026-09-21",
-      "owner": "release 4.5.0 (maintainer)",
+      "owner": "release 4.14.0 (maintainer)",
       "removed_when": "the ports' line-refinement fit reproduces scipy's least_squares and the quad-fit RANSAC draws the reference's samples (or the reference switches to a fit the ports can reproduce bitwise) - then this entry goes stale and must be deleted"
-    },
-    {
-      "id": "W-01-intpassport2011-sample-withdrawn",
-      "kind": "withdrawal",
-      "cases": ["INTPASSPORT_2011-12_CR_INTPASSPORT_2011"],
-      "reason": "Sample withdrawn from the public tree on 2026-08-25: it was a photograph of a real document. The case has no sample and is not run; awaiting a synthetic replacement.",
-      "basis": "user decisions #35 and #36 (real-document samples withheld from the public tree)",
-      "declared": "2026-08-25",
-      "owner": "Приёмка и замеры",
-      "removed_when": "a synthetic replacement sample is added for this case (programme of decision #35) — then the case runs again and this entry goes stale"
-    },
-    {
-      "id": "W-02-dl2011-sample-withdrawn",
-      "kind": "withdrawal",
-      "cases": ["DL_2011-10_BG_DL_2010"],
-      "reason": "Sample withdrawn from the public tree on 2026-08-25: it was a photograph of a real document. The case has no sample and is not run; awaiting a synthetic replacement.",
-      "basis": "user decisions #35 and #36 (real-document samples withheld from the public tree)",
-      "declared": "2026-08-25",
-      "owner": "Приёмка и замеры",
-      "removed_when": "a synthetic replacement sample is added for this case (programme of decision #35) — then the case runs again and this entry goes stale"
-    },
-    {
-      "id": "W-03-extpassportbio2007-sample-withdrawn",
-      "kind": "withdrawal",
-      "cases": ["EXTPASSPORTBIO_2007-10_BG_EXTPASSPORTBIO_2010_0"],
-      "reason": "Sample withdrawn from the public tree on 2026-08-25: it was a photograph of a real document. The case has no sample and is not run; awaiting a synthetic replacement.",
-      "basis": "user decisions #35 and #36 (real-document samples withheld from the public tree)",
-      "declared": "2026-08-25",
-      "owner": "Приёмка и замеры",
-      "removed_when": "a synthetic replacement sample is added for this case (programme of decision #35) — then the case runs again and this entry goes stale"
-    },
-    {
-      "id": "W-04-intpassport1997-sample-withdrawn",
-      "kind": "withdrawal",
-      "cases": ["INTPASSPORT_1997-15_CR_INTPASSPORT_2001"],
-      "reason": "Sample withdrawn from the public tree on 2026-08-25: it was a photograph of a real document. The case has no sample and is not run; awaiting a synthetic replacement.",
-      "basis": "user decisions #35 and #36 (real-document samples withheld from the public tree)",
-      "declared": "2026-08-25",
-      "owner": "Приёмка и замеры",
-      "removed_when": "a synthetic replacement sample is added for this case (programme of decision #35) — then the case runs again and this entry goes stale"
-    },
-    {
-      "id": "W-05-dl2020-sample-withdrawn",
-      "kind": "withdrawal",
-      "cases": ["DL_2020-10_CR_DL_2019"],
-      "reason": "Sample withdrawn from the public tree on 2026-08-25: it was a photograph of a real document. The case has no sample and is not run; awaiting a synthetic replacement.",
-      "basis": "user decisions #35 and #36 (real-document samples withheld from the public tree)",
-      "declared": "2026-08-25",
-      "owner": "Приёмка и замеры",
-      "removed_when": "a synthetic replacement sample is added for this case (programme of decision #35) — then the case runs again and this entry goes stale"
-    },
-    {
-      "id": "W-06-extpassport2003-sample-withdrawn",
-      "kind": "withdrawal",
-      "cases": ["EXTPASSPORT_2003-10_BG_EXTPASSPORT_2010_0"],
-      "reason": "Sample withdrawn from the public tree on 2026-08-25: it was a photograph of a real document. The case has no sample and is not run; awaiting a synthetic replacement. NOTE: this same case also carries deviation D-01 (MRZ ladder) for when a replacement sample restores it.",
-      "basis": "user decisions #35 and #36 (real-document samples withheld from the public tree)",
-      "declared": "2026-08-25",
-      "owner": "Приёмка и замеры",
-      "removed_when": "a synthetic replacement sample is added for this case (programme of decision #35) — then the case runs again and this entry goes stale"
-    },
-    {
-      "id": "D-05-kotlin-spare-page-cut-not-bitwise",
-      "ports": ["java"],
-      "cases": ["INTPASSPORT_2011-12_CR_INTPASSPORT_2011"],
-      "stages": ["fields.bbox", "words.*.bbox", "quads", "viewmodel"],
-      "reason": "On this case with models-v7 the template locates page 2 only; page 3 is cut straight from its Borders quad ('borders-spare') in the reference and in the Kotlin port alike. Everything before that cut matches (sources, page-2 registration method and 26 inliers, native scale 0.4954, page-2 line refinement to the 5th decimal, the same dewarp decision). The spare page itself does not: the line refinement finds 30 LSD segments on it against 31 in the reference - a different input picture, since LSD is the same binding on both sides - so its refinement homography and its dewarp decision differ, and field boxes move by 1-4 px (38 values in fields.bbox, 19 in words, 45 in the view model; the recognised text is identical). Narrowed to the spare page's cut, not pinned: the likeliest source is quad_fit's RANSAC, which draws with Kotlin's own PRNG instead of NumPy's PCG64 (QuadFit.kt says so and names this as the place to revisit); warp interpolation is the other candidate. Measured 2026-09-26/27 by a traced run against the reference. The sample is withdrawn from this tree (W-01); the entry applies where the case runs.",
-      "basis": "user decision 2026-09-26 (release 4.6.0 with weight set models-v7); the 4.5.0 rule that a residual which cannot be made pixel-exact is declared with its measured size rather than left to hold the release (decision of 2026-09-19)",
-      "declared": "2026-09-27",
-      "owner": "основная сессия (выпуск 4.6.0)",
-      "removed_when": "quad_fit's RANSAC in the Kotlin port draws the same samples as the reference (a PCG64 port), or the spare-page cut is otherwise shown to match - then this case runs clean and the entry goes stale and must be deleted"
     }
   ]
 }
