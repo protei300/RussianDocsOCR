@@ -78,7 +78,7 @@ jobs:
             echo "service=true" >> "$GITHUB_OUTPUT"
             echo "web=true" >> "$GITHUB_OUTPUT"
             echo "conformance=true" >> "$GITHUB_OUTPUT"
-            echo 'python_versions=["3.10","3.12"]' >> "$GITHUB_OUTPUT"
+            echo 'python_versions=["3.10","3.12","3.14"]' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo 'python_versions=["3.12"]' >> "$GITHUB_OUTPUT"
@@ -140,7 +140,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The supported range from the project spec (3.12 on dev pushes; 3.10+3.12 on main/PR/manual).
+        # The supported range from the project spec (3.12 on dev pushes; 3.10+3.12+3.14 on main/PR/manual).
+        # 3.14 installs the alternate pins in requirements.txt; 3.10 and 3.12 stay on the golden set.
         python: ${{ fromJSON(needs.changes.outputs.python_versions) }}
     steps:
       - uses: actions/checkout@v7

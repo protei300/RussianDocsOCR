@@ -34,24 +34,35 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
-# Пины совпадают с requirements.txt — проверенным набором проекта.
+# Пины совпадают с requirements.txt. На Python 3.14 стоят отдельные версии:
+# у прежнего набора нет колёс cp314, а numpy 2.3 / onnxruntime 1.24 не
+# публикуют cp310, поэтому 3.10–3.13 остаются на пинах эталонов сверки.
 # pandas/py-cpuinfo/pytest из него не входят: они нужны только скриптам
 # бенчмарка и тестам, которые в пакет не пакуются.
 dependencies = [
-    "numpy==2.2.6",
-    "onnxruntime==1.21.1",
-    "opencv-python-headless==4.12.0.88",
-    "PyYAML==6.0.2",
-    "scikit-learn==1.7.0",
+    "numpy==2.2.6; python_version < '3.14'",
+    "numpy==2.3.5; python_version >= '3.14'",
+    "onnxruntime==1.21.1; python_version < '3.14'",
+    "onnxruntime==1.24.1; python_version >= '3.14'",
+    "opencv-python-headless==4.12.0.88; python_version < '3.14'",
+    "opencv-python-headless==4.13.0.92; python_version >= '3.14'",
+    "PyYAML==6.0.2; python_version < '3.14'",
+    "PyYAML==6.0.3; python_version >= '3.14'",
+    "scikit-learn==1.7.0; python_version < '3.14'",
+    "scikit-learn==1.7.2; python_version >= '3.14'",
     "scipy>=1.14.0,<2",
 ]
 
 [project.optional-dependencies]
 # GPU: extra не объявляем — onnxruntime и onnxruntime-gpu конфликтуют как
 # один и тот же пакет под разными именами, extras не умеют заменять зависимость.
-# Рецепт (см. README, раздел GPU): pip uninstall onnxruntime && pip install onnxruntime-gpu==1.21.1
+# Рецепт (см. README, раздел GPU): pip uninstall onnxruntime && pip install
+# "onnxruntime-gpu==1.21.1" на Python <3.14 или "onnxruntime-gpu==1.24.1" на 3.14.
 openvino = ["openvino>=2023.1"]
-barcode = ["zxing-cpp>=2.2,<3"]
+barcode = [
+    "zxing-cpp>=2.2,<3; python_version < '3.14'",
+    "zxing-cpp>=3.0,<3.1; python_version >= '3.14'",
+]
 dev = ["pytest==9.0.3"]
 
 [project.urls]

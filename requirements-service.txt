@@ -3,7 +3,8 @@
 #   pip install -r requirements.txt -r requirements-service.txt
 #
 # For a GPU host, swap the CPU onnxruntime from requirements.txt:
-#   pip uninstall -y onnxruntime && pip install onnxruntime-gpu==1.21.1
+#   pip uninstall -y onnxruntime && pip install "onnxruntime-gpu==1.21.1"  # Python <3.14
+#   pip uninstall -y onnxruntime && pip install "onnxruntime-gpu==1.24.1"  # Python 3.14
 # On Windows the CUDA/cuDNN DLLs are taken from torch/lib by
 # document_processing/__init__.py::_enable_cuda_dlls(), so torch must be
 # installed there too (it is not used for inference). On Linux the base image
