@@ -559,6 +559,7 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         # low_quality=False, the quality verdict decides whether to run
         # (skip) the heavier border detector at all, so that early-exit
         # optimization requires the original sequential order.
+        pre_borders_img = img
         pre_borders_geom = self.results._meta_results.get('Geometry')
         if check_quality and get_doc_borders and low_quality:
             self._quality_and_borders_parallel(img)
@@ -643,6 +644,25 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         # split each line into words and OCR (printed text)
         if ocr and getattr(self.ocr_options, 'has_address', False):
             self._model_call(self._address_lines, img)
+            if (not self.results._meta_results.get('Address_lines')
+                    and get_doc_borders
+                    and pre_borders_img is not None
+                    and pre_borders_img is not img
+                    and (img.shape[0] * img.shape[1]) < 0.75 * (pre_borders_img.shape[0] * pre_borders_img.shape[1])):
+                # Borders can drop the stamped page of a bright flat two-page
+                # registration spread (keeping the empty opposite page and
+                # rejecting the stamp box by area ratio). Retry address lines
+                # on the pre-borders upright image before the paper-texture
+                # NONE gate; blank paper still yields zero lines.
+                saved_geom = self.results._meta_results.get('Geometry')
+                self.results._meta_results['Geometry'] = pre_borders_geom
+                self._model_call(self._address_lines, pre_borders_img)
+                if self.results._meta_results.get('Address_lines'):
+                    img = pre_borders_img
+                    if isinstance(self.results._meta_results.get('DocDetector'), dict):
+                        self.results._meta_results['DocDetector']['warped_img'] = pre_borders_img
+                else:
+                    self.results._meta_results['Geometry'] = saved_geom
             if not self.results._meta_results.get('Address_lines'):
                 # Paper-texture gate: the registration page is mostly bare
                 # paper, so the metric classifier accepts document-free paper
@@ -674,7 +694,7 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                 self._normalize_dates()
                 self._read_leasing(doc_type)
 
-        # Verdict per field (docs/validation-checks.md): the last step, over the
+        # Verdict per field (docs/plan-field-validation.md): the last step, over the
         # finished reading, which it never changes. After BOTH reading paths - the
         # registration page reads its address lines without text fields, and its
         # fields must get their (unchecked) entries too.
