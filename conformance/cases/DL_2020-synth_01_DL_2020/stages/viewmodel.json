@@ -514,27 +514,27 @@
     "Driver_class": "A A1 B B1 M"
   },
   "quality": {
-    "DocConf": 0.99,
+    "DocConf": 0.91,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.2303,
-    "_doctype_angle": 0.0105,
-    "_quality_and_borders": 0.5404,
-    "_glare": 0.099,
-    "_blur": 0.1751,
-    "_print_spoofing": 0.0055,
-    "_lcd_spoofing": 0.0054,
-    "_doc_detector": 0.5398,
+    "_document_detector": 0.1155,
+    "_doctype_angle": 0.007,
+    "_quality_and_borders": 0.297,
+    "_glare": 0.0886,
+    "_blur": 0.0985,
+    "_print_spoofing": 0.0103,
+    "_lcd_spoofing": 0.0181,
+    "_doc_detector": 0.2966,
     "_register_pages": 0.0,
-    "_deskew": 0.0176,
-    "_fields_detector": 0.2085,
-    "_split_words": 0.2298,
-    "_ocr": 0.6791,
-    "total": 1.9162
+    "_deskew": 0.015,
+    "_fields_detector": 0.1036,
+    "_split_words": 0.2674,
+    "_ocr": 0.3713,
+    "total": 1.1768
   },
   "address": null
 }

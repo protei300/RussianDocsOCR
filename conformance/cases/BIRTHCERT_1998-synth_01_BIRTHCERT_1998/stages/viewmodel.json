@@ -389,27 +389,27 @@
     "Licence_number": "VII-ЧЦ 752530"
   },
   "quality": {
-    "DocConf": 0.23,
+    "DocConf": 0.96,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.0895,
-    "_doctype_angle": 0.0081,
-    "_quality_and_borders": 0.3621,
-    "_glare": 0.0464,
-    "_blur": 0.0723,
-    "_print_spoofing": 0.0093,
-    "_lcd_spoofing": 0.0732,
-    "_doc_detector": 0.293,
+    "_document_detector": 0.0998,
+    "_doctype_angle": 0.0068,
+    "_quality_and_borders": 0.2841,
+    "_glare": 0.1032,
+    "_blur": 0.0677,
+    "_print_spoofing": 0.0146,
+    "_lcd_spoofing": 0.0329,
+    "_doc_detector": 0.2577,
     "_register_pages": 0.0,
-    "_deskew": 0.0173,
-    "_fields_detector": 0.0914,
-    "_split_words": 0.2977,
-    "_ocr": 0.4986,
-    "total": 1.3647
+    "_deskew": 0.0175,
+    "_fields_detector": 0.1016,
+    "_split_words": 0.4092,
+    "_ocr": 0.4404,
+    "total": 1.3594
   },
   "address": null
 }

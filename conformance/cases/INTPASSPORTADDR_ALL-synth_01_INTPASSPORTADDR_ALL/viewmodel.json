@@ -6,28 +6,28 @@
         "id": "o0",
         "kind": "handwritten",
         "obbox": {
-          "angle_rad": 0.034851,
-          "conf": 0.861,
-          "cx": 172.773,
-          "cy": 144.4139,
-          "h": 28.1351,
+          "angle_rad": 0.023333,
+          "conf": 0.8628,
+          "cx": 170.9444,
+          "cy": 144.9252,
+          "h": 29.4338,
           "label": "Living_region_ru",
-          "w": 161.8265
+          "w": 164.0419
         },
-        "p_handwritten": 0.9996,
+        "p_handwritten": 0.9945,
         "text": null
       },
       {
         "id": "o1",
         "kind": "printed",
         "obbox": {
-          "angle_rad": 0.023536,
-          "conf": 0.8311,
-          "cx": 695.5527,
-          "cy": 143.1978,
-          "h": 23.4145,
+          "angle_rad": 0.022142,
+          "conf": 0.8182,
+          "cx": 695.2307,
+          "cy": 142.0145,
+          "h": 22.4934,
           "label": "Living_region_ru",
-          "w": 136.8632
+          "w": 140.9778
         },
         "p_handwritten": 0.0,
         "text": "ОБЛ. ПСКОВСКАЯ"
@@ -36,52 +36,67 @@
         "id": "o2",
         "kind": "printed",
         "obbox": {
-          "angle_rad": 0.031608,
-          "conf": 0.859,
-          "cx": 167.2243,
-          "cy": 173.8009,
-          "h": 27.9204,
+          "angle_rad": 0.028598,
+          "conf": 0.8553,
+          "cx": 168.2725,
+          "cy": 173.8587,
+          "h": 25.4219,
           "label": "Living_region_ru",
-          "w": 153.9976
+          "w": 156.449
         },
-        "p_handwritten": 0.0,
-        "text": ".676,K6.60"
+        "p_handwritten": 0.0005,
+        "text": ".67,K6.60"
       },
       {
         "id": "o3",
         "kind": "printed",
         "obbox": {
-          "angle_rad": 0.013412,
-          "conf": 0.6792,
-          "cx": 675.7873,
-          "cy": 204.972,
-          "h": 21.6291,
+          "angle_rad": 0.010628,
+          "conf": 0.7301,
+          "cx": 669.5608,
+          "cy": 181.9633,
+          "h": 18.3083,
           "label": "Living_region_ru",
-          "w": 113.1286
+          "w": 86.2242
         },
         "p_handwritten": 0.0,
-        "text": "УЛ. РЕЧНАЯ"
+        "text": "Г. ПСКОВ"
       },
       {
         "id": "o4",
         "kind": "printed",
         "obbox": {
-          "angle_rad": 0.007545,
-          "conf": 0.292,
-          "cx": 656.1104,
-          "cy": 224.4182,
-          "h": 20.91,
+          "angle_rad": 0.004572,
+          "conf": 0.7539,
+          "cx": 677.0678,
+          "cy": 203.7795,
+          "h": 18.2819,
           "label": "Living_region_ru",
-          "w": 171.1441
+          "w": 106.7009
         },
         "p_handwritten": 0.0,
-        "text": "Д. 16 К. 1, КВ. 76"
+        "text": "УЛ. РЕЧНАЯ"
+      },
+      {
+        "id": "o5",
+        "kind": "printed",
+        "obbox": {
+          "angle_rad": 0.025164,
+          "conf": 0.6313,
+          "cx": 661.981,
+          "cy": 224.1627,
+          "h": 21.7013,
+          "label": "Living_region_ru",
+          "w": 143.3566
+        },
+        "p_handwritten": 0.0,
+        "text": "16 К 1, КВ. 76"
       }
     ]
   },
   "boxes": [],
   "canvas": {
-    "height": 692,
+    "height": 700,
     "is_fallback": false,
     "width": 1028
   },
@@ -98,7 +113,7 @@
       "display": "Registration address",
       "name": "Address",
       "script": "ru",
-      "value": "[рукопись]\nОБЛ. ПСКОВСКАЯ\n.676,K6.60\nУЛ. РЕЧНАЯ\nД. 16 К. 1, КВ. 76"
+      "value": "[рукопись]\nОБЛ. ПСКОВСКАЯ\n.67,K6.60\nГ. ПСКОВ\nУЛ. РЕЧНАЯ\n16 К 1, КВ. 76"
     },
     {
       "box_ids": [],
@@ -110,32 +125,32 @@
     }
   ],
   "ocr": {
-    "Address": "[рукопись]\nОБЛ. ПСКОВСКАЯ\n.676,K6.60\nУЛ. РЕЧНАЯ\nД. 16 К. 1, КВ. 76",
+    "Address": "[рукопись]\nОБЛ. ПСКОВСКАЯ\n.67,K6.60\nГ. ПСКОВ\nУЛ. РЕЧНАЯ\n16 К 1, КВ. 76",
     "Address_has_handwritten": "True"
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 0.23,
+    "DocConf": 0.9,
     "Glare": "good",
     "LCDSpoofing": "FAKE",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_address_lines": 0.8334,
-    "_blur": 0.0517,
-    "_deskew": 0.0112,
-    "_doc_detector": 0.2974,
-    "_doctype_angle": 0.0065,
-    "_document_detector": 0.1029,
-    "_fields_detector": 0.0807,
-    "_glare": 0.099,
-    "_lcd_spoofing": 0.0097,
-    "_print_spoofing": 0.0076,
-    "_quality_and_borders": 0.3229,
+    "_address_lines": 0.9444,
+    "_blur": 0.0627,
+    "_deskew": 0.0074,
+    "_doc_detector": 0.1917,
+    "_doctype_angle": 0.0049,
+    "_document_detector": 0.0968,
+    "_fields_detector": 0.0903,
+    "_glare": 0.0195,
+    "_lcd_spoofing": 0.0135,
+    "_print_spoofing": 0.0099,
+    "_quality_and_borders": 0.1965,
     "_register_pages": 0.0,
-    "_registration_stamps": 0.0572,
+    "_registration_stamps": 0.061,
     "_split_words": 0.0,
-    "total": 1.4148
+    "total": 1.4013
   }
 }

@@ -1,7 +1,7 @@
 [
   {
     "kind": "handwritten",
-    "p_handwritten": 0.9995509386062622,
+    "p_handwritten": 0.9944998025894165,
     "text": null,
     "stamp": 2
   },
@@ -13,9 +13,15 @@
   },
   {
     "kind": "printed",
-    "p_handwritten": 6.735324859619141e-06,
-    "text": ".676,K6.60",
+    "p_handwritten": 0.00045499205589294434,
+    "text": ".67,K6.60",
     "stamp": 2
+  },
+  {
+    "kind": "printed",
+    "p_handwritten": 0.0,
+    "text": "Г. ПСКОВ",
+    "stamp": 0
   },
   {
     "kind": "printed",
@@ -26,7 +32,7 @@
   {
     "kind": "printed",
     "p_handwritten": 0.0,
-    "text": "Д. 16 К. 1, КВ. 76",
+    "text": "16 К 1, КВ. 76",
     "stamp": 0
   }
 ]

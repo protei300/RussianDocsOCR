@@ -30,26 +30,26 @@
   "fields": [],
   "ocr": {},
   "quality": {
-    "DocConf": 0.98,
+    "DocConf": 0.99,
     "Glare": "good",
     "Blur": "bad",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.1772,
-    "_doctype_angle": 0.0081,
-    "_quality_and_borders": 0.4707,
-    "_glare": 0.0797,
-    "_blur": 0.0196,
-    "_print_spoofing": 0.0196,
-    "_lcd_spoofing": 0.0113,
-    "_doc_detector": 0.4701,
+    "_document_detector": 0.0977,
+    "_doctype_angle": 0.0079,
+    "_quality_and_borders": 0.2738,
+    "_glare": 0.1196,
+    "_blur": 0.1031,
+    "_print_spoofing": 0.0126,
+    "_lcd_spoofing": 0.0276,
+    "_doc_detector": 0.2734,
     "_register_pages": 0.0,
-    "_deskew": 0.0452,
-    "_fields_detector": 0.0988,
+    "_deskew": 0.0156,
+    "_fields_detector": 0.0936,
     "_split_words": 0.0,
-    "total": 0.8
+    "total": 0.4886
   },
   "address": null
 }

@@ -398,27 +398,27 @@
     "MRZ": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82"
   },
   "quality": {
-    "DocConf": 0.98,
+    "DocConf": 0.97,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.223,
-    "_doctype_angle": 0.0085,
-    "_quality_and_borders": 0.5761,
-    "_glare": 0.0168,
-    "_blur": 0.1915,
-    "_print_spoofing": 0.0087,
-    "_lcd_spoofing": 0.0071,
-    "_doc_detector": 0.5588,
-    "_register_pages": 1.574,
+    "_document_detector": 0.1168,
+    "_doctype_angle": 0.0084,
+    "_quality_and_borders": 0.2919,
+    "_glare": 0.0911,
+    "_blur": 0.1008,
+    "_print_spoofing": 0.0176,
+    "_lcd_spoofing": 0.0122,
+    "_doc_detector": 0.2915,
+    "_register_pages": 1.2221,
     "_deskew": 0.0,
-    "_fields_detector": 0.1805,
-    "_split_words": 0.2079,
-    "_ocr": 0.5647,
-    "total": 3.3347
+    "_fields_detector": 0.2046,
+    "_split_words": 0.2433,
+    "_ocr": 0.4445,
+    "total": 2.5316
   },
   "address": null
 }

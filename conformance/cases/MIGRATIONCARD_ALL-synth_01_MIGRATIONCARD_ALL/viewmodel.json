@@ -4,204 +4,204 @@
     {
       "ambiguous": false,
       "cls": 10,
-      "conf": 0.894,
+      "conf": 0.89,
       "display": "Card_series",
       "id": "b0",
       "kind": "text",
       "label": "Card_series",
       "text": "2320",
-      "x1": 378,
-      "x2": 481,
-      "y1": 152,
-      "y2": 186
+      "x1": 381,
+      "x2": 484,
+      "y1": 157,
+      "y2": 189
     },
     {
       "ambiguous": false,
       "cls": 11,
-      "conf": 0.901,
+      "conf": 0.918,
       "display": "Card_number",
       "id": "b1",
       "kind": "text",
       "label": "Card_number",
       "text": "1292323",
-      "x1": 378,
-      "x2": 560,
-      "y1": 214,
-      "y2": 250
+      "x1": 380,
+      "x2": 562,
+      "y1": 217,
+      "y2": 253
     },
     {
       "ambiguous": false,
       "cls": 0,
-      "conf": 0.883,
+      "conf": 0.847,
       "display": "Last name",
       "id": "b2",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "ХЭ",
-      "x1": 247,
-      "x2": 303,
-      "y1": 266,
-      "y2": 294
+      "x1": 251,
+      "x2": 305,
+      "y1": 271,
+      "y2": 298
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.863,
+      "conf": 0.831,
       "display": "Last name",
       "id": "b3",
       "kind": "text",
       "label": "Last_name_en",
       "text": "HE",
-      "x1": 248,
-      "x2": 305,
-      "y1": 300,
-      "y2": 328
+      "x1": 250,
+      "x2": 306,
+      "y1": 305,
+      "y2": 332
     },
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.843,
+      "conf": 0.886,
       "display": "First name",
       "id": "b4",
       "kind": "text",
       "label": "First_name_ru",
       "text": "МИН",
-      "x1": 246,
-      "x2": 337,
-      "y1": 335,
-      "y2": 364
+      "x1": 248,
+      "x2": 338,
+      "y1": 338,
+      "y2": 367
     },
     {
       "ambiguous": false,
       "cls": 7,
-      "conf": 0.911,
+      "conf": 0.924,
       "display": "Sex",
       "id": "b5",
       "kind": "text",
       "label": "Sex_ru",
       "text": "М",
-      "x1": 375,
-      "x2": 533,
-      "y1": 438,
-      "y2": 477
+      "x1": 376,
+      "x2": 532,
+      "y1": 439,
+      "y2": 480
     },
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.868,
+      "conf": 0.873,
       "display": "Date of birth",
       "id": "b6",
       "kind": "text",
       "label": "Birth_date",
       "text": "18.11.2003",
-      "x1": 48,
-      "x2": 363,
-      "y1": 505,
-      "y2": 543
+      "x1": 55,
+      "x2": 369,
+      "y1": 506,
+      "y2": 547
     },
     {
       "ambiguous": false,
       "cls": 12,
-      "conf": 0.889,
+      "conf": 0.873,
       "display": "Citizenship",
       "id": "b7",
       "kind": "text",
       "label": "Citizenship",
-      "text": "КИТАЙ",
-      "x1": 373,
+      "text": "К И Т А Й",
+      "x1": 371,
       "x2": 503,
-      "y1": 507,
-      "y2": 540
+      "y1": 509,
+      "y2": 543
     },
     {
       "ambiguous": false,
       "cls": 13,
-      "conf": 0.888,
+      "conf": 0.885,
       "display": "Visa_number",
       "id": "b8",
       "kind": "text",
       "label": "Visa_number",
       "text": "1092672",
-      "x1": 394,
+      "x1": 392,
       "x2": 516,
-      "y1": 575,
-      "y2": 607
+      "y1": 578,
+      "y2": 609
     },
     {
       "ambiguous": false,
       "cls": 4,
-      "conf": 0.848,
+      "conf": 0.867,
       "display": "Document number",
       "id": "b9",
       "kind": "text",
       "label": "Licence_number",
       "text": "EQ70856923",
-      "x1": 40,
-      "x2": 281,
-      "y1": 613,
-      "y2": 651
+      "x1": 44,
+      "x2": 282,
+      "y1": 616,
+      "y2": 652
     },
     {
       "ambiguous": false,
       "cls": 15,
-      "conf": 0.631,
+      "conf": 0.777,
       "display": "Inviting_party",
       "id": "b10",
       "kind": "text",
       "label": "Inviting_party",
       "text": "САМАРСКАЯ ОБЛ.",
-      "x1": 356,
-      "x2": 542,
-      "y1": 755,
-      "y2": 781
+      "x1": 357,
+      "x2": 537,
+      "y1": 756,
+      "y2": 783
     },
     {
       "ambiguous": false,
       "cls": 14,
-      "conf": 0.738,
+      "conf": 0.804,
       "display": "Visit_purpose",
       "id": "b11",
       "kind": "text",
       "label": "Visit_purpose",
-      "text": "РАБОТА/ЕТРЙОУТЕПЬ",
-      "x1": 156,
-      "x2": 312,
+      "text": "ПРАБОТА/ЕТР/ОУТЕПЬ",
+      "x1": 151,
+      "x2": 309,
       "y1": 759,
-      "y2": 791
-    },
-    {
-      "ambiguous": false,
-      "cls": 17,
-      "conf": 0.812,
-      "display": "Stay_to",
-      "id": "b12",
-      "kind": "text",
-      "label": "Stay_to",
-      "text": "15.03.2025",
-      "x1": 374,
-      "x2": 478,
-      "y1": 859,
-      "y2": 885
+      "y2": 790
     },
     {
       "ambiguous": false,
       "cls": 16,
-      "conf": 0.819,
+      "conf": 0.851,
       "display": "Stay_from",
-      "id": "b13",
+      "id": "b12",
       "kind": "text",
       "label": "Stay_from",
       "text": "12.12.2024",
-      "x1": 113,
+      "x1": 116,
       "x2": 219,
-      "y1": 860,
-      "y2": 886
+      "y1": 857,
+      "y2": 883
+    },
+    {
+      "ambiguous": false,
+      "cls": 17,
+      "conf": 0.858,
+      "display": "Stay_to",
+      "id": "b13",
+      "kind": "text",
+      "label": "Stay_to",
+      "text": "15.03.2025",
+      "x1": 373,
+      "x2": 476,
+      "y1": 858,
+      "y2": 884
     }
   ],
   "canvas": {
     "height": 1151,
     "is_fallback": false,
-    "width": 753
+    "width": 765
   },
   "coord_space": "canvas",
   "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
@@ -214,7 +214,7 @@
       "box_ids": [
         "b6"
       ],
-      "conf": 0.868,
+      "conf": 0.873,
       "display": "Date of birth",
       "name": "Birth_date",
       "normalized": "18.11.2003",
@@ -225,7 +225,7 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.901,
+      "conf": 0.918,
       "display": "Card_number",
       "name": "Card_number",
       "script": "ru",
@@ -235,7 +235,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.894,
+      "conf": 0.89,
       "display": "Card_series",
       "name": "Card_series",
       "script": "ru",
@@ -245,17 +245,17 @@
       "box_ids": [
         "b7"
       ],
-      "conf": 0.889,
+      "conf": 0.873,
       "display": "Citizenship",
       "name": "Citizenship",
       "script": "ru",
-      "value": "КИТАЙ"
+      "value": "К И Т А Й"
     },
     {
       "box_ids": [
         "b4"
       ],
-      "conf": 0.843,
+      "conf": 0.886,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -265,7 +265,7 @@
       "box_ids": [
         "b10"
       ],
-      "conf": 0.631,
+      "conf": 0.777,
       "display": "Inviting_party",
       "name": "Inviting_party",
       "script": "ru",
@@ -275,7 +275,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.863,
+      "conf": 0.831,
       "display": "Last name",
       "name": "Last_name_en",
       "script": "en",
@@ -285,7 +285,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.883,
+      "conf": 0.847,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -295,7 +295,7 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.848,
+      "conf": 0.867,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -305,7 +305,7 @@
       "box_ids": [
         "b5"
       ],
-      "conf": 0.911,
+      "conf": 0.924,
       "display": "Sex",
       "name": "Sex_ru",
       "script": "ru",
@@ -313,9 +313,9 @@
     },
     {
       "box_ids": [
-        "b13"
+        "b12"
       ],
-      "conf": 0.819,
+      "conf": 0.851,
       "display": "Stay_from",
       "name": "Stay_from",
       "normalized": "12.12.2024",
@@ -324,9 +324,9 @@
     },
     {
       "box_ids": [
-        "b12"
+        "b13"
       ],
-      "conf": 0.812,
+      "conf": 0.858,
       "display": "Stay_to",
       "name": "Stay_to",
       "normalized": "15.03.2025",
@@ -337,7 +337,7 @@
       "box_ids": [
         "b8"
       ],
-      "conf": 0.888,
+      "conf": 0.885,
       "display": "Visa_number",
       "name": "Visa_number",
       "script": "ru",
@@ -347,18 +347,18 @@
       "box_ids": [
         "b11"
       ],
-      "conf": 0.738,
+      "conf": 0.804,
       "display": "Visit_purpose",
       "name": "Visit_purpose",
       "script": "ru",
-      "value": "РАБОТА/ЕТРЙОУТЕПЬ"
+      "value": "ПРАБОТА/ЕТР/ОУТЕПЬ"
     }
   ],
   "ocr": {
     "Birth_date": "18.11.2003",
     "Card_number": "1292323",
     "Card_series": "2320",
-    "Citizenship": "КИТАЙ",
+    "Citizenship": "К И Т А Й",
     "First_name_ru": "МИН",
     "Inviting_party": "САМАРСКАЯ ОБЛ.",
     "Last_name_en": "HE",
@@ -368,30 +368,30 @@
     "Stay_from": "12.12.2024",
     "Stay_to": "15.03.2025",
     "Visa_number": "1092672",
-    "Visit_purpose": "РАБОТА/ЕТРЙОУТЕПЬ"
+    "Visit_purpose": "ПРАБОТА/ЕТР/ОУТЕПЬ"
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 0.9855,
+    "DocConf": 0.9796,
     "Glare": "good",
     "LCDSpoofing": "REAL",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0666,
-    "_deskew": 0.0175,
-    "_doc_detector": 0.5393,
-    "_doctype_angle": 0.018,
-    "_document_detector": 0.1018,
-    "_fields_detector": 0.1203,
-    "_glare": 0.1493,
-    "_lcd_spoofing": 0.0307,
-    "_ocr": 0.6152,
-    "_print_spoofing": 0.0046,
-    "_quality_and_borders": 0.3313,
+    "_blur": 0.0877,
+    "_deskew": 0.0132,
+    "_doc_detector": 0.251,
+    "_doctype_angle": 0.0062,
+    "_document_detector": 0.101,
+    "_fields_detector": 0.1145,
+    "_glare": 0.0777,
+    "_lcd_spoofing": 0.0171,
+    "_ocr": 0.229,
+    "_print_spoofing": 0.0122,
+    "_quality_and_borders": 0.2517,
     "_register_pages": 0.0,
-    "_split_words": 0.0945,
-    "total": 1.5075
+    "_split_words": 0.0756,
+    "total": 0.7912
   }
 }

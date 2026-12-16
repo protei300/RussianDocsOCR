@@ -235,27 +235,27 @@
     "Issue_date": "22 ДЕКАБРЯ 1999 ГОДА"
   },
   "quality": {
-    "DocConf": 0.96,
+    "DocConf": 0.99,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.0891,
-    "_doctype_angle": 0.0109,
-    "_quality_and_borders": 0.3126,
-    "_glare": 0.0852,
-    "_blur": 0.0865,
-    "_print_spoofing": 0.0345,
-    "_lcd_spoofing": 0.004,
-    "_doc_detector": 0.3117,
+    "_document_detector": 0.0936,
+    "_doctype_angle": 0.0071,
+    "_quality_and_borders": 0.2821,
+    "_glare": 0.1032,
+    "_blur": 0.1591,
+    "_print_spoofing": 0.0054,
+    "_lcd_spoofing": 0.0123,
+    "_doc_detector": 0.2817,
     "_register_pages": 0.0,
-    "_deskew": 0.0166,
-    "_fields_detector": 0.0863,
-    "_split_words": 0.2418,
-    "_ocr": 0.3154,
-    "total": 1.0727
+    "_deskew": 0.0109,
+    "_fields_detector": 0.0926,
+    "_split_words": 0.3175,
+    "_ocr": 0.2915,
+    "total": 1.0953
   },
   "address": null
 }

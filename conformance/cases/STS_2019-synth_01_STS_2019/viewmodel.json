@@ -426,19 +426,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0219,
-    "_deskew": 0.0187,
-    "_doc_detector": 0.4162,
-    "_doctype_angle": 0.0078,
-    "_document_detector": 0.0965,
-    "_fields_detector": 0.0895,
-    "_glare": 0.0479,
-    "_lcd_spoofing": 0.0095,
-    "_ocr": 0.4358,
-    "_print_spoofing": 0.0123,
-    "_quality_and_borders": 0.4424,
-    "_register_pages": 1.1394,
-    "_split_words": 0.1879,
-    "total": 2.418
+    "_blur": 0.1028,
+    "_deskew": 0.0182,
+    "_doc_detector": 0.3017,
+    "_doctype_angle": 0.0185,
+    "_document_detector": 0.0976,
+    "_fields_detector": 0.1244,
+    "_glare": 0.0841,
+    "_lcd_spoofing": 0.0297,
+    "_ocr": 0.4885,
+    "_print_spoofing": 0.0082,
+    "_quality_and_borders": 0.3031,
+    "_register_pages": 1.2991,
+    "_split_words": 0.272,
+    "total": 2.6214
   }
 }

@@ -467,26 +467,26 @@
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 0.78,
+    "DocConf": 0.9,
     "Glare": "good",
     "LCDSpoofing": "FAKE",
     "PrintSpoofing": "REAL"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.048,
-    "_deskew": 0.0197,
-    "_doc_detector": 0.457,
-    "_doctype_angle": 0.0081,
-    "_document_detector": 0.0872,
-    "_fields_detector": 0.095,
-    "_glare": 0.1814,
-    "_lcd_spoofing": 0.0077,
-    "_ocr": 1.2311,
-    "_print_spoofing": 0.0065,
-    "_quality_and_borders": 0.4578,
+    "_blur": 0.1076,
+    "_deskew": 0.0174,
+    "_doc_detector": 0.2673,
+    "_doctype_angle": 0.0063,
+    "_document_detector": 0.0958,
+    "_fields_detector": 0.1013,
+    "_glare": 0.0882,
+    "_lcd_spoofing": 0.0088,
+    "_ocr": 0.9185,
+    "_print_spoofing": 0.0131,
+    "_quality_and_borders": 0.2677,
     "_register_pages": 0.0,
-    "_split_words": 0.4987,
-    "total": 2.3976
+    "_split_words": 0.4608,
+    "total": 1.8678
   }
 }

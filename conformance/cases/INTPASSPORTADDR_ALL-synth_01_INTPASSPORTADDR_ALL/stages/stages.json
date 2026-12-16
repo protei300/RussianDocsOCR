@@ -13,8 +13,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        753,
-        1073,
+        752,
+        1070,
         3
       ]
     },
@@ -29,8 +29,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        753,
-        1073,
+        752,
+        1070,
         3
       ]
     },
@@ -50,7 +50,7 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        692,
+        700,
         1028,
         3
       ]
@@ -61,7 +61,7 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        692,
+        700,
         1028,
         3
       ]

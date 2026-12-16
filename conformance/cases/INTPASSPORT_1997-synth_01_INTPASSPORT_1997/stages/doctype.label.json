@@ -1,6 +1,6 @@
 {
-  "doc_type": "NONE",
-  "doc_type_confidence": -0.25,
+  "doc_type": "INTPASSPORT_1997",
+  "doc_type_confidence": 0.92,
   "angle": 0,
-  "angle_confidence": 0.9999942779541016
+  "angle_confidence": 0.9998767375946045
 }
