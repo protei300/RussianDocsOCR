@@ -302,3 +302,33 @@ def test_an_intact_split_still_maps_each_word():
         p.results.word_quads['Field'],
         [corners(10, 20, 55, 40), corners(65, 20, 110, 40)],
     )
+
+
+def test_space_capable_cyrillic_bypasses_words_detector_on_eligible_fields():
+    """With OCRCyrillic.supports_space=True, pure Cyrillic text lines skip WordsDetector,
+    while Licence_number, SNILS, BIRTHCERT dates, and fast-tier (supports_space=False) stay split."""
+    def run_case(doc_type, field, supports_space, en_fields=()):
+        calls = []
+        p = object.__new__(Pipeline)
+        p.results, p.probe = PipelineResults(), None
+        p.ocr_cyr = types.SimpleNamespace(supports_space=supports_space)
+        p.ocr_options = types.SimpleNamespace(
+            ru_fields=[field], en_fields=list(en_fields),
+            needed_split=[field], needs_licence_rotation=False,
+        )
+        line = _inked(width=100, height=20, step=5)
+        boxes = [[0, 0, 45, 20, .9], [55, 0, 100, 20, .8]]
+        def fake_predict(img):
+            calls.append(img)
+            return {'WordsDetector': {'bbox': boxes, 'warped_img': [img[:, :45], img[:, 55:]]}}
+        p.words_detector = types.SimpleNamespace(model_name='WordsDetector', predict_transform=fake_predict)
+        res = p._split_words({'bbox': [[0, 0, 100, 20, .9, 0, field]], 'warped_img': [line]}, doc_type)
+        return len(calls), len(res[field]['patches']), field in p._whole_line_fields
+
+    assert run_case('INTPASSPORT', 'Issue_organization_ru', True) == (0, 1, True)
+    assert run_case('INTPASSPORT', 'Issue_organization_ru', False) == (1, 2, False)
+    assert run_case('INTPASSPORT', 'Licence_number', True) == (1, 2, False)
+    assert run_case('SNILS', 'Birth_place_ru', True) == (1, 2, False)
+    assert run_case('BIRTHCERT', 'Issue_date', True) == (1, 2, False)
+    assert run_case('BIRTHCERT', 'Issue_organization_ru', True) == (0, 1, True)
+    assert run_case('STS', 'Living_region_ru', True, en_fields=('Living_region_ru',)) == (1, 2, False)

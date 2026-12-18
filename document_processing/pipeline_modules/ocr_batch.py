@@ -159,7 +159,11 @@ def _get_width_to_time(model) -> _WidthToTime:
     return calib
 
 
-def predict_batch_padded(model, patches: List[np.ndarray]) -> List[str]:
+def predict_batch_padded(
+    model,
+    patches: List[np.ndarray],
+    allow_spaces: List[bool] | None = None,
+) -> List[str]:
     """Batch-decode a list of RGB word-crop patches through a loaded OCR model.
 
     EXPERIMENTAL: see the module docstring for the measured accuracy tradeoff
@@ -205,7 +209,10 @@ def predict_batch_padded(model, patches: List[np.ndarray]) -> List[str]:
         probs = model.inference_model.predict([batch])[0]  # [n_bucket, T_full, C]
         for bi, i in enumerate(idxs):
             t_real = min(w2t.t_of(tensors[i].shape[1]), probs.shape[1])
-            results[i] = post(probs[bi, :t_real])
+            if allow_spaces is not None and not allow_spaces[i]:
+                results[i] = post(probs[bi, :t_real], allow_space=False)
+            else:
+                results[i] = post(probs[bi, :t_real])
 
     return results
 

@@ -254,6 +254,31 @@ class FieldsStage:
         gray = cv2.cvtColor(patch, cv2.COLOR_RGB2GRAY) if patch.ndim == 3 else patch
         return float(cv2.Laplacian(gray.astype(np.float32), cv2.CV_32F).var())
 
+    @staticmethod
+    def _whole_line_ru_fields(ocr_options, doc_type: str, ocr_cyr=None) -> set:
+        """Pure-Cyrillic multi-word fields read whole by OCRCyrillic (with space),
+        bypassing WordsDetector. Active only when the loaded Cyrillic engine has
+        space in its alphabet (tier='accurate' v3.1+; tier='fast' keeps WordsDetector).
+
+        Exclusions by construction:
+          - SNILS: word-index parity selects the engine per word (_word_engines).
+          - en_fields / mixed-script fields.
+          - Licence_number: wide digit groups & BIRTHCERT Roman-series resolver.
+          - BIRTHCERT date fields: dotted underline blanks & _reread_dates_whole.
+        """
+        if not getattr(ocr_cyr, 'supports_space', False):
+            return set()
+        dt = (doc_type or '').upper()
+        if dt.startswith('SNILS'):
+            return set()
+        ru_set = set(getattr(ocr_options, 'ru_fields', ()) or ())
+        en_set = set(getattr(ocr_options, 'en_fields', ()) or ())
+        split_set = set(getattr(ocr_options, 'needed_split', ()) or ())
+        elig = (ru_set & split_set) - en_set - {'Licence_number'}
+        if 'BIRTHCERT' in dt:
+            elig = {f for f in elig if 'date' not in f.lower()}
+        return elig
+
     def _split_words(self, text_fields: dict, doc_type:str):
         """
         Split text fields into words.
@@ -308,8 +333,15 @@ class FieldsStage:
         # reused session - ONNX Runtime sessions support concurrent run()
         # calls; verified no shared mutable state in pre/postprocessing, see
         # docs/progress-log.md), so dispatch them concurrently instead of one
-        # at a time. Fields that don't need splitting need no call at all.
-        split_idxs = [i for i in kept if bboxes[i][-1] in self.ocr_options.needed_split]
+        # at a time. Fields that don't need splitting - and pure-Cyrillic text
+        # lines read directly by space-capable OCRCyrillic - need no call at all.
+        whole_ru = FieldsStage._whole_line_ru_fields(
+            self.ocr_options, doc_type, getattr(self, 'ocr_cyr', None),
+        )
+        self._whole_line_fields = whole_ru
+        split_idxs = [i for i in kept
+                      if bboxes[i][-1] in self.ocr_options.needed_split
+                      and bboxes[i][-1] not in whole_ru]
         words_by_idx = {}
         word_bbox_by_idx = {}
         if split_idxs:

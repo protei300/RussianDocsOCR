@@ -95,6 +95,19 @@ def test_the_pipeline_glues_only_the_fields_the_options_name():
     assert OCROptionsClass.glue_torn == []
 
 
+def test_pipeline_glues_torn_word_across_whole_lines():
+    """Whole-line Cyrillic OCR returns 1 space-separated string per line (counts=[1, 1]);
+    _glue_torn splits each line on whitespace so a torn word across lines still glues."""
+    me = SimpleNamespace(ocr_options=OCROptionsSTS,
+                         _field_lines={'Special_marks': [1, 1]})
+    got = Pipeline._glue_torn(
+        me,
+        'Special_marks',
+        ['ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИН', 'Г ПО ДОГОВОРУ ЛИЗИНГА'],
+    )
+    assert got == ['ЛИЗИНГОДАТЕЛЬ', 'ООО', 'ЭЛЕМЕНТ', 'ЛИЗИНГ', 'ПО', 'ДОГОВОРУ', 'ЛИЗИНГА']
+
+
 def test_only_the_flag_reaches_the_results():
     """The parts are parsed but not reported until the reading can carry them."""
     meta = {'OCR': {'Special_marks': 'ПО ДЛ №АЛ1/01-26 ОТ 12.03.2024 ЛИЗИНГОДАТЕЛЬ АО ВТБ ЛИЗИНГ'}}

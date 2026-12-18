@@ -1,6 +1,6 @@
 {
-  "models_version": "v17",
-  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v17/",
+  "models_version": "v18",
+  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v18/",
   "release_url": "https://github.com/protei300/RussianDocsOCR/releases/download/{release}/",
   "networks": {
     "AddressLines": "v4",
@@ -13,7 +13,7 @@
     "LCDSpoofing": "v4",
     "MigrationPipeline/DocTypeAngles": "v17",
     "MigrationPipeline/MigrationTextFields": "v13",
-    "OCR/cyrillic_accurate": "v4",
+    "OCR/cyrillic_accurate": "v18",
     "OCR/cyrillic_fast": "v4",
     "OCR/latin_accurate": "v4",
     "OCR/latin_fast": "v4",
@@ -182,17 +182,17 @@
     },
     {
       "path": "OCR/cyrillic_accurate/ONNX/model.json",
-      "asset": "OCR__cyrillic_accurate__ONNX__model.json",
-      "size": 666,
-      "sha256": "f23e60c46271e45b6c8b4c020d65d1c201e603d129caa65cffc125f24ac6f75b",
-      "release": "models-v4"
+      "asset": "OCR__cyrillic_accurate__ONNX__model.bc4caee8aec3.json",
+      "size": 645,
+      "sha256": "bc4caee8aec3e0788603cadcf9526e1a30dbcc62e10c330fc0bc3a5663c07865",
+      "release": "models-v18"
     },
     {
       "path": "OCR/cyrillic_accurate/ONNX/model.onnx",
-      "asset": "OCR__cyrillic_accurate__ONNX__model.onnx",
-      "size": 21530379,
-      "sha256": "72216720d78d12582f4a38127a0ac5358c49cbe2eea07170604715ee34b9f3e8",
-      "release": "models-v4"
+      "asset": "OCR__cyrillic_accurate__ONNX__model.993a5307eade.onnx",
+      "size": 21528819,
+      "sha256": "993a5307eade0b35b4695077dec185e0d13dd3607d036f166df3bf5d1ec56a03",
+      "release": "models-v18"
     },
     {
       "path": "OCR/cyrillic_fast/ONNX/model.json",

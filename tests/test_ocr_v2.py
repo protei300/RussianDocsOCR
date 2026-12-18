@@ -89,6 +89,28 @@ class TestOCRProbsDecode:
         probs = np.array([[[0.01, 0.02, 0.97]]])  # argmax = Ä (disallowed)
         assert post(probs) == 'A'
 
+    def test_space_emitted_when_allowed_and_suppressed_to_blank_when_off(self):
+        # alphabet: 1='А', 2='Б', 3=' '. Even though ' ' is not in allowed={'А','Б'},
+        # it is a separator, never a diacritic:
+        #   allow_space=True  -> 'А Б'
+        #   allow_space=False -> space zeroed BEFORE argmax, so blank wins -> 'АБ' (no stray letter).
+        post = OCRProbsPostprocessing(alphabet='АБ ', allowed={'А', 'Б'}, blank_index=0)
+        probs = np.array([[
+            [0.05, 0.90, 0.03, 0.02],  # А
+            [0.30, 0.05, 0.05, 0.60],  # space > blank > letters
+            [0.05, 0.03, 0.90, 0.02],  # Б
+        ]])
+        assert post(probs, allow_space=True) == 'А Б'
+        assert post(probs, allow_space=False) == 'АБ'
+
+    def test_cyrillic_supports_space_flag(self, accurate_engines):
+        cyr = accurate_engines[0]
+        assert cyr.supports_space is True
+        assert OCRCyrillic(tier='fast', device='cpu').supports_space is False
+        # cyrillic_fms.png visibly contains "ФМС 77718": space off -> glued, space on -> split
+        assert cyr.predict(_rgb('cyrillic_fms.png'), allow_space=False)[cyr.model_name]['ocr_output'] == 'ФМС77718'
+        assert cyr.predict(_rgb('cyrillic_fms.png'), allow_space=True)[cyr.model_name]['ocr_output'] == 'ФМС 77718'
+
 
 class TestOCRv2Preprocessing:
     def test_shape_and_dtype(self):

@@ -242,10 +242,16 @@ class ReadingStage:
         return [rest] * n_words
 
     def _ocr_serial(self, words_dict: dict, doc_type: str):
-        """Per-word OCR calls (one predict() per patch). Used on CPU."""
-        def read(kind, patch):
-            engine = self.ocr_cyr if kind == 'cyr' else self.ocr_lat
-            return engine.predict(patch)[engine.model_name]['ocr_output']
+        """Per-word / per-line OCR calls (one predict() per patch). Used on CPU."""
+        whole_fields = getattr(self, '_whole_line_fields', ()) or ()
+
+        def read(kind, patch, field_name):
+            if kind == 'cyr':
+                if field_name in whole_fields:
+                    return self.ocr_cyr.predict(patch, allow_space=True)[self.ocr_cyr.model_name]['ocr_output']
+                return self.ocr_cyr.predict(patch)[self.ocr_cyr.model_name]['ocr_output']
+            return self.ocr_lat.predict(patch)[self.ocr_lat.model_name]['ocr_output']
+
         self._ocr_fields(words_dict, doc_type, read)
 
     def _ocr_batched(self, words_dict: dict, doc_type: str):
@@ -256,21 +262,30 @@ class ReadingStage:
         device=='gpu' (guaranteed by _ocr). Not bit-exact against serial by
         design - see ocr_batch.py.
         """
+        whole_fields = getattr(self, '_whole_line_fields', ()) or ()
         patches = {'cyr': [], 'lat': []}
+        cyr_allow_spaces = []
         for field_name, words in words_dict.items():
             kinds = self._word_engines(field_name, doc_type, len(words['patches']))
             for kind, patch in zip(kinds, words['patches']):
                 if kind is not None:
                     patches[kind].append(patch)
+                    if kind == 'cyr':
+                        cyr_allow_spaces.append(field_name in whole_fields)
         # The texts come back in the order the patches went in, and
         # _ocr_fields walks the words in that same order.
-        texts = {'cyr': iter(self.ocr_cyr.predict_batch(patches['cyr'])),
+        cyr_out = (
+            self.ocr_cyr.predict_batch(patches['cyr'], allow_spaces=cyr_allow_spaces)
+            if any(cyr_allow_spaces)
+            else self.ocr_cyr.predict_batch(patches['cyr'])
+        )
+        texts = {'cyr': iter(cyr_out),
                  'lat': iter(self.ocr_lat.predict_batch(patches['lat']))}
-        self._ocr_fields(words_dict, doc_type, lambda kind, _patch: next(texts[kind]))
+        self._ocr_fields(words_dict, doc_type, lambda kind, _patch, _field: next(texts[kind]))
 
     def _ocr_fields(self, words_dict: dict, doc_type: str, read):
-        """Read every routed word with read(kind, patch) -> raw text, clean it up
-        and join each field. The two OCR paths differ only in read()."""
+        """Read every routed word with read(kind, patch, field_name) -> raw text,
+        clean it up and join each field. The two OCR paths differ only in read()."""
         ocr_dict = {}
         for field_name, words in words_dict.items():
             ocred_words = []
@@ -281,7 +296,7 @@ class ReadingStage:
                 engine = self.ocr_cyr if kind == 'cyr' else self.ocr_lat
                 # text normalization: Sex_ru -> М/Ж, strip stray leading dots on
                 # names, dates to dd.mm.yyyy. CER-validated win.
-                result = engine.fix_errors(field_type=field_name, text=read(kind, patch))
+                result = engine.fix_errors(field_type=field_name, text=read(kind, patch, field_name))
                 if kind == 'lat' and field_name == 'MRZ':
                     # On the batched path the retry reads one crop at a time,
                     # outside the batch: it runs only on a line whose length is
@@ -359,12 +374,14 @@ class ReadingStage:
                 ocr_dict[field_name] += ' ' + ' '.join(ocred_words)
             else:
                 ocr_dict[field_name] = ' '.join(ocred_words)
-        ocr_dict[field_name] = ocr_dict[field_name].replace('  ', ' ').strip()
+        ocr_dict[field_name] = re.sub(r'\s+', ' ', ocr_dict[field_name]).strip()
 
     def _glue_torn(self, field_name: str, ocred_words: list) -> list:
         """Glue the words a line break tore apart (sts_marks.glue_torn_words),
         for the fields the options name. The words come flat; the line lengths
-        recorded by _split_words cut them back into lines."""
+        recorded by _split_words cut them back into lines. Lines read whole
+        (one patch returning space-separated text) are split on whitespace so
+        line-boundary torn pieces («ЛИЗИН» + «Г») still meet."""
         if field_name not in (getattr(self.ocr_options, 'glue_torn', None) or []):
             return ocred_words
         counts = (getattr(self, '_field_lines', None) or {}).get(field_name)
@@ -372,7 +389,8 @@ class ReadingStage:
             return ocred_words
         lines, start = [], 0
         for n in counts:
-            lines.append(ocred_words[start:start + n])
+            chunk = ocred_words[start:start + n]
+            lines.append([w for item in chunk for w in item.split()])
             start += n
         return glue_torn_words(lines)
 

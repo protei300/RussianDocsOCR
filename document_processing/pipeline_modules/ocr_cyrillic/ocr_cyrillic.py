@@ -40,9 +40,24 @@ class OCRCyrillic(BaseModule):
         super().__init__(self.model_name, model_format=model_format, device=device,
                          verbose=verbose, cfg_key=_CFG_KEY[tier])
 
-    def predict(self, img: Union[str, Path, np.ndarray]) -> dict:
-        """Recognize text -> {'OCRCyrillic': {'ocr_output': <str>}}."""
-        ocr_output = self.model.predict(img)[0]
+    @property
+    def supports_space(self) -> bool:
+        """True when the loaded Cyrillic OCR model has ``' '`` in its alphabet
+        (line-level ``accurate`` v3.1+); ``fast`` remains word-level without space."""
+        post = self.model.postprocessings[0] if self.model.postprocessings else None
+        return ' ' in getattr(post, 'alphabet', '')
+
+    def predict(self, img: Union[str, Path, np.ndarray], allow_space: bool = False) -> dict:
+        """Recognize text -> {'OCRCyrillic': {'ocr_output': <str>}}.
+
+        Defaults to ``allow_space=False`` for backwards-compatible single-word
+        reading; pass ``allow_space=True`` when reading a whole multi-word line.
+        """
+        if not allow_space and self.supports_space:
+            probs = self.model.predict_fv(img)[0]
+            ocr_output = self.model.postprocessings[0](probs, allow_space=False)
+        else:
+            ocr_output = self.model.predict(img)[0]
         return {self.model_name: {'ocr_output': ocr_output}}
 
     def predict_fv(self, img: Union[str, Path, np.ndarray]) -> dict:
@@ -50,14 +65,21 @@ class OCRCyrillic(BaseModule):
         ocr_raw_output = self.model.predict_fv(img)
         return {self.model_name: {'ocr_raw_output': ocr_raw_output}}
 
-    def predict_batch(self, patches: List[np.ndarray]) -> List[str]:
-        """Decode many word patches in one padded-batch inference call.
+    def predict_batch(
+        self,
+        patches: List[np.ndarray],
+        allow_spaces: List[bool] | None = None,
+    ) -> List[str]:
+        """Decode many word/line patches in one padded-batch inference call.
 
         GPU-only optimization (see ocr_batch.py): avoids one CUDA graph
         recompile per distinct patch width. On CPU, use `predict` per patch
-        instead (batching does not help there).
+        instead (batching does not help there). Defaults to ``allow_space=False``
+        per patch to match ``predict()``.
         """
-        return predict_batch_padded(self.model, patches)
+        if allow_spaces is None and self.supports_space:
+            allow_spaces = [False] * len(patches)
+        return predict_batch_padded(self.model, patches, allow_spaces=allow_spaces)
 
     def fix_errors(self, field_type: str, text: str) -> str:
         """Apply field-specific corrections (dates, sex, stray dots on names)."""

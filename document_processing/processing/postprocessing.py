@@ -101,11 +101,17 @@ class OCRProbsPostprocessing(BasePostprocessing):
         super().__init__(verbose)
         self.alphabet = alphabet
         self.blank_index = blank_index
+        # Space (when present in the model alphabet, e.g. line-level Cyrillic v3.1+)
+        # is a separator like CTC blank, never a diacritic to substitute with a letter.
+        # Keep it out of _disallowed_idx; per-call suppression zeroes its column before argmax.
+        self._space_idx = (alphabet.index(' ') + 1) if ' ' in alphabet else -1
         if allowed is None:
             self._allowed_idx = None
             self._disallowed_idx = frozenset()
         else:
             allowed_set = set(allowed)
+            if self._space_idx > 0:
+                allowed_set.add(' ')
             # class index (1-based over alphabet) -> allowed to emit?
             self._allowed_idx = frozenset(
                 i + 1 for i, ch in enumerate(alphabet) if ch in allowed_set
@@ -114,11 +120,19 @@ class OCRProbsPostprocessing(BasePostprocessing):
                 range(1, len(alphabet) + 1)
             ) - self._allowed_idx
 
-    def __call__(self, output_value: np.ndarray) -> str:
-        """probs ``[batch, T, C]`` or ``[T, C]`` -> decoded string."""
+    def __call__(self, output_value: np.ndarray, allow_space: bool = True) -> str:
+        """probs ``[batch, T, C]`` or ``[T, C]`` -> decoded string.
+
+        When ``allow_space=False`` and the model alphabet contains ``' '``, the
+        space column is suppressed BEFORE argmax so CTC blank (or a real letter)
+        wins instead of triggering diacritic substitution.
+        """
         p = np.asarray(output_value)
         if p.ndim == 3:
             p = p[0]
+        if not allow_space and self._space_idx > 0:
+            p = p.copy()
+            p[:, self._space_idx] = -np.inf
         blank = self.blank_index
 
         indices = []
@@ -134,6 +148,8 @@ class OCRProbsPostprocessing(BasePostprocessing):
                     row[blank] = -np.inf
                     for i in self._disallowed_idx:
                         row[i] = -np.inf
+                    if not allow_space and self._space_idx > 0:
+                        row[self._space_idx] = -np.inf
                     indices.append(int(np.argmax(row)))
 
         chars, prev = [], -1
