@@ -9,7 +9,7 @@
       "id": "b0",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": "УМВДРОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
+      "text": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
       "x1": 389,
       "x2": 573,
       "y1": 112,
@@ -360,7 +360,7 @@
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
-      "value": "УМВДРОССИИ ПО ТОМСКОЙ ОБЛАСТИ"
+      "value": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ"
     },
     {
       "box_ids": [
@@ -390,7 +390,7 @@
     "First_name_ru": "ГЕННАДИЙ",
     "Issue_date": "19.02.2023",
     "Issue_organisation_code": "700-033",
-    "Issue_organization_ru": "УМВДРОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
+    "Issue_organization_ru": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
     "Last_name_ru": "КУЗНЕЦОВ",
     "Licence_number": "99 22 965446",
     "MRZ": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
@@ -406,19 +406,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.1008,
+    "_blur": 0.0666,
     "_deskew": 0.0,
-    "_doc_detector": 0.2915,
-    "_doctype_angle": 0.0084,
-    "_document_detector": 0.1168,
-    "_fields_detector": 0.2046,
-    "_glare": 0.0911,
-    "_lcd_spoofing": 0.0122,
-    "_ocr": 0.4445,
-    "_print_spoofing": 0.0176,
-    "_quality_and_borders": 0.2919,
-    "_register_pages": 1.2221,
-    "_split_words": 0.2433,
-    "total": 2.5316
+    "_doc_detector": 0.2367,
+    "_doctype_angle": 0.0057,
+    "_document_detector": 0.116,
+    "_fields_detector": 0.1829,
+    "_glare": 0.0956,
+    "_lcd_spoofing": 0.0073,
+    "_ocr": 0.4071,
+    "_print_spoofing": 0.0065,
+    "_quality_and_borders": 0.2509,
+    "_register_pages": 1.0094,
+    "_split_words": 0.0467,
+    "total": 2.0187
   }
 }

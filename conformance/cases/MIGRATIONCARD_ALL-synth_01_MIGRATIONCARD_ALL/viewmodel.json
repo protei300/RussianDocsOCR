@@ -107,7 +107,7 @@
       "id": "b7",
       "kind": "text",
       "label": "Citizenship",
-      "text": "К И Т А Й",
+      "text": "КИТАЙ",
       "x1": 371,
       "x2": 503,
       "y1": 509,
@@ -163,7 +163,7 @@
       "id": "b11",
       "kind": "text",
       "label": "Visit_purpose",
-      "text": "ПРАБОТА/ЕТР/ОУТЕПЬ",
+      "text": "РАБОТА/ЕТРЙОУТЕТЬ",
       "x1": 151,
       "x2": 309,
       "y1": 759,
@@ -249,7 +249,7 @@
       "display": "Citizenship",
       "name": "Citizenship",
       "script": "ru",
-      "value": "К И Т А Й"
+      "value": "КИТАЙ"
     },
     {
       "box_ids": [
@@ -351,14 +351,14 @@
       "display": "Visit_purpose",
       "name": "Visit_purpose",
       "script": "ru",
-      "value": "ПРАБОТА/ЕТР/ОУТЕПЬ"
+      "value": "РАБОТА/ЕТРЙОУТЕТЬ"
     }
   ],
   "ocr": {
     "Birth_date": "18.11.2003",
     "Card_number": "1292323",
     "Card_series": "2320",
-    "Citizenship": "К И Т А Й",
+    "Citizenship": "КИТАЙ",
     "First_name_ru": "МИН",
     "Inviting_party": "САМАРСКАЯ ОБЛ.",
     "Last_name_en": "HE",
@@ -368,7 +368,7 @@
     "Stay_from": "12.12.2024",
     "Stay_to": "15.03.2025",
     "Visa_number": "1092672",
-    "Visit_purpose": "ПРАБОТА/ЕТР/ОУТЕПЬ"
+    "Visit_purpose": "РАБОТА/ЕТРЙОУТЕТЬ"
   },
   "quality": {
     "Blur": "good",
@@ -379,19 +379,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0877,
-    "_deskew": 0.0132,
-    "_doc_detector": 0.251,
-    "_doctype_angle": 0.0062,
-    "_document_detector": 0.101,
-    "_fields_detector": 0.1145,
-    "_glare": 0.0777,
-    "_lcd_spoofing": 0.0171,
-    "_ocr": 0.229,
-    "_print_spoofing": 0.0122,
-    "_quality_and_borders": 0.2517,
+    "_blur": 0.0268,
+    "_deskew": 0.0082,
+    "_doc_detector": 0.1916,
+    "_doctype_angle": 0.007,
+    "_document_detector": 0.1385,
+    "_fields_detector": 0.1065,
+    "_glare": 0.0306,
+    "_lcd_spoofing": 0.0077,
+    "_ocr": 0.2599,
+    "_print_spoofing": 0.008,
+    "_quality_and_borders": 0.2187,
     "_register_pages": 0.0,
-    "_split_words": 0.0756,
-    "total": 0.7912
+    "_split_words": 0.0077,
+    "total": 0.7465
   }
 }

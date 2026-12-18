@@ -121,7 +121,7 @@
       "id": "b8",
       "kind": "text",
       "label": "Living_region_ru",
-      "text": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+      "text": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
       "x1": 214,
       "x2": 417,
       "y1": 745,
@@ -191,7 +191,7 @@
       "id": "b13",
       "kind": "text",
       "label": "Issue_date",
-      "text": "18 АПРЕЛЯ 2017",
+      "text": "18АПРЕЛЯ 2017",
       "x1": 231,
       "x2": 738,
       "y1": 1258,
@@ -259,7 +259,7 @@
       "name": "Issue_date",
       "normalized": "18.04.2017",
       "script": "num",
-      "value": "18 АПРЕЛЯ 2017"
+      "value": "18АПРЕЛЯ 2017"
     },
     {
       "box_ids": [
@@ -311,7 +311,7 @@
       "display": "Place of residence",
       "name": "Living_region_ru",
       "script": "ru",
-      "value": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ"
+      "value": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ"
     },
     {
       "box_ids": [
@@ -339,12 +339,12 @@
     "First_name_en": "EVGENII",
     "First_name_ru": "ЕВГЕНИЙ",
     "House_number": "50А",
-    "Issue_date": "18 АПРЕЛЯ 2017",
+    "Issue_date": "18АПРЕЛЯ 2017",
     "Issue_organisation_code": "1161188",
     "Last_name_en": "KISELEV",
     "Last_name_ru": "КИСЕЛЁВ",
     "Licence_number": "99 67 939892",
-    "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+    "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
     "Middle_name_ru": "ДАНИИЛОВИЧ",
     "Special_marks": "ЭЛЕКТРОННЫЙ ПТС"
   },
@@ -357,19 +357,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.1077,
-    "_deskew": 0.0133,
-    "_doc_detector": 0.2539,
-    "_doctype_angle": 0.0073,
-    "_document_detector": 0.1491,
-    "_fields_detector": 0.1106,
-    "_glare": 0.075,
-    "_lcd_spoofing": 0.0096,
-    "_ocr": 0.3625,
-    "_print_spoofing": 0.0143,
-    "_quality_and_borders": 0.2546,
-    "_register_pages": 1.3949,
-    "_split_words": 0.2549,
-    "total": 2.5472
+    "_blur": 0.0786,
+    "_deskew": 0.0111,
+    "_doc_detector": 0.2587,
+    "_doctype_angle": 0.0062,
+    "_document_detector": 0.0915,
+    "_fields_detector": 0.1133,
+    "_glare": 0.056,
+    "_lcd_spoofing": 0.005,
+    "_ocr": 0.3461,
+    "_print_spoofing": 0.0099,
+    "_quality_and_borders": 0.2612,
+    "_register_pages": 1.2469,
+    "_split_words": 0.0575,
+    "total": 2.1338
   }
 }

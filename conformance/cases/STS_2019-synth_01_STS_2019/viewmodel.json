@@ -177,7 +177,7 @@
       "id": "b12",
       "kind": "text",
       "label": "PTS_number",
-      "text": "1644 06917З87251",
+      "text": "1644 06917387251",
       "x1": 455,
       "x2": 836,
       "y1": 1107,
@@ -306,7 +306,7 @@
       "display": "PTS_number",
       "name": "PTS_number",
       "script": "ru",
-      "value": "1644 06917З87251"
+      "value": "1644 06917387251"
     },
     {
       "box_ids": [
@@ -406,7 +406,7 @@
     "Eco_class": "ЧЕТВЕРТЫЙ/4",
     "Licence_number": "99 86 876564",
     "Max_mass": "1901",
-    "PTS_number": "1644 06917З87251",
+    "PTS_number": "1644 06917387251",
     "Reg_number": "T336PY23",
     "Type_approval": "ТС RU E-DE.AE95.36480",
     "VIN": "SL71B9E398LV3UY6H",
@@ -426,19 +426,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.1028,
-    "_deskew": 0.0182,
-    "_doc_detector": 0.3017,
-    "_doctype_angle": 0.0185,
-    "_document_detector": 0.0976,
-    "_fields_detector": 0.1244,
-    "_glare": 0.0841,
-    "_lcd_spoofing": 0.0297,
-    "_ocr": 0.4885,
-    "_print_spoofing": 0.0082,
-    "_quality_and_borders": 0.3031,
-    "_register_pages": 1.2991,
-    "_split_words": 0.272,
-    "total": 2.6214
+    "_blur": 0.0704,
+    "_deskew": 0.0198,
+    "_doc_detector": 0.2309,
+    "_doctype_angle": 0.0072,
+    "_document_detector": 0.1013,
+    "_fields_detector": 0.0903,
+    "_glare": 0.0248,
+    "_lcd_spoofing": 0.025,
+    "_ocr": 0.3927,
+    "_print_spoofing": 0.0069,
+    "_quality_and_borders": 0.2381,
+    "_register_pages": 1.0845,
+    "_split_words": 0.0779,
+    "total": 2.0118
   }
 }

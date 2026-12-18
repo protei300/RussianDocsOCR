@@ -121,7 +121,7 @@
       "y2": 543,
       "conf": 0.873,
       "cls": 12,
-      "text": "К И Т А Й",
+      "text": "КИТАЙ",
       "ambiguous": false
     },
     {
@@ -177,7 +177,7 @@
       "y2": 790,
       "conf": 0.804,
       "cls": 14,
-      "text": "ПРАБОТА/ЕТР/ОУТЕПЬ",
+      "text": "РАБОТА/ЕТРЙОУТЕТЬ",
       "ambiguous": false
     },
     {
@@ -244,7 +244,7 @@
     {
       "name": "Citizenship",
       "display": "Citizenship",
-      "value": "К И Т А Й",
+      "value": "КИТАЙ",
       "script": "ru",
       "conf": 0.873,
       "box_ids": [
@@ -346,7 +346,7 @@
     {
       "name": "Visit_purpose",
       "display": "Visit_purpose",
-      "value": "ПРАБОТА/ЕТР/ОУТЕПЬ",
+      "value": "РАБОТА/ЕТРЙОУТЕТЬ",
       "script": "ru",
       "conf": 0.804,
       "box_ids": [
@@ -361,12 +361,12 @@
     "Last_name_en": "HE",
     "First_name_ru": "МИН",
     "Sex_ru": "М",
-    "Citizenship": "К И Т А Й",
+    "Citizenship": "КИТАЙ",
     "Birth_date": "18.11.2003",
     "Visa_number": "1092672",
     "Licence_number": "EQ70856923",
     "Inviting_party": "САМАРСКАЯ ОБЛ.",
-    "Visit_purpose": "ПРАБОТА/ЕТР/ОУТЕПЬ",
+    "Visit_purpose": "РАБОТА/ЕТРЙОУТЕТЬ",
     "Stay_from": "12.12.2024",
     "Stay_to": "15.03.2025"
   },
@@ -378,20 +378,20 @@
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.101,
-    "_doctype_angle": 0.0062,
-    "_quality_and_borders": 0.2517,
-    "_glare": 0.0777,
-    "_blur": 0.0877,
-    "_print_spoofing": 0.0122,
-    "_lcd_spoofing": 0.0171,
-    "_doc_detector": 0.251,
+    "_document_detector": 0.1385,
+    "_doctype_angle": 0.007,
+    "_quality_and_borders": 0.2187,
+    "_glare": 0.0306,
+    "_blur": 0.0268,
+    "_print_spoofing": 0.008,
+    "_lcd_spoofing": 0.0077,
+    "_doc_detector": 0.1916,
     "_register_pages": 0.0,
-    "_deskew": 0.0132,
-    "_fields_detector": 0.1145,
-    "_split_words": 0.0756,
-    "_ocr": 0.229,
-    "total": 0.7912
+    "_deskew": 0.0082,
+    "_fields_detector": 0.1065,
+    "_split_words": 0.0077,
+    "_ocr": 0.2599,
+    "total": 0.7465
   },
   "address": null
 }

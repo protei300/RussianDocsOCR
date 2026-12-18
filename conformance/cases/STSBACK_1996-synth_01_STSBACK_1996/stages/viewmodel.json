@@ -135,7 +135,7 @@
       "y2": 790,
       "conf": 0.918,
       "cls": 15,
-      "text": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+      "text": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
       "ambiguous": false
     },
     {
@@ -205,7 +205,7 @@
       "y2": 1304,
       "conf": 0.868,
       "cls": 6,
-      "text": "18 АПРЕЛЯ 2017",
+      "text": "18АПРЕЛЯ 2017",
       "ambiguous": false
     }
   ],
@@ -253,7 +253,7 @@
     {
       "name": "Issue_date",
       "display": "Date of issue",
-      "value": "18 АПРЕЛЯ 2017",
+      "value": "18АПРЕЛЯ 2017",
       "script": "num",
       "conf": 0.868,
       "box_ids": [
@@ -304,7 +304,7 @@
     {
       "name": "Living_region_ru",
       "display": "Place of residence",
-      "value": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+      "value": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
       "script": "ru",
       "conf": 0.918,
       "box_ids": [
@@ -341,12 +341,12 @@
     "First_name_ru": "ЕВГЕНИЙ",
     "First_name_en": "EVGENII",
     "Middle_name_ru": "ДАНИИЛОВИЧ",
-    "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ Г РОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
+    "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
     "Apartment_number": "315",
     "House_number": "50А",
     "Special_marks": "ЭЛЕКТРОННЫЙ ПТС",
     "Issue_organisation_code": "1161188",
-    "Issue_date": "18 АПРЕЛЯ 2017"
+    "Issue_date": "18АПРЕЛЯ 2017"
   },
   "quality": {
     "DocConf": 0.98,
@@ -356,20 +356,20 @@
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.1491,
-    "_doctype_angle": 0.0073,
-    "_quality_and_borders": 0.2546,
-    "_glare": 0.075,
-    "_blur": 0.1077,
-    "_print_spoofing": 0.0143,
-    "_lcd_spoofing": 0.0096,
-    "_doc_detector": 0.2539,
-    "_register_pages": 1.3949,
-    "_deskew": 0.0133,
-    "_fields_detector": 0.1106,
-    "_split_words": 0.2549,
-    "_ocr": 0.3625,
-    "total": 2.5472
+    "_document_detector": 0.0915,
+    "_doctype_angle": 0.0062,
+    "_quality_and_borders": 0.2612,
+    "_glare": 0.056,
+    "_blur": 0.0786,
+    "_print_spoofing": 0.0099,
+    "_lcd_spoofing": 0.005,
+    "_doc_detector": 0.2587,
+    "_register_pages": 1.2469,
+    "_deskew": 0.0111,
+    "_fields_detector": 0.1133,
+    "_split_words": 0.0575,
+    "_ocr": 0.3461,
+    "total": 2.1338
   },
   "address": null
 }

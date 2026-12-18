@@ -23,7 +23,7 @@
       "id": "b1",
       "kind": "text",
       "label": "First_name_ru",
-      "text": "ВЕРОНИКА АИДРЕЕВИА",
+      "text": "ВЕРОИИКА АИДРЕЕВИА",
       "x1": 376,
       "x2": 567,
       "y1": 377,
@@ -93,7 +93,7 @@
       "id": "b6",
       "kind": "text",
       "label": "Act_date",
-      "text": "АПРЕЛЯ МЕСЯПА",
+      "text": "АПРЕЛЯ МЕСЯНА",
       "x1": 311,
       "x2": 709,
       "y1": 623,
@@ -163,7 +163,7 @@
       "id": "b11",
       "kind": "text",
       "label": "Mother_first_middle_ru",
-      "text": "ЗИИАИЛА АИАТОЛЬЕВИЯ",
+      "text": "ЗИИАИДА АИАТОЛЬЕВИЯ",
       "x1": 369,
       "x2": 572,
       "y1": 889,
@@ -205,7 +205,7 @@
       "id": "b14",
       "kind": "text",
       "label": "Issue_date",
-      "text": "5,МАЯ201",
+      "text": "Я20",
       "x1": 409,
       "x2": 831,
       "y1": 1124,
@@ -246,7 +246,7 @@
       "display": "Act_date",
       "name": "Act_date",
       "script": "ru",
-      "value": "АПРЕЛЯ МЕСЯПА"
+      "value": "АПРЕЛЯ МЕСЯНА"
     },
     {
       "box_ids": [
@@ -309,7 +309,7 @@
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
-      "value": "ВЕРОНИКА АИДРЕЕВИА"
+      "value": "ВЕРОИИКА АИДРЕЕВИА"
     },
     {
       "box_ids": [
@@ -319,7 +319,7 @@
       "display": "Date of issue",
       "name": "Issue_date",
       "script": "num",
-      "value": "5,МАЯ201"
+      "value": "Я20"
     },
     {
       "box_ids": [
@@ -360,7 +360,7 @@
       "display": "Mother_first_middle_ru",
       "name": "Mother_first_middle_ru",
       "script": "ru",
-      "value": "ЗИИАИЛА АИАТОЛЬЕВИЯ"
+      "value": "ЗИИАИДА АИАТОЛЬЕВИЯ"
     },
     {
       "box_ids": [
@@ -374,18 +374,18 @@
     }
   ],
   "ocr": {
-    "Act_date": "АПРЕЛЯ МЕСЯПА",
+    "Act_date": "АПРЕЛЯ МЕСЯНА",
     "Act_number": "1833",
     "Birth_date": "26.03.2014",
     "Birth_place_ru": "Г. САМАРА САМАРСКАЯ ОБЛАСТЬ РОССИЯ",
     "Father_first_middle_ru": "АИДРЕЙ ЕГОРОВИЧ",
     "Father_last_name_ru": "МОРОЗОВ",
-    "First_name_ru": "ВЕРОНИКА АИДРЕЕВИА",
-    "Issue_date": "5,МАЯ201",
+    "First_name_ru": "ВЕРОИИКА АИДРЕЕВИА",
+    "Issue_date": "Я20",
     "Issue_organization_ru": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНА ГОРОДЯ САМАРЫ",
     "Last_name_ru": "МОРОЗОВА",
     "Licence_number": "VII-ЧЦ 752530",
-    "Mother_first_middle_ru": "ЗИИАИЛА АИАТОЛЬЕВИЯ",
+    "Mother_first_middle_ru": "ЗИИАИДА АИАТОЛЬЕВИЯ",
     "Mother_last_name_ru": "МОРОЗОВА"
   },
   "quality": {
@@ -397,19 +397,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0677,
-    "_deskew": 0.0175,
-    "_doc_detector": 0.2577,
-    "_doctype_angle": 0.0068,
-    "_document_detector": 0.0998,
-    "_fields_detector": 0.1016,
-    "_glare": 0.1032,
-    "_lcd_spoofing": 0.0329,
-    "_ocr": 0.4404,
-    "_print_spoofing": 0.0146,
-    "_quality_and_borders": 0.2841,
+    "_blur": 0.0276,
+    "_deskew": 0.0114,
+    "_doc_detector": 0.2167,
+    "_doctype_angle": 0.0066,
+    "_document_detector": 0.092,
+    "_fields_detector": 0.0917,
+    "_glare": 0.0253,
+    "_lcd_spoofing": 0.0379,
+    "_ocr": 0.4089,
+    "_print_spoofing": 0.0851,
+    "_quality_and_borders": 0.2428,
     "_register_pages": 0.0,
-    "_split_words": 0.4092,
-    "total": 1.3594
+    "_split_words": 0.1131,
+    "total": 0.9665
   }
 }

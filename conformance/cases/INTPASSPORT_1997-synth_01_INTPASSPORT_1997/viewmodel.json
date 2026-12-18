@@ -51,7 +51,7 @@
       "id": "b3",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": "ТПУФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМР-НЕ",
+      "text": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ",
       "x1": 255,
       "x2": 562,
       "y1": 186,
@@ -316,7 +316,7 @@
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
-      "value": "ТПУФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМР-НЕ"
+      "value": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ"
     },
     {
       "box_ids": [
@@ -335,7 +335,7 @@
     "First_name_ru": "ВАЛЕРИЙ",
     "Issue_date": "17.08.2009",
     "Issue_organisation_code": "020-087",
-    "Issue_organization_ru": "ТПУФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМР-НЕ",
+    "Issue_organization_ru": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ",
     "Last_name_ru": "ОРЛОВ",
     "Licence_number": "99 09 441448",
     "Middle_name_ru": "ВЛАДИСЛАВОВИЧ",
@@ -350,19 +350,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0926,
+    "_blur": 0.0181,
     "_deskew": 0.0,
-    "_doc_detector": 0.2862,
-    "_doctype_angle": 0.0087,
-    "_document_detector": 0.1196,
-    "_fields_detector": 0.2185,
-    "_glare": 0.0899,
-    "_lcd_spoofing": 0.025,
-    "_ocr": 0.2559,
-    "_print_spoofing": 0.0252,
-    "_quality_and_borders": 0.2865,
-    "_register_pages": 1.1122,
-    "_split_words": 0.2119,
-    "total": 2.2133
+    "_doc_detector": 0.2437,
+    "_doctype_angle": 0.0068,
+    "_document_detector": 0.1007,
+    "_fields_detector": 0.1846,
+    "_glare": 0.0343,
+    "_lcd_spoofing": 0.009,
+    "_ocr": 0.2215,
+    "_print_spoofing": 0.0103,
+    "_quality_and_borders": 0.2446,
+    "_register_pages": 1.0764,
+    "_split_words": 0.0532,
+    "total": 1.8878
   }
 }

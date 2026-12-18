@@ -65,7 +65,7 @@
       "y2": 231,
       "conf": 0.89,
       "cls": 13,
-      "text": "ТПУФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМР-НЕ",
+      "text": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ",
       "ambiguous": false
     },
     {
@@ -309,7 +309,7 @@
     {
       "name": "Issue_organization_ru",
       "display": "Issuing authority",
-      "value": "ТПУФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМР-НЕ",
+      "value": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ",
       "script": "ru",
       "conf": 0.89,
       "box_ids": [
@@ -330,7 +330,7 @@
     }
   ],
   "ocr": {
-    "Issue_organization_ru": "ТПУФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМР-НЕ",
+    "Issue_organization_ru": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ",
     "Issue_date": "17.08.2009",
     "Issue_organisation_code": "020-087",
     "Last_name_ru": "ОРЛОВ",
@@ -349,20 +349,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.1196,
-    "_doctype_angle": 0.0087,
-    "_quality_and_borders": 0.2865,
-    "_glare": 0.0899,
-    "_blur": 0.0926,
-    "_print_spoofing": 0.0252,
-    "_lcd_spoofing": 0.025,
-    "_doc_detector": 0.2862,
-    "_register_pages": 1.1122,
+    "_document_detector": 0.1007,
+    "_doctype_angle": 0.0068,
+    "_quality_and_borders": 0.2446,
+    "_glare": 0.0343,
+    "_blur": 0.0181,
+    "_print_spoofing": 0.0103,
+    "_lcd_spoofing": 0.009,
+    "_doc_detector": 0.2437,
+    "_register_pages": 1.0764,
     "_deskew": 0.0,
-    "_fields_detector": 0.2185,
-    "_split_words": 0.2119,
-    "_ocr": 0.2559,
-    "total": 2.2133
+    "_fields_detector": 0.1846,
+    "_split_words": 0.0532,
+    "_ocr": 0.2215,
+    "total": 1.8878
   },
   "address": null
 }

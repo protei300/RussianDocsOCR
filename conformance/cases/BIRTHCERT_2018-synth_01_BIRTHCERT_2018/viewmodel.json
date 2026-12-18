@@ -79,7 +79,7 @@
       "id": "b5",
       "kind": "text",
       "label": "Act_date",
-      "text": "2024ТОМАИЮЛЯМЕСИН01",
+      "text": "2024ГОЛАЮЛЯ0",
       "x1": 191,
       "x2": 767,
       "y1": 494,
@@ -135,7 +135,7 @@
       "id": "b9",
       "kind": "text",
       "label": "Father_birth_date",
-      "text": "13 НОЯБРЯ 2002",
+      "text": "13 ИОЯБРЯ 2002",
       "x1": 118,
       "x2": 467,
       "y1": 648,
@@ -177,7 +177,7 @@
       "id": "b12",
       "kind": "text",
       "label": "Mother_birth_date",
-      "text": "ОКТИБРИ 1995",
+      "text": "ОКТЯБРЯ 1995",
       "x1": 132,
       "x2": 464,
       "y1": 840,
@@ -191,7 +191,7 @@
       "id": "b13",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
+      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ ПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
       "x1": 450,
       "x2": 881,
       "y1": 873,
@@ -233,7 +233,7 @@
       "id": "b16",
       "kind": "text",
       "label": "Issue_place_ru",
-      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙ0ИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
+      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛЯСТИ",
       "x1": 328,
       "x2": 700,
       "y1": 997,
@@ -247,7 +247,7 @@
       "id": "b17",
       "kind": "text",
       "label": "Issue_date",
-      "text": "16ИЮЛЯ2024",
+      "text": "16ЮЛЯ2024",
       "x1": 311,
       "x2": 679,
       "y1": 1171,
@@ -287,9 +287,8 @@
       "conf": 0.526,
       "display": "Act_date",
       "name": "Act_date",
-      "normalized": "01.07.2024",
       "script": "ru",
-      "value": "2024ТОМАИЮЛЯМЕСИН01"
+      "value": "2024ГОЛАЮЛЯ0"
     },
     {
       "box_ids": [
@@ -329,9 +328,8 @@
       "conf": 0.813,
       "display": "Father_birth_date",
       "name": "Father_birth_date",
-      "normalized": "13.11.2002",
       "script": "ru",
-      "value": "13 НОЯБРЯ 2002"
+      "value": "13 ИОЯБРЯ 2002"
     },
     {
       "box_ids": [
@@ -370,9 +368,8 @@
       "conf": 0.648,
       "display": "Date of issue",
       "name": "Issue_date",
-      "normalized": "16.07.2024",
       "script": "num",
-      "value": "16ИЮЛЯ2024"
+      "value": "16ЮЛЯ2024"
     },
     {
       "box_ids": [
@@ -383,7 +380,7 @@
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
-      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ"
+      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ ПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ"
     },
     {
       "box_ids": [
@@ -394,7 +391,7 @@
       "display": "Issue_place_ru",
       "name": "Issue_place_ru",
       "script": "ru",
-      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙ0ИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ"
+      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛЯСТИ"
     },
     {
       "box_ids": [
@@ -424,7 +421,7 @@
       "display": "Mother_birth_date",
       "name": "Mother_birth_date",
       "script": "ru",
-      "value": "ОКТИБРИ 1995"
+      "value": "ОКТЯБРЯ 1995"
     },
     {
       "box_ids": [
@@ -448,20 +445,20 @@
     }
   ],
   "ocr": {
-    "Act_date": "2024ТОМАИЮЛЯМЕСИН01",
+    "Act_date": "2024ГОЛАЮЛЯ0",
     "Act_number": "119999981096693093009",
     "Birth_date": "03 ИЮИЯ 2024 Г,",
     "Birth_place_ru": "РОССИЙСКАЯ ФЕДЕРАНИЯ, ИРКУТСКАЯ ОБЛАСТЬ, Г. ИРКУТСК",
-    "Father_birth_date": "13 НОЯБРЯ 2002",
+    "Father_birth_date": "13 ИОЯБРЯ 2002",
     "Father_first_middle_ru": "АЛЕНЕИЯДР ЕГОРОВИЧ",
     "Father_last_name_ru": "ПОЛЯКОВ",
     "First_name_ru": "ГРИГОРИЙ АЛЕИСВИДРОВИЧ",
-    "Issue_date": "16ИЮЛЯ2024",
-    "Issue_organization_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
-    "Issue_place_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙ0ИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
+    "Issue_date": "16ЮЛЯ2024",
+    "Issue_organization_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ ПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
+    "Issue_place_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛЯСТИ",
     "Last_name_ru": "ПОЛЯКОВ",
     "Licence_number": "V-АГ 853326",
-    "Mother_birth_date": "ОКТИБРИ 1995",
+    "Mother_birth_date": "ОКТЯБРЯ 1995",
     "Mother_first_middle_ru": "ЛЮБОВЬ ЛЕОНИДОВНА",
     "Mother_last_name_ru": "ПОЛЯКОВА"
   },
@@ -474,19 +471,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.1076,
-    "_deskew": 0.0174,
-    "_doc_detector": 0.2673,
-    "_doctype_angle": 0.0063,
-    "_document_detector": 0.0958,
-    "_fields_detector": 0.1013,
-    "_glare": 0.0882,
-    "_lcd_spoofing": 0.0088,
-    "_ocr": 0.9185,
-    "_print_spoofing": 0.0131,
-    "_quality_and_borders": 0.2677,
+    "_blur": 0.036,
+    "_deskew": 0.0119,
+    "_doc_detector": 0.2191,
+    "_doctype_angle": 0.0061,
+    "_document_detector": 0.0852,
+    "_fields_detector": 0.0875,
+    "_glare": 0.0833,
+    "_lcd_spoofing": 0.007,
+    "_ocr": 0.7187,
+    "_print_spoofing": 0.0059,
+    "_quality_and_borders": 0.2197,
     "_register_pages": 0.0,
-    "_split_words": 0.4608,
-    "total": 1.8678
+    "_split_words": 0.1809,
+    "total": 1.31
   }
 }

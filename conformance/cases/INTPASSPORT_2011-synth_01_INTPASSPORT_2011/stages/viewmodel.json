@@ -23,7 +23,7 @@
       "y2": 164,
       "conf": 0.918,
       "cls": 13,
-      "text": "УМВДРОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
+      "text": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
       "ambiguous": false
     },
     {
@@ -354,7 +354,7 @@
     {
       "name": "Issue_organization_ru",
       "display": "Issuing authority",
-      "value": "УМВДРОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
+      "value": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
       "script": "ru",
       "conf": 0.918,
       "box_ids": [
@@ -385,7 +385,7 @@
     }
   ],
   "ocr": {
-    "Issue_organization_ru": "УМВДРОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
+    "Issue_organization_ru": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
     "Licence_number": "99 22 965446",
     "Issue_date": "19.02.2023",
     "Issue_organisation_code": "700-033",
@@ -405,20 +405,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.1168,
-    "_doctype_angle": 0.0084,
-    "_quality_and_borders": 0.2919,
-    "_glare": 0.0911,
-    "_blur": 0.1008,
-    "_print_spoofing": 0.0176,
-    "_lcd_spoofing": 0.0122,
-    "_doc_detector": 0.2915,
-    "_register_pages": 1.2221,
+    "_document_detector": 0.116,
+    "_doctype_angle": 0.0057,
+    "_quality_and_borders": 0.2509,
+    "_glare": 0.0956,
+    "_blur": 0.0666,
+    "_print_spoofing": 0.0065,
+    "_lcd_spoofing": 0.0073,
+    "_doc_detector": 0.2367,
+    "_register_pages": 1.0094,
     "_deskew": 0.0,
-    "_fields_detector": 0.2046,
-    "_split_words": 0.2433,
-    "_ocr": 0.4445,
-    "total": 2.5316
+    "_fields_detector": 0.1829,
+    "_split_words": 0.0467,
+    "_ocr": 0.4071,
+    "total": 2.0187
   },
   "address": null
 }
