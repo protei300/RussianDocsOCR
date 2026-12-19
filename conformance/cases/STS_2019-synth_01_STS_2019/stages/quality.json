@@ -3,5 +3,5 @@
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "FAKE",
-  "LCDSpoofing": "REAL"
+  "LCDSpoofing": "FAKE"
 }

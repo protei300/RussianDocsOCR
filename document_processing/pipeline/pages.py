@@ -371,8 +371,12 @@ class PagesStage:
         (measured: skipping it garbled the MRZ's second line on samples/).
         """
         info = self.results._meta_results.get('PageRegistration')
-        if info is not None and any(info.get('sources') or []) and self.page_registrar is not None \
-                and self.page_registrar.line_refine:
+        line_refine_on = (
+            self._page_registrar_line_refine()
+            if hasattr(self, '_page_registrar_line_refine')
+            else (self.page_registrar is not None and self.page_registrar.line_refine)
+        )
+        if info is not None and any(info.get('sources') or []) and line_refine_on:
             # The registration pages were already straightened by their own
             # lines (line_refine, blob-tolerant). The projection-profile deskew
             # is NOT run on top of them: on a small photo (canvas ~500 px) it

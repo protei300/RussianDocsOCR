@@ -10,52 +10,52 @@
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
-      "x1": 389,
-      "x2": 573,
-      "y1": 112,
-      "y2": 164
+      "x1": 424,
+      "x2": 622,
+      "y1": 124,
+      "y2": 180
     },
     {
       "ambiguous": true,
       "cls": 13,
-      "conf": 0.897,
+      "conf": 0.9,
       "display": "Issuing authority",
       "id": "b1",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": null,
-      "x1": 305,
-      "x2": 590,
-      "y1": 153,
-      "y2": 207
+      "x1": 335,
+      "x2": 639,
+      "y1": 166,
+      "y2": 225
     },
     {
-      "ambiguous": false,
+      "ambiguous": true,
       "cls": 5,
-      "conf": 0.792,
+      "conf": 0.71,
       "display": "Document number",
       "id": "b2",
       "kind": "text",
       "label": "Licence_number",
-      "text": "99 22 965446",
-      "x1": 816,
-      "x2": 842,
-      "y1": 162,
-      "y2": 373
+      "text": null,
+      "x1": 880,
+      "x2": 907,
+      "y1": 178,
+      "y2": 403
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.86,
+      "conf": 0.863,
       "display": "Date of issue",
       "id": "b3",
       "kind": "text",
       "label": "Issue_date",
       "text": "19.02.2023",
-      "x1": 207,
-      "x2": 326,
-      "y1": 251,
-      "y2": 291
+      "x1": 229,
+      "x2": 358,
+      "y1": 272,
+      "y2": 315
     },
     {
       "ambiguous": false,
@@ -66,198 +66,198 @@
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": "700-033",
-      "x1": 589,
-      "x2": 687,
-      "y1": 251,
-      "y2": 291
+      "x1": 638,
+      "x2": 743,
+      "y1": 273,
+      "y2": 316
     },
     {
       "ambiguous": false,
       "cls": 9,
-      "conf": 0.855,
+      "conf": 0.862,
       "display": "Signature",
       "id": "b5",
       "kind": "visual",
       "label": "Signature",
       "text": null,
-      "x1": 551,
-      "x2": 701,
-      "y1": 420,
-      "y2": 486
+      "x1": 598,
+      "x2": 757,
+      "y1": 454,
+      "y2": 524
     },
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.904,
+      "conf": 0.885,
       "display": "Last name",
       "id": "b6",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "КУЗНЕЦОВ",
-      "x1": 503,
-      "x2": 635,
-      "y1": 743,
-      "y2": 776
+      "x1": 541,
+      "x2": 686,
+      "y1": 799,
+      "y2": 836
     },
     {
-      "ambiguous": true,
+      "ambiguous": false,
       "cls": 5,
-      "conf": 0.79,
+      "conf": 0.786,
       "display": "Document number",
       "id": "b7",
       "kind": "text",
       "label": "Licence_number",
-      "text": null,
-      "x1": 814,
-      "x2": 840,
-      "y1": 806,
-      "y2": 1011
+      "text": "99 22 965446",
+      "x1": 879,
+      "x2": 907,
+      "y1": 869,
+      "y2": 1090
     },
     {
       "ambiguous": false,
       "cls": 0,
-      "conf": 0.965,
+      "conf": 0.968,
       "display": "Photo",
       "id": "b8",
       "kind": "visual",
       "label": "Face",
       "text": null,
-      "x1": 60,
-      "x2": 303,
-      "y1": 812,
-      "y2": 1091
+      "x1": 67,
+      "x2": 329,
+      "y1": 875,
+      "y2": 1177
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.885,
+      "conf": 0.878,
       "display": "First name",
       "id": "b9",
       "kind": "text",
       "label": "First_name_ru",
       "text": "ГЕННАДИЙ",
-      "x1": 500,
-      "x2": 641,
-      "y1": 828,
-      "y2": 870
+      "x1": 539,
+      "x2": 691,
+      "y1": 891,
+      "y2": 940
     },
     {
       "ambiguous": false,
       "cls": 17,
-      "conf": 0.924,
+      "conf": 0.91,
       "display": "Middle name",
       "id": "b10",
       "kind": "text",
       "label": "Middle_name_ru",
       "text": "ОЛЕГОВИЧ",
-      "x1": 501,
-      "x2": 641,
-      "y1": 876,
-      "y2": 911
-    },
-    {
-      "ambiguous": false,
-      "cls": 10,
-      "conf": 0.898,
-      "display": "Date of birth",
-      "id": "b11",
-      "kind": "text",
-      "label": "Birth_date",
-      "text": "30.06.2008",
-      "x1": 586,
-      "x2": 705,
-      "y1": 920,
-      "y2": 952
+      "x1": 539,
+      "x2": 691,
+      "y1": 943,
+      "y2": 984
     },
     {
       "ambiguous": false,
       "cls": 18,
-      "conf": 0.876,
+      "conf": 0.888,
       "display": "Sex",
-      "id": "b12",
+      "id": "b11",
       "kind": "text",
       "label": "Sex_ru",
       "text": "М",
-      "x1": 363,
-      "x2": 433,
-      "y1": 921,
-      "y2": 953
+      "x1": 392,
+      "x2": 467,
+      "y1": 993,
+      "y2": 1029
+    },
+    {
+      "ambiguous": false,
+      "cls": 10,
+      "conf": 0.91,
+      "display": "Date of birth",
+      "id": "b12",
+      "kind": "text",
+      "label": "Birth_date",
+      "text": "30.06.2008",
+      "x1": 632,
+      "x2": 762,
+      "y1": 993,
+      "y2": 1028
     },
     {
       "ambiguous": true,
       "cls": 11,
-      "conf": 0.908,
+      "conf": 0.906,
       "display": "Place of birth",
       "id": "b13",
       "kind": "text",
       "label": "Birth_place_ru",
       "text": null,
-      "x1": 472,
-      "x2": 672,
-      "y1": 960,
-      "y2": 997
+      "x1": 510,
+      "x2": 726,
+      "y1": 1036,
+      "y2": 1076
     },
     {
       "ambiguous": true,
       "cls": 11,
-      "conf": 0.895,
+      "conf": 0.892,
       "display": "Place of birth",
       "id": "b14",
       "kind": "text",
       "label": "Birth_place_ru",
       "text": null,
-      "x1": 446,
-      "x2": 699,
-      "y1": 1003,
-      "y2": 1043
+      "x1": 482,
+      "x2": 755,
+      "y1": 1083,
+      "y2": 1126
     },
     {
       "ambiguous": false,
       "cls": 11,
-      "conf": 0.91,
+      "conf": 0.914,
       "display": "Place of birth",
       "id": "b15",
       "kind": "text",
       "label": "Birth_place_ru",
       "text": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
-      "x1": 481,
-      "x2": 661,
-      "y1": 1047,
-      "y2": 1083
+      "x1": 521,
+      "x2": 713,
+      "y1": 1130,
+      "y2": 1169
     },
     {
       "ambiguous": false,
       "cls": 26,
-      "conf": 0.797,
+      "conf": 0.795,
       "display": "MRZ",
       "id": "b16",
       "kind": "text",
       "label": "MRZ",
       "text": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
-      "x1": 62,
-      "x2": 826,
-      "y1": 1146,
-      "y2": 1175
+      "x1": 76,
+      "x2": 888,
+      "y1": 1236,
+      "y2": 1266
     },
     {
       "ambiguous": true,
       "cls": 26,
-      "conf": 0.773,
+      "conf": 0.793,
       "display": "MRZ",
       "id": "b17",
       "kind": "text",
       "label": "MRZ",
       "text": null,
-      "x1": 60,
-      "x2": 824,
-      "y1": 1204,
-      "y2": 1229
+      "x1": 75,
+      "x2": 887,
+      "y1": 1297,
+      "y2": 1324
     }
   ],
   "canvas": {
-    "height": 1286,
+    "height": 1392,
     "is_fallback": false,
-    "width": 892
+    "width": 966
   },
   "coord_space": "canvas",
   "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
@@ -270,7 +270,7 @@
       "box_ids": [
         "b6"
       ],
-      "conf": 0.904,
+      "conf": 0.885,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -280,7 +280,7 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.885,
+      "conf": 0.878,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -290,7 +290,7 @@
       "box_ids": [
         "b10"
       ],
-      "conf": 0.924,
+      "conf": 0.91,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -298,9 +298,9 @@
     },
     {
       "box_ids": [
-        "b12"
+        "b11"
       ],
-      "conf": 0.876,
+      "conf": 0.888,
       "display": "Sex",
       "name": "Sex_ru",
       "script": "ru",
@@ -308,9 +308,9 @@
     },
     {
       "box_ids": [
-        "b11"
+        "b12"
       ],
-      "conf": 0.898,
+      "conf": 0.91,
       "display": "Date of birth",
       "name": "Birth_date",
       "normalized": "30.06.2008",
@@ -323,7 +323,7 @@
         "b14",
         "b15"
       ],
-      "conf": 0.91,
+      "conf": 0.914,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
@@ -334,7 +334,7 @@
         "b2",
         "b7"
       ],
-      "conf": 0.792,
+      "conf": 0.786,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -344,7 +344,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.86,
+      "conf": 0.863,
       "display": "Date of issue",
       "name": "Issue_date",
       "normalized": "19.02.2023",
@@ -377,7 +377,7 @@
         "b16",
         "b17"
       ],
-      "conf": 0.797,
+      "conf": 0.795,
       "display": "MRZ",
       "name": "MRZ",
       "script": "ru",
@@ -399,26 +399,26 @@
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 0.97,
+    "DocConf": 0.98,
     "Glare": "good",
     "LCDSpoofing": "FAKE",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0666,
+    "_blur": 0.0561,
     "_deskew": 0.0,
-    "_doc_detector": 0.2367,
-    "_doctype_angle": 0.0057,
-    "_document_detector": 0.116,
-    "_fields_detector": 0.1829,
-    "_glare": 0.0956,
+    "_doc_detector": 0.1075,
+    "_doctype_angle": 0.0064,
+    "_document_detector": 0.0624,
+    "_fields_detector": 0.2015,
+    "_glare": 0.0484,
     "_lcd_spoofing": 0.0073,
-    "_ocr": 0.4071,
-    "_print_spoofing": 0.0065,
-    "_quality_and_borders": 0.2509,
-    "_register_pages": 1.0094,
-    "_split_words": 0.0467,
-    "total": 2.0187
+    "_ocr": 0.4138,
+    "_print_spoofing": 0.0088,
+    "_quality_and_borders": 0.1181,
+    "_register_pages": 0.6725,
+    "_split_words": 0.0535,
+    "total": 1.5282
   }
 }

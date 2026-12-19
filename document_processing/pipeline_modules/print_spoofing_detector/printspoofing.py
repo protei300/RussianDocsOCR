@@ -15,11 +15,13 @@ class PrintSpoofing(BaseModule):
             for classifying as original (default: 0.9)
 
     """
-    def __init__(self, model_format: str = 'ONNX', device='cpu', verbose=False, runtime: str = None):
+    def __init__(self, model_format: str = 'ONNX', device='cpu', verbose=False, runtime: str = None,
+                 intra_op_num_threads: int = None):
         """Initializes the anti-spoofing model."""
         self.model_name = 'PrintSpoofing'
         self.threshold = 0.9
-        super().__init__(self.model_name, model_format=model_format, device=device, verbose=verbose, runtime=runtime)
+        super().__init__(self.model_name, model_format=model_format, device=device, verbose=verbose, runtime=runtime,
+                         intra_op_num_threads=intra_op_num_threads)
 
     def predict(self, img: Union[str, Path, np.ndarray]) -> dict:
         """Classifies if image is a spoofed printout.

@@ -2,10 +2,10 @@
   "stage": "borders.canvas",
   "dtype": "uint8",
   "shape": [
-    1282,
-    890,
+    1296,
+    898,
     3
   ],
-  "sha256": "e175aaf4db552c55deaade21e490979408dd05cbcc051cb48ab1db000c0cb8df",
+  "sha256": "3dcfe457f04384eccef8c51e78a8021d971fc9e91a9363c0781c63deb3a96062",
   "note": "pixels are not committed; regenerate with `python -m conformance.refcli regen --with-pixels` to compare magnitudes"
 }

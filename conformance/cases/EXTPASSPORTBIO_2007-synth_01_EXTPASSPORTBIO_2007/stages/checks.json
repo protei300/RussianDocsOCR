@@ -164,17 +164,23 @@
         "id": "EXT-3",
         "kind": "confirming",
         "result": "ok"
+      },
+      {
+        "id": "MRZ-4",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "28.05.2033"
       }
     ],
     "notes": []
   },
   "MRZ": {
-    "status": "mismatch",
+    "status": "verified",
     "checks": [
       {
         "id": "MRZ-1",
         "kind": "refuting",
-        "result": "mismatch"
+        "result": "ok"
       },
       {
         "id": "MRZ-9",

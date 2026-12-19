@@ -4,22 +4,22 @@
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.616,
+      "conf": 0.744,
       "display": "Document number",
       "id": "b0",
       "kind": "text",
       "label": "Licence_number",
       "text": null,
-      "x1": 677,
-      "x2": 1249,
-      "y1": 790,
-      "y2": 863
+      "x1": 678,
+      "x2": 1242,
+      "y1": 788,
+      "y2": 862
     }
   ],
   "canvas": {
-    "height": 904,
+    "height": 905,
     "is_fallback": false,
-    "width": 1370
+    "width": 1360
   },
   "coord_space": "canvas",
   "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
@@ -33,23 +33,23 @@
     "Blur": "bad",
     "DocConf": 0.99,
     "Glare": "good",
-    "LCDSpoofing": "REAL",
+    "LCDSpoofing": "FAKE",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0797,
-    "_deskew": 0.0124,
-    "_doc_detector": 0.1857,
-    "_doctype_angle": 0.0066,
-    "_document_detector": 0.1294,
-    "_fields_detector": 0.0856,
-    "_glare": 0.016,
-    "_lcd_spoofing": 0.0065,
-    "_print_spoofing": 0.0078,
-    "_quality_and_borders": 0.1972,
+    "_blur": 0.0425,
+    "_deskew": 0.0103,
+    "_doc_detector": 0.0827,
+    "_doctype_angle": 0.0067,
+    "_document_detector": 0.0568,
+    "_fields_detector": 0.0835,
+    "_glare": 0.0444,
+    "_lcd_spoofing": 0.0077,
+    "_print_spoofing": 0.0071,
+    "_quality_and_borders": 0.0972,
     "_register_pages": 0.0,
     "_split_words": 0.0,
-    "total": 0.4312
+    "total": 0.2545
   }
 }

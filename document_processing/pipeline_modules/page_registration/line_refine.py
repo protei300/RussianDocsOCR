@@ -99,20 +99,28 @@ def _profile_tilt(region: np.ndarray, axis: int) -> Tuple[float, float]:
         big[0] = False
         if big.any():
             binary[big[lab]] = 0
-    binary = binary.astype(np.float32) / 255.0
-    valid = np.ones_like(binary)
+    bin_u8 = (binary > 0).astype(np.uint8)
+    val_u8 = np.ones((h, w), dtype=np.uint8)
     centre = (w / 2.0, h / 2.0)
+    angle_cache = {}
 
     def score(angles):
         out = np.empty(len(angles))
         for i, a in enumerate(angles):
+            key = round(float(a), 6)
+            hit = angle_cache.get(key)
+            if hit is not None:
+                out[i] = hit
+                continue
             M = cv2.getRotationMatrix2D(centre, float(a), 1.0)
-            rot = cv2.warpAffine(binary, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
-            cnt = cv2.warpAffine(valid, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0).sum(axis=axis)
-            ink = rot.sum(axis=axis)
+            rot = cv2.warpAffine(bin_u8, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
+            cnt = cv2.warpAffine(val_u8, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0).sum(axis=axis, dtype=np.int32).astype(np.float32)
+            ink = rot.sum(axis=axis, dtype=np.int32).astype(np.float32)
             ok = cnt >= 0.6 * cnt.max()
             prof = ink[ok] / np.maximum(cnt[ok], 1.0)
-            out[i] = float(prof.var()) if len(prof) > 2 else 0.0
+            val = float(prof.var()) if len(prof) > 2 else 0.0
+            angle_cache[key] = val
+            out[i] = val
         return out
 
     coarse = score(PROFILE_COARSE)

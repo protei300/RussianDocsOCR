@@ -1,6 +1,8 @@
 import cv2
 import numpy as np
 
+from ..blur_detector.quality import prepare_quality_tiles
+
 
 class QualityChecker(object):
     """Checks image quality by analyzing patches.
@@ -30,33 +32,10 @@ class QualityChecker(object):
         self.quality_result_list = []
         # drawn image
         self.tested_image = np.ndarray([])
+        self._tested_is_rgb = False
 
-    def perform_image(self, image):
-        """Analyzes image patches and detects glare.
-
-        Samples patches based on canvas_size, runs model
-        inference and populates quality_result_list.
-
-        Args:
-           image: Input document image
-
-        """
-
-        self.quality_result_list = []
-        canvas_in_pixels = tuple(map(lambda x: x * self.window_size, self.canvas_size))
-        self.tested_image = cv2.cvtColor(cv2.resize(image, canvas_in_pixels), cv2.COLOR_BGR2RGB)
-        # self.tested_image = cv2.resize(image, canvas_in_pixels)
-
-        tiles = []
-        coords = []
-        for x_step in range(self.canvas_size[0]):
-            for y_step in range(self.canvas_size[1]):
-                x = self.window_size * x_step
-                y = self.window_size * y_step
-                tiles.append(self.tested_image[y:y + self.window_size, x:x + self.window_size])
-                coords.append(((x, y), (x + self.window_size, y + self.window_size)))
-
-        can_batch = (
+    def _can_batch(self) -> bool:
+        return (
             hasattr(self.model, 'inference_model')
             and hasattr(self.model, 'postprocessings')
             and bool(self.model.postprocessings)
@@ -65,19 +44,49 @@ class QualityChecker(object):
             and tuple(self.model.preprocessings[0].image_size[:2]) == (self.window_size, self.window_size)
             and tuple(self.model.preprocessings[0].padding_size) == (0, 0)
         )
+
+    def perform_image(self, image, *, precomputed_tiles=None, prepare_annotation: bool = True):
+        """Analyzes image patches and detects glare.
+
+        Samples patches based on canvas_size, runs model
+        inference and populates quality_result_list.
+
+        Args:
+           image: Input document image (may be None when ``precomputed_tiles`` is supplied)
+           precomputed_tiles: Optional ``(batch, coords)`` produced by ``prepare_quality_tiles``
+           prepare_annotation: Convert ``tested_image`` back to BGR immediately
+
+        """
+        self.quality_result_list = []
+        can_batch = self._can_batch()
+
+        if precomputed_tiles is not None and can_batch:
+            batch, coords = precomputed_tiles
+            raw = self.model.inference_model.predict([batch])[0]
+            post = self.model.postprocessings[0]
+            for idx, box_coords in enumerate(coords):
+                result_class, confidence = post(raw[idx:idx + 1])
+                self.quality_result_list.append((result_class, box_coords, confidence))
+            self._tested_is_rgb = False
+            return True
+
+        batch, coords, self.tested_image = prepare_quality_tiles(image, self.canvas_size, self.window_size)
+        self._tested_is_rgb = True
+
         if can_batch:
-            batch = np.ascontiguousarray(np.stack(tiles, axis=0))
             raw = self.model.inference_model.predict([batch])[0]
             post = self.model.postprocessings[0]
             for idx, box_coords in enumerate(coords):
                 result_class, confidence = post(raw[idx:idx + 1])
                 self.quality_result_list.append((result_class, box_coords, confidence))
         else:
-            for frame_image, box_coords in zip(tiles, coords):
-                result = self.model.predict(frame_image)[0]
+            for idx, box_coords in enumerate(coords):
+                result = self.model.predict(batch[idx])[0]
                 self.quality_result_list.append((result[0], box_coords, result[1]))
 
-        self.tested_image = cv2.cvtColor(self.tested_image, cv2.COLOR_RGB2BGR)
+        if prepare_annotation:
+            self.tested_image = cv2.cvtColor(self.tested_image, cv2.COLOR_RGB2BGR)
+            self._tested_is_rgb = False
         return True
 
     def annotate_image(self, image, *, reuse: bool = False):
@@ -93,7 +102,10 @@ class QualityChecker(object):
            Annotated version of image
         """
         if not reuse or not self.quality_result_list:
-            self.perform_image(image)
+            self.perform_image(image, prepare_annotation=True)
+        elif self._tested_is_rgb:
+            self.tested_image = cv2.cvtColor(self.tested_image, cv2.COLOR_RGB2BGR)
+            self._tested_is_rgb = False
 
         for block in self.quality_result_list:
 
@@ -122,9 +134,9 @@ class QualityChecker(object):
 
         return self.tested_image
 
-    def check_image_quality(self, image):
+    def check_image_quality(self, image, *, precomputed_tiles=None):
         """Aggregates patch scores into overall quality score."""
-        self.perform_image(image)
+        self.perform_image(image, precomputed_tiles=precomputed_tiles, prepare_annotation=False)
         result_list = []
         for block in self.quality_result_list:
             result = block[0]

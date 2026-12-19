@@ -4,232 +4,232 @@
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.908,
+      "conf": 0.895,
       "display": "Last name",
       "id": "b0",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "МОРОЗОВА",
-      "x1": 438,
-      "x2": 528,
-      "y1": 341,
-      "y2": 362
+      "x1": 442,
+      "x2": 532,
+      "y1": 345,
+      "y2": 367
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.908,
+      "conf": 0.92,
       "display": "First name",
       "id": "b1",
       "kind": "text",
       "label": "First_name_ru",
-      "text": "ВЕРОИИКА АИДРЕЕВИА",
-      "x1": 376,
-      "x2": 567,
-      "y1": 377,
-      "y2": 398
+      "text": "ВЕРОИИКА АИДРЕЕВИЯ",
+      "x1": 380,
+      "x2": 570,
+      "y1": 382,
+      "y2": 403
     },
     {
       "ambiguous": false,
       "cls": 10,
-      "conf": 0.899,
+      "conf": 0.904,
       "display": "Date of birth",
       "id": "b2",
       "kind": "text",
       "label": "Birth_date",
       "text": "26.03.2014",
-      "x1": 503,
-      "x2": 599,
-      "y1": 412,
-      "y2": 428
-    },
-    {
-      "ambiguous": false,
-      "cls": 11,
-      "conf": 0.897,
-      "display": "Place of birth",
-      "id": "b3",
-      "kind": "text",
-      "label": "Birth_place_ru",
-      "text": "Г. САМАРА САМАРСКАЯ ОБЛАСТЬ РОССИЯ",
-      "x1": 458,
-      "x2": 547,
-      "y1": 518,
-      "y2": 540
+      "x1": 507,
+      "x2": 603,
+      "y1": 417,
+      "y2": 433
     },
     {
       "ambiguous": true,
       "cls": 11,
-      "conf": 0.886,
+      "conf": 0.858,
+      "display": "Place of birth",
+      "id": "b3",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": null,
+      "x1": 462,
+      "x2": 551,
+      "y1": 524,
+      "y2": 546
+    },
+    {
+      "ambiguous": true,
+      "cls": 11,
+      "conf": 0.914,
       "display": "Place of birth",
       "id": "b4",
       "kind": "text",
       "label": "Birth_place_ru",
       "text": null,
-      "x1": 403,
-      "x2": 582,
-      "y1": 555,
-      "y2": 578
+      "x1": 407,
+      "x2": 586,
+      "y1": 562,
+      "y2": 585
     },
     {
-      "ambiguous": true,
+      "ambiguous": false,
       "cls": 11,
-      "conf": 0.897,
+      "conf": 0.92,
       "display": "Place of birth",
       "id": "b5",
       "kind": "text",
       "label": "Birth_place_ru",
-      "text": null,
-      "x1": 442,
-      "x2": 510,
-      "y1": 592,
-      "y2": 609
+      "text": "Г. САМАРА САМАРСКАЯ ОБЛАСТЬ РОССИЯ",
+      "x1": 446,
+      "x2": 515,
+      "y1": 599,
+      "y2": 616
     },
     {
       "ambiguous": false,
       "cls": 54,
-      "conf": 0.612,
+      "conf": 0.594,
       "display": "Act_date",
       "id": "b6",
       "kind": "text",
       "label": "Act_date",
-      "text": "АПРЕЛЯ МЕСЯНА",
-      "x1": 311,
-      "x2": 709,
-      "y1": 623,
-      "y2": 647
+      "text": "АПРЕЛЯ МЕСЯЦА",
+      "x1": 290,
+      "x2": 704,
+      "y1": 629,
+      "y2": 656
     },
     {
       "ambiguous": false,
       "cls": 30,
-      "conf": 0.841,
+      "conf": 0.864,
       "display": "Act_number",
       "id": "b7",
       "kind": "text",
       "label": "Act_number",
       "text": "1833",
-      "x1": 527,
-      "x2": 573,
-      "y1": 664,
-      "y2": 682
+      "x1": 532,
+      "x2": 578,
+      "y1": 672,
+      "y2": 689
     },
     {
       "ambiguous": false,
       "cls": 22,
-      "conf": 0.888,
+      "conf": 0.897,
       "display": "Father_last_name_ru",
       "id": "b8",
       "kind": "text",
       "label": "Father_last_name_ru",
       "text": "МОРОЗОВ",
-      "x1": 436,
-      "x2": 517,
-      "y1": 704,
-      "y2": 726
+      "x1": 441,
+      "x2": 522,
+      "y1": 711,
+      "y2": 733
     },
     {
       "ambiguous": false,
       "cls": 23,
-      "conf": 0.91,
+      "conf": 0.907,
       "display": "Father_first_middle_ru",
       "id": "b9",
       "kind": "text",
       "label": "Father_first_middle_ru",
-      "text": "АИДРЕЙ ЕГОРОВИЧ",
-      "x1": 385,
-      "x2": 548,
-      "y1": 740,
-      "y2": 762
+      "text": "АНДРЕЙ ЕГОРОВИЧ",
+      "x1": 389,
+      "x2": 555,
+      "y1": 748,
+      "y2": 770
     },
     {
       "ambiguous": false,
       "cls": 24,
-      "conf": 0.915,
+      "conf": 0.912,
       "display": "Mother_last_name_ru",
       "id": "b10",
       "kind": "text",
       "label": "Mother_last_name_ru",
       "text": "МОРОЗОВА",
-      "x1": 436,
-      "x2": 525,
-      "y1": 852,
-      "y2": 874
+      "x1": 441,
+      "x2": 531,
+      "y1": 859,
+      "y2": 882
     },
     {
       "ambiguous": false,
       "cls": 25,
-      "conf": 0.858,
+      "conf": 0.863,
       "display": "Mother_first_middle_ru",
       "id": "b11",
       "kind": "text",
       "label": "Mother_first_middle_ru",
-      "text": "ЗИИАИДА АИАТОЛЬЕВИЯ",
-      "x1": 369,
-      "x2": 572,
-      "y1": 889,
-      "y2": 906
+      "text": "ЗИИИДА АИЯТОЛЬЕВИ",
+      "x1": 375,
+      "x2": 578,
+      "y1": 897,
+      "y2": 914
     },
     {
       "ambiguous": true,
       "cls": 13,
-      "conf": 0.877,
+      "conf": 0.873,
       "display": "Issuing authority",
       "id": "b12",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": null,
-      "x1": 340,
-      "x2": 630,
-      "y1": 1033,
-      "y2": 1056
+      "x1": 347,
+      "x2": 636,
+      "y1": 1041,
+      "y2": 1063
     },
     {
       "ambiguous": false,
       "cls": 13,
-      "conf": 0.891,
+      "conf": 0.895,
       "display": "Issuing authority",
       "id": "b13",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНА ГОРОДЯ САМАРЫ",
-      "x1": 415,
-      "x2": 555,
-      "y1": 1070,
-      "y2": 1092
+      "text": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНА ГОРОЛЯ САМАРЫ",
+      "x1": 423,
+      "x2": 562,
+      "y1": 1078,
+      "y2": 1100
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.625,
+      "conf": 0.57,
       "display": "Date of issue",
       "id": "b14",
       "kind": "text",
       "label": "Issue_date",
-      "text": "Я20",
-      "x1": 409,
-      "x2": 831,
-      "y1": 1124,
-      "y2": 1140
+      "text": "5,Я201",
+      "x1": 419,
+      "x2": 838,
+      "y1": 1131,
+      "y2": 1149
     },
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.906,
+      "conf": 0.907,
       "display": "Document number",
       "id": "b15",
       "kind": "text",
       "label": "Licence_number",
       "text": "VII-ЧЦ 752530",
-      "x1": 389,
-      "x2": 650,
-      "y1": 1275,
-      "y2": 1302
+      "x1": 397,
+      "x2": 656,
+      "y1": 1283,
+      "y2": 1309
     }
   ],
   "canvas": {
-    "height": 1420,
+    "height": 1425,
     "is_fallback": false,
-    "width": 986
+    "width": 996
   },
   "coord_space": "canvas",
   "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
@@ -242,17 +242,17 @@
       "box_ids": [
         "b6"
       ],
-      "conf": 0.612,
+      "conf": 0.594,
       "display": "Act_date",
       "name": "Act_date",
       "script": "ru",
-      "value": "АПРЕЛЯ МЕСЯНА"
+      "value": "АПРЕЛЯ МЕСЯЦА"
     },
     {
       "box_ids": [
         "b7"
       ],
-      "conf": 0.841,
+      "conf": 0.864,
       "display": "Act_number",
       "name": "Act_number",
       "script": "ru",
@@ -262,7 +262,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.899,
+      "conf": 0.904,
       "display": "Date of birth",
       "name": "Birth_date",
       "normalized": "26.03.2014",
@@ -275,7 +275,7 @@
         "b4",
         "b5"
       ],
-      "conf": 0.897,
+      "conf": 0.92,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
@@ -285,17 +285,17 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.91,
+      "conf": 0.907,
       "display": "Father_first_middle_ru",
       "name": "Father_first_middle_ru",
       "script": "ru",
-      "value": "АИДРЕЙ ЕГОРОВИЧ"
+      "value": "АНДРЕЙ ЕГОРОВИЧ"
     },
     {
       "box_ids": [
         "b8"
       ],
-      "conf": 0.888,
+      "conf": 0.897,
       "display": "Father_last_name_ru",
       "name": "Father_last_name_ru",
       "script": "ru",
@@ -305,38 +305,38 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.908,
+      "conf": 0.92,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
-      "value": "ВЕРОИИКА АИДРЕЕВИА"
+      "value": "ВЕРОИИКА АИДРЕЕВИЯ"
     },
     {
       "box_ids": [
         "b14"
       ],
-      "conf": 0.625,
+      "conf": 0.57,
       "display": "Date of issue",
       "name": "Issue_date",
       "script": "num",
-      "value": "Я20"
+      "value": "5,Я201"
     },
     {
       "box_ids": [
         "b12",
         "b13"
       ],
-      "conf": 0.891,
+      "conf": 0.895,
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
-      "value": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНА ГОРОДЯ САМАРЫ"
+      "value": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНА ГОРОЛЯ САМАРЫ"
     },
     {
       "box_ids": [
         "b0"
       ],
-      "conf": 0.908,
+      "conf": 0.895,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -346,7 +346,7 @@
       "box_ids": [
         "b15"
       ],
-      "conf": 0.906,
+      "conf": 0.907,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -356,17 +356,17 @@
       "box_ids": [
         "b11"
       ],
-      "conf": 0.858,
+      "conf": 0.863,
       "display": "Mother_first_middle_ru",
       "name": "Mother_first_middle_ru",
       "script": "ru",
-      "value": "ЗИИАИДА АИАТОЛЬЕВИЯ"
+      "value": "ЗИИИДА АИЯТОЛЬЕВИ"
     },
     {
       "box_ids": [
         "b10"
       ],
-      "conf": 0.915,
+      "conf": 0.912,
       "display": "Mother_last_name_ru",
       "name": "Mother_last_name_ru",
       "script": "ru",
@@ -374,42 +374,42 @@
     }
   ],
   "ocr": {
-    "Act_date": "АПРЕЛЯ МЕСЯНА",
+    "Act_date": "АПРЕЛЯ МЕСЯЦА",
     "Act_number": "1833",
     "Birth_date": "26.03.2014",
     "Birth_place_ru": "Г. САМАРА САМАРСКАЯ ОБЛАСТЬ РОССИЯ",
-    "Father_first_middle_ru": "АИДРЕЙ ЕГОРОВИЧ",
+    "Father_first_middle_ru": "АНДРЕЙ ЕГОРОВИЧ",
     "Father_last_name_ru": "МОРОЗОВ",
-    "First_name_ru": "ВЕРОИИКА АИДРЕЕВИА",
-    "Issue_date": "Я20",
-    "Issue_organization_ru": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНА ГОРОДЯ САМАРЫ",
+    "First_name_ru": "ВЕРОИИКА АИДРЕЕВИЯ",
+    "Issue_date": "5,Я201",
+    "Issue_organization_ru": "ОТДЕЛ ЗАГС ЛЕИИИСКОГО РАЙОНА ГОРОЛЯ САМАРЫ",
     "Last_name_ru": "МОРОЗОВА",
     "Licence_number": "VII-ЧЦ 752530",
-    "Mother_first_middle_ru": "ЗИИАИДА АИАТОЛЬЕВИЯ",
+    "Mother_first_middle_ru": "ЗИИИДА АИЯТОЛЬЕВИ",
     "Mother_last_name_ru": "МОРОЗОВА"
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 0.96,
+    "DocConf": 0.97,
     "Glare": "good",
-    "LCDSpoofing": "REAL",
+    "LCDSpoofing": "FAKE",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0276,
-    "_deskew": 0.0114,
-    "_doc_detector": 0.2167,
-    "_doctype_angle": 0.0066,
-    "_document_detector": 0.092,
-    "_fields_detector": 0.0917,
-    "_glare": 0.0253,
-    "_lcd_spoofing": 0.0379,
-    "_ocr": 0.4089,
-    "_print_spoofing": 0.0851,
-    "_quality_and_borders": 0.2428,
+    "_blur": 0.0534,
+    "_deskew": 0.0123,
+    "_doc_detector": 0.0884,
+    "_doctype_angle": 0.0086,
+    "_document_detector": 0.0445,
+    "_fields_detector": 0.0869,
+    "_glare": 0.0453,
+    "_lcd_spoofing": 0.0073,
+    "_ocr": 0.3892,
+    "_print_spoofing": 0.0073,
+    "_quality_and_borders": 0.1085,
     "_register_pages": 0.0,
-    "_split_words": 0.1131,
-    "total": 0.9665
+    "_split_words": 0.1256,
+    "total": 0.7756
   }
 }

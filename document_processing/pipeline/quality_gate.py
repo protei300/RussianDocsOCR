@@ -147,6 +147,31 @@ def _clipped_edges_count(quad: np.ndarray, fw: int, fh: int, tol_px: float) -> i
     return n_edges
 
 
+def _u8_hist_stats(gray_u8: np.ndarray) -> Tuple[float, float, float, float, float]:
+    """Exact ``(p5, p50, p95, std, bright250_frac)`` from a single 256-bin histogram."""
+    n_px = int(gray_u8.size)
+    hist = cv2.calcHist([gray_u8], [0], None, [256], [0, 256]).ravel().astype(np.int64)
+    cdf = np.cumsum(hist, dtype=np.int64)
+
+    def _pct(q: float) -> float:
+        pos = (q / 100.0) * (n_px - 1)
+        lo = int(math.floor(pos))
+        hi = int(math.ceil(pos))
+        v_lo = int(np.searchsorted(cdf, lo + 1, side="left"))
+        if hi == lo:
+            return float(v_lo)
+        v_hi = int(np.searchsorted(cdf, hi + 1, side="left"))
+        return v_lo + (pos - lo) * (v_hi - v_lo)
+
+    p5, p50, p95 = _pct(5.0), _pct(50.0), _pct(95.0)
+    bins = np.arange(256, dtype=np.float64)
+    mean_v = float(np.dot(hist, bins)) / n_px
+    var_v = max(0.0, float(np.dot(hist, bins * bins)) / n_px - mean_v * mean_v)
+    std_v = math.sqrt(var_v)
+    bright250 = float(hist[250:].sum()) / n_px
+    return p5, p50, p95, std_v, bright250
+
+
 def compute_document_photometry(doc_img: Optional[np.ndarray]) -> Dict[str, float]:
     """Compute inner-94 % grayscale photometry and normalized Laplacian sharpness."""
     if doc_img is None or doc_img.size == 0 or doc_img.ndim < 2:
@@ -166,9 +191,12 @@ def compute_document_photometry(doc_img: Optional[np.ndarray]) -> Dict[str, floa
     if inner.size == 0:
         inner = gray
 
-    p5, p50, p95 = [float(x) for x in np.percentile(inner, [5, 50, 95])]
-    std_v = float(inner.std())
-    bright250 = float((inner >= 250).mean())
+    if inner.dtype == np.uint8:
+        p5, p50, p95, std_v, bright250 = _u8_hist_stats(inner)
+    else:
+        p5, p50, p95 = [float(x) for x in np.percentile(inner, [5, 50, 95])]
+        std_v = float(inner.std())
+        bright250 = float((inner >= 250).mean())
 
     ih, iw = inner.shape[:2]
     scale1000 = 1000.0 / max(ih, iw, 1)

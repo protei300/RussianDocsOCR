@@ -109,6 +109,21 @@ def _best_box(bboxes: Sequence[Sequence[Any]], label: str) -> Optional[Sequence[
     return max(matches, key=lambda r: float(r[4]))
 
 
+def _hist_percentile(hist: np.ndarray, total: int, q: float) -> float:
+    """Exact ``np.percentile(values, q, method='linear')`` from an integer count histogram."""
+    if total <= 0:
+        return 0.0
+    pos = (q / 100.0) * (total - 1)
+    lo_idx = int(math.floor(pos))
+    hi_idx = int(math.ceil(pos))
+    cdf = np.cumsum(hist, dtype=np.int64)
+    v_lo = int(np.searchsorted(cdf, lo_idx + 1, side='left'))
+    if hi_idx == lo_idx:
+        return float(v_lo)
+    v_hi = int(np.searchsorted(cdf, hi_idx + 1, side='left'))
+    return v_lo + (pos - lo_idx) * (v_hi - v_lo)
+
+
 def check_grayscale_copy(canvas: Optional[np.ndarray]) -> Dict[str, Any]:
     """Detect B&W or monochrome-tinted copies via raw & cast-centered RGB spread."""
     rgb = _as_rgb(canvas)
@@ -118,16 +133,42 @@ def check_grayscale_copy(canvas: Optional[np.ndarray]) -> Dict[str, Any]:
     crop = rgb[int(h * 0.05):int(h * 0.95), int(w * 0.05):int(w * 0.95)]
     if crop.size == 0:
         crop = rgb
-    crop_f = crop.astype(np.float32)
-    spread = crop_f.max(axis=2) - crop_f.min(axis=2)
-    p90 = float(np.percentile(spread, 90))
 
-    # Subtract global white-balance / sepia color cast to catch warm-tinted B&W scans.
-    med = np.median(crop_f.reshape(-1, 3), axis=0)
-    cast = med - float(np.mean(med))
-    centered = crop_f - cast[None, None, :]
-    rel_spread = centered.max(axis=2) - centered.min(axis=2)
-    rel_p90 = float(np.percentile(rel_spread, 90))
+    if crop.dtype == np.uint8:
+        n_px = int(crop.shape[0] * crop.shape[1])
+        r, g, b = cv2.split(crop)
+        spread_u8 = cv2.subtract(cv2.max(cv2.max(r, g), b), cv2.min(cv2.min(r, g), b))
+        hist_sp = cv2.calcHist([spread_u8], [0], None, [256], [0, 256]).ravel().astype(np.int64)
+        p90 = _hist_percentile(hist_sp, n_px, 90.0)
+
+        # Exact per-channel medians via 256-bin histograms; doubled medians are exact
+        # integers (preserving half-integer medians on even pixel counts). Subtracting
+        # a scalar white-balance mean cancels inside channel max - min, so
+        # 2 * (max(x - cast) - min(x - cast)) == max(2*x - 2*med) - min(2*x - 2*med)
+        # is an exact integer in [0, 1020].
+        med2 = []
+        for ch in (r, g, b):
+            hist_c = cv2.calcHist([ch], [0], None, [256], [0, 256]).ravel().astype(np.int64)
+            med2.append(int(round(2.0 * _hist_percentile(hist_c, n_px, 50.0))))
+
+        r16 = cv2.addWeighted(r, 2.0, r, 0.0, -med2[0], dtype=cv2.CV_16S)
+        g16 = cv2.addWeighted(g, 2.0, g, 0.0, -med2[1], dtype=cv2.CV_16S)
+        b16 = cv2.addWeighted(b, 2.0, b, 0.0, -med2[2], dtype=cv2.CV_16S)
+
+        mx = cv2.subtract(cv2.max(cv2.max(r16, g16), b16), cv2.min(cv2.min(r16, g16), b16))
+        hist_rel = np.bincount(mx.ravel(), minlength=1021)
+        rel_p90 = 0.5 * _hist_percentile(hist_rel, n_px, 90.0)
+    else:
+        crop_f = crop.astype(np.float32)
+        spread = crop_f.max(axis=2) - crop_f.min(axis=2)
+        p90 = float(np.percentile(spread, 90))
+
+        # Subtract global white-balance / sepia color cast to catch warm-tinted B&W scans.
+        med = np.median(crop_f.reshape(-1, 3), axis=0)
+        cast = med - float(np.mean(med))
+        centered = crop_f - cast[None, None, :]
+        rel_spread = centered.max(axis=2) - centered.min(axis=2)
+        rel_p90 = float(np.percentile(rel_spread, 90))
 
     detail = {
         'chroma_p90': round(p90, 2),

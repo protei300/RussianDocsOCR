@@ -4,23 +4,6 @@
     "checks": [],
     "notes": []
   },
-  "Licence_number": {
-    "status": "verified",
-    "checks": [
-      {
-        "id": "PASS-1",
-        "kind": "refuting",
-        "result": "ok"
-      },
-      {
-        "id": "MRZ-2",
-        "kind": "confirming",
-        "result": "ok",
-        "reference": "9922965446"
-      }
-    ],
-    "notes": []
-  },
   "Issue_date": {
     "status": "verified",
     "checks": [
@@ -102,6 +85,23 @@
         "kind": "confirming",
         "result": "ok",
         "reference": "OLEGOVI3"
+      }
+    ],
+    "notes": []
+  },
+  "Licence_number": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "PASS-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "MRZ-2",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "9922965446"
       }
     ],
     "notes": []

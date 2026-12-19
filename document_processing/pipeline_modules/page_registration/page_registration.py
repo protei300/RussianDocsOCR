@@ -83,6 +83,19 @@ ECC_ITERS = 30
 # its own 1% margin. 3% keeps every edge-printed element whole.
 PAGE_MARGIN_FRAC = 0.03
 
+# Fast quad-first cascade for unclipped two-page passport spreads: confirm both
+# Borders quads directly at 0.75x canonical template scale before running SIFT
+# over the full 1500 px photo. Rejected on any clipped quad, low inlier count,
+# small spread, or excessive corner shift (falls back to full register()).
+QUAD_FAST_SCALE = 0.75
+QUAD_FAST_BUDGET = 2500
+QUAD_FAST_MIN_INLIERS = 12
+QUAD_FAST_GOOD_INLIERS = 24
+QUAD_FAST_RADIUS_FULL = 90.0
+QUAD_FAST_REPROJ_FULL = 3.0
+QUAD_FAST_MIN_IOU = 0.70
+QUAD_FAST_MAX_CORNER_SHIFT = 130.0
+
 
 def _gradient(gray: np.ndarray) -> np.ndarray:
     g = cv2.GaussianBlur(gray.astype(np.float32), (0, 0), 1.2)
@@ -236,6 +249,124 @@ class PageRegistrar:
         self.out_h = self.page_h + 2 * self.margin
         self.use_ecc = use_ecc
         self.matcher = cv2.BFMatcher(cv2.NORM_L2)
+        self._quad_fast_ctx = None
+
+    def _get_quad_fast_ctx(self):
+        """Lazily build 0.75x template descriptors for the fast quad-first cascade."""
+        if self._quad_fast_ctx is not None:
+            return self._quad_fast_ctx
+        scale = QUAD_FAST_SCALE
+        hw = int(round(self.page_w * scale))
+        hh = int(round(self.page_h * scale))
+        corners = np.float32([[0, 0], [hw, 0], [hw, hh], [0, hh]])
+        pages_s = []
+        for pname, refs in self.pages:
+            srefs = []
+            for tpl in refs:
+                hg = cv2.resize(tpl.gray, (hw, hh), interpolation=cv2.INTER_AREA)
+                hm = cv2.resize(tpl.mask * 255, (hw, hh), interpolation=cv2.INTER_NEAREST)
+                kp, desc = detect_features(self.sift, hg, hm, QUAD_FAST_BUDGET)
+                pts = np.float32([k.pt for k in kp]) if kp else np.zeros((0, 2), np.float32)
+                srefs.append((tpl, desc, pts))
+            pages_s.append((pname, srefs))
+        self._quad_fast_ctx = (hw, hh, corners, pages_s)
+        return self._quad_fast_ctx
+
+    def _match_scaled(self, tdesc, tpts, kp, desc, radius: float, reproj: float):
+        if tdesc is None or desc is None or len(desc) < 8 or len(tdesc) < 8:
+            return None, 0, None
+        knn = self.matcher.knnMatch(tdesc, desc, k=2)
+        good = [m for m, n in (p for p in knn if len(p) == 2)
+                if m.distance < RATIO_TEST * n.distance]
+        if len(good) < 8:
+            return None, len(good), None
+        src = np.float32([kp[m.trainIdx].pt for m in good])
+        dst = tpts[[m.queryIdx for m in good]]
+        disp = src - dst
+        rough = np.linalg.norm(disp, axis=1) < 2.5 * radius
+        if rough.sum() >= 6:
+            disp = disp - np.median(disp[rough], axis=0)
+        keep = np.linalg.norm(disp, axis=1) < radius
+        src, dst = src[keep], dst[keep]
+        if len(src) < 8:
+            return None, len(src), None
+        H, mask = cv2.findHomography(src, dst, cv2.USAC_MAGSAC, reproj,
+                                     maxIters=5000, confidence=0.999)
+        if H is None or mask is None:
+            return None, 0, None
+        m = mask.ravel().astype(bool)
+        return H, int(m.sum()), dst[m]
+
+    def _try_quad_first(self, gray: np.ndarray, quads: List[np.ndarray]):
+        """Confirm two unclipped Borders quads directly at 0.75x canonical scale.
+
+        Avoids running full-frame SIFT on the 1500 px photo and two 1000x704
+        refinements when Borders already produced two clean page quads. Rejects
+        any clipped quad or any page whose residual homography shifts any of
+        the four corners past ``QUAD_FAST_MAX_CORNER_SHIFT`` or yields
+        ``quad_iou < QUAD_FAST_MIN_IOU``, falling back to full ``register()``.
+        """
+        if len(self.pages) != 2 or len(quads) != 2 or self.refit_rounds > 0 or self.use_ecc:
+            return None
+        h_img, w_img = gray.shape[:2]
+        ordered = []
+        for qi, q in enumerate(quads):
+            q = np.asarray(q, np.float32).reshape(4, 2)
+            clipped = bool((q[:, 0] <= 1).any() or (q[:, 1] <= 1).any()
+                           or (q[:, 0] >= w_img - 2).any() or (q[:, 1] >= h_img - 2).any())
+            if clipped:
+                return None
+            ordered.append((qi, _order_points(q)))
+        ordered.sort(key=lambda item: float(item[1][:, 1].mean()))
+
+        scale = QUAD_FAST_SCALE
+        hw, hh, corners, pages_s = self._get_quad_fast_ctx()
+        S_inv = np.diag([1.0 / scale, 1.0 / scale, 1.0])
+        radius = QUAD_FAST_RADIUS_FULL * scale
+        reproj = QUAD_FAST_REPROJ_FULL * scale
+        min_spread = MIN_SPREAD_PX * scale
+
+        results = []
+        for ti in range(2):
+            qi, q_ord = ordered[ti]
+            pname, srefs = pages_s[ti]
+            H_q = cv2.getPerspectiveTransform(q_ord, corners).astype(np.float64)
+            patch = cv2.warpPerspective(gray, H_q, (hw, hh), flags=cv2.INTER_LINEAR,
+                                        borderMode=cv2.BORDER_REPLICATE)
+            kp, desc = detect_features(self.sift, patch, None, QUAD_FAST_BUDGET)
+            best = None
+            for r_idx, (tpl, tdesc, tpts) in enumerate(srefs):
+                H_res, inl, pts = self._match_scaled(tdesc, tpts, kp, desc, radius=radius, reproj=reproj)
+                if H_res is None or inl < QUAD_FAST_MIN_INLIERS or pts is None or len(pts) < 4:
+                    continue
+                span = pts.max(axis=0) - pts.min(axis=0)
+                if span[0] < min_spread or span[1] < min_spread:
+                    continue
+                try:
+                    H_res_inv = np.linalg.inv(H_res)
+                except np.linalg.LinAlgError:
+                    continue
+                mc = cv2.perspectiveTransform(corners.reshape(1, -1, 2), H_res_inv).reshape(4, 2)
+                if not np.all(np.isfinite(mc)):
+                    continue
+                shift_full = float(np.linalg.norm(mc - corners, axis=1).max()) / scale
+                if shift_full > QUAD_FAST_MAX_CORNER_SHIFT:
+                    continue
+                H_full = S_inv @ H_res @ H_q
+                quad_full = tpl.quad_in_image(H_full)
+                if not self._sane_quad(quad_full, gray.shape, cv2.contourArea(q_ord)):
+                    continue
+                if self.quad_iou(q_ord, quad_full) < QUAD_FAST_MIN_IOU:
+                    continue
+                if best is None or inl > best[0]:
+                    best = (inl, H_full, r_idx, tpl, quad_full)
+                if inl >= QUAD_FAST_GOOD_INLIERS:
+                    break
+            if best is None:
+                return None
+            inl, H_full, r_idx, tpl, quad_full = best
+            results.append(PageRegistration(pname, H_full, inl, f'quadfast{qi}', 0.0, quad_full, r_idx))
+        return results
 
     @property
     def page_names(self):
@@ -406,8 +537,11 @@ class PageRegistrar:
             page that could not be registered (caller falls back for it).
         """
         gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY) if img_rgb.ndim == 3 else img_rgb
-        kp, desc = detect_features(self.sift, gray, None, self.nfeatures)
         quads = [np.asarray(q, np.float32).reshape(4, 2) for q in (quads or [])]
+        fast = self._try_quad_first(gray, quads)
+        if fast is not None:
+            return fast
+        kp, desc = detect_features(self.sift, gray, None, self.nfeatures)
         quad_feats = [self._features_in_quad(kp, desc, q, gray.shape) for q in quads]
 
         results = [PageRegistration(n) for n, _ in self.pages]

@@ -23,7 +23,8 @@ class BaseModule:
 
     """
     def __init__(self, model_name: str, model_format: str = 'ONNX', device='cpu', verbose: bool = False,
-                 cfg_key: str = None, runtime: str = None, model_config: Path = None):
+                 cfg_key: str = None, runtime: str = None, model_config: Path = None,
+                 intra_op_num_threads: int = None):
         """Initializes base model and loads model artifact.
 
         Args:
@@ -41,6 +42,7 @@ class BaseModule:
                 config to drift out of sync. Defaults to the artifact's own
                 format.
             model_config: Optional explicit path to an alternate model.json.
+            intra_op_num_threads: Optional ONNX Runtime intra-op thread cap.
         """
         lookup = cfg_key or model_name
         if model_config is not None:
@@ -52,7 +54,10 @@ class BaseModule:
 
         self.__model_info = json.loads(self.__model_path.read_bytes())
         print(f'[*] Loading model {model_name}!')
-        self.model = ModelLoader(verbose=verbose)(self.__model_path, device=device, runtime=runtime)
+        self.model = ModelLoader(verbose=verbose)(
+            self.__model_path, device=device, runtime=runtime,
+            intra_op_num_threads=intra_op_num_threads,
+        )
         # print('[*] Model generated!\n')
 
 

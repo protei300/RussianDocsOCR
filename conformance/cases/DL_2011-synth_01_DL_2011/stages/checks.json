@@ -9,22 +9,22 @@
     "checks": [],
     "notes": []
   },
-  "Middle_name_ru": {
-    "status": "unchecked",
-    "checks": [],
-    "notes": []
-  },
   "First_name_ru": {
     "status": "unchecked",
     "checks": [],
     "notes": []
   },
-  "Middle_name_en": {
+  "Middle_name_ru": {
     "status": "unchecked",
     "checks": [],
     "notes": []
   },
   "First_name_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Middle_name_en": {
     "status": "unchecked",
     "checks": [],
     "notes": []

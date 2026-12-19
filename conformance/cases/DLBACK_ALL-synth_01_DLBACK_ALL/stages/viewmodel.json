@@ -5,8 +5,8 @@
   "recognised": true,
   "device": "cpu",
   "canvas": {
-    "width": 1370,
-    "height": 904,
+    "width": 1360,
+    "height": 905,
     "is_fallback": false
   },
   "coord_space": "canvas",
@@ -17,11 +17,11 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 677,
-      "y1": 790,
-      "x2": 1249,
-      "y2": 863,
-      "conf": 0.616,
+      "x1": 678,
+      "y1": 788,
+      "x2": 1242,
+      "y2": 862,
+      "conf": 0.744,
       "cls": 5,
       "text": null,
       "ambiguous": false
@@ -34,22 +34,22 @@
     "Glare": "good",
     "Blur": "bad",
     "PrintSpoofing": "FAKE",
-    "LCDSpoofing": "REAL"
+    "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.1294,
-    "_doctype_angle": 0.0066,
-    "_quality_and_borders": 0.1972,
-    "_glare": 0.016,
-    "_blur": 0.0797,
-    "_print_spoofing": 0.0078,
-    "_lcd_spoofing": 0.0065,
-    "_doc_detector": 0.1857,
+    "_document_detector": 0.0568,
+    "_doctype_angle": 0.0067,
+    "_quality_and_borders": 0.0972,
+    "_glare": 0.0444,
+    "_blur": 0.0425,
+    "_print_spoofing": 0.0071,
+    "_lcd_spoofing": 0.0077,
+    "_doc_detector": 0.0827,
     "_register_pages": 0.0,
-    "_deskew": 0.0124,
-    "_fields_detector": 0.0856,
+    "_deskew": 0.0103,
+    "_fields_detector": 0.0835,
     "_split_words": 0.0,
-    "total": 0.4312
+    "total": 0.2545
   },
   "address": null
 }

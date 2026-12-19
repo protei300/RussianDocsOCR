@@ -13,8 +13,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1119,
-        1500,
+        1117,
+        1499,
         3
       ]
     },
@@ -29,8 +29,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1119,
-        1500,
+        1117,
+        1499,
         3
       ]
     },
@@ -50,8 +50,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        985,
-        1383,
+        982,
+        1386,
         3
       ]
     },
@@ -61,8 +61,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        985,
-        1383,
+        982,
+        1386,
         3
       ]
     },
@@ -87,13 +87,13 @@
       "kind": "json"
     },
     {
-      "stage": "words.Middle_name_ru.bbox",
-      "file": "words.Middle_name_ru.bbox.json",
+      "stage": "words.First_name_ru.bbox",
+      "file": "words.First_name_ru.bbox.json",
       "kind": "json"
     },
     {
-      "stage": "words.First_name_ru.bbox",
-      "file": "words.First_name_ru.bbox.json",
+      "stage": "words.Middle_name_ru.bbox",
+      "file": "words.Middle_name_ru.bbox.json",
       "kind": "json"
     },
     {
@@ -172,13 +172,13 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.Middle_name_ru.words",
-      "file": "ocr.Middle_name_ru.words.json",
+      "stage": "ocr.First_name_ru.words",
+      "file": "ocr.First_name_ru.words.json",
       "kind": "json"
     },
     {
-      "stage": "ocr.First_name_ru.words",
-      "file": "ocr.First_name_ru.words.json",
+      "stage": "ocr.Middle_name_ru.words",
+      "file": "ocr.Middle_name_ru.words.json",
       "kind": "json"
     },
     {

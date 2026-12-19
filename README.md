@@ -7,7 +7,7 @@
 - Код: [github.com/protei300/RussianDocsOCR](https://github.com/protei300/RussianDocsOCR)
 - [**Вики**](https://github.com/protei300/RussianDocsOCR/wiki): устройство проекта, примеры подключения, частые вопросы
 - Лицензия [**MIT**](LICENSE). Она распространяется и на код, и на **обученные модели**
-  (около 415 МБ, скачиваются [отдельной командой](#установка)). Сторонние компоненты — в [`NOTICE`](NOTICE).
+  (около 359 МБ, скачиваются [отдельной командой](#установка)). Сторонние компоненты — в [`NOTICE`](NOTICE).
 - Проект выполнен при поддержке Фонда содействия инновациям.
 
 > Этот файл написан и для человека, и для ИИ-помощника (Claude). Раздел
@@ -173,7 +173,7 @@
 pip install git+https://github.com/protei300/RussianDocsOCR.git
 # опционально, для чтения PDF417 на обороте ВУ и QR на свидетельстве 2018:
 pip install zxing-cpp
-rdocs-fetch-models   # скачает модели (около 415 МБ) в установленный пакет и проверит контрольные суммы
+rdocs-fetch-models   # скачает модели (около 359 МБ) в установленный пакет и проверит контрольные суммы
 ```
 
 Импорт — `from document_processing import Pipeline`. Обёртки `russian_docs_ocr.` из версий 3.x
@@ -188,7 +188,7 @@ rdocs-fetch-models   # скачает модели (около 415 МБ) в ус
 git clone https://github.com/protei300/RussianDocsOCR.git
 cd RussianDocsOCR
 
-# 2. скачать модели (около 415 МБ); контрольные суммы проверяются
+# 2. скачать модели (около 359 МБ); контрольные суммы проверяются
 python scripts/fetch_models.py
 
 # 3. зависимости (для процессора)

@@ -2,6 +2,30 @@ import cv2
 import numpy as np
 
 
+def prepare_quality_tiles(image: np.ndarray, canvas_size=(7, 4), window_size: int = 128):
+    """Resize ``image`` to ``canvas_size * window_size`` and pack its 128x128 tiles
+    in column-major ``(x_step, y_step)`` order for batched Blur/Glare inference.
+
+    Returns ``(batch, coords, tested_rgb)`` where ``batch`` has shape
+    ``(cols * rows, window_size, window_size, 3)`` contiguous uint8.
+    """
+    cols, rows = int(canvas_size[0]), int(canvas_size[1])
+    canvas_in_pixels = (cols * window_size, rows * window_size)
+    tested_rgb = cv2.cvtColor(cv2.resize(image, canvas_in_pixels), cv2.COLOR_BGR2RGB)
+    batch = np.ascontiguousarray(
+        tested_rgb.reshape(rows, window_size, cols, window_size, 3)
+        .transpose(2, 0, 1, 3, 4)
+        .reshape(cols * rows, window_size, window_size, 3)
+    )
+    coords = [
+        ((x_step * window_size, y_step * window_size),
+         ((x_step + 1) * window_size, (y_step + 1) * window_size))
+        for x_step in range(cols)
+        for y_step in range(rows)
+    ]
+    return batch, coords, tested_rgb
+
+
 class QualityChecker(object):
     """Checks image quality by analyzing blur amount.
 
@@ -29,32 +53,10 @@ class QualityChecker(object):
         self.quality_result_list = []
         # drawn image
         self.tested_image = np.ndarray([])
+        self._tested_is_rgb = False
 
-    def perform_image(self, image):
-        """Analyzes image patches and detects blur.
-
-        Samples patches based on canvas_size, runs model
-        inference and populates quality_result_list.
-
-        Args:
-           image: Input document image
-
-        """
-        self.quality_result_list = []
-        canvas_in_pixels = tuple(map(lambda x: x * self.window_size, self.canvas_size))
-        self.tested_image = cv2.cvtColor(cv2.resize(image, canvas_in_pixels), cv2.COLOR_BGR2RGB)
-        # self.tested_image = cv2.resize(image, canvas_in_pixels)
-
-        tiles = []
-        coords = []
-        for x_step in range(self.canvas_size[0]):
-            for y_step in range(self.canvas_size[1]):
-                x = self.window_size * x_step
-                y = self.window_size * y_step
-                tiles.append(self.tested_image[y:y + self.window_size, x:x + self.window_size])
-                coords.append(((x, y), (x + self.window_size, y + self.window_size)))
-
-        can_batch = (
+    def _can_batch(self) -> bool:
+        return (
             hasattr(self.model, 'inference_model')
             and hasattr(self.model, 'postprocessings')
             and bool(self.model.postprocessings)
@@ -63,19 +65,50 @@ class QualityChecker(object):
             and tuple(self.model.preprocessings[0].image_size[:2]) == (self.window_size, self.window_size)
             and tuple(self.model.preprocessings[0].padding_size) == (0, 0)
         )
+
+    def perform_image(self, image, *, precomputed_tiles=None, prepare_annotation: bool = True):
+        """Analyzes image patches and detects blur.
+
+        Samples patches based on canvas_size, runs model
+        inference and populates quality_result_list.
+
+        Args:
+           image: Input document image (may be None when ``precomputed_tiles`` is supplied)
+           precomputed_tiles: Optional ``(batch, coords)`` produced by ``prepare_quality_tiles``
+           prepare_annotation: Convert ``tested_image`` back to BGR immediately (only needed
+               when callers read ``self.tested_image`` directly without ``annotate_image``)
+
+        """
+        self.quality_result_list = []
+        can_batch = self._can_batch()
+
+        if precomputed_tiles is not None and can_batch:
+            batch, coords = precomputed_tiles
+            raw = self.model.inference_model.predict([batch])[0]
+            post = self.model.postprocessings[0]
+            for idx, box_coords in enumerate(coords):
+                result_class, confidence = post(raw[idx:idx + 1])
+                self.quality_result_list.append((result_class, box_coords, confidence))
+            self._tested_is_rgb = False
+            return True
+
+        batch, coords, self.tested_image = prepare_quality_tiles(image, self.canvas_size, self.window_size)
+        self._tested_is_rgb = True
+
         if can_batch:
-            batch = np.ascontiguousarray(np.stack(tiles, axis=0))
             raw = self.model.inference_model.predict([batch])[0]
             post = self.model.postprocessings[0]
             for idx, box_coords in enumerate(coords):
                 result_class, confidence = post(raw[idx:idx + 1])
                 self.quality_result_list.append((result_class, box_coords, confidence))
         else:
-            for frame_image, box_coords in zip(tiles, coords):
-                result = self.model.predict(frame_image)[0]
+            for idx, box_coords in enumerate(coords):
+                result = self.model.predict(batch[idx])[0]
                 self.quality_result_list.append((result[0], box_coords, result[1]))
 
-        self.tested_image = cv2.cvtColor(self.tested_image, cv2.COLOR_RGB2BGR)
+        if prepare_annotation:
+            self.tested_image = cv2.cvtColor(self.tested_image, cv2.COLOR_RGB2BGR)
+            self._tested_is_rgb = False
         return True
 
     def annotate_image(self, image, *, reuse: bool = False):
@@ -91,7 +124,10 @@ class QualityChecker(object):
            Annotated version of image
         """
         if not reuse or not self.quality_result_list:
-            self.perform_image(image)
+            self.perform_image(image, prepare_annotation=True)
+        elif self._tested_is_rgb:
+            self.tested_image = cv2.cvtColor(self.tested_image, cv2.COLOR_RGB2BGR)
+            self._tested_is_rgb = False
 
         for block in self.quality_result_list:
 
@@ -133,7 +169,7 @@ class QualityChecker(object):
 
         return self.tested_image
 
-    def check_image_quality(self, image):
+    def check_image_quality(self, image, *, precomputed_tiles=None):
         """Computes overall quality score based on blur amount.
 
         Analyzes blur on patches, aggregates scores and
@@ -141,11 +177,12 @@ class QualityChecker(object):
 
         Args:
            image: Input document image
+           precomputed_tiles: Optional ``(batch, coords)`` from ``prepare_quality_tiles``
 
         Returns:
            Quality score between 0-1
         """
-        self.perform_image(image)
+        self.perform_image(image, precomputed_tiles=precomputed_tiles, prepare_annotation=False)
         result_list = []
         for block in self.quality_result_list:
             result = block[0]

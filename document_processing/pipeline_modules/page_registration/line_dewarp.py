@@ -85,32 +85,43 @@ def _cell_tilts(region: np.ndarray, cells):
         big[0] = False
         if big.any():
             binary[big[lab]] = 0
-    binary = binary.astype(np.float32) / 255.0
-    valid = np.ones_like(binary)
+    bin_u8 = (binary > 0).astype(np.uint8)
+    val_u8 = np.ones((h, w), dtype=np.uint8)
     centre = (w / 2.0, h / 2.0)
     boxes = [(int(x * PROFILE_SCALE), int(y * PROFILE_SCALE), max(2, int(cw * PROFILE_SCALE)),
               max(2, int(ch * PROFILE_SCALE))) for x, y, cw, ch in cells]
 
+    # Cache per unique angle: overlapping fine windows (and integer angles already
+    # scored in the coarse pass) reuse their rotated projection scores bit-exact.
+    angle_cache = {}
+
+    def score_one(a: float):
+        key = round(float(a), 6)
+        hit = angle_cache.get(key)
+        if hit is not None:
+            return hit
+        M = cv2.getRotationMatrix2D(centre, float(a), 1.0)
+        rot = cv2.warpAffine(bin_u8, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
+        cnt = cv2.warpAffine(val_u8, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
+        # row sums of every cell from one cumulative sum along x
+        rot_c = np.cumsum(rot, axis=1, dtype=np.int32)
+        cnt_c = np.cumsum(cnt, axis=1, dtype=np.int32)
+        row_out = np.zeros(len(boxes), dtype=np.float64)
+        for j, (x, y, cw, ch) in enumerate(boxes):
+            x2 = min(x + cw, w) - 1
+            ink = (rot_c[y:y + ch, x2] - (rot_c[y:y + ch, x - 1] if x > 0 else 0)).astype(np.float32)
+            c = (cnt_c[y:y + ch, x2] - (cnt_c[y:y + ch, x - 1] if x > 0 else 0)).astype(np.float32)
+            cmax = c.max()
+            if cmax <= 0:
+                continue
+            ok = c >= 0.6 * cmax
+            prof = ink[ok] / np.maximum(c[ok], 1.0)
+            row_out[j] = float(prof.var()) if len(prof) > 2 else 0.0
+        angle_cache[key] = row_out
+        return row_out
+
     def score(angles):
-        out = np.zeros((len(angles), len(boxes)))
-        for i, a in enumerate(angles):
-            M = cv2.getRotationMatrix2D(centre, float(a), 1.0)
-            rot = cv2.warpAffine(binary, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
-            cnt = cv2.warpAffine(valid, M, (w, h), flags=cv2.INTER_NEAREST, borderValue=0)
-            # row sums of every cell from one cumulative sum along x
-            rot_c = np.cumsum(rot, axis=1, dtype=np.float32)
-            cnt_c = np.cumsum(cnt, axis=1, dtype=np.float32)
-            for j, (x, y, cw, ch) in enumerate(boxes):
-                x2 = min(x + cw, w) - 1
-                ink = rot_c[y:y + ch, x2] - (rot_c[y:y + ch, x - 1] if x > 0 else 0)
-                c = cnt_c[y:y + ch, x2] - (cnt_c[y:y + ch, x - 1] if x > 0 else 0)
-                cmax = c.max()
-                if cmax <= 0:
-                    continue
-                ok = c >= 0.6 * cmax
-                prof = ink[ok] / np.maximum(c[ok], 1.0)
-                out[i, j] = float(prof.var()) if len(prof) > 2 else 0.0
-        return out
+        return np.vstack([score_one(a) for a in angles])
 
     coarse = score(PROFILE_COARSE)
     fine_angles = np.arange(-1.0, 1.001, PROFILE_FINE_STEP)

@@ -105,20 +105,17 @@ class OCROptionsINTPassport(OCROptionsClass):
     # and each line must reach the OCR engine whole - splitting it into "words"
     # at the filler runs would destroy the fixed 44-character layout the check
     # digits are computed over.
-    en_fields = ["Issue_date", "Expiration_date", "Birth_date",
-                 "Issue_organisation_code", "MRZ", ]
-    # Licence_number is CYRILLIC-routed, and that is not a typo: the series and
-    # number are digits only, but the Latin engine reads the passport's red '3'
-    # as '8' - confidently, at p=0.94..1.00 with '3' as the runner-up at 0.004,
-    # so no threshold, alphabet mask or upscaling can recover it (issue #12).
-    # The Cyrillic engine reads the SAME crops correctly. Measured over
-    # samples/: Latin 17/24 exact, Cyrillic 24/24; across every doc type,
-    # Latin 103/112, Cyrillic 111/112, and Cyrillic is never worse except on
-    # BIRTHCERT, where NEITHER engine reads the Roman-numeral series correctly.
-    # That type is not touched here: it was already Cyrillic-routed, as the
-    # lesser evil - see OCROptionsBIRTHCERT.
+    #
+    # Pure-numeric fields on the internal Russian passport (Issue_date,
+    # Expiration_date, Birth_date, Issue_organisation_code) are routed to
+    # OCRCyrillic alongside Licence_number (same precedent as issue #12 and
+    # BIRTHCERT dates): internal passports use dot-matrix / red-guilloche print
+    # that OCRCyrillic v3.1 was trained heavily on (Passports_Damir:
+    # Issue_organisation_code 97/98, Issue_date 93/94; samples/: 90/90).
+    en_fields = ["MRZ"]
     ru_fields = ["Last_name_ru", "First_name_ru", "Birth_place_ru", "Issue_organization_ru",
-                 "Living_region_ru", "Middle_name_ru", "Sex_ru", "Licence_number"]
+                 "Living_region_ru", "Middle_name_ru", "Sex_ru", "Licence_number",
+                 "Issue_date", "Expiration_date", "Birth_date", "Issue_organisation_code"]
     needs_licence_rotation = True
 
 

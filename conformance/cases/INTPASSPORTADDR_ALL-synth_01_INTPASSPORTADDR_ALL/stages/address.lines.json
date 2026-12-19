@@ -1,20 +1,20 @@
 [
   {
-    "kind": "handwritten",
-    "p_handwritten": 0.9944998025894165,
-    "text": null,
-    "stamp": 2
-  },
-  {
     "kind": "printed",
     "p_handwritten": 0.0,
     "text": "ОБЛ. ПСКОВСКАЯ",
     "stamp": 0
   },
   {
-    "kind": "printed",
-    "p_handwritten": 0.00045499205589294434,
-    "text": ".67,K6.60",
+    "kind": "handwritten",
+    "p_handwritten": 0.9999464154243469,
+    "text": null,
+    "stamp": 2
+  },
+  {
+    "kind": "handwritten",
+    "p_handwritten": 0.9996192455291748,
+    "text": null,
     "stamp": 2
   },
   {
@@ -32,7 +32,7 @@
   {
     "kind": "printed",
     "p_handwritten": 0.0,
-    "text": "16 К 1, КВ. 76",
+    "text": ". 16 К 1, КВ. 76",
     "stamp": 0
   }
 ]

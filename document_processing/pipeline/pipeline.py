@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import threading
 from time import perf_counter
 from typing import List, Optional, Union
 
@@ -61,6 +62,40 @@ def _resolve_device(device):
     return 'cpu'
 
 
+_UNSET = object()
+
+
+def _lazy_module_property(slot: str, factory_key: str):
+    """Transparent thread-safe lazy loader for rarely used Pipeline modules.
+
+    Supports direct assignment (including on ``Pipeline.__new__(Pipeline)`` stubs
+    used in unit tests) and zero-cost eager mode when ``lazy_load=False``.
+    """
+    def getter(self):
+        val = self.__dict__.get(slot, _UNSET)
+        if val is not _UNSET:
+            return val
+        factories = self.__dict__.get('_lazy_factories')
+        if not factories or factory_key not in factories:
+            return None
+        lock = self.__dict__.get('_lazy_lock')
+        if lock is None:
+            val = factories[factory_key]()
+            self.__dict__[slot] = val
+            return val
+        with lock:
+            val = self.__dict__.get(slot, _UNSET)
+            if val is _UNSET:
+                val = factories[factory_key]()
+                self.__dict__[slot] = val
+            return val
+
+    def setter(self, value):
+        self.__dict__[slot] = value
+
+    return property(getter, setter)
+
+
 class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReadingStage,
                ReadingStage, StampsStage, DateFieldsStage):
     """Pipeline for OCR processing of documents.
@@ -69,9 +104,16 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
     to extract text from documents.
     """
 
+    migration_fields = _lazy_module_property('_migration_fields_val', 'migration_fields')
+    address_lines = _lazy_module_property('_address_lines_val', 'address_lines')
+    address_textkind = _lazy_module_property('_address_textkind_val', 'address_textkind')
+    registration_stamps = _lazy_module_property('_registration_stamps_val', 'registration_stamps')
+    page_registrar = _lazy_module_property('_page_registrar_val', 'page_registrar')
+
     def __init__(self, model_format='ONNX', device=None, ocr='accurate', verbose=False,
                  ocr_gpu_batch=False, page_registration=True, page_geometry=False,
-                 detect_documents=True, card_registration=True, migration_models=None):
+                 detect_documents=True, card_registration=True, migration_models=None,
+                 lazy_load=True):
         """
         Initialize pipeline.
 
@@ -212,6 +254,10 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                 return {}
             return {'model_config': config}
 
+        self._lazy_lock = threading.Lock()
+        self._lazy_factories = {}
+        self.lazy_load = bool(lazy_load)
+
         self.document_detector = None
         if detect_documents:
             doc_config = config_for('DocDetect')
@@ -231,32 +277,60 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                                         runtime=runtime, **config_for('Borders'))
         self.text_fields = TextFieldsDetector(model_format=artifact, device=device, verbose=verbose,
                                               runtime=runtime)
-        self.migration_fields = None
+
+        # Rarely used route-specific modules (MIGRATIONCARD_ALL, INTPASSPORTADDR,
+        # INTPASSPORT template registrar): validate config presence eagerly so
+        # misconfiguration still raises in __init__, but defer heavy ONNX session
+        # creation / SIFT template indexing until first use when lazy_load=True.
         if candidate is not None:
             if self.doctype_angles.migration_threshold is None:
                 raise ValueError('The candidate DocTypeAngles config must enable its migration output')
-            self.migration_fields = TextFieldsDetector(model_format=artifact, device=device, verbose=verbose,
-                                                       runtime=runtime,
-                                                       **config_for('MigrationTextFields', required=True))
+            mig_cfg = config_for('MigrationTextFields', required=True)
+            if self.lazy_load:
+                self._lazy_factories['migration_fields'] = (
+                    lambda cfg=mig_cfg: TextFieldsDetector(
+                        model_format=artifact, device=device, verbose=verbose,
+                        runtime=runtime, **cfg
+                    )
+                )
+            else:
+                self.migration_fields = TextFieldsDetector(
+                    model_format=artifact, device=device, verbose=verbose,
+                    runtime=runtime, **mig_cfg
+                )
+        else:
+            self.migration_fields = None
+
         # The OCR family never compiled under OpenVINO, so it stays on
         # onnxruntime regardless of the requested runtime.
         ocr_format = artifact
         # oriented (rotated) address-line detector for the INTPASSPORTADDR page
-        self.address_lines = AddressLinesDetector(model_format=ocr_format, device=device, verbose=verbose)
-        # printed-vs-handwritten classifier for address lines (OCR is printed-only)
-        self.address_textkind = AddressTextKindClassifier(model_format=ocr_format, device=device, verbose=verbose)
+        if self.lazy_load:
+            self._lazy_factories['address_lines'] = (
+                lambda: AddressLinesDetector(model_format=ocr_format, device=device, verbose=verbose)
+            )
+            self._lazy_factories['address_textkind'] = (
+                lambda: AddressTextKindClassifier(model_format=ocr_format, device=device, verbose=verbose)
+            )
+        else:
+            self.address_lines = AddressLinesDetector(model_format=ocr_format, device=device, verbose=verbose)
+            self.address_textkind = AddressTextKindClassifier(model_format=ocr_format, device=device, verbose=verbose)
+
         # registration stamps on the same page (issue #27): which address lines
         # belong to which stamp
-        self.registration_stamps = None
-        try:
-            self.registration_stamps = RegistrationStamps(model_format=ocr_format, device=device,
-                                                          verbose=verbose)
-        except FileNotFoundError:
-            # A weight set of models-v10 or older has no RegistrationStamps: the
-            # address is read as before, without stamps.
+        stamps_cfg = resolve_model_dir('RegistrationStamps').joinpath(ocr_format, 'model.json')
+        if not stamps_cfg.is_file():
+            self.registration_stamps = None
             print("[!] RegistrationStamps weights not found (models/RegistrationStamps): the "
                   "registration page is read without stamps. Run scripts/fetch_models.py for a "
                   "weight set that has them.")
+        elif self.lazy_load:
+            self._lazy_factories['registration_stamps'] = (
+                lambda: RegistrationStamps(model_format=ocr_format, device=device, verbose=verbose)
+            )
+        else:
+            self.registration_stamps = RegistrationStamps(model_format=ocr_format, device=device,
+                                                          verbose=verbose)
         self.words_detector = WordsDetector(model_format=artifact, device=device, verbose=verbose,
                                             runtime=runtime)
 
@@ -275,19 +349,32 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         # experiment for callers who want to try it themselves; see its
         # docstring and docs/progress-log.md before using it.
 
+        # Quality models are tiny (~0.39M params) and execute concurrently with
+        # Borders (yolo11s-seg) inside _quality_and_borders_parallel. Capping
+        # them to 1 intra-op thread on CPU prevents 5xN thread oversubscription
+        # so they hide cleanly behind Borders without slowing it down.
+        qual_threads = 1 if device == 'cpu' else None
         self.lcd_spoofing = LCDSpoofing(model_format=artifact, device=device, verbose=verbose,
-                                        runtime=runtime)
+                                        runtime=runtime, intra_op_num_threads=qual_threads)
         self.print_spoofing = PrintSpoofing(model_format=artifact, device=device, verbose=verbose,
-                                            runtime=runtime)
-        self.glare = Glare(model_format=artifact, device=device, verbose=verbose, runtime=runtime)
-        self.blur = Blur(model_format=artifact, device=device, verbose=verbose, runtime=runtime)
+                                            runtime=runtime, intra_op_num_threads=qual_threads)
+        self.glare = Glare(model_format=artifact, device=device, verbose=verbose, runtime=runtime,
+                           intra_op_num_threads=qual_threads)
+        self.blur = Blur(model_format=artifact, device=device, verbose=verbose, runtime=runtime,
+                         intra_op_num_threads=qual_threads)
         # residual-tilt correction after perspective fix (projection-profile based).
         # min_angle=2.0: skip small/noisy estimates (handwriting has irregular
         # baselines that yield spurious ~1-2deg) and only fix real tilts.
         self.deskewer = DocDeskewer(angle_range=10.0, angle_steps=101, min_angle=2.0, scale=0.4)
-        # template-based page rectification for internal passports (opt-in, see
+        # template-based page rectification for internal passports (see
         # the page_registration docstring above); loads ~1 MB of templates.
-        self.page_registrar = PageRegistrar() if page_registration else None
+        self._page_registration_enabled = bool(page_registration)
+        if not page_registration:
+            self.page_registrar = None
+        elif self.lazy_load:
+            self._lazy_factories['page_registrar'] = PageRegistrar
+        else:
+            self.page_registrar = PageRegistrar()
         # template-free geometry for every document type (opt-in, see the
         # page_geometry docstring above); no weights, nothing to load
         self.page_geometry = PageGeometry() if page_geometry else None
@@ -301,6 +388,20 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         # every emission site costs a single attribute test.
         self.probe = None
         self._pool: Optional[ThreadPoolExecutor] = None
+
+    def _has_page_registrar(self) -> bool:
+        """True if page_registration is enabled without triggering lazy PageRegistrar load."""
+        val = self.__dict__.get('_page_registrar_val', _UNSET)
+        if val is not _UNSET:
+            return val is not None
+        return bool(self.__dict__.get('_page_registration_enabled', False))
+
+    def _page_registrar_line_refine(self) -> bool:
+        """True if page_registrar has line_refine enabled (without forcing lazy load on STS)."""
+        val = self.__dict__.get('_page_registrar_val', _UNSET)
+        if val is not _UNSET:
+            return bool(val is not None and getattr(val, 'line_refine', False))
+        return bool(self.__dict__.get('_page_registration_enabled', False))
 
     def _executor(self) -> ThreadPoolExecutor:
         pool = getattr(self, '_pool', None)
@@ -563,7 +664,7 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         pre_borders_geom = self.results._meta_results.get('Geometry')
         if check_quality and get_doc_borders and low_quality:
             self._quality_and_borders_parallel(img)
-            if self.page_registrar is not None:
+            if self._has_page_registrar():
                 self._model_call(self._register_pages, img)
             if self.page_geometry is not None:
                 self._model_call(self._geometry_pages, img)
@@ -599,7 +700,7 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
             #detecting doc
             if get_doc_borders:
                 self._model_call(self._doc_detector, img)
-                if self.page_registrar is not None:
+                if self._has_page_registrar():
                     self._model_call(self._register_pages, img)
                 if self.page_geometry is not None:
                     self._model_call(self._geometry_pages, img)

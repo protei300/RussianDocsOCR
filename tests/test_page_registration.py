@@ -84,6 +84,28 @@ class TestRegister:
         assert all(r.ok for r in regs)
         assert all(r.method.startswith('quad') for r in regs)
 
+    @SPREAD_WITHDRAWN
+    def test_quad_first_rejects_oversized_and_clipped_quads(self, registrar, spread_rgb):
+        """Red-team counterexample: a wide quad containing the real page plus a scanner-lid
+        strip, or a quad touching the frame border, must be rejected by _try_quad_first
+        and fall back to full register()."""
+        base = registrar.register(spread_rgb)
+        assert all(r.ok for r in base)
+        gray = cv2.cvtColor(spread_rgb, cv2.COLOR_RGB2GRAY)
+        h, w = gray.shape[:2]
+
+        # 1. Clipped quad touching frame border -> fast cascade declines (returns None)
+        clipped_q0 = base[0].quad.copy()
+        clipped_q0[0, 0] = 0.0
+        assert registrar._try_quad_first(gray, [clipped_q0, base[1].quad]) is None
+
+        # 2. Oversized quad (grown 40% around page 2, simulating scanner-lid capture)
+        c = base[0].quad.mean(axis=0)
+        wide_q0 = c + (base[0].quad - c) * 1.45
+        wide_q0[:, 0] = np.clip(wide_q0[:, 0], 3.0, w - 4.0)
+        wide_q0[:, 1] = np.clip(wide_q0[:, 1], 3.0, h - 4.0)
+        assert registrar._try_quad_first(gray, [wide_q0, base[1].quad]) is None
+
     def test_non_passport_registers_nothing(self, registrar):
         bgr = cv2.imread(str(NEGATIVE))
         rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)

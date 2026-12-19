@@ -5,8 +5,8 @@
   "recognised": true,
   "device": "cpu",
   "canvas": {
-    "width": 963,
-    "height": 709,
+    "width": 968,
+    "height": 708,
     "is_fallback": false
   },
   "coord_space": "canvas",
@@ -17,10 +17,10 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 578,
-      "y1": 207,
-      "x2": 836,
-      "y2": 257,
+      "x1": 582,
+      "y1": 210,
+      "x2": 842,
+      "y2": 261,
       "conf": 0.913,
       "cls": 5,
       "text": "067-038-480 65",
@@ -31,11 +31,11 @@
       "label": "Last_name_ru",
       "display": "Last name",
       "kind": "text",
-      "x1": 159,
-      "y1": 250,
-      "x2": 323,
-      "y2": 289,
-      "conf": 0.906,
+      "x1": 163,
+      "y1": 253,
+      "x2": 327,
+      "y2": 293,
+      "conf": 0.913,
       "cls": 1,
       "text": "ЛУГОВАЯ",
       "ambiguous": false
@@ -45,11 +45,11 @@
       "label": "First_name_ru",
       "display": "First name",
       "kind": "text",
-      "x1": 156,
-      "y1": 289,
-      "x2": 336,
-      "y2": 324,
-      "conf": 0.904,
+      "x1": 161,
+      "y1": 292,
+      "x2": 341,
+      "y2": 328,
+      "conf": 0.907,
       "cls": 2,
       "text": "АНТОНИНА",
       "ambiguous": false
@@ -59,11 +59,11 @@
       "label": "Middle_name_ru",
       "display": "Middle name",
       "kind": "text",
-      "x1": 159,
-      "y1": 324,
-      "x2": 356,
-      "y2": 367,
-      "conf": 0.878,
+      "x1": 164,
+      "y1": 327,
+      "x2": 361,
+      "y2": 370,
+      "conf": 0.884,
       "cls": 17,
       "text": "ПЕТРОВНА",
       "ambiguous": false
@@ -73,11 +73,11 @@
       "label": "Birth_date",
       "display": "Date of birth",
       "kind": "text",
-      "x1": 389,
-      "y1": 381,
-      "x2": 687,
-      "y2": 418,
-      "conf": 0.882,
+      "x1": 394,
+      "y1": 385,
+      "x2": 692,
+      "y2": 421,
+      "conf": 0.887,
       "cls": 10,
       "text": "12 ФЕВРАЛЯ 1945 ГОДА",
       "ambiguous": false
@@ -87,11 +87,11 @@
       "label": "Birth_place_ru",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 161,
-      "y1": 427,
-      "x2": 453,
-      "y2": 474,
-      "conf": 0.862,
+      "x1": 166,
+      "y1": 430,
+      "x2": 459,
+      "y2": 477,
+      "conf": 0.868,
       "cls": 11,
       "text": "ГОР. СВЕРДЛОВСК СВЕРДЛОВСКАЯ ОБЛАСТЬ",
       "ambiguous": false
@@ -101,11 +101,11 @@
       "label": "Birth_place_ru",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 153,
-      "y1": 465,
-      "x2": 562,
-      "y2": 523,
-      "conf": 0.837,
+      "x1": 159,
+      "y1": 467,
+      "x2": 568,
+      "y2": 526,
+      "conf": 0.829,
       "cls": 11,
       "text": null,
       "ambiguous": true
@@ -115,11 +115,11 @@
       "label": "Sex_ru",
       "display": "Sex",
       "kind": "text",
-      "x1": 153,
-      "y1": 573,
-      "x2": 288,
-      "y2": 613,
-      "conf": 0.875,
+      "x1": 159,
+      "y1": 575,
+      "x2": 295,
+      "y2": 615,
+      "conf": 0.865,
       "cls": 18,
       "text": "Ж",
       "ambiguous": false
@@ -129,11 +129,11 @@
       "label": "Issue_date",
       "display": "Date of issue",
       "kind": "text",
-      "x1": 346,
-      "y1": 620,
-      "x2": 656,
-      "y2": 663,
-      "conf": 0.908,
+      "x1": 353,
+      "y1": 622,
+      "x2": 661,
+      "y2": 666,
+      "conf": 0.902,
       "cls": 6,
       "text": "22 ДЕКАБРЯ 1999 ГОДА",
       "ambiguous": false
@@ -145,7 +145,7 @@
       "display": "Last name",
       "value": "ЛУГОВАЯ",
       "script": "ru",
-      "conf": 0.906,
+      "conf": 0.913,
       "box_ids": [
         "b1"
       ]
@@ -155,7 +155,7 @@
       "display": "First name",
       "value": "АНТОНИНА",
       "script": "ru",
-      "conf": 0.904,
+      "conf": 0.907,
       "box_ids": [
         "b2"
       ]
@@ -165,7 +165,7 @@
       "display": "Middle name",
       "value": "ПЕТРОВНА",
       "script": "ru",
-      "conf": 0.878,
+      "conf": 0.884,
       "box_ids": [
         "b3"
       ]
@@ -175,7 +175,7 @@
       "display": "Sex",
       "value": "Ж",
       "script": "ru",
-      "conf": 0.875,
+      "conf": 0.865,
       "box_ids": [
         "b7"
       ]
@@ -185,7 +185,7 @@
       "display": "Date of birth",
       "value": "12 ФЕВРАЛЯ 1945 ГОДА",
       "script": "num",
-      "conf": 0.882,
+      "conf": 0.887,
       "box_ids": [
         "b4"
       ],
@@ -196,7 +196,7 @@
       "display": "Place of birth",
       "value": "ГОР. СВЕРДЛОВСК СВЕРДЛОВСКАЯ ОБЛАСТЬ",
       "script": "ru",
-      "conf": 0.862,
+      "conf": 0.868,
       "box_ids": [
         "b5",
         "b6"
@@ -217,7 +217,7 @@
       "display": "Date of issue",
       "value": "22 ДЕКАБРЯ 1999 ГОДА",
       "script": "num",
-      "conf": 0.908,
+      "conf": 0.902,
       "box_ids": [
         "b8"
       ],
@@ -242,20 +242,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.0987,
-    "_doctype_angle": 0.0056,
-    "_quality_and_borders": 0.1985,
-    "_glare": 0.0142,
-    "_blur": 0.0289,
-    "_print_spoofing": 0.0051,
-    "_lcd_spoofing": 0.0047,
-    "_doc_detector": 0.176,
-    "_register_pages": 0.0,
-    "_deskew": 0.0095,
-    "_fields_detector": 0.0856,
-    "_split_words": 0.2776,
-    "_ocr": 0.2637,
-    "total": 0.9392
+    "_document_detector": 0.0361,
+    "_doctype_angle": 0.0059,
+    "_quality_and_borders": 0.102,
+    "_glare": 0.0517,
+    "_blur": 0.0569,
+    "_print_spoofing": 0.0102,
+    "_lcd_spoofing": 0.012,
+    "_doc_detector": 0.0964,
+    "_register_pages": 0.0001,
+    "_deskew": 0.0117,
+    "_fields_detector": 0.0963,
+    "_split_words": 0.0042,
+    "_ocr": 0.1776,
+    "total": 0.4339
   },
   "address": null
 }

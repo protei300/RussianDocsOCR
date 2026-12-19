@@ -1,13 +1,13 @@
 {
-  "models_version": "v18",
-  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v18/",
+  "models_version": "v19",
+  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v19/",
   "release_url": "https://github.com/protei300/RussianDocsOCR/releases/download/{release}/",
   "networks": {
     "AddressLines": "v4",
     "AddressTextKind": "v4",
     "Blur": "v4",
-    "Borders": "v7",
-    "DocDetect": "v10",
+    "Borders": "v19",
+    "DocDetect": "v19",
     "DocTypeAngles": "v17",
     "Glare": "v4",
     "LCDSpoofing": "v4",
@@ -15,7 +15,7 @@
     "MigrationPipeline/MigrationTextFields": "v13",
     "OCR/cyrillic_accurate": "v18",
     "OCR/cyrillic_fast": "v4",
-    "OCR/latin_accurate": "v4",
+    "OCR/latin_accurate": "v19",
     "OCR/latin_fast": "v4",
     "OCR/stamp_v4": "v16",
     "PrintSpoofing": "v4",
@@ -77,10 +77,10 @@
     },
     {
       "path": "Borders/ONNX/model.onnx",
-      "asset": "Borders__ONNX__model.onnx",
-      "size": 40401449,
-      "sha256": "b11e3d5b3c2cf8ffbc182a589f3132f864998bd06b28a88c78972b4117160111",
-      "release": "models-v7"
+      "asset": "Borders__ONNX__model.1b936e2a17b7.onnx",
+      "size": 11471554,
+      "sha256": "1b936e2a17b72ca9b322a7f437e3ca80cb15b63755c984f739370c6b2bbc1129",
+      "release": "models-v19"
     },
     {
       "path": "DocDetect/ONNX/model.json",
@@ -91,10 +91,10 @@
     },
     {
       "path": "DocDetect/ONNX/model.onnx",
-      "asset": "DocDetect__ONNX__model.7150f074b8c5.onnx",
-      "size": 37778015,
-      "sha256": "7150f074b8c5b4c60e7d926c649bae475c2d982ccd91fe6d47000f0018bb3a07",
-      "release": "models-v10"
+      "asset": "DocDetect__ONNX__model.f89f8679beee.onnx",
+      "size": 10453765,
+      "sha256": "f89f8679beee6ecae1f8d6712f5d973174fe8a674979da4763524bacc9a227c7",
+      "release": "models-v19"
     },
     {
       "path": "DocTypeAngles/ONNX/model.json",
@@ -210,17 +210,17 @@
     },
     {
       "path": "OCR/latin_accurate/ONNX/model.json",
-      "asset": "OCR__latin_accurate__ONNX__model.json",
-      "size": 725,
-      "sha256": "383713c6cc317a50f2d8116237666d1e99a84303f3c0f64597a991b101c86c9a",
-      "release": "models-v4"
+      "asset": "OCR__latin_accurate__ONNX__model.7ca76f8da8c9.json",
+      "size": 704,
+      "sha256": "7ca76f8da8c92693d215971d0c4794af0f34d9bd74df38e1ea34ba01c6c0862e",
+      "release": "models-v19"
     },
     {
       "path": "OCR/latin_accurate/ONNX/model.onnx",
-      "asset": "OCR__latin_accurate__ONNX__model.onnx",
-      "size": 21630958,
-      "sha256": "b496bff0c31535e91bab5c718f74e05ea4704ababea7208ce948dc272d4d865e",
-      "release": "models-v4"
+      "asset": "OCR__latin_accurate__ONNX__model.5646d35e7ded.onnx",
+      "size": 21621162,
+      "sha256": "5646d35e7ded0c4943f23cf301a7ea19dce5e33c2367fd560abb68847374b459",
+      "release": "models-v19"
     },
     {
       "path": "OCR/latin_fast/ONNX/model.json",

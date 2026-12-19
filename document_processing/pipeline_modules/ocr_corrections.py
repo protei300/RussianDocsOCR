@@ -49,9 +49,15 @@ def check_rus_sex(sex: str) -> str:
 
 
 def check_driver_class(driver_class: str) -> str:
-    """Keep only valid driver-category characters."""
+    """Keep only valid driver-category characters, preserving word-separating spaces
+    for space-capable whole-line Latin OCR (e.g. ``'B B1 M'`` -> ``'B B1 M'``)."""
     allowed = set('ABCDEM1')
-    return ''.join(c for c in driver_class.replace(' ', '') if c in allowed)
+    tokens = []
+    for tok in driver_class.split():
+        cleaned = ''.join(c for c in tok if c in allowed)
+        if cleaned:
+            tokens.append(cleaned)
+    return ' '.join(tokens)
 
 
 def check_vin(vin: str) -> str:

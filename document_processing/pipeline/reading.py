@@ -235,6 +235,8 @@ class ReadingStage:
             return ['lat'] * n_words
         if by_year == 'cyr' or field_name in self.ocr_options.ru_fields:
             return ['cyr'] * n_words
+        if doc_type == 'SNILS' and field_name in (getattr(self, '_whole_line_fields', ()) or ()):
+            return ['cyr'] * n_words
         rest = 'lat' if ('date' in field_name.lower()
                          or field_name in self.ocr_options.en_fields) else None
         if doc_type == 'SNILS':
@@ -250,6 +252,8 @@ class ReadingStage:
                 if field_name in whole_fields:
                     return self.ocr_cyr.predict(patch, allow_space=True)[self.ocr_cyr.model_name]['ocr_output']
                 return self.ocr_cyr.predict(patch)[self.ocr_cyr.model_name]['ocr_output']
+            if field_name in whole_fields:
+                return self.ocr_lat.predict(patch, allow_space=True)[self.ocr_lat.model_name]['ocr_output']
             return self.ocr_lat.predict(patch)[self.ocr_lat.model_name]['ocr_output']
 
         self._ocr_fields(words_dict, doc_type, read)
@@ -265,6 +269,7 @@ class ReadingStage:
         whole_fields = getattr(self, '_whole_line_fields', ()) or ()
         patches = {'cyr': [], 'lat': []}
         cyr_allow_spaces = []
+        lat_allow_spaces = []
         for field_name, words in words_dict.items():
             kinds = self._word_engines(field_name, doc_type, len(words['patches']))
             for kind, patch in zip(kinds, words['patches']):
@@ -272,6 +277,8 @@ class ReadingStage:
                     patches[kind].append(patch)
                     if kind == 'cyr':
                         cyr_allow_spaces.append(field_name in whole_fields)
+                    elif kind == 'lat':
+                        lat_allow_spaces.append(field_name in whole_fields)
         # The texts come back in the order the patches went in, and
         # _ocr_fields walks the words in that same order.
         cyr_out = (
@@ -279,8 +286,12 @@ class ReadingStage:
             if any(cyr_allow_spaces)
             else self.ocr_cyr.predict_batch(patches['cyr'])
         )
-        texts = {'cyr': iter(cyr_out),
-                 'lat': iter(self.ocr_lat.predict_batch(patches['lat']))}
+        lat_out = (
+            self.ocr_lat.predict_batch(patches['lat'], allow_spaces=lat_allow_spaces)
+            if any(lat_allow_spaces)
+            else self.ocr_lat.predict_batch(patches['lat'])
+        )
+        texts = {'cyr': iter(cyr_out), 'lat': iter(lat_out)}
         self._ocr_fields(words_dict, doc_type, lambda kind, _patch, _field: next(texts[kind]))
 
     def _ocr_fields(self, words_dict: dict, doc_type: str, read):

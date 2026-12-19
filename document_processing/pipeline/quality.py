@@ -2,6 +2,9 @@
 from concurrent.futures import ThreadPoolExecutor
 from time import perf_counter
 
+import numpy as np
+
+from ..pipeline_modules.blur_detector.quality import prepare_quality_tiles
 from .pages import is_spread_doctype
 
 
@@ -64,34 +67,39 @@ class QualityStage:
             return r, round(perf_counter() - t0, 4)
 
         group_start = perf_counter()
+        # Share the 896x512 resize + RGB->BGR flip + 28-tile packing between Glare and Blur
+        # when both expose ``predict_from_tiles`` (real modules; unit-test stubs keep ``predict``).
+        shared_tiles = None
+        if (
+            isinstance(img, np.ndarray)
+            and hasattr(self.glare, 'predict_from_tiles')
+            and hasattr(self.blur, 'predict_from_tiles')
+        ):
+            tiles_batch, tiles_coords, _ = prepare_quality_tiles(img)
+            shared_tiles = (tiles_batch, tiles_coords)
+
+        def submit_all(pool):
+            if shared_tiles is not None:
+                tb, tc = shared_tiles
+                fg = pool.submit(timed, self.glare.predict_from_tiles, tb, tc, img)
+                fb = pool.submit(timed, self.blur.predict_from_tiles, tb, tc, img)
+            else:
+                fg = pool.submit(timed, self.glare.predict, img)
+                fb = pool.submit(timed, self.blur.predict, img)
+            fp = pool.submit(timed, self.print_spoofing.predict, img)
+            fl = pool.submit(timed, self.lcd_spoofing.predict, img)
+            fd = pool.submit(timed, self.doc_detector.predict_transform, img,
+                             stack='auto', max_pages=max_pages)
+            return fg.result(), fb.result(), fp.result(), fl.result(), fd.result()
+
         ex = self._executor() if hasattr(self, '_executor') else None
         if ex is not None:
-            f_glare = ex.submit(timed, self.glare.predict, img)
-            f_blur = ex.submit(timed, self.blur.predict, img)
-            f_print = ex.submit(timed, self.print_spoofing.predict, img)
-            f_lcd = ex.submit(timed, self.lcd_spoofing.predict, img)
-            f_det = ex.submit(timed, self.doc_detector.predict_transform, img,
-                              stack='auto', max_pages=max_pages)
-
-            glare_res, t_glare = f_glare.result()
-            blur_res, t_blur = f_blur.result()
-            print_res, t_print = f_print.result()
-            lcd_res, t_lcd = f_lcd.result()
-            det_res, t_det = f_det.result()
+            (glare_res, t_glare), (blur_res, t_blur), (print_res, t_print), \
+                (lcd_res, t_lcd), (det_res, t_det) = submit_all(ex)
         else:
             with ThreadPoolExecutor(max_workers=5) as local_ex:
-                f_glare = local_ex.submit(timed, self.glare.predict, img)
-                f_blur = local_ex.submit(timed, self.blur.predict, img)
-                f_print = local_ex.submit(timed, self.print_spoofing.predict, img)
-                f_lcd = local_ex.submit(timed, self.lcd_spoofing.predict, img)
-                f_det = local_ex.submit(timed, self.doc_detector.predict_transform, img,
-                                        stack='auto', max_pages=max_pages)
-
-                glare_res, t_glare = f_glare.result()
-                blur_res, t_blur = f_blur.result()
-                print_res, t_print = f_print.result()
-                lcd_res, t_lcd = f_lcd.result()
-                det_res, t_det = f_det.result()
+                (glare_res, t_glare), (blur_res, t_blur), (print_res, t_print), \
+                    (lcd_res, t_lcd), (det_res, t_det) = submit_all(local_ex)
         group_elapsed = perf_counter() - group_start
 
         self.results._meta_results['Quality']['Glare'] = glare_res[self.glare.model_name][0]

@@ -305,8 +305,9 @@ def test_an_intact_split_still_maps_each_word():
 
 
 def test_space_capable_cyrillic_bypasses_words_detector_on_eligible_fields():
-    """With OCRCyrillic.supports_space=True, pure Cyrillic text lines skip WordsDetector,
-    while Licence_number, SNILS, BIRTHCERT dates, and fast-tier (supports_space=False) stay split."""
+    """With OCRCyrillic.supports_space=True, pure Cyrillic text lines and SNILS
+    skip WordsDetector, while Licence_number (non-SNILS), BIRTHCERT dates, and
+    fast-tier (supports_space=False) stay split."""
     def run_case(doc_type, field, supports_space, en_fields=()):
         calls = []
         p = object.__new__(Pipeline)
@@ -328,7 +329,45 @@ def test_space_capable_cyrillic_bypasses_words_detector_on_eligible_fields():
     assert run_case('INTPASSPORT', 'Issue_organization_ru', True) == (0, 1, True)
     assert run_case('INTPASSPORT', 'Issue_organization_ru', False) == (1, 2, False)
     assert run_case('INTPASSPORT', 'Licence_number', True) == (1, 2, False)
-    assert run_case('SNILS', 'Birth_place_ru', True) == (1, 2, False)
+    assert run_case('SNILS', 'Birth_place_ru', True) == (0, 1, True)
+    assert run_case('SNILS', 'Birth_date', True) == (0, 1, True)
+    assert run_case('SNILS', 'Birth_place_ru', False) == (1, 2, False)
     assert run_case('BIRTHCERT', 'Issue_date', True) == (1, 2, False)
     assert run_case('BIRTHCERT', 'Issue_organization_ru', True) == (0, 1, True)
     assert run_case('STS', 'Living_region_ru', True, en_fields=('Living_region_ru',)) == (1, 2, False)
+
+
+def test_space_capable_latin_bypasses_words_detector_on_eligible_fields():
+    """With OCRLatin.supports_space=True, pure-Latin multi-word fields (Birth_place_en,
+    Living_region_en, Middle_name_en, Driver_class) and DL Licence_number skip WordsDetector,
+    while fast-tier (supports_space=False) and non-DL Licence_number stay split."""
+    from document_processing.pipeline_modules.ocr_corrections import check_driver_class
+
+    def run_case(doc_type, field, supports_space, ru_fields=()):
+        calls = []
+        p = object.__new__(Pipeline)
+        p.results, p.probe = PipelineResults(), None
+        p.ocr_cyr = types.SimpleNamespace(supports_space=True)
+        p.ocr_lat = types.SimpleNamespace(supports_space=supports_space)
+        p.ocr_options = types.SimpleNamespace(
+            ru_fields=list(ru_fields), en_fields=[field],
+            needed_split=[field], needs_licence_rotation=False,
+        )
+        line = _inked(width=100, height=20, step=5)
+        boxes = [[0, 0, 45, 20, .9], [55, 0, 100, 20, .8]]
+        def fake_predict(img):
+            calls.append(img)
+            return {'WordsDetector': {'bbox': boxes, 'warped_img': [img[:, :45], img[:, 55:]]}}
+        p.words_detector = types.SimpleNamespace(model_name='WordsDetector', predict_transform=fake_predict)
+        res = p._split_words({'bbox': [[0, 0, 100, 20, .9, 0, field]], 'warped_img': [line]}, doc_type)
+        return len(calls), len(res[field]['patches']), field in p._whole_line_fields
+
+    assert run_case('DL_2011', 'Birth_place_en', True) == (0, 1, True)
+    assert run_case('DL_2011', 'Birth_place_en', False) == (1, 2, False)
+    assert run_case('DL_2011', 'Driver_class', True) == (0, 1, True)
+    assert run_case('DL_2020', 'Licence_number', True) == (0, 1, True)
+    assert run_case('EXTPASSPORT_2003', 'Birth_place_en', True) == (0, 1, True)
+    assert run_case('EXTPASSPORT_2003', 'Licence_number', True) == (1, 2, False)
+    assert check_driver_class('B B1 M') == 'B B1 M'
+    assert check_driver_class('B1') == 'B1'
+    assert check_driver_class(' A  B1  X  M ') == 'A B1 M'

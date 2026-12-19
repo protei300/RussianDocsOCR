@@ -35,7 +35,7 @@ class ModelLoader:
         """
         self.verbose = verbose
 
-    def __call__(self, json_file: Path, device='gpu', runtime=None):
+    def __call__(self, json_file: Path, device='gpu', runtime=None, intra_op_num_threads: int = None):
         """
         Loads and returns a model based on the JSON config file.
 
@@ -44,6 +44,7 @@ class ModelLoader:
         - device (str): device to load model on (gpu/cpu)
         - runtime (str): execution backend ('ONNX', 'OpenVINO'); overrides the
           config's own 'Runtime' key. Falls back to the file extension.
+        - intra_op_num_threads (int): optional ONNX Runtime intra-op thread cap.
 
         Returns: loaded model
         """
@@ -52,6 +53,7 @@ class ModelLoader:
         self.working_dir = json_file.parent
         self.device = device
         self.runtime = runtime or self.json_file.get('Runtime')
+        self.intra_op_num_threads = intra_op_num_threads
         model = self.load_model()
 
         return model
@@ -179,7 +181,8 @@ class ModelLoader:
         model_inference = ModelInference(self.working_dir.joinpath(model_file),
                                          device=self.device,
                                          verbose=self.verbose,
-                                         runtime=self.runtime)
+                                         runtime=self.runtime,
+                                         intra_op_num_threads=getattr(self, 'intra_op_num_threads', None))
 
         postprocessings = []
         for output_info in self.json_file['Outputs']:

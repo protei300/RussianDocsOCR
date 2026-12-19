@@ -5,8 +5,8 @@
   "recognised": true,
   "device": "cpu",
   "canvas": {
-    "width": 1225,
-    "height": 809,
+    "width": 1220,
+    "height": 820,
     "is_fallback": false
   },
   "coord_space": "canvas",
@@ -17,11 +17,11 @@
       "label": "Last_name_ru",
       "display": "Last name",
       "kind": "text",
-      "x1": 492,
-      "y1": 147,
-      "x2": 642,
-      "y2": 184,
-      "conf": 0.924,
+      "x1": 497,
+      "y1": 148,
+      "x2": 648,
+      "y2": 185,
+      "conf": 0.925,
       "cls": 1,
       "text": "ОСИПОВ",
       "ambiguous": false
@@ -31,11 +31,11 @@
       "label": "Last_name_en",
       "display": "Last name",
       "kind": "text",
-      "x1": 492,
-      "y1": 181,
-      "x2": 620,
-      "y2": 216,
-      "conf": 0.931,
+      "x1": 497,
+      "y1": 183,
+      "x2": 626,
+      "y2": 218,
+      "conf": 0.935,
       "cls": 3,
       "text": "OSIPOV",
       "ambiguous": false
@@ -45,10 +45,10 @@
       "label": "Face",
       "display": "Photo",
       "kind": "visual",
-      "x1": 87,
-      "y1": 191,
-      "x2": 375,
-      "y2": 627,
+      "x1": 89,
+      "y1": 189,
+      "x2": 380,
+      "y2": 633,
       "conf": 0.966,
       "cls": 0,
       "text": null,
@@ -59,10 +59,10 @@
       "label": "Middle_name_ru",
       "display": "Middle name",
       "kind": "text",
-      "x1": 586,
-      "y1": 231,
-      "x2": 825,
-      "y2": 270,
+      "x1": 591,
+      "y1": 234,
+      "x2": 829,
+      "y2": 274,
       "conf": 0.899,
       "cls": 17,
       "text": "ГРИГОРЬЕВИЧ",
@@ -73,11 +73,11 @@
       "label": "First_name_ru",
       "display": "First name",
       "kind": "text",
-      "x1": 493,
-      "y1": 233,
-      "x2": 585,
-      "y2": 268,
-      "conf": 0.869,
+      "x1": 498,
+      "y1": 235,
+      "x2": 589,
+      "y2": 270,
+      "conf": 0.897,
       "cls": 2,
       "text": "ОЛЕГ",
       "ambiguous": false
@@ -87,11 +87,11 @@
       "label": "Middle_name_en",
       "display": "Middle name",
       "kind": "text",
-      "x1": 582,
-      "y1": 270,
-      "x2": 809,
-      "y2": 306,
-      "conf": 0.898,
+      "x1": 588,
+      "y1": 273,
+      "x2": 813,
+      "y2": 310,
+      "conf": 0.904,
       "cls": 21,
       "text": "GRIGOR'EVICH",
       "ambiguous": false
@@ -101,11 +101,11 @@
       "label": "First_name_en",
       "display": "First name",
       "kind": "text",
-      "x1": 491,
-      "y1": 272,
-      "x2": 582,
-      "y2": 304,
-      "conf": 0.896,
+      "x1": 497,
+      "y1": 274,
+      "x2": 587,
+      "y2": 307,
+      "conf": 0.912,
       "cls": 4,
       "text": "OLEG",
       "ambiguous": false
@@ -115,11 +115,11 @@
       "label": "Birth_date",
       "display": "Date of birth",
       "kind": "text",
-      "x1": 493,
-      "y1": 318,
-      "x2": 673,
-      "y2": 356,
-      "conf": 0.913,
+      "x1": 499,
+      "y1": 322,
+      "x2": 679,
+      "y2": 360,
+      "conf": 0.926,
       "cls": 10,
       "text": "20.12.1993",
       "ambiguous": false
@@ -129,11 +129,11 @@
       "label": "Birth_place_ru",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 490,
-      "y1": 357,
-      "x2": 807,
-      "y2": 398,
-      "conf": 0.893,
+      "x1": 494,
+      "y1": 361,
+      "x2": 811,
+      "y2": 403,
+      "conf": 0.894,
       "cls": 11,
       "text": "ТЮМЕНСКАЯ ОБЛ.",
       "ambiguous": false
@@ -143,11 +143,11 @@
       "label": "Birth_place_en",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 491,
-      "y1": 392,
-      "x2": 840,
-      "y2": 429,
-      "conf": 0.885,
+      "x1": 496,
+      "y1": 397,
+      "x2": 845,
+      "y2": 434,
+      "conf": 0.883,
       "cls": 12,
       "text": "TIUMENSKAIA OBLAST'",
       "ambiguous": false
@@ -157,11 +157,11 @@
       "label": "Issue_date",
       "display": "Date of issue",
       "kind": "text",
-      "x1": 492,
-      "y1": 430,
-      "x2": 673,
-      "y2": 467,
-      "conf": 0.901,
+      "x1": 498,
+      "y1": 435,
+      "x2": 679,
+      "y2": 473,
+      "conf": 0.899,
       "cls": 6,
       "text": "28.11.2014",
       "ambiguous": false
@@ -171,11 +171,11 @@
       "label": "Expiration_date",
       "display": "Valid until",
       "kind": "text",
-      "x1": 854,
-      "y1": 431,
-      "x2": 1041,
-      "y2": 468,
-      "conf": 0.914,
+      "x1": 857,
+      "y1": 437,
+      "x2": 1042,
+      "y2": 474,
+      "conf": 0.919,
       "cls": 7,
       "text": "28.11.2024",
       "ambiguous": false
@@ -185,11 +185,11 @@
       "label": "Issue_organization_ru",
       "display": "Issuing authority",
       "kind": "text",
-      "x1": 491,
-      "y1": 473,
-      "x2": 606,
-      "y2": 512,
-      "conf": 0.903,
+      "x1": 496,
+      "y1": 479,
+      "x2": 613,
+      "y2": 519,
+      "conf": 0.907,
       "cls": 13,
       "text": "ГИБДД",
       "ambiguous": false
@@ -199,11 +199,11 @@
       "label": "Issue_organisation_code",
       "display": "Authority code",
       "kind": "text",
-      "x1": 611,
-      "y1": 473,
-      "x2": 693,
-      "y2": 508,
-      "conf": 0.903,
+      "x1": 616,
+      "y1": 479,
+      "x2": 699,
+      "y2": 513,
+      "conf": 0.901,
       "cls": 20,
       "text": "7289",
       "ambiguous": false
@@ -213,11 +213,11 @@
       "label": "Issue_organization_en",
       "display": "Issuing authority",
       "kind": "text",
-      "x1": 492,
-      "y1": 513,
-      "x2": 588,
-      "y2": 545,
-      "conf": 0.903,
+      "x1": 497,
+      "y1": 519,
+      "x2": 594,
+      "y2": 551,
+      "conf": 0.909,
       "cls": 14,
       "text": "GIBDD",
       "ambiguous": false
@@ -227,11 +227,11 @@
       "label": "Issue_organisation_code",
       "display": "Authority code",
       "kind": "text",
-      "x1": 596,
-      "y1": 513,
-      "x2": 667,
-      "y2": 544,
-      "conf": 0.889,
+      "x1": 602,
+      "y1": 520,
+      "x2": 672,
+      "y2": 550,
+      "conf": 0.896,
       "cls": 20,
       "text": null,
       "ambiguous": true
@@ -241,11 +241,11 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 489,
-      "y1": 549,
-      "x2": 705,
-      "y2": 590,
-      "conf": 0.896,
+      "x1": 495,
+      "y1": 555,
+      "x2": 710,
+      "y2": 597,
+      "conf": 0.892,
       "cls": 5,
       "text": "00 22 752718",
       "ambiguous": false
@@ -255,11 +255,11 @@
       "label": "Living_region_ru",
       "display": "Place of residence",
       "kind": "text",
-      "x1": 489,
-      "y1": 591,
-      "x2": 792,
-      "y2": 634,
-      "conf": 0.896,
+      "x1": 493,
+      "y1": 598,
+      "x2": 796,
+      "y2": 641,
+      "conf": 0.895,
       "cls": 15,
       "text": "ТЮМЕНСКАЯ ОБЛ.",
       "ambiguous": false
@@ -269,11 +269,11 @@
       "label": "Living_region_en",
       "display": "Place of residence",
       "kind": "text",
-      "x1": 488,
-      "y1": 628,
-      "x2": 765,
-      "y2": 664,
-      "conf": 0.892,
+      "x1": 495,
+      "y1": 635,
+      "x2": 768,
+      "y2": 670,
+      "conf": 0.864,
       "cls": 16,
       "text": "TIUMENSKAIA OBL.",
       "ambiguous": false
@@ -283,11 +283,11 @@
       "label": "Signature",
       "display": "Signature",
       "kind": "visual",
-      "x1": 124,
-      "y1": 648,
-      "x2": 300,
-      "y2": 715,
-      "conf": 0.936,
+      "x1": 128,
+      "y1": 655,
+      "x2": 306,
+      "y2": 723,
+      "conf": 0.937,
       "cls": 9,
       "text": null,
       "ambiguous": false
@@ -297,11 +297,11 @@
       "label": "Driver_class",
       "display": "Categories",
       "kind": "text",
-      "x1": 486,
-      "y1": 675,
-      "x2": 535,
-      "y2": 731,
-      "conf": 0.864,
+      "x1": 491,
+      "y1": 683,
+      "x2": 538,
+      "y2": 737,
+      "conf": 0.865,
       "cls": 8,
       "text": "B",
       "ambiguous": false
@@ -313,7 +313,7 @@
       "display": "Last name",
       "value": "ОСИПОВ",
       "script": "ru",
-      "conf": 0.924,
+      "conf": 0.925,
       "box_ids": [
         "b0"
       ]
@@ -323,7 +323,7 @@
       "display": "Last name",
       "value": "OSIPOV",
       "script": "en",
-      "conf": 0.931,
+      "conf": 0.935,
       "box_ids": [
         "b1"
       ]
@@ -333,7 +333,7 @@
       "display": "First name",
       "value": "ОЛЕГ",
       "script": "ru",
-      "conf": 0.869,
+      "conf": 0.897,
       "box_ids": [
         "b4"
       ]
@@ -343,7 +343,7 @@
       "display": "First name",
       "value": "OLEG",
       "script": "en",
-      "conf": 0.896,
+      "conf": 0.912,
       "box_ids": [
         "b6"
       ]
@@ -363,7 +363,7 @@
       "display": "Middle name",
       "value": "GRIGOR'EVICH",
       "script": "en",
-      "conf": 0.898,
+      "conf": 0.904,
       "box_ids": [
         "b5"
       ]
@@ -373,7 +373,7 @@
       "display": "Date of birth",
       "value": "20.12.1993",
       "script": "num",
-      "conf": 0.913,
+      "conf": 0.926,
       "box_ids": [
         "b7"
       ],
@@ -384,7 +384,7 @@
       "display": "Place of birth",
       "value": "ТЮМЕНСКАЯ ОБЛ.",
       "script": "ru",
-      "conf": 0.893,
+      "conf": 0.894,
       "box_ids": [
         "b8"
       ]
@@ -394,7 +394,7 @@
       "display": "Place of birth",
       "value": "TIUMENSKAIA OBLAST'",
       "script": "en",
-      "conf": 0.885,
+      "conf": 0.883,
       "box_ids": [
         "b9"
       ]
@@ -404,7 +404,7 @@
       "display": "Document number",
       "value": "00 22 752718",
       "script": "num",
-      "conf": 0.896,
+      "conf": 0.892,
       "box_ids": [
         "b16"
       ]
@@ -414,7 +414,7 @@
       "display": "Date of issue",
       "value": "28.11.2014",
       "script": "num",
-      "conf": 0.901,
+      "conf": 0.899,
       "box_ids": [
         "b10"
       ],
@@ -425,7 +425,7 @@
       "display": "Valid until",
       "value": "28.11.2024",
       "script": "num",
-      "conf": 0.914,
+      "conf": 0.919,
       "box_ids": [
         "b11"
       ],
@@ -436,7 +436,7 @@
       "display": "Issuing authority",
       "value": "ГИБДД",
       "script": "ru",
-      "conf": 0.903,
+      "conf": 0.907,
       "box_ids": [
         "b12"
       ]
@@ -446,7 +446,7 @@
       "display": "Issuing authority",
       "value": "GIBDD",
       "script": "en",
-      "conf": 0.903,
+      "conf": 0.909,
       "box_ids": [
         "b14"
       ]
@@ -456,7 +456,7 @@
       "display": "Authority code",
       "value": "7289",
       "script": "num",
-      "conf": 0.903,
+      "conf": 0.901,
       "box_ids": [
         "b13",
         "b15"
@@ -467,7 +467,7 @@
       "display": "Place of residence",
       "value": "ТЮМЕНСКАЯ ОБЛ.",
       "script": "ru",
-      "conf": 0.896,
+      "conf": 0.895,
       "box_ids": [
         "b17"
       ]
@@ -477,7 +477,7 @@
       "display": "Place of residence",
       "value": "TIUMENSKAIA OBL.",
       "script": "en",
-      "conf": 0.892,
+      "conf": 0.864,
       "box_ids": [
         "b18"
       ]
@@ -487,7 +487,7 @@
       "display": "Categories",
       "value": "B",
       "script": "ru",
-      "conf": 0.864,
+      "conf": 0.865,
       "box_ids": [
         "b20"
       ]
@@ -496,10 +496,10 @@
   "ocr": {
     "Last_name_ru": "ОСИПОВ",
     "Last_name_en": "OSIPOV",
-    "Middle_name_ru": "ГРИГОРЬЕВИЧ",
     "First_name_ru": "ОЛЕГ",
-    "Middle_name_en": "GRIGOR'EVICH",
+    "Middle_name_ru": "ГРИГОРЬЕВИЧ",
     "First_name_en": "OLEG",
+    "Middle_name_en": "GRIGOR'EVICH",
     "Birth_date": "20.12.1993",
     "Birth_place_ru": "ТЮМЕНСКАЯ ОБЛ.",
     "Birth_place_en": "TIUMENSKAIA OBLAST'",
@@ -521,20 +521,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.0908,
-    "_doctype_angle": 0.0085,
-    "_quality_and_borders": 0.2042,
-    "_glare": 0.0255,
-    "_blur": 0.0308,
-    "_print_spoofing": 0.0087,
-    "_lcd_spoofing": 0.0129,
-    "_doc_detector": 0.2035,
+    "_document_detector": 0.0394,
+    "_doctype_angle": 0.0063,
+    "_quality_and_borders": 0.0918,
+    "_glare": 0.0439,
+    "_blur": 0.0395,
+    "_print_spoofing": 0.0074,
+    "_lcd_spoofing": 0.0093,
+    "_doc_detector": 0.0872,
     "_register_pages": 0.0,
-    "_deskew": 0.0089,
-    "_fields_detector": 0.0855,
-    "_split_words": 0.1452,
-    "_ocr": 0.315,
-    "total": 0.8581
+    "_deskew": 0.0094,
+    "_fields_detector": 0.0822,
+    "_split_words": 0.0072,
+    "_ocr": 0.3597,
+    "total": 0.596
   },
   "address": null
 }

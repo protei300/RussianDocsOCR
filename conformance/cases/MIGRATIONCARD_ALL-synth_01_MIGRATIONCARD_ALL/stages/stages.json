@@ -13,8 +13,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1270,
-        955,
+        1282,
+        959,
         3
       ]
     },
@@ -29,8 +29,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1270,
-        955,
+        1282,
+        959,
         3
       ]
     },
@@ -50,8 +50,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1151,
-        765,
+        1156,
+        763,
         3
       ]
     },
@@ -61,8 +61,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1151,
-        765,
+        1156,
+        763,
         3
       ]
     },
@@ -132,13 +132,13 @@
       "kind": "json"
     },
     {
-      "stage": "words.Stay_from.bbox",
-      "file": "words.Stay_from.bbox.json",
+      "stage": "words.Stay_to.bbox",
+      "file": "words.Stay_to.bbox.json",
       "kind": "json"
     },
     {
-      "stage": "words.Stay_to.bbox",
-      "file": "words.Stay_to.bbox.json",
+      "stage": "words.Stay_from.bbox",
+      "file": "words.Stay_from.bbox.json",
       "kind": "json"
     },
     {
@@ -207,13 +207,13 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.Stay_from.words",
-      "file": "ocr.Stay_from.words.json",
+      "stage": "ocr.Stay_to.words",
+      "file": "ocr.Stay_to.words.json",
       "kind": "json"
     },
     {
-      "stage": "ocr.Stay_to.words",
-      "file": "ocr.Stay_to.words.json",
+      "stage": "ocr.Stay_from.words",
+      "file": "ocr.Stay_from.words.json",
       "kind": "json"
     },
     {

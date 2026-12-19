@@ -13,8 +13,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1013,
-        1384,
+        1015,
+        1389,
         3
       ]
     },
@@ -29,8 +29,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        1013,
-        1384,
+        1015,
+        1389,
         3
       ]
     },
@@ -50,8 +50,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        809,
-        1225,
+        820,
+        1220,
         3
       ]
     },
@@ -61,8 +61,8 @@
       "kind": "digest",
       "dtype": "uint8",
       "shape": [
-        809,
-        1225,
+        820,
+        1220,
         3
       ]
     },
@@ -82,23 +82,23 @@
       "kind": "json"
     },
     {
-      "stage": "words.Middle_name_ru.bbox",
-      "file": "words.Middle_name_ru.bbox.json",
-      "kind": "json"
-    },
-    {
       "stage": "words.First_name_ru.bbox",
       "file": "words.First_name_ru.bbox.json",
       "kind": "json"
     },
     {
-      "stage": "words.Middle_name_en.bbox",
-      "file": "words.Middle_name_en.bbox.json",
+      "stage": "words.Middle_name_ru.bbox",
+      "file": "words.Middle_name_ru.bbox.json",
       "kind": "json"
     },
     {
       "stage": "words.First_name_en.bbox",
       "file": "words.First_name_en.bbox.json",
+      "kind": "json"
+    },
+    {
+      "stage": "words.Middle_name_en.bbox",
+      "file": "words.Middle_name_en.bbox.json",
       "kind": "json"
     },
     {
@@ -177,23 +177,23 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.Middle_name_ru.words",
-      "file": "ocr.Middle_name_ru.words.json",
-      "kind": "json"
-    },
-    {
       "stage": "ocr.First_name_ru.words",
       "file": "ocr.First_name_ru.words.json",
       "kind": "json"
     },
     {
-      "stage": "ocr.Middle_name_en.words",
-      "file": "ocr.Middle_name_en.words.json",
+      "stage": "ocr.Middle_name_ru.words",
+      "file": "ocr.Middle_name_ru.words.json",
       "kind": "json"
     },
     {
       "stage": "ocr.First_name_en.words",
       "file": "ocr.First_name_en.words.json",
+      "kind": "json"
+    },
+    {
+      "stage": "ocr.Middle_name_en.words",
+      "file": "ocr.Middle_name_en.words.json",
       "kind": "json"
     },
     {

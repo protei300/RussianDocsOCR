@@ -2,10 +2,10 @@
   "stage": "deskew.canvas",
   "dtype": "uint8",
   "shape": [
-    995,
-    1415,
+    999,
+    1424,
     3
   ],
-  "sha256": "afcca250b4e7826b1a3fa5dfba20697e1bd8334bad932dcda5877957e47762c3",
+  "sha256": "0a1d62e75ce1478d7a34c9572db7731a3437eaab853c9ad45ae50f91b4e2d7dd",
   "note": "pixels are not committed; regenerate with `python -m conformance.refcli regen --with-pixels` to compare magnitudes"
 }

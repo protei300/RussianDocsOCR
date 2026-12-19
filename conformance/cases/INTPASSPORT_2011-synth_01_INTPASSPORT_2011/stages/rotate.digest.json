@@ -3,9 +3,9 @@
   "dtype": "uint8",
   "shape": [
     1500,
-    1089,
+    1096,
     3
   ],
-  "sha256": "b67300d44d6000e184e7b15b74cb3d1589937a8362278fe6dab21243e2ea170f",
+  "sha256": "1a0b0744ed63b8ced8a6ab4f74a4c769832e93a6222e0f10a344a50e3df6262e",
   "note": "pixels are not committed; regenerate with `python -m conformance.refcli regen --with-pixels` to compare magnitudes"
 }

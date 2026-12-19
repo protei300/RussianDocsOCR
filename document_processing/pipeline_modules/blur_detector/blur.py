@@ -18,10 +18,12 @@ class Blur(BaseModule):
 
     I set 0.9 of the quality level or 10% of blur for let a document passing the quality test
     """
-    def __init__(self, model_format: str = 'ONNX', device='cpu', verbose: bool=False, runtime: str = None):
+    def __init__(self, model_format: str = 'ONNX', device='cpu', verbose: bool=False, runtime: str = None,
+                 intra_op_num_threads: int = None):
         """Initializes the blur detection model."""
         self.model_name = 'Blur'
-        super().__init__(self.model_name, model_format=model_format, device=device, verbose=verbose, runtime=runtime)
+        super().__init__(self.model_name, model_format=model_format, device=device, verbose=verbose, runtime=runtime,
+                         intra_op_num_threads=intra_op_num_threads)
 
     def predict(self, img: Union[str, Path, np.ndarray]) -> dict:
         """Predicts overall blur score for image between 0-1.
@@ -40,19 +42,13 @@ class Blur(BaseModule):
         checker = QualityChecker(self.model, canvas_size)
         image = self.load_img(img)
         quality = checker.check_image_quality(image)
-        # print(quality)
+        return {self.model_name: ('good' if quality > 0.9 else 'bad', quality)}
 
-        # This needs a fix in a future.
-        if quality > 0.9:
-            meta = {
-                self.model_name: ('good', quality)
-            }
-        else:
-            meta = {
-                self.model_name: ('bad', quality)
-            }
-
-        return meta
+    def predict_from_tiles(self, tiles_batch: np.ndarray, coords, img: np.ndarray = None) -> dict:
+        """Predict blur score from pre-packed ``(28, 128, 128, 3)`` quality tiles."""
+        checker = QualityChecker(self.model, (7, 4))
+        quality = checker.check_image_quality(img, precomputed_tiles=(tiles_batch, coords))
+        return {self.model_name: ('good' if quality > 0.9 else 'bad', quality)}
 
     def predict_transform(self, img: Union[str, Path, np.ndarray]) -> dict:
         """Predicts blur and highlights blurred regions.

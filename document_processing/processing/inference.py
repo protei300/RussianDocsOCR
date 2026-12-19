@@ -41,6 +41,7 @@ class ModelInference:
                  device: str = 'gpu',
                  verbose=False,
                  runtime: str = None,
+                 intra_op_num_threads: int = None,
                  ):
         """
         Initializes the ModelInference class.
@@ -54,10 +55,15 @@ class ModelInference:
             extension. OpenVINO reads .onnx directly, so its model.json points
             at the ONNX artifact and names the runtime explicitly instead of
             shipping a second copy of the weights under a .ir extension.
+          intra_op_num_threads (int): Optional ONNX Runtime intra-op thread
+            limit (sets inter_op_num_threads=1 alongside it). Useful for tiny
+            models run concurrently with heavier sessions to prevent thread
+            oversubscription.
         """
 
         self.device = device
         self.verbose = verbose
+        self.intra_op_num_threads = intra_op_num_threads
         runtime = (runtime or '').lower()
 
         # Concurrent Run() on ONE CUDA session wedges the GPU: reproduced by
@@ -122,7 +128,14 @@ class ModelInference:
             providers = ['CUDAExecutionProvider', 'CPUExecutionProvider']
         else:
             providers = ['CPUExecutionProvider', ]
-        self.model = self.ort.InferenceSession(onnx_model_path, providers=providers)
+        sess_options = None
+        if self.intra_op_num_threads is not None:
+            sess_options = self.ort.SessionOptions()
+            sess_options.intra_op_num_threads = int(self.intra_op_num_threads)
+            sess_options.inter_op_num_threads = 1
+        self.model = self.ort.InferenceSession(
+            onnx_model_path, sess_options=sess_options, providers=providers
+        )
         self._check_onnx_provider()
         inputs = self.model.get_inputs()
         self._onnx_inputs = [(inp.name, _np_dtype_for(inp)) for inp in inputs]
