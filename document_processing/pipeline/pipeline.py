@@ -31,8 +31,8 @@ from .input_guard import validate_encoded_header, validate_image_array
 from .mrz_reading import MrzReadingStage
 from .pages import PagesStage, _segments_payload, is_spread_doctype
 from .quality import QualityStage
-from .quality_gate import (DEFAULT_QUALITY_GATE_MODE, evaluate_quality_gate,
-                           normalize_quality_gate_mode)
+from .quality_gate import (DEFAULT_QUALITY_GATE_MODE, apply_field_glare_check,
+                           evaluate_quality_gate, normalize_quality_gate_mode)
 from .reading import ReadingStage
 from .stamps import StampsStage
 # The options, the results and pair_sides used to live in this module, and the
@@ -724,11 +724,13 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
 
         # Layer B document suitability gate (calibrated on real docs + degradations)
         quality_gate = normalize_quality_gate_mode(quality_gate)
+        qn_glare_map = None
         if quality_gate != 'off':
             qn_out = None
             qn_model = getattr(self, 'quality_net', None)
             if qn_model is not None and img is not None:
-                qn_out = self._run_quality_net(img)
+                qn_out = qn_model.predict(img, include_maps=True)
+                qn_glare_map = qn_out.pop('_glare_map', None) if isinstance(qn_out, dict) else None
                 self.results._meta_results['QualityNet'] = qn_out
             gate_result = evaluate_quality_gate(
                 doc_img=img,
@@ -751,7 +753,16 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
             rotate_licence = self.ocr_options.needs_licence_rotation
             self._model_call(self._fields_detector, img, rotate_licence=rotate_licence)
             text_fields = self.results.text_fields_meta
-            self._emit('fields.bbox', text_fields.get('bbox') if text_fields else None)
+            bboxes = text_fields.get('bbox') if text_fields else None
+            if quality_gate != 'off':
+                apply_field_glare_check(
+                    self.results._meta_results.get('QualityGate'),
+                    img,
+                    bboxes,
+                    glare_map=qn_glare_map,
+                    doc_type=self.results.doctype,
+                )
+            self._emit('fields.bbox', bboxes)
         else:
             return self.results
 

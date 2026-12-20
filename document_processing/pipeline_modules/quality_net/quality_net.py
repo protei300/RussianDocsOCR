@@ -79,6 +79,8 @@ def summarize_quality_net_outputs(
     spatial_map: np.ndarray,
     global_risk: np.ndarray,
     valid_grid: np.ndarray,
+    *,
+    include_maps: bool = False,
 ) -> Dict[str, Any]:
     """Summarize raw ONNX tensors into calibrated scalar quality metrics."""
     info = spatial_map[0, 0]
@@ -91,7 +93,7 @@ def summarize_quality_net_outputs(
 
     b_vals = bmap[v_info]
     g_vals = gmap[v_info]
-    return {
+    out: Dict[str, Any] = {
         "valid": True,
         "blur_risk": round(float(global_risk[0, 0]), 4),
         "glare_risk": round(float(global_risk[0, 1]), 4),
@@ -101,6 +103,9 @@ def summarize_quality_net_outputs(
         "glare_p95": round(float(np.percentile(g_vals, 95)), 4),
         "info_cells": int(v_info.sum()),
     }
+    if include_maps:
+        out["_glare_map"] = np.asarray(gmap, dtype=np.float32).copy()
+    return out
 
 
 class QualityNet:
@@ -138,10 +143,17 @@ class QualityNet:
         self.session = ort.InferenceSession(str(self.model_path), sess_options=so, providers=providers)
         self._input_name = self.session.get_inputs()[0].name
 
-    def predict(self, doc_img: Optional[np.ndarray]) -> Dict[str, Any]:
+    def predict(
+        self,
+        doc_img: Optional[np.ndarray],
+        *,
+        include_maps: bool = False,
+    ) -> Dict[str, Any]:
         """Evaluate rectified RGB document image for blur and glare."""
         if doc_img is None or not isinstance(doc_img, np.ndarray) or doc_img.size == 0 or doc_img.ndim < 2:
             return {"valid": False}
         tensor, valid = preprocess_quality_net(doc_img)
         spatial_map, global_risk = self.session.run(None, {self._input_name: tensor})
-        return summarize_quality_net_outputs(spatial_map, global_risk, valid)
+        return summarize_quality_net_outputs(
+            spatial_map, global_risk, valid, include_maps=include_maps
+        )

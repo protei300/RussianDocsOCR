@@ -507,3 +507,148 @@ def test_quality_net_onnx_runtime_smoke():
     assert out_blur["blur_risk"] > out_sharp["blur_risk"] + 0.30
     assert out_sharp["blur_risk"] < 0.25
 
+
+def test_field_aware_glare_catches_localized_surname_glare_with_negative_controls():
+    from document_processing.pipeline.quality_gate import apply_field_glare_check
+
+    base = _sharp_doc_rgb(1000, 700)
+    # Normal phone photo brightness (~190) so white-paper guard (< 215) permits clip248
+    base = np.clip(base.astype(np.float32) * 0.85, 0, 255).astype(np.uint8)
+    surname_box = [420.0, 260.0, 660.0, 310.0, 0.96, 1, "Last_name_ru"]
+    face_box = [40.0, 120.0, 240.0, 380.0, 0.99, 0, "Face"]
+    clean_qn = {
+        "valid": True, "blur_risk": 0.02, "blur_p90": 0.05,
+        "glare_risk": 0.04, "glare_max": 0.65, "info_cells": 250,
+    }
+
+    # Positive control 1: localized white specular spot directly on Last_name_ru
+    glared = base.copy()
+    glared[260:310, 460:590] = 255  # ~54% of Last_name_ru blown out
+    gate_pos = evaluate_quality_gate(
+        doc_img=glared, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.97, quality_net=clean_qn, mode="warn",
+    )
+    assert gate_pos["status"] == "pass"  # Global glare_max=0.65 < 0.82 missed it before field check
+    apply_field_glare_check(gate_pos, glared, [face_box, surname_box])
+    assert gate_pos["status"] == "warn"
+    assert _reason_map(gate_pos)["glare"]["severity"] == "warn"
+    assert gate_pos["metrics"]["glared_fields"] == ["Last_name_ru"]
+    assert gate_pos["metrics"]["field_clip248_max"] >= 0.40
+
+    # Negative control 1: identical specular spot on empty margin / Face (outside text boxes)
+    harmless = base.copy()
+    harmless[150:220, 80:180] = 255  # Inside Face, NOT a text field
+    gate_neg = evaluate_quality_gate(
+        doc_img=harmless, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.97, quality_net=clean_qn, mode="warn",
+    )
+    apply_field_glare_check(gate_neg, harmless, [face_box, surname_box])
+    assert gate_neg["status"] == "pass"
+    assert gate_neg["metrics"]["glared_fields"] == []
+
+    # Negative control 2: bright white-paper scan (photo_median >= 215) must NOT trigger clip248
+    white_scan = np.full((700, 1000, 3), 252, dtype=np.uint8)
+    for y in range(60, 640, 48):
+        cv2.rectangle(white_scan, (40, y), (960, y + 6), (25, 25, 25), -1)
+    gate_white = evaluate_quality_gate(
+        doc_img=white_scan, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.97, quality_net=clean_qn, mode="warn",
+    )
+    assert gate_white["metrics"]["photo_median"] >= 215.0
+    apply_field_glare_check(gate_white, white_scan, [surname_box])
+    assert gate_white["metrics"]["glared_fields"] == []
+    assert "glare" not in _reason_map(gate_white)
+
+    # Positive control 2: soft glare haze caught via 32x32 QualityNet glare_map (>= 0.48)
+    gmap = np.zeros((32, 32), dtype=np.float32)
+    # Map center of surname_box (x=540, y=285) on 1000x700 -> scale=0.512 -> (276, 146) -> cell (9, 17)
+    gmap[9, 17] = 0.62
+    gate_map = evaluate_quality_gate(
+        doc_img=base, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.97, quality_net=clean_qn, mode="warn",
+    )
+    apply_field_glare_check(gate_map, base, [surname_box], glare_map=gmap)
+    assert gate_map["status"] == "warn"
+    assert gate_map["metrics"]["glared_fields"] == ["Last_name_ru"]
+    assert gate_map["metrics"]["field_glare_max"] == pytest.approx(0.62, abs=1e-3)
+
+
+def test_field_erasing_glare_catches_missing_surname_and_specular_hotspot():
+    """Real phone bug: intense glare wipes Last_name_ru so TextFieldsDetector drops the box."""
+    from document_processing.pipeline.quality_gate import apply_field_glare_check
+
+    base = _sharp_doc_rgb(1000, 700)
+    base = np.clip(base.astype(np.float32) * 0.80, 0, 255).astype(np.uint8)  # photo_median ~175
+    face_box = [40.0, 120.0, 240.0, 380.0, 0.99, 0, "Face"]
+    other_fields = [
+        face_box,
+        [420.0, 330.0, 640.0, 375.0, 0.96, 2, "First_name_ru"],
+        [420.0, 410.0, 620.0, 450.0, 0.95, 3, "Birth_date"],
+        [860.0, 140.0, 910.0, 460.0, 0.97, 4, "Licence_number"],
+    ]
+    all_fields = other_fields + [[420.0, 260.0, 660.0, 310.0, 0.96, 1, "Last_name_ru"]]
+    clean_qn = {
+        "valid": True, "blur_risk": 0.01, "blur_p90": 0.04,
+        "glare_risk": 0.02, "glare_max": 0.28, "info_cells": 250,
+    }
+    low_gmap = np.full((32, 32), 0.15, dtype=np.float32)
+
+    # Positive 1: HDR-compressed glare (240, NOT 255!) erases Last_name_ru -> box is missing
+    wiped = base.copy()
+    wiped[255:310, 440:620] = 240  # 55x180 = 9900 px = 1.4% of 700k doc, diff ~65
+    gate_wiped = evaluate_quality_gate(
+        doc_img=wiped, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.98, quality_net=clean_qn, mode="warn",
+    )
+    assert gate_wiped["status"] == "pass"
+    apply_field_glare_check(
+        gate_wiped, wiped, other_fields, glare_map=low_gmap, doc_type="INTPASSPORT_2011",
+    )
+    assert gate_wiped["status"] == "warn"
+    assert _reason_map(gate_wiped)["glare"]["severity"] == "warn"
+    assert gate_wiped["metrics"]["glared_fields"] == []
+    assert gate_wiped["metrics"]["glare_missing_fields"] == ["Last_name_ru"]
+    assert gate_wiped["metrics"]["specular_spot_frac"] >= 0.01
+
+    # Positive 2: Strong hotspot confirmed by QualityNet (>= 0.45) warns even when all fields exist
+    hot_gmap = low_gmap.copy()
+    hot_gmap[8:11, 14:20] = 0.60
+    gate_spot = evaluate_quality_gate(
+        doc_img=wiped, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.98, quality_net=clean_qn, mode="warn",
+    )
+    apply_field_glare_check(
+        gate_spot, wiped, all_fields, glare_map=hot_gmap, doc_type="INTPASSPORT_2011",
+    )
+    assert gate_spot["status"] == "warn"
+    assert _reason_map(gate_spot)["glare"]["severity"] == "warn"
+    assert gate_spot["metrics"]["specular_spot_qn"] >= 0.55
+
+    # Negative 1: Missing Last_name_ru WITHOUT glare (no spot, low inner glare_map) stays pass
+    gate_no_glare = evaluate_quality_gate(
+        doc_img=base, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.98, quality_net=clean_qn, mode="warn",
+    )
+    apply_field_glare_check(
+        gate_no_glare, base, other_fields, glare_map=low_gmap, doc_type="INTPASSPORT_2011",
+    )
+    assert gate_no_glare["status"] == "pass"
+    assert gate_no_glare["metrics"]["glare_missing_fields"] == []
+
+    # Negative 2: Bright spot + QualityNet peak inside Face + all required fields present stays pass
+    face_glare = base.copy()
+    face_glare[150:260, 80:190] = 255
+    face_gmap = low_gmap.copy()
+    face_gmap[5:8, 2:6] = 0.70  # inside Face (x=40..240, y=120..380)
+    gate_face = evaluate_quality_gate(
+        doc_img=face_glare, frame_shape=(700, 1000), document_box=[0, 0, 1000, 700],
+        doc_conf=0.98, quality_net=clean_qn, mode="warn",
+    )
+    apply_field_glare_check(
+        gate_face, face_glare, all_fields, glare_map=face_gmap, doc_type="INTPASSPORT_2011",
+    )
+    assert gate_face["status"] == "pass"
+    assert gate_face["metrics"]["specular_spot_frac"] == 0.0
+
+
+

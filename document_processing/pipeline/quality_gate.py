@@ -59,6 +59,18 @@ class QualityGateThresholds:
     qn_blur_p90_warn: float = 0.32
     qn_glare_warn: float = 0.72
     qn_glare_max_warn: float = 0.82
+    # Localized field-aware & specular-spot glare thresholds (calibrated on samples/ + Passports_Damir)
+    qn_field_glare_warn: float = 0.48
+    field_clip248_warn: float = 0.25
+    field_clip_white_paper_median_guard: float = 215.0
+    specular_spot_min_gray: float = 235.0
+    specular_spot_median_delta: float = 35.0
+    specular_spot_frac_warn: float = 0.003
+    specular_spot_diff_warn: float = 45.0
+    specular_spot_qn_warn: float = 0.45
+    missing_field_spot_frac_warn: float = 0.002
+    missing_field_spot_diff_warn: float = 30.0
+    missing_field_inner_qn_warn: float = 0.45
 
     reblur_median_reject: float = 0.28
     reblur_median_warn: float = 0.37
@@ -523,3 +535,281 @@ def evaluate_quality_gate(
         "reasons": reasons,
         "metrics": metrics,
     }
+
+
+NON_TEXT_FIELD_LABELS = frozenset({"Face", "Signature", "Stamp", "CoatOfArms"})
+SPECULAR_EXCLUDE_LABELS = frozenset({"Face", "CoatOfArms", "Stamp"})
+
+# Core identifying fields expected on clean full-document scans. If one disappears
+# alongside a localized specular hotspot or inner QualityNet glare peak, it is a
+# strong indicator that glare erased the field before TextFieldsDetector could see it.
+REQUIRED_FIELDS_BY_PREFIX: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("INTPASSPORT_", ("Last_name_ru", "First_name_ru", "Birth_date", "Licence_number")),
+    ("EXTPASSPORT", ("Last_name_ru", "First_name_ru", "Birth_date", "Licence_number")),
+    ("DL_", ("Last_name_ru", "First_name_ru", "Birth_date", "Licence_number")),
+    ("SNILS_", ("Last_name_ru", "First_name_ru", "Licence_number")),
+    ("STS_", ("Licence_number", "Reg_number")),
+)
+
+
+def _required_fields_for_doctype(doc_type: Optional[str]) -> Tuple[str, ...]:
+    if not doc_type:
+        return ()
+    dt = str(doc_type)
+    if dt.startswith("INTPASSPORTADDR"):
+        return ()
+    for prefix, fields in REQUIRED_FIELDS_BY_PREFIX:
+        if dt.startswith(prefix):
+            return fields
+    return ()
+
+
+def _hist_median_u8(values: np.ndarray) -> float:
+    """Exact median of a non-empty uint8 1D array using a 256-bin histogram (O(N), zero sort)."""
+    n = int(values.size)
+    if n == 0:
+        return 0.0
+    hist = np.bincount(values, minlength=256)
+    half_lo = (n - 1) // 2
+    half_hi = n // 2
+    acc = 0
+    v_lo = 0
+    v_hi = 0
+    found_lo = False
+    for b in range(256):
+        acc += int(hist[b])
+        if not found_lo and acc > half_lo:
+            v_lo = b
+            found_lo = True
+        if acc > half_hi:
+            v_hi = b
+            break
+    return 0.5 * (v_lo + v_hi)
+
+
+def apply_field_glare_check(
+    gate_result: Optional[Dict[str, Any]],
+    doc_img: Optional[np.ndarray],
+    text_bboxes: Optional[Sequence[Sequence[Any]]],
+    *,
+    glare_map: Optional[np.ndarray] = None,
+    doc_type: Optional[str] = None,
+    thresholds: QualityGateThresholds = DEFAULT_THRESHOLDS,
+) -> Optional[Dict[str, Any]]:
+    """Project localized glare signals onto text fields and detect field-erasing specular spots.
+
+    Runs after TextFieldsDetector without extra model calls:
+    1. Projects the 32x32 QualityNet glare map (``>= 0.48``) and full-res saturation
+       (``gray >= 248``, ``>= 0.25`` when ``photo_median < 215``) onto detected text boxes.
+    2. Detects connected specular hotspots (``gray >= max(235, photo_median + 35)``) inside
+       the inner document area (excluding outer 5% border and Face/CoatOfArms/Stamp):
+       - Strong hotspot confirmed by QualityNet (``frac >= 0.003``, ``diff >= 45``, ``qn >= 0.45``)
+         warns even when glare erased a field completely so no text box was detected.
+       - Missing required field for ``doc_type`` combined with either a localized hotspot
+         (``frac >= 0.002``, ``diff >= 30``) or inner QualityNet glare peak (``>= 0.45``)
+         warns and reports the missing field(s) in ``glare_missing_fields``.
+    """
+    if gate_result is None or doc_img is None or not isinstance(doc_img, np.ndarray):
+        return gate_result
+    if doc_img.size == 0 or doc_img.ndim < 2:
+        return gate_result
+
+    h, w = int(doc_img.shape[0]), int(doc_img.shape[1])
+    if h <= 0 or w <= 0:
+        return gate_result
+
+    bboxes = text_bboxes or ()
+    metrics = gate_result.get("metrics") or {}
+    p_med = metrics.get("photo_median")
+    allow_clip = p_med is not None and float(p_med) < thresholds.field_clip_white_paper_median_guard
+
+    gray = None
+    if allow_clip:
+        if doc_img.ndim == 2:
+            gray = doc_img
+        elif doc_img.shape[2] == 1:
+            gray = doc_img[:, :, 0]
+        elif doc_img.shape[2] == 4:
+            gray = cv2.cvtColor(doc_img, cv2.COLOR_RGBA2GRAY)
+        else:
+            gray = cv2.cvtColor(doc_img, cv2.COLOR_RGB2GRAY)
+    gmap = None
+    if glare_map is not None:
+        arr = np.asarray(glare_map, dtype=np.float32)
+        if arr.shape == (32, 32):
+            gmap = arr
+
+    scale = min(1.0, 512.0 / float(max(h, w)))
+    max_field_qn = 0.0
+    max_field_clip = 0.0
+    glared_fields: List[str] = []
+    seen_fields: set[str] = set()
+    detected_labels: set[str] = set()
+    excluded_rects: List[Tuple[int, int, int, int]] = []
+
+    for row in bboxes:
+        if len(row) < 7:
+            continue
+        label = str(row[6])
+        if not label:
+            continue
+        detected_labels.add(label)
+
+        x1_f, y1_f, x2_f, y2_f = float(row[0]), float(row[1]), float(row[2]), float(row[3])
+        if x2_f <= x1_f or y2_f <= y1_f:
+            continue
+
+        if label in SPECULAR_EXCLUDE_LABELS:
+            ex1 = max(0, min(w - 1, int(round(x1_f))))
+            ey1 = max(0, min(h - 1, int(round(y1_f))))
+            ex2 = max(ex1 + 1, min(w, int(round(x2_f))))
+            ey2 = max(ey1 + 1, min(h, int(round(y2_f))))
+            excluded_rects.append((ex1, ey1, ex2, ey2))
+
+        if label in NON_TEXT_FIELD_LABELS:
+            continue
+
+        qn_val = 0.0
+        if gmap is not None:
+            gx1 = max(0, min(31, int(math.floor(x1_f * scale / 16.0))))
+            gy1 = max(0, min(31, int(math.floor(y1_f * scale / 16.0))))
+            gx2 = max(gx1, min(31, int(math.floor(max(x1_f, x2_f - 1e-3) * scale / 16.0))))
+            gy2 = max(gy1, min(31, int(math.floor(max(y1_f, y2_f - 1e-3) * scale / 16.0))))
+            qn_val = float(gmap[gy1 : gy2 + 1, gx1 : gx2 + 1].max())
+            if qn_val > max_field_qn:
+                max_field_qn = qn_val
+
+        clip_val = 0.0
+        if gray is not None:
+            ix1 = max(0, min(w - 1, int(round(x1_f))))
+            iy1 = max(0, min(h - 1, int(round(y1_f))))
+            ix2 = max(ix1 + 1, min(w, int(round(x2_f))))
+            iy2 = max(iy1 + 1, min(h, int(round(y2_f))))
+            patch = gray[iy1:iy2, ix1:ix2]
+            if patch.size > 0:
+                clip_val = float((patch >= 248).mean())
+                if clip_val > max_field_clip:
+                    max_field_clip = clip_val
+
+        if qn_val >= thresholds.qn_field_glare_warn or clip_val >= thresholds.field_clip248_warn:
+            if label not in seen_fields:
+                seen_fields.add(label)
+                glared_fields.append(label)
+
+    # --- Step 2: Box-independent specular hotspot & inner QualityNet glare peak ---
+    spot_frac = 0.0
+    spot_qn = 0.0
+    spot_diff = 0.0
+    if gray is not None and p_med is not None:
+        my = max(1, int(round(h * 0.05)))
+        mx = max(1, int(round(w * 0.05)))
+        if h > 2 * my and w > 2 * mx:
+            sat_thr = max(
+                thresholds.specular_spot_min_gray,
+                float(p_med) + thresholds.specular_spot_median_delta,
+            )
+            sat = (gray >= sat_thr).astype(np.uint8)
+            sat[:my, :] = 0
+            sat[h - my :, :] = 0
+            sat[:, :mx] = 0
+            sat[:, w - mx :] = 0
+            for ex1, ey1, ex2, ey2 in excluded_rects:
+                sat[ey1:ey2, ex1:ex2] = 0
+
+            n_labels, _, stats, _ = cv2.connectedComponentsWithStats(sat, connectivity=8)
+            doc_area = float(h * w)
+            best_idx = -1
+            best_area = 0
+            for i in range(1, int(n_labels)):
+                area = int(stats[i, cv2.CC_STAT_AREA])
+                if area > best_area:
+                    best_area = area
+                    best_idx = i
+            if best_idx > 0 and best_area > 0:
+                spot_frac = float(best_area) / doc_area
+                bx = int(stats[best_idx, cv2.CC_STAT_LEFT])
+                by = int(stats[best_idx, cv2.CC_STAT_TOP])
+                bw = int(stats[best_idx, cv2.CC_STAT_WIDTH])
+                bh = int(stats[best_idx, cv2.CC_STAT_HEIGHT])
+                if gmap is not None:
+                    gx1 = max(0, min(31, int(math.floor(bx * scale / 16.0))))
+                    gy1 = max(0, min(31, int(math.floor(by * scale / 16.0))))
+                    gx2 = max(gx1, min(31, int(math.floor(max(bx, bx + bw - 1) * scale / 16.0))))
+                    gy2 = max(gy1, min(31, int(math.floor(max(by, by + bh - 1) * scale / 16.0))))
+                    spot_qn = float(gmap[gy1 : gy2 + 1, gx1 : gx2 + 1].max())
+                px1 = max(0, bx - bw)
+                py1 = max(0, by - bh)
+                px2 = min(w, bx + 2 * bw)
+                py2 = min(h, by + 2 * bh)
+                ring_gray = gray[py1:py2, px1:px2]
+                ring_sat = sat[py1:py2, px1:px2]
+                bg = ring_gray[ring_sat == 0]
+                fg_patch = gray[by : by + bh, bx : bx + bw]
+                fg_mask = sat[by : by + bh, bx : bx + bw]
+                fg = fg_patch[fg_mask > 0]
+                if bg.size > 0 and fg.size > 0:
+                    spot_diff = float(fg.mean()) - _hist_median_u8(bg)
+
+    inner_qn_max = 0.0
+    if gmap is not None:
+        vh = min(32, max(1, int(round(h * scale / 16.0))))
+        vw = min(32, max(1, int(round(w * scale / 16.0))))
+        y0, y1 = (1, vh - 1) if vh >= 6 else (0, vh)
+        x0, x1 = (1, vw - 1) if vw >= 6 else (0, vw)
+        for gy in range(y0, y1):
+            cy_doc = (gy + 0.5) * 16.0 / scale
+            for gx in range(x0, x1):
+                cx_doc = (gx + 0.5) * 16.0 / scale
+                if any(ex1 <= cx_doc <= ex2 and ey1 <= cy_doc <= ey2 for ex1, ey1, ex2, ey2 in excluded_rects):
+                    continue
+                v = float(gmap[gy, gx])
+                if v > inner_qn_max:
+                    inner_qn_max = v
+
+    # --- Step 3: Missing required fields check ---
+    req_fields = _required_fields_for_doctype(doc_type)
+    missing_req = [f for f in req_fields if f not in detected_labels] if req_fields else []
+
+    strong_spot_warn = (
+        spot_frac >= thresholds.specular_spot_frac_warn
+        and spot_diff >= thresholds.specular_spot_diff_warn
+        and spot_qn >= thresholds.specular_spot_qn_warn
+    )
+    missing_field_glare_warn = bool(missing_req) and (
+        (
+            spot_frac >= thresholds.missing_field_spot_frac_warn
+            and spot_diff >= thresholds.missing_field_spot_diff_warn
+        )
+        or inner_qn_max >= thresholds.missing_field_inner_qn_warn
+    )
+    glare_missing_fields = list(missing_req) if missing_field_glare_warn else []
+
+    metrics["field_glare_max"] = round(max_field_qn, 4) if gmap is not None else None
+    metrics["field_clip248_max"] = round(max_field_clip, 4) if gray is not None else None
+    metrics["glared_fields"] = glared_fields
+    metrics["specular_spot_frac"] = round(spot_frac, 5) if gray is not None else None
+    metrics["specular_spot_qn"] = round(spot_qn, 4) if (gray is not None and gmap is not None) else None
+    metrics["specular_spot_diff"] = round(spot_diff, 1) if gray is not None else None
+    metrics["inner_glare_max"] = round(inner_qn_max, 4) if gmap is not None else None
+    metrics["glare_missing_fields"] = glare_missing_fields
+
+    if glared_fields or strong_spot_warn or missing_field_glare_warn:
+        reasons = gate_result.get("reasons") or []
+        has_glare = any(r.get("code") == "glare" for r in reasons)
+        if not has_glare:
+            if glared_fields:
+                if max_field_clip >= thresholds.field_clip248_warn and max_field_qn < thresholds.qn_field_glare_warn:
+                    reasons.append(_reason("glare", "warn", max_field_clip, thresholds.field_clip248_warn))
+                else:
+                    reasons.append(_reason("glare", "warn", max_field_qn, thresholds.qn_field_glare_warn))
+            elif strong_spot_warn:
+                reasons.append(_reason("glare", "warn", spot_qn, thresholds.specular_spot_qn_warn))
+            elif inner_qn_max >= thresholds.missing_field_inner_qn_warn:
+                reasons.append(_reason("glare", "warn", inner_qn_max, thresholds.missing_field_inner_qn_warn))
+            else:
+                reasons.append(_reason("glare", "warn", spot_frac, thresholds.missing_field_spot_frac_warn))
+            gate_result["reasons"] = reasons
+        if gate_result.get("status") == "pass":
+            gate_result["status"] = "warn"
+
+    return gate_result
