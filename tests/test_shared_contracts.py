@@ -10,12 +10,12 @@ Verifies two orthogonal properties without PII:
 from __future__ import annotations
 
 import json
+import struct
 from pathlib import Path
 
 import cv2
 import numpy as np
 import pytest
-from PIL import Image as PilImage
 
 from document_processing.pipeline.input_guard import validate_encoded_header
 from document_processing.pipeline.pipeline import Pipeline
@@ -122,6 +122,22 @@ def test_adversarial_image_channels_and_dimensions_torture():
         assert np.isfinite(tensor).all(), f"{label}: non-finite values in QualityNet tensor"
 
 
+def _inject_exif_orientation(jpeg_bytes: bytes, orientation: int) -> bytes:
+    """Inject a minimal valid EXIF APP1 segment with Orientation tag (0x0112)."""
+    assert jpeg_bytes[:2] == b"\xff\xd8"
+    # Little-endian TIFF header + 1 IFD0 entry (Tag 0x0112, SHORT=3, Count=1, Value=orientation)
+    tiff = (
+        b"II"
+        + struct.pack("<HI", 42, 8)
+        + struct.pack("<H", 1)
+        + struct.pack("<HHII", 0x0112, 3, 1, orientation)
+        + struct.pack("<I", 0)
+    )
+    payload = b"Exif\x00\x00" + tiff
+    app1 = b"\xff\xe1" + struct.pack(">H", len(payload) + 2) + payload
+    return jpeg_bytes[:2] + app1 + jpeg_bytes[2:]
+
+
 def test_exif_orientations_and_corrupt_bytes_through_real_decoder(tmp_path):
     """Real encoded EXIF JPEG (orientations 1, 3, 6, 8) and corrupt bytes through Pipeline._load_image."""
     # Asymmetric corner marker image (180w x 120h):
@@ -131,6 +147,9 @@ def test_exif_orientations_and_corrupt_bytes_through_real_decoder(tmp_path):
     img[:40, 120:] = [0, 255, 0]
     img[80:, :60] = [0, 0, 255]
     img[80:, 120:] = [255, 255, 0]
+    ok, enc = cv2.imencode(".jpg", cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [int(cv2.IMWRITE_JPEG_QUALITY), 95])
+    assert ok
+    base_jpeg = enc.tobytes()
 
     # Minimal Pipeline stub to invoke the real _load_image implementation without loading weights
     class _StubResults:
@@ -145,12 +164,9 @@ def test_exif_orientations_and_corrupt_bytes_through_real_decoder(tmp_path):
     expected_shapes = {1: (120, 180, 3), 3: (120, 180, 3), 6: (180, 120, 3), 8: (180, 120, 3)}
     for orient, exp_shape in expected_shapes.items():
         p = tmp_path / f"exif_{orient}.jpg"
-        pil = PilImage.fromarray(img, mode="RGB")
-        exif = pil.getexif()
-        exif[274] = orient  # EXIF Orientation tag
-        pil.save(p, format="JPEG", quality=95, exif=exif.tobytes())
+        raw = _inject_exif_orientation(base_jpeg, orient)
+        p.write_bytes(raw)
 
-        raw = p.read_bytes()
         header_dims = validate_encoded_header(raw)
         assert header_dims == (180, 120), f"orient={orient}: raw header dims {header_dims}"
 
