@@ -10,6 +10,7 @@ Blur: models\Blur
 Glare: models\Glare
 LCDSpoofing: models\LCDSpoofing
 PrintSpoofing: models\PrintSpoofing
+QualityNet: models\QualityNet
 WordsDetector: models\Words
 OCRLatinAccurate: models\OCR\latin_accurate
 OCRLatinFast: models\OCR\latin_fast

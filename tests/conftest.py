@@ -27,3 +27,14 @@ def _release_models_after_each_module():
     yield
     gc.collect()
 
+
+def required_samples(directory, pattern: str = "*"):
+    """Return sorted matching files or fail loudly if empty.
+
+    Prevents silent green passes when a glob matches zero fixtures.
+    """
+    base = Path(directory)
+    files = sorted(p for p in base.glob(pattern) if p.is_file())
+    assert files, f"No required test fixtures matched {base}/{pattern}"
+    return files
+

@@ -109,33 +109,12 @@ def test_doc_too_small_thresholds(box, expected_sev):
         assert gate["stopped"] is (expected_sev == "reject")
 
 
-def test_blur_recalibrated_coef_and_laplacian_fallback():
+def test_blur_physical_reblur_replaces_legacy_v4_reject():
     sharp = _sharp_doc_rgb()
 
-    # Legacy Blur='bad' range (0.60..0.90) must pass Layer B (cuts 23% false rejects)
+    # Stage A+B invariant: a sharp document MUST PASS even when legacy Blur v4 reports 0.12
+    # (prevents the Damir #033/#034/#085 false rejects where Blur v4 collapsed to Background).
     gate_ok = evaluate_quality_gate(
-        doc_img=sharp,
-        frame_shape=(1000, 1400),
-        document_box=[50, 50, 1050, 750],
-        doc_conf=0.95,
-        quality_scores={"Blur": 0.65, "Glare": 0.0},
-    )
-    assert gate_ok["status"] == "pass"
-
-    # Warn band: blur_coef in [0.20, 0.50)
-    gate_warn = evaluate_quality_gate(
-        doc_img=sharp,
-        frame_shape=(1000, 1400),
-        document_box=[50, 50, 1050, 750],
-        doc_conf=0.95,
-        quality_scores={"Blur": 0.35, "Glare": 0.0},
-        mode="reject",
-    )
-    assert _reason_map(gate_warn)["blur"]["severity"] == "warn"
-    assert gate_warn["stopped"] is False
-
-    # Reject band via neural blur_coef < 0.20
-    gate_rej = evaluate_quality_gate(
         doc_img=sharp,
         frame_shape=(1000, 1400),
         document_box=[50, 50, 1050, 750],
@@ -143,12 +122,15 @@ def test_blur_recalibrated_coef_and_laplacian_fallback():
         quality_scores={"Blur": 0.12, "Glare": 0.0},
         mode="reject",
     )
-    assert _reason_map(gate_rej)["blur"]["severity"] == "reject"
-    assert gate_rej["stopped"] is True
+    assert gate_ok["status"] == "pass"
+    assert gate_ok["stopped"] is False
+    assert gate_ok["metrics"]["blur_coef"] == pytest.approx(0.12)
+    assert gate_ok["metrics"]["support_cells"] >= 10
+    assert gate_ok["metrics"]["q_reblur_median"] > 0.40
 
-    # Reject via Laplacian fallback when blur_coef is absent on heavily blurred image
+    # Heavy global defocus -> reject via deterministic Reblur / Laplacian even with no neural scores
     heavy_blur = cv2.GaussianBlur(sharp, (0, 0), sigmaX=7.0)
-    gate_lap = evaluate_quality_gate(
+    gate_rej = evaluate_quality_gate(
         doc_img=heavy_blur,
         frame_shape=(1000, 1400),
         document_box=[50, 50, 1050, 750],
@@ -156,8 +138,38 @@ def test_blur_recalibrated_coef_and_laplacian_fallback():
         quality_scores={},
         mode="reject",
     )
-    assert _reason_map(gate_lap)["blur"]["severity"] == "reject"
-    assert gate_lap["stopped"] is True
+    assert _reason_map(gate_rej)["blur"]["severity"] == "reject"
+    assert gate_rej["stopped"] is True
+
+    # Horizontal motion blur -> caught via directional Reblur anisotropy (q_dir_gap)
+    k = np.zeros((21, 21), dtype=np.float32)
+    k[10, :] = 1.0 / 21.0
+    motion = cv2.filter2D(sharp, -1, k, borderType=cv2.BORDER_REPLICATE)
+    gate_mot = evaluate_quality_gate(
+        doc_img=motion,
+        frame_shape=(1000, 1400),
+        document_box=[50, 50, 1050, 750],
+        doc_conf=0.95,
+        quality_scores={},
+        mode="reject",
+    )
+    assert "blur" in _reason_map(gate_mot)
+    assert gate_mot["status"] in ("warn", "reject")
+
+    # Uneven DoF (bottom half heavily blurred, top half sharp) -> caught via worst-2 cell Reblur
+    dof = sharp.copy()
+    h = dof.shape[0]
+    dof[h // 2:, :] = cv2.GaussianBlur(dof[h // 2:, :], (0, 0), sigmaX=7.0)
+    gate_dof = evaluate_quality_gate(
+        doc_img=dof,
+        frame_shape=(1000, 1400),
+        document_box=[50, 50, 1050, 750],
+        doc_conf=0.95,
+        quality_scores={},
+        mode="reject",
+    )
+    assert "blur" in _reason_map(gate_dof)
+    assert gate_dof["metrics"]["q_reblur_worst2"] < 0.25
 
 
 def test_photometry_dark_bright_contrast_and_white_scan_protection():
@@ -234,26 +246,29 @@ def test_low_doc_conf_decision_035_reject_075_warn(conf, expected_sev):
 
 
 def test_glare_and_perspective_are_warn_only():
-    # 1 glare tile (1/28 = 0.0357) passes; 2+ tiles (>=0.07) warns; even 0.50 never rejects
-    gate_1tile = evaluate_quality_gate(
+    # Clean image with noisy legacy Glare score does not warn on glare
+    gate_clean = evaluate_quality_gate(
         doc_img=_sharp_doc_rgb(),
         frame_shape=(1000, 1400),
         document_box=[50, 50, 1050, 750],
         doc_conf=0.95,
-        quality_scores={"Blur": 0.95, "Glare": 1.0 / 28.0},
+        quality_scores={"Blur": 0.95, "Glare": 0.50},
         mode="reject",
     )
-    assert "glare" not in _reason_map(gate_1tile)
+    assert "glare" not in _reason_map(gate_clean)
 
+    # Real localized specular glare blob on a non-white-paper doc warns (never rejects)
+    glared = _sharp_doc_rgb().copy()
+    glared[200:500, 300:700] = 255
     skewed_quad = np.array([[[250, 100]], [[950, 100]], [[1150, 750]], [[50, 750]]], dtype=np.float32)
     gate_warn = evaluate_quality_gate(
-        doc_img=_sharp_doc_rgb(),
+        doc_img=glared,
         frame_shape=(1000, 1400),
         document_box=[50, 50, 1150, 750],
         segm=[skewed_quad],
         pre_borders_geom=Chain(()),
         doc_conf=0.95,
-        quality_scores={"Blur": 0.95, "Glare": 0.50},
+        quality_scores={"Blur": 0.95, "Glare": 0.0},
         mode="reject",
     )
     rmap = _reason_map(gate_warn)
@@ -385,7 +400,8 @@ def _make_stub_pipeline(blur_coef: float = 0.95, glare_coef: float = 0.0, doc_co
 
 
 def test_pipeline_quality_gate_warn_reject_off_and_contract_preservation():
-    frame = _sharp_doc_rgb(900, 600)
+    # Use a genuinely blurred frame so deterministic Stage B Reblur triggers reject-level status
+    frame = cv2.GaussianBlur(_sharp_doc_rgb(900, 600), (0, 0), sigmaX=7.0)
 
     # 1. Default soft mode ('warn'): records QualityScores + QualityGate, keeps Quality keys exact, runs Fields
     pipe_warn, calls_warn = _make_stub_pipeline(blur_coef=0.10, glare_coef=0.10, doc_conf=0.95)
@@ -413,3 +429,81 @@ def test_pipeline_quality_gate_warn_reject_off_and_contract_preservation():
     res_off = pipe_off.process_img(frame, quality_gate="off")
     assert res_off.quality_gate is None
     assert calls_off["fields"] == 1
+
+
+# ---------------------------------------------------------------------------
+# QualityNet v2 integration tests (thresholds + ONNX runtime contract)
+# ---------------------------------------------------------------------------
+
+def test_quality_net_primary_rules_override_physics():
+    img = _sharp_doc_rgb()
+    # 1. Clean QualityNet prediction -> pass
+    gate_pass = evaluate_quality_gate(
+        doc_img=img,
+        frame_shape=(1000, 1400),
+        document_box=[100, 100, 1100, 800],
+        doc_conf=0.96,
+        quality_net={"valid": True, "blur_risk": 0.02, "blur_p90": 0.05, "glare_risk": 0.01, "glare_max": 0.12, "info_cells": 240},
+        mode="warn",
+    )
+    assert gate_pass["status"] == "pass"
+    assert gate_pass["metrics"]["blur_source"] == "quality_net"
+    assert gate_pass["metrics"]["qn_blur_risk"] == pytest.approx(0.02)
+
+    # 2. Severe global blur -> reject
+    gate_rej = evaluate_quality_gate(
+        doc_img=img,
+        frame_shape=(1000, 1400),
+        document_box=[100, 100, 1100, 800],
+        doc_conf=0.96,
+        quality_net={"valid": True, "blur_risk": 0.85, "blur_p90": 0.90, "glare_risk": 0.01, "glare_max": 0.10, "info_cells": 200},
+        mode="reject",
+    )
+    assert gate_rej["status"] == "reject"
+    assert gate_rej["stopped"] is True
+    assert _reason_map(gate_rej)["blur"]["severity"] == "reject"
+
+    # 3. Localized uneven DoF (low global blur, high blur_p90) -> warn
+    gate_dof = evaluate_quality_gate(
+        doc_img=img,
+        frame_shape=(1000, 1400),
+        document_box=[100, 100, 1100, 800],
+        doc_conf=0.96,
+        quality_net={"valid": True, "blur_risk": 0.15, "blur_p90": 0.45, "glare_risk": 0.01, "glare_max": 0.10, "info_cells": 200},
+        mode="warn",
+    )
+    assert gate_dof["status"] == "warn"
+    assert _reason_map(gate_dof)["blur"]["severity"] == "warn"
+
+    # 4. Localized specular glare (glare_max >= 0.82) -> warn-only
+    gate_glare = evaluate_quality_gate(
+        doc_img=img,
+        frame_shape=(1000, 1400),
+        document_box=[100, 100, 1100, 800],
+        doc_conf=0.96,
+        quality_net={"valid": True, "blur_risk": 0.01, "blur_p90": 0.04, "glare_risk": 0.40, "glare_max": 0.91, "info_cells": 200},
+        mode="reject",
+    )
+    assert gate_glare["status"] == "warn"
+    assert gate_glare["stopped"] is False
+    assert _reason_map(gate_glare)["glare"]["severity"] == "warn"
+
+
+def test_quality_net_onnx_runtime_smoke():
+    from document_processing.config import resolve_model_dir
+    from document_processing.pipeline_modules import QualityNet
+
+    onnx_path = resolve_model_dir("QualityNet") / "ONNX" / "model.onnx"
+    if not onnx_path.is_file():
+        pytest.skip("QualityNet ONNX weights not present")
+
+    qn = QualityNet(model_path=onnx_path, device="cpu", verbose=False)
+    sharp = _sharp_doc_rgb(1000, 700)
+    blurred = cv2.GaussianBlur(sharp, (0, 0), sigmaX=7.0)
+    out_sharp = qn.predict(sharp)
+    out_blur = qn.predict(blurred)
+    assert out_sharp["valid"] is True
+    assert out_blur["valid"] is True
+    assert out_blur["blur_risk"] > out_sharp["blur_risk"] + 0.30
+    assert out_sharp["blur_risk"] < 0.25
+

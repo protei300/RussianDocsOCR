@@ -34,6 +34,7 @@ import cv2
 import numpy as np
 
 from ..pipeline_modules.doc_detector.image_transformation import extract_quad, order_points
+from .quality_physics import compute_early_quality_physics
 
 VALID_QUALITY_GATE_MODES: Tuple[str, ...] = ("off", "warn", "reject")
 DEFAULT_QUALITY_GATE_MODE: str = "warn"
@@ -49,12 +50,29 @@ class QualityGateThresholds:
     doc_min_side_warn: float = 380.0
     doc_max_side_warn: float = 550.0
 
-    # Blur (neural Blur coef: 1.0=sharp, 0.0=blurred; Laplacian var on max_side=1000)
-    blur_coef_reject: float = 0.20
+    # Blur & glare: primary detector is QualityNet v2 (0.82 MB aspect-preserving ONNX,
+    # 0/217 FRR, 3.7% clean warn, 97.2% severe OCR-failure recall, 87.3% partial recall).
+    # Deterministic 12-cell Reblur physics + Laplacian serves as automatic fallback when
+    # QualityNet weights are not loaded (e.g. older weight sets or synthetic unit tests).
+    qn_blur_reject: float = 0.58
+    qn_blur_warn: float = 0.22
+    qn_blur_p90_warn: float = 0.32
+    qn_glare_warn: float = 0.72
+    qn_glare_max_warn: float = 0.82
+
+    reblur_median_reject: float = 0.28
+    reblur_median_warn: float = 0.37
+    reblur_worst2_warn: float = 0.25
+    reblur_worst2_min_support: int = 4
+    reblur_dir_gap_reject: float = 0.20
+    reblur_dir_gap_warn: float = 0.145
+    reblur_min_support_reject: int = 2
     blur_lap_reject: float = 10.0
-    blur_coef_warn: float = 0.50
     blur_lap_warn: float = 25.0
     blur_lap_min_std: float = 12.0
+    # Legacy thresholds retained on dataclass for backward compatibility (diagnostic only)
+    blur_coef_reject: float = 0.20
+    blur_coef_warn: float = 0.50
 
     # Photometry on inner 94% of rectified document grayscale (0..255)
     dark_median_reject: float = 40.0
@@ -76,7 +94,11 @@ class QualityGateThresholds:
     doc_conf_reject: float = 0.35
     doc_conf_warn: float = 0.75
 
-    # Glare (warn-only; fraction of 28 tiles flagged as glare)
+    # Glare (warn-only; deterministic local cell clipping on non-white-paper docs + bright washout)
+    glare_cell_clip_warn: float = 0.38
+    glare_white_paper_median_guard: float = 215.0
+    glare_bright_loss_warn: float = 0.15
+    # Legacy neural threshold retained for backward compatibility (diagnostic only)
     glare_coef_warn: float = 0.07
 
     # Perspective distortion of Borders quad (warn-only)
@@ -261,6 +283,7 @@ def evaluate_quality_gate(
     pre_borders_geom: Any = None,
     doc_conf: Optional[float] = None,
     quality_scores: Optional[Dict[str, float]] = None,
+    quality_net: Optional[Dict[str, Any]] = None,
     mode: str = DEFAULT_QUALITY_GATE_MODE,
     thresholds: QualityGateThresholds = DEFAULT_THRESHOLDS,
 ) -> Dict[str, Any]:
@@ -330,16 +353,31 @@ def evaluate_quality_gate(
                 for q in quads_orig
             )
 
-    # 4. Photometry + Laplacian sharpness on inner 94% of document image
+    # 4. Photometry + QualityNet v2 (primary) or 12-cell Reblur physics (fallback)
     photo = compute_document_photometry(doc_img)
+    use_qn = bool(quality_net and quality_net.get("valid"))
+    phys = {} if use_qn else compute_early_quality_physics(doc_img)
 
     metrics: Dict[str, Any] = {
         "doc_min_side": doc_min_side,
         "doc_max_side": doc_max_side,
         "doc_conf": round(doc_conf_f, 4) if doc_conf_f is not None else None,
+        "blur_source": "quality_net" if use_qn else "physics",
+        "qn_blur_risk": quality_net.get("blur_risk") if use_qn else None,
+        "qn_blur_p90": quality_net.get("blur_p90") if use_qn else None,
+        "qn_glare_risk": quality_net.get("glare_risk") if use_qn else None,
+        "qn_glare_max": quality_net.get("glare_max") if use_qn else None,
+        "qn_info_cells": quality_net.get("info_cells") if use_qn else None,
         "blur_coef": round(blur_coef, 4) if blur_coef is not None else None,
         "glare_coef": round(glare_coef, 4) if glare_coef is not None else None,
         "lap_var_norm1000": photo.get("lap_var_norm1000"),
+        "q_reblur_median": phys.get("q_reblur_median"),
+        "q_reblur_worst2": phys.get("q_reblur_worst2"),
+        "q_dir_gap": phys.get("q_dir_gap"),
+        "support_cells": phys.get("support_cells"),
+        "low_energy_cells": phys.get("low_energy_cells"),
+        "max_cell_clip250": phys.get("max_cell_clip250"),
+        "max_cell_bright_loss": phys.get("max_cell_bright_loss"),
         "photo_median": photo.get("photo_median"),
         "photo_p95": photo.get("photo_p95"),
         "photo_std": photo.get("photo_std"),
@@ -363,18 +401,42 @@ def evaluate_quality_gate(
         elif doc_max_side < thresholds.doc_max_side_warn:
             reasons.append(_reason("doc_too_small", "warn", doc_max_side, thresholds.doc_max_side_warn))
 
-    # --- Rule 2: blur (recalibrated Blur coef + Laplacian fallback) ---
+    # --- Rule 2: blur (QualityNet v2 primary; deterministic 12-cell Reblur + Laplacian fallback) ---
     lap = photo.get("lap_var_norm1000")
     p_std = photo.get("photo_std")
-    lap_reliable = lap is not None and p_std is not None and p_std >= thresholds.blur_lap_min_std
-    if blur_coef is not None and blur_coef < thresholds.blur_coef_reject:
-        reasons.append(_reason("blur", "reject", blur_coef, thresholds.blur_coef_reject))
-    elif lap_reliable and lap < thresholds.blur_lap_reject:
-        reasons.append(_reason("blur", "reject", lap, thresholds.blur_lap_reject))
-    elif blur_coef is not None and blur_coef < thresholds.blur_coef_warn:
-        reasons.append(_reason("blur", "warn", blur_coef, thresholds.blur_coef_warn))
-    elif lap_reliable and lap < thresholds.blur_lap_warn:
-        reasons.append(_reason("blur", "warn", lap, thresholds.blur_lap_warn))
+    if use_qn:
+        qn_br = float(quality_net["blur_risk"])
+        qn_bp90 = float(quality_net["blur_p90"])
+        if qn_br >= thresholds.qn_blur_reject:
+            reasons.append(_reason("blur", "reject", qn_br, thresholds.qn_blur_reject))
+        elif qn_br >= thresholds.qn_blur_warn:
+            reasons.append(_reason("blur", "warn", qn_br, thresholds.qn_blur_warn))
+        elif qn_bp90 >= thresholds.qn_blur_p90_warn:
+            reasons.append(_reason("blur", "warn", qn_bp90, thresholds.qn_blur_p90_warn))
+    else:
+        lap_reliable = lap is not None and p_std is not None and p_std >= thresholds.blur_lap_min_std
+        q_med = phys.get("q_reblur_median")
+        q_w2 = phys.get("q_reblur_worst2")
+        q_dir = phys.get("q_dir_gap")
+        sup = int(phys.get("support_cells") or 0)
+        phys_valid = bool(phys.get("valid"))
+
+        if q_med is not None and q_med < thresholds.reblur_median_reject:
+            reasons.append(_reason("blur", "reject", q_med, thresholds.reblur_median_reject))
+        elif q_dir is not None and q_dir >= thresholds.reblur_dir_gap_reject:
+            reasons.append(_reason("blur", "reject", q_dir, thresholds.reblur_dir_gap_reject))
+        elif lap_reliable and lap < thresholds.blur_lap_reject:
+            reasons.append(_reason("blur", "reject", lap, thresholds.blur_lap_reject))
+        elif phys_valid and sup <= thresholds.reblur_min_support_reject:
+            reasons.append(_reason("blur", "reject", sup, thresholds.reblur_min_support_reject))
+        elif q_med is not None and q_med < thresholds.reblur_median_warn:
+            reasons.append(_reason("blur", "warn", q_med, thresholds.reblur_median_warn))
+        elif q_w2 is not None and sup >= thresholds.reblur_worst2_min_support and q_w2 < thresholds.reblur_worst2_warn:
+            reasons.append(_reason("blur", "warn", q_w2, thresholds.reblur_worst2_warn))
+        elif q_dir is not None and q_dir >= thresholds.reblur_dir_gap_warn:
+            reasons.append(_reason("blur", "warn", q_dir, thresholds.reblur_dir_gap_warn))
+        elif lap_reliable and lap < thresholds.blur_lap_warn:
+            reasons.append(_reason("blur", "warn", lap, thresholds.blur_lap_warn))
 
     # --- Rule 3: too_dark ---
     p_med = photo.get("photo_median")
@@ -414,9 +476,26 @@ def evaluate_quality_gate(
         elif doc_conf_f < thresholds.doc_conf_warn:
             reasons.append(_reason("low_doc_conf", "warn", doc_conf_f, thresholds.doc_conf_warn))
 
-    # --- Rule 7: glare (warn-only) ---
-    if glare_coef is not None and glare_coef >= thresholds.glare_coef_warn:
-        reasons.append(_reason("glare", "warn", glare_coef, thresholds.glare_coef_warn))
+    # --- Rule 7: glare (warn-only; QualityNet v2 primary, localized clipping fallback) ---
+    if use_qn:
+        qn_gr = float(quality_net["glare_risk"])
+        qn_gmax = float(quality_net["glare_max"])
+        if qn_gr >= thresholds.qn_glare_warn:
+            reasons.append(_reason("glare", "warn", qn_gr, thresholds.qn_glare_warn))
+        elif qn_gmax >= thresholds.qn_glare_max_warn:
+            reasons.append(_reason("glare", "warn", qn_gmax, thresholds.qn_glare_max_warn))
+    else:
+        m_clip = phys.get("max_cell_clip250")
+        m_bloss = phys.get("max_cell_bright_loss")
+        if (
+            p_med is not None
+            and p_med < thresholds.glare_white_paper_median_guard
+            and m_clip is not None
+            and m_clip >= thresholds.glare_cell_clip_warn
+        ):
+            reasons.append(_reason("glare", "warn", m_clip, thresholds.glare_cell_clip_warn))
+        elif m_bloss is not None and m_bloss >= thresholds.glare_bright_loss_warn:
+            reasons.append(_reason("glare", "warn", m_bloss, thresholds.glare_bright_loss_warn))
 
     # --- Rule 8: extreme_perspective (warn-only) ---
     if persp_max_angle_dev is not None and persp_max_angle_dev > thresholds.persp_angle_dev_warn:

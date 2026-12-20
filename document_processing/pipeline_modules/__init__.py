@@ -14,8 +14,9 @@ from .ocr_latin import OCRLatin
 from .doctype_angles_classificator import DocTypeAngles
 from .deskewer import DocDeskewer
 from .page_registration import PageRegistrar
+from .quality_net import QualityNet
 
 __all__ = 'DocDetector', 'DocumentDetector', 'TextFieldsDetector', 'Blur', 'Glare', 'LCDSpoofing', 'PrintSpoofing', \
     'WordsDetector', 'OCRCyrillic', 'OCRLatin', \
     'DocTypeAngles', 'DocDeskewer', 'AddressLinesDetector', 'AddressTextKindClassifier', \
-    'RegistrationStamps', 'PageRegistrar'
+    'RegistrationStamps', 'PageRegistrar', 'QualityNet'

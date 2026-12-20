@@ -12,7 +12,7 @@ from ..geometry import Chain, Offset, QuarterTurns, Scale
 from ..pipeline_modules import (AddressLinesDetector, AddressTextKindClassifier, Blur,
                                 DocDeskewer, DocDetector, DocTypeAngles, DocumentDetector,
                                 Glare, LCDSpoofing, OCRCyrillic, OCRLatin, PageRegistrar,
-                                PrintSpoofing, RegistrationStamps, TextFieldsDetector,
+                                PrintSpoofing, QualityNet, RegistrationStamps, TextFieldsDetector,
                                 WordsDetector)
 from ..pipeline_modules.page_registration.geometry import PageGeometry
 # The stages of Pipeline, one module each; Pipeline below is the orchestrator
@@ -362,6 +362,14 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                            intra_op_num_threads=qual_threads)
         self.blur = Blur(model_format=artifact, device=device, verbose=verbose, runtime=runtime,
                          intra_op_num_threads=qual_threads)
+        # QualityNet v2 (0.82 MB aspect-preserving blur+glare ONNX): primary signal for
+        # Layer B quality_gate; falls back gracefully to quality_physics.py if absent.
+        qn_path = resolve_model_dir('QualityNet') / 'ONNX' / 'model.onnx'
+        if qn_path.is_file():
+            self.quality_net = QualityNet(model_path=qn_path, device=device, verbose=verbose,
+                                          intra_op_num_threads=2 if device == 'cpu' else None)
+        else:
+            self.quality_net = None
         # residual-tilt correction after perspective fix (projection-profile based).
         # min_angle=2.0: skip small/noisy estimates (handwriting has irregular
         # baselines that yield spurious ~1-2deg) and only fix real tilts.
@@ -717,6 +725,11 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         # Layer B document suitability gate (calibrated on real docs + degradations)
         quality_gate = normalize_quality_gate_mode(quality_gate)
         if quality_gate != 'off':
+            qn_out = None
+            qn_model = getattr(self, 'quality_net', None)
+            if qn_model is not None and img is not None:
+                qn_out = self._run_quality_net(img)
+                self.results._meta_results['QualityNet'] = qn_out
             gate_result = evaluate_quality_gate(
                 doc_img=img,
                 frame_shape=getattr(self, '_input_frame_shape', None),
@@ -725,6 +738,7 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
                 pre_borders_geom=pre_borders_geom,
                 doc_conf=self.results._meta_results.get('Quality', {}).get('DocConf'),
                 quality_scores=self.results._meta_results.get('QualityScores') or {},
+                quality_net=qn_out,
                 mode=quality_gate,
             )
             self.results._meta_results['QualityGate'] = gate_result
@@ -976,6 +990,8 @@ class Pipeline(DocumentsStage, QualityStage, PagesStage, FieldsStage, MrzReading
         if isinstance(img_path, (Path, str)):
             p = Path(img_path)
             raw = p.read_bytes()
+            if not raw:
+                raise ValueError(f"Could not decode image (empty file): {p}")
             validate_encoded_header(raw, source=str(p))
             img = cv2.imdecode(np.frombuffer(raw, dtype=np.uint8), cv2.IMREAD_COLOR)
             if img is None:

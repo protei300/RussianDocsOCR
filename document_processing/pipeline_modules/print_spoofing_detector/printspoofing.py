@@ -7,6 +7,13 @@ import numpy as np
 class PrintSpoofing(BaseModule):
     """Detects printout spoofing in document images.
 
+    .. deprecated:: 4.17.0
+        Legacy ``models-v4`` 224x224 single-frame classifier has high false-positive
+        rate on flatbed scans (20 %) and unseen blank types (e.g. birth certificates)
+        because downscaling to 224x224 destroys halftone/re-capture micro-textures.
+        Retained for backward compatibility and conformance; do not surface its raw
+        verdict directly as a user-facing forgery accusation.
+
     Analyzes image to identify fakes and photocopies.
     Provides prediction and confidence score.
 

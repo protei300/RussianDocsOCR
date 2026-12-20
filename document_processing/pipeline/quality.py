@@ -43,6 +43,10 @@ class QualityStage:
         self.results._meta_results.setdefault('QualityScores', {})['LCDSpoofing'] = float(coef)
         return qual
 
+    def _run_quality_net(self, img):
+        """Run QualityNet v2 on rectified document RGB image."""
+        return self.quality_net.predict(img)
+
     def _quality_and_borders_parallel(self, img):
         """Run the 4 quality checks and border detection concurrently.
 

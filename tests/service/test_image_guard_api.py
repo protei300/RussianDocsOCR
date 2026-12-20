@@ -350,6 +350,7 @@ def test_post_recognize_rejects_invalid_images_with_422_and_zero_retention(app_f
         assert all(item["outcome"] == "rejected" and item["status_code"] == 422 for item in journal)
 
         entries = client.get(f"{P}/logs", params={"n": 2000}, headers=headers).json()["entries"]
+        assert entries, "expected non-empty log entries so PII redaction check cannot pass vacuously"
         log_text = json.dumps(entries, ensure_ascii=False)
         for _, _, _, filename, _ in cases:
             assert f"SECRET_CITIZEN_{filename}" not in log_text

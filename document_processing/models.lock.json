@@ -1,6 +1,6 @@
 {
-  "models_version": "v19",
-  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v19/",
+  "models_version": "v20",
+  "base_url": "https://github.com/protei300/RussianDocsOCR/releases/download/models-v20/",
   "release_url": "https://github.com/protei300/RussianDocsOCR/releases/download/{release}/",
   "networks": {
     "AddressLines": "v4",
@@ -19,6 +19,7 @@
     "OCR/latin_fast": "v4",
     "OCR/stamp_v4": "v16",
     "PrintSpoofing": "v4",
+    "QualityNet": "v20",
     "RegistrationRefs": "v14",
     "RegistrationStamps": "v11",
     "StampFields": "v14",
@@ -263,6 +264,20 @@
       "size": 1615583,
       "sha256": "79a1a3d8a23329fe25e1593b740d33a1bab4262f93ccd4df32a4e5b8b059deca",
       "release": "models-v4"
+    },
+    {
+      "path": "QualityNet/ONNX/model.json",
+      "asset": "QualityNet__ONNX__model.a5216a7d8044.json",
+      "size": 976,
+      "sha256": "a5216a7d8044c6446ebd7895073a528f83b082e146824b11612bc797c2dceac1",
+      "release": "models-v20"
+    },
+    {
+      "path": "QualityNet/ONNX/model.onnx",
+      "asset": "QualityNet__ONNX__model.1931c35e2393.onnx",
+      "size": 864708,
+      "sha256": "1931c35e2393db17f1439cfeed6710501d61466d503280b16a7f815f1f7ea25c",
+      "release": "models-v20"
     },
     {
       "path": "RegistrationRefs/addressru.zip",

@@ -7,6 +7,13 @@ import numpy as np
 class LCDSpoofing(BaseModule):
     """Detects LCD display spoofing in document images.
 
+    .. deprecated:: 4.17.0
+        Legacy ``models-v4`` 224x224 single-frame classifier loses subpixel/moire
+        evidence below Nyquist during downscale and produces ~12 % false positives
+        on clean documents with guilloche patterns. Retained for backward
+        compatibility and conformance; do not surface its raw verdict directly
+        as a user-facing screen-capture accusation.
+
     Analyzes image characteristics to identify spoofing from
     displays/screens. Provides a prediction and confidence score.
     0 - a fake or electronic version

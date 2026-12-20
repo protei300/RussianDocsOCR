@@ -126,8 +126,7 @@ def _builder():
 
 
 def test_every_file_names_its_release_and_every_network_its_version(manifest):
-    if not manifest.get('release_url'):
-        pytest.skip('manifest predates the per-release layout')
+    assert manifest.get('release_url'), 'manifest must include release_url (per-release layout since models-v8)'
     builder = _builder()
     newest = {}
     for e in manifest['files']:
@@ -236,3 +235,29 @@ def test_fetch_models_safe_dest_and_http_exception_retry(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError):
         fetch_models.download('https://example.com/missing.onnx', tmp_path / 'missing.onnx', expected_sha)
     assert calls_404['n'] == 1
+
+
+def test_migration_bundle_shadowing_detected_and_fails_strict(tmp_path, monkeypatch):
+    """Historical Bug #6 guard: untracked MigrationPipeline/DocDetect shadowing pinned DocDetect."""
+    pinned_doc = tmp_path / 'DocDetect' / 'ONNX' / 'model.json'
+    pinned_doc.parent.mkdir(parents=True)
+    pinned_doc.write_text('{"Name": "DocDetect"}', encoding='utf-8')
+
+    shadow_doc = tmp_path / 'MigrationPipeline' / 'DocDetect' / 'ONNX' / 'model.json'
+    shadow_doc.parent.mkdir(parents=True)
+    shadow_doc.write_text('{"Name": "StaleShadowDocDetect"}', encoding='utf-8')
+
+    fake_manifest = {'files': [{'path': 'DocDetect/ONNX/model.json'}]}
+    strays = _find_stray_model_jsons(tmp_path, fake_manifest)
+    assert strays == [shadow_doc], f'Expected stray shadow {shadow_doc}, got {strays}'
+
+    # Under STRICT_MODELS_MANIFEST=1 (CI / release gate), shadowing must fail hard.
+    monkeypatch.setenv('STRICT_MODELS_MANIFEST', '1')
+    monkeypatch.setattr(
+        __import__(__name__),
+        'MODELS_DIR',
+        tmp_path,
+    )
+    with pytest.raises(pytest.fail.Exception, match='untracked model.json'):
+        test_no_untracked_model_artifacts_shadow_the_set(fake_manifest)
+
