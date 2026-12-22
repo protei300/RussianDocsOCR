@@ -1,7 +1,8 @@
 """A verdict for every recognised field: verified, mismatch or unchecked.
 
-Decision No. 152; format and "mark only, never correct" chosen 2026-10-19.
-Check ids are the rows of ``docs/validation-checks.md``.
+Plan and the user's decisions: ``docs/plan-field-validation.md`` (decision
+No. 152; format and "mark only, never correct" chosen 2026-10-19). Check ids
+are the rows of ``docs/validation-checks.md``.
 
 Three verdicts, one per field of ``results.ocr``:
 
@@ -103,6 +104,7 @@ _NUMBER_FORMS = {
                     ('Issue_organisation_code', 'PASS-4', r'[0-9]{3}-[0-9]{3}')),
     'EXTPASSPORT': (('Licence_number', 'EXT-1', r'[0-9]{2} [0-9]{7}'),),
     'SNILS': (('Licence_number', 'SNILS-1', r'[0-9]{3}-[0-9]{3}-[0-9]{3} [0-9]{2}'),),
+    'INN': (('Licence_number', 'INN-1', r'[0-9](?: ?[0-9]){11}'),),
     'MIGRATIONCARD': (('Card_series', 'MIG-1', r'[0-9](?: ?[0-9]){3}'),
                       ('Card_number', 'MIG-2', r'[0-9](?: ?[0-9]){6}')),
 }
@@ -122,7 +124,7 @@ def family(doc_type) -> str:
     label = (doc_type or '').upper()
     if 'INTPASSPORTADDR' in label or 'DLBACK' in label:
         return None
-    for name in ('INTPASSPORT', 'EXTPASSPORT', 'SNILS', 'DL', 'MIGRATIONCARD'):
+    for name in ('INTPASSPORT', 'EXTPASSPORT', 'SNILS', 'DL', 'MIGRATIONCARD', 'INN'):
         if label.startswith(name):
             return name
     return None
@@ -405,6 +407,36 @@ def _check_forms(v: _Verdicts, fam: str):
                   re.fullmatch(pattern, ' '.join(text.split()), flags=re.ASCII) is not None)
 
 
+def _inn12_control(digits10: str):
+    """Individual 12-digit Russian INN check digits (11th and 12th) per FNS order."""
+    w11 = (7, 2, 4, 10, 3, 5, 9, 4, 6, 8)
+    w12 = (3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8)
+    d11 = (sum(int(c) * w for c, w in zip(digits10, w11)) % 11) % 10
+    d12 = (sum(int(c) * w for c, w in zip(digits10 + str(d11), w12)) % 11) % 10
+    return d11, d12
+
+
+def _check_inn(v: _Verdicts):
+    """INN-2 (12-digit FNS check digits, confirming) and INN-3 (region soft note)."""
+    text = v.value('Licence_number')
+    if text is None:
+        return
+    digits = _digits(text)
+    if len(digits) != 12:
+        return
+    d11, d12 = _inn12_control(digits[:10])
+    expected = f'{d11}{d12}'
+    v.add('Licence_number', 'INN-2', CONFIRMING, digits[10:] == expected, expected)
+
+    code = _digits(v.value('Issue_organisation_code'))
+    if len(code) == 4 and code[:2] != digits[:2]:
+        v.note(
+            ('Licence_number', 'Issue_organisation_code'),
+            'INN-3',
+            f'INN region {digits[:2]} differs from tax office code {code}',
+        )
+
+
 def _check_snils(v: _Verdicts):
     """SNILS-2 (the check number); its form is SNILS-1 in _check_forms."""
     text = v.value('Licence_number')
@@ -454,6 +486,8 @@ def field_checks(ocr: dict, doc_type, today: date = None) -> dict:
         _check_mrz(v, fam, today)
     if fam == 'SNILS':
         _check_snils(v)
+    if fam == 'INN':
+        _check_inn(v)
     if fam == 'INTPASSPORT':
         _note_series_year(v)
     return v.result()

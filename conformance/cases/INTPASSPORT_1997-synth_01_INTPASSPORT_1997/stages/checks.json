@@ -57,22 +57,6 @@
     "checks": [],
     "notes": []
   },
-  "Birth_date": {
-    "status": "unchecked",
-    "checks": [
-      {
-        "id": "GEN-1",
-        "kind": "refuting",
-        "result": "ok"
-      },
-      {
-        "id": "GEN-2",
-        "kind": "refuting",
-        "result": "ok"
-      }
-    ],
-    "notes": []
-  },
   "Birth_place_ru": {
     "status": "unchecked",
     "checks": [],

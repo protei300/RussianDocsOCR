@@ -87,6 +87,11 @@
     "checks": [],
     "notes": []
   },
+  "Birth_place_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
   "Sex_en": {
     "status": "verified",
     "checks": [
@@ -97,23 +102,6 @@
         "reference": "M"
       }
     ],
-    "notes": []
-  },
-  "Sex_ru": {
-    "status": "verified",
-    "checks": [
-      {
-        "id": "MRZ-7",
-        "kind": "confirming",
-        "result": "ok",
-        "reference": "M"
-      }
-    ],
-    "notes": []
-  },
-  "Birth_place_ru": {
-    "status": "unchecked",
-    "checks": [],
     "notes": []
   },
   "Issue_organisation_code": {

@@ -117,6 +117,13 @@ _SNILS_ORDER = [
     "Licence_number", "Issue_date",
 ]
 
+_INN_ORDER = [
+    "Last_name_ru", "First_name_ru", "Middle_name_ru", "Sex_ru",
+    "Birth_date", "Birth_place_ru",
+    "Licence_number", "Issue_date",
+    "Issue_organization_ru", "Issue_organisation_code",
+]
+
 _ADDR_ORDER = ["Address", "Address_has_handwritten"]
 
 # Keyed by the *base* document type — the part before the trailing year, which
@@ -128,6 +135,8 @@ FIELD_ORDER: dict[str, list[str]] = {
     "EXTPASSPORTBIO": _EXT_PASSPORT_ORDER,
     "DL": _DL_ORDER,
     "SNILS": _SNILS_ORDER,
+    "INN": _INN_ORDER,
+    "INN_EGRN": _INN_ORDER,
 }
 
 #: Fields the library returns that this module doesn't know about are appended

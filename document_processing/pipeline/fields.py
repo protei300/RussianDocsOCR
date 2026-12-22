@@ -322,8 +322,14 @@ class FieldsStage:
         # The internal passport prints the series+number (and the FMS code)
         # twice, so the detector returns duplicate boxes; keep only the
         # highest-confidence one to avoid OCR'ing the same value twice.
-        UNIQUE_FIELDS = ('Licence_number', 'Issue_organisation_code')
-        drop = self._duplicate_field_indices(bboxes, UNIQUE_FIELDS)
+        # Similarly, the 2026 EGRN INN extract (KND 1122003) prints FIO and INN
+        # both in the header and in the summary table.
+        unique_fields = ('Licence_number', 'Issue_organisation_code')
+        if (doc_type or '').upper().startswith('INN_EGRN'):
+            unique_fields = unique_fields + (
+                'Last_name_ru', 'First_name_ru', 'Middle_name_ru', 'Birth_date',
+            )
+        drop = self._duplicate_field_indices(bboxes, unique_fields)
         # Keep every Licence_number detection (primary + dropped) so Stage 1
         # authenticity can compare page 2 and page 3 numbers without altering
         # WordsDetector, OCR, Quads or conformance stages.

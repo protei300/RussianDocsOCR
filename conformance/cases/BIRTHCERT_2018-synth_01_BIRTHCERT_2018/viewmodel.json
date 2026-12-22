@@ -4,268 +4,254 @@
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.878,
+      "conf": 0.874,
       "display": "Last name",
       "id": "b0",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "ПОЛЯКОВ",
-      "x1": 460,
-      "x2": 545,
-      "y1": 315,
+      "x1": 459,
+      "x2": 546,
+      "y1": 314,
       "y2": 332
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.913,
+      "conf": 0.871,
       "display": "First name",
       "id": "b1",
       "kind": "text",
       "label": "First_name_ru",
       "text": "ГРИГОРИЙ АЛЕКСЯИДРОВИЧ",
-      "x1": 386,
-      "x2": 619,
+      "x1": 379,
+      "x2": 622,
       "y1": 346,
       "y2": 370
     },
     {
       "ambiguous": false,
       "cls": 10,
-      "conf": 0.876,
+      "conf": 0.865,
       "display": "Date of birth",
       "id": "b2",
       "kind": "text",
       "label": "Birth_date",
       "text": "03 ИЮИЯ 2024 Г.",
-      "x1": 493,
-      "x2": 635,
+      "x1": 490,
+      "x2": 634,
       "y1": 378,
-      "y2": 395
-    },
-    {
-      "ambiguous": false,
-      "cls": 11,
-      "conf": 0.89,
-      "display": "Place of birth",
-      "id": "b3",
-      "kind": "text",
-      "label": "Birth_place_ru",
-      "text": "РОССИЙСКАЯ ФЕДЕРАЦИЯ, ИРКУТСКАЯ ОБЛАСТЬ, Г. ИРКУТСК",
-      "x1": 368,
-      "x2": 770,
-      "y1": 408,
-      "y2": 431
+      "y2": 396
     },
     {
       "ambiguous": true,
       "cls": 11,
-      "conf": 0.872,
+      "conf": 0.684,
+      "display": "Place of birth",
+      "id": "b3",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": null,
+      "x1": 365,
+      "x2": 776,
+      "y1": 407,
+      "y2": 433
+    },
+    {
+      "ambiguous": false,
+      "cls": 11,
+      "conf": 0.91,
       "display": "Place of birth",
       "id": "b4",
       "kind": "text",
       "label": "Birth_place_ru",
-      "text": null,
-      "x1": 454,
-      "x2": 553,
-      "y1": 440,
+      "text": "РОССИЙСКАЯ ФЕДЕРАЦИЯ, ИРКУТСКАЯ ОБЛАСТЬ, Г. ИРКУТСИ",
+      "x1": 450,
+      "x2": 557,
+      "y1": 439,
       "y2": 462
     },
     {
       "ambiguous": false,
       "cls": 54,
-      "conf": 0.768,
+      "conf": 0.741,
       "display": "Act_date",
       "id": "b5",
       "kind": "text",
       "label": "Act_date",
-      "text": "2024ОЛАЮЛЯ",
-      "x1": 184,
-      "x2": 742,
-      "y1": 502,
-      "y2": 520
+      "text": "2024ГОЛЮЛЯС01",
+      "x1": 181,
+      "x2": 749,
+      "y1": 499,
+      "y2": 524
     },
     {
       "ambiguous": false,
       "cls": 30,
-      "conf": 0.89,
+      "conf": 0.893,
       "display": "Act_number",
       "id": "b6",
       "kind": "text",
       "label": "Act_number",
       "text": "119999981096693093009",
-      "x1": 558,
-      "x2": 772,
-      "y1": 534,
-      "y2": 550
+      "x1": 556,
+      "x2": 773,
+      "y1": 532,
+      "y2": 551
     },
     {
       "ambiguous": false,
       "cls": 22,
-      "conf": 0.844,
+      "conf": 0.877,
       "display": "Father_last_name_ru",
       "id": "b7",
       "kind": "text",
       "label": "Father_last_name_ru",
       "text": "ПОЛЯКОВ",
-      "x1": 483,
-      "x2": 568,
-      "y1": 564,
+      "x1": 481,
+      "x2": 569,
+      "y1": 563,
       "y2": 581
     },
     {
       "ambiguous": false,
       "cls": 23,
-      "conf": 0.908,
+      "conf": 0.905,
       "display": "Father_first_middle_ru",
       "id": "b8",
       "kind": "text",
       "label": "Father_first_middle_ru",
-      "text": "АЛЕИЕИИДР ЕГОРОВИЧ",
-      "x1": 409,
-      "x2": 599,
-      "y1": 595,
-      "y2": 617
-    },
-    {
-      "ambiguous": false,
-      "cls": 27,
-      "conf": 0.85,
-      "display": "Father_birth_date",
-      "id": "b9",
-      "kind": "text",
-      "label": "Father_birth_date",
-      "text": "13 НОЯБРЯ 2002",
-      "x1": 112,
-      "x2": 455,
-      "y1": 656,
-      "y2": 679
+      "text": "АЛЕНЕИЯДР ЕГОРОВИЧ",
+      "x1": 404,
+      "x2": 601,
+      "y1": 593,
+      "y2": 618
     },
     {
       "ambiguous": false,
       "cls": 24,
-      "conf": 0.856,
+      "conf": 0.859,
       "display": "Mother_last_name_ru",
-      "id": "b10",
+      "id": "b9",
       "kind": "text",
       "label": "Mother_last_name_ru",
-      "text": "ПОЛИКОВИ",
-      "x1": 477,
-      "x2": 573,
-      "y1": 760,
+      "text": "ПОЛИКОВА",
+      "x1": 475,
+      "x2": 577,
+      "y1": 758,
       "y2": 777
     },
     {
       "ambiguous": false,
       "cls": 25,
-      "conf": 0.851,
+      "conf": 0.877,
       "display": "Mother_first_middle_ru",
-      "id": "b11",
+      "id": "b10",
       "kind": "text",
       "label": "Mother_first_middle_ru",
-      "text": "ЛЮБОВЬЛЕОНИДОВИЯ",
-      "x1": 408,
-      "x2": 595,
-      "y1": 790,
-      "y2": 808
+      "text": "ЛЮБОВЬ ЛЕОНИДОВИИ",
+      "x1": 405,
+      "x2": 596,
+      "y1": 789,
+      "y2": 809
     },
     {
       "ambiguous": false,
       "cls": 28,
-      "conf": 0.828,
+      "conf": 0.546,
       "display": "Mother_birth_date",
-      "id": "b12",
+      "id": "b11",
       "kind": "text",
       "label": "Mother_birth_date",
-      "text": "ОКТЯБРЯ 1995",
-      "x1": 125,
-      "x2": 454,
-      "y1": 849,
-      "y2": 873
+      "text": "31 ОКТЯБРЯ",
+      "x1": 107,
+      "x2": 315,
+      "y1": 850,
+      "y2": 872
+    },
+    {
+      "ambiguous": true,
+      "cls": 13,
+      "conf": 0.856,
+      "display": "Issuing authority",
+      "id": "b12",
+      "kind": "text",
+      "label": "Issue_organization_ru",
+      "text": null,
+      "x1": 435,
+      "x2": 875,
+      "y1": 880,
+      "y2": 907
     },
     {
       "ambiguous": false,
       "cls": 13,
-      "conf": 0.857,
+      "conf": 0.873,
       "display": "Issuing authority",
       "id": "b13",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОИЯ ПРЯВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
-      "x1": 441,
-      "x2": 872,
-      "y1": 883,
-      "y2": 906
+      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОНЯ УПРЯВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
+      "x1": 315,
+      "x2": 692,
+      "y1": 910,
+      "y2": 937
     },
     {
-      "ambiguous": true,
-      "cls": 13,
-      "conf": 0.743,
-      "display": "Issuing authority",
+      "ambiguous": false,
+      "cls": 29,
+      "conf": 0.846,
+      "display": "Issue_place_ru",
       "id": "b14",
       "kind": "text",
-      "label": "Issue_organization_ru",
-      "text": null,
-      "x1": 331,
-      "x2": 689,
-      "y1": 912,
-      "y2": 936
+      "label": "Issue_place_ru",
+      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОНЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛЯСТИ",
+      "x1": 400,
+      "x2": 842,
+      "y1": 972,
+      "y2": 1000
     },
     {
       "ambiguous": true,
       "cls": 29,
-      "conf": 0.876,
+      "conf": 0.717,
       "display": "Issue_place_ru",
       "id": "b15",
       "kind": "text",
       "label": "Issue_place_ru",
       "text": null,
-      "x1": 405,
-      "x2": 840,
-      "y1": 975,
-      "y2": 998
-    },
-    {
-      "ambiguous": false,
-      "cls": 29,
-      "conf": 0.883,
-      "display": "Issue_place_ru",
-      "id": "b16",
-      "kind": "text",
-      "label": "Issue_place_ru",
-      "text": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
-      "x1": 319,
-      "x2": 687,
-      "y1": 1006,
-      "y2": 1030
+      "x1": 314,
+      "x2": 693,
+      "y1": 1003,
+      "y2": 1031
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.699,
+      "conf": 0.631,
       "display": "Date of issue",
-      "id": "b17",
+      "id": "b16",
       "kind": "text",
       "label": "Issue_date",
-      "text": "16ЮЛЯ2024",
-      "x1": 302,
-      "x2": 664,
-      "y1": 1180,
-      "y2": 1197
+      "text": "16 ИЮЛЯ 2024",
+      "x1": 300,
+      "x2": 670,
+      "y1": 1174,
+      "y2": 1201
     },
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.906,
+      "conf": 0.897,
       "display": "Document number",
-      "id": "b18",
+      "id": "b17",
       "kind": "text",
       "label": "Licence_number",
       "text": "V-АГ 853326",
-      "x1": 404,
-      "x2": 585,
+      "x1": 403,
+      "x2": 586,
       "y1": 1290,
-      "y2": 1310
+      "y2": 1311
     }
   ],
   "canvas": {
@@ -284,17 +270,17 @@
       "box_ids": [
         "b5"
       ],
-      "conf": 0.768,
+      "conf": 0.741,
       "display": "Act_date",
       "name": "Act_date",
       "script": "ru",
-      "value": "2024ОЛАЮЛЯ"
+      "value": "2024ГОЛЮЛЯС01"
     },
     {
       "box_ids": [
         "b6"
       ],
-      "conf": 0.89,
+      "conf": 0.893,
       "display": "Act_number",
       "name": "Act_number",
       "script": "ru",
@@ -304,7 +290,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.876,
+      "conf": 0.865,
       "display": "Date of birth",
       "name": "Birth_date",
       "script": "num",
@@ -315,38 +301,27 @@
         "b3",
         "b4"
       ],
-      "conf": 0.89,
+      "conf": 0.91,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
-      "value": "РОССИЙСКАЯ ФЕДЕРАЦИЯ, ИРКУТСКАЯ ОБЛАСТЬ, Г. ИРКУТСК"
-    },
-    {
-      "box_ids": [
-        "b9"
-      ],
-      "conf": 0.85,
-      "display": "Father_birth_date",
-      "name": "Father_birth_date",
-      "normalized": "13.11.2002",
-      "script": "ru",
-      "value": "13 НОЯБРЯ 2002"
+      "value": "РОССИЙСКАЯ ФЕДЕРАЦИЯ, ИРКУТСКАЯ ОБЛАСТЬ, Г. ИРКУТСИ"
     },
     {
       "box_ids": [
         "b8"
       ],
-      "conf": 0.908,
+      "conf": 0.905,
       "display": "Father_first_middle_ru",
       "name": "Father_first_middle_ru",
       "script": "ru",
-      "value": "АЛЕИЕИИДР ЕГОРОВИЧ"
+      "value": "АЛЕНЕИЯДР ЕГОРОВИЧ"
     },
     {
       "box_ids": [
         "b7"
       ],
-      "conf": 0.844,
+      "conf": 0.877,
       "display": "Father_last_name_ru",
       "name": "Father_last_name_ru",
       "script": "ru",
@@ -356,7 +331,7 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.913,
+      "conf": 0.871,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -364,41 +339,42 @@
     },
     {
       "box_ids": [
-        "b17"
+        "b16"
       ],
-      "conf": 0.699,
+      "conf": 0.631,
       "display": "Date of issue",
       "name": "Issue_date",
+      "normalized": "16.07.2024",
       "script": "num",
-      "value": "16ЮЛЯ2024"
+      "value": "16 ИЮЛЯ 2024"
     },
     {
       "box_ids": [
-        "b13",
-        "b14"
+        "b12",
+        "b13"
       ],
-      "conf": 0.857,
+      "conf": 0.873,
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
-      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОИЯ ПРЯВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ"
+      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОНЯ УПРЯВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ"
     },
     {
       "box_ids": [
-        "b15",
-        "b16"
+        "b14",
+        "b15"
       ],
-      "conf": 0.883,
+      "conf": 0.846,
       "display": "Issue_place_ru",
       "name": "Issue_place_ru",
       "script": "ru",
-      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ"
+      "value": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОНЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛЯСТИ"
     },
     {
       "box_ids": [
         "b0"
       ],
-      "conf": 0.878,
+      "conf": 0.874,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -406,9 +382,9 @@
     },
     {
       "box_ids": [
-        "b18"
+        "b17"
       ],
-      "conf": 0.906,
+      "conf": 0.897,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -416,75 +392,74 @@
     },
     {
       "box_ids": [
-        "b12"
+        "b11"
       ],
-      "conf": 0.828,
+      "conf": 0.546,
       "display": "Mother_birth_date",
       "name": "Mother_birth_date",
       "script": "ru",
-      "value": "ОКТЯБРЯ 1995"
-    },
-    {
-      "box_ids": [
-        "b11"
-      ],
-      "conf": 0.851,
-      "display": "Mother_first_middle_ru",
-      "name": "Mother_first_middle_ru",
-      "script": "ru",
-      "value": "ЛЮБОВЬЛЕОНИДОВИЯ"
+      "value": "31 ОКТЯБРЯ"
     },
     {
       "box_ids": [
         "b10"
       ],
-      "conf": 0.856,
+      "conf": 0.877,
+      "display": "Mother_first_middle_ru",
+      "name": "Mother_first_middle_ru",
+      "script": "ru",
+      "value": "ЛЮБОВЬ ЛЕОНИДОВИИ"
+    },
+    {
+      "box_ids": [
+        "b9"
+      ],
+      "conf": 0.859,
       "display": "Mother_last_name_ru",
       "name": "Mother_last_name_ru",
       "script": "ru",
-      "value": "ПОЛИКОВИ"
+      "value": "ПОЛИКОВА"
     }
   ],
   "ocr": {
-    "Act_date": "2024ОЛАЮЛЯ",
+    "Act_date": "2024ГОЛЮЛЯС01",
     "Act_number": "119999981096693093009",
     "Birth_date": "03 ИЮИЯ 2024 Г.",
-    "Birth_place_ru": "РОССИЙСКАЯ ФЕДЕРАЦИЯ, ИРКУТСКАЯ ОБЛАСТЬ, Г. ИРКУТСК",
-    "Father_birth_date": "13 НОЯБРЯ 2002",
-    "Father_first_middle_ru": "АЛЕИЕИИДР ЕГОРОВИЧ",
+    "Birth_place_ru": "РОССИЙСКАЯ ФЕДЕРАЦИЯ, ИРКУТСКАЯ ОБЛАСТЬ, Г. ИРКУТСИ",
+    "Father_first_middle_ru": "АЛЕНЕИЯДР ЕГОРОВИЧ",
     "Father_last_name_ru": "ПОЛЯКОВ",
     "First_name_ru": "ГРИГОРИЙ АЛЕКСЯИДРОВИЧ",
-    "Issue_date": "16ЮЛЯ2024",
-    "Issue_organization_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОИЯ ПРЯВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
-    "Issue_place_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОИЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
+    "Issue_date": "16 ИЮЛЯ 2024",
+    "Issue_organization_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИНСКОГО РАЙОНЯ УПРЯВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛАСТИ",
+    "Issue_place_ru": "93810966 ОТДЕЛ ЗАГС КАЛИИИИСКОГО РАЙОНЯ УПРАВЛЕИИЯ ЗАГС ИРКУТСКОЙ ОБЛЯСТИ",
     "Last_name_ru": "ПОЛЯКОВ",
     "Licence_number": "V-АГ 853326",
-    "Mother_birth_date": "ОКТЯБРЯ 1995",
-    "Mother_first_middle_ru": "ЛЮБОВЬЛЕОНИДОВИЯ",
-    "Mother_last_name_ru": "ПОЛИКОВИ"
+    "Mother_birth_date": "31 ОКТЯБРЯ",
+    "Mother_first_middle_ru": "ЛЮБОВЬ ЛЕОНИДОВИИ",
+    "Mother_last_name_ru": "ПОЛИКОВА"
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 0.88,
+    "DocConf": 0.62,
     "Glare": "good",
     "LCDSpoofing": "FAKE",
     "PrintSpoofing": "REAL"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0484,
-    "_deskew": 0.012,
-    "_doc_detector": 0.085,
-    "_doctype_angle": 0.0075,
-    "_document_detector": 0.0391,
-    "_fields_detector": 0.0826,
-    "_glare": 0.0506,
-    "_lcd_spoofing": 0.009,
-    "_ocr": 0.6957,
-    "_print_spoofing": 0.0101,
-    "_quality_and_borders": 0.0873,
+    "_blur": 0.0553,
+    "_deskew": 0.0199,
+    "_doc_detector": 0.0931,
+    "_doctype_angle": 0.0074,
+    "_document_detector": 0.0405,
+    "_fields_detector": 0.0951,
+    "_glare": 0.0572,
+    "_lcd_spoofing": 0.0137,
+    "_ocr": 0.6256,
+    "_print_spoofing": 0.0091,
+    "_quality_and_borders": 0.0956,
     "_register_pages": 0.0,
-    "_split_words": 0.1717,
-    "total": 1.0959
+    "_split_words": 0.1548,
+    "total": 1.0389
   }
 }

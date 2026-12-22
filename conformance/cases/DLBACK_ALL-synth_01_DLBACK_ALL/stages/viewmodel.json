@@ -17,11 +17,11 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 678,
-      "y1": 788,
-      "x2": 1242,
-      "y2": 862,
-      "conf": 0.744,
+      "x1": 676,
+      "y1": 787,
+      "x2": 1238,
+      "y2": 864,
+      "conf": 0.849,
       "cls": 5,
       "text": null,
       "ambiguous": false
@@ -37,19 +37,19 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.0568,
-    "_doctype_angle": 0.0067,
-    "_quality_and_borders": 0.0972,
-    "_glare": 0.0444,
-    "_blur": 0.0425,
-    "_print_spoofing": 0.0071,
-    "_lcd_spoofing": 0.0077,
-    "_doc_detector": 0.0827,
+    "_document_detector": 0.0428,
+    "_doctype_angle": 0.0068,
+    "_quality_and_borders": 0.1011,
+    "_glare": 0.0504,
+    "_blur": 0.053,
+    "_print_spoofing": 0.008,
+    "_lcd_spoofing": 0.0125,
+    "_doc_detector": 0.0974,
     "_register_pages": 0.0,
-    "_deskew": 0.0103,
-    "_fields_detector": 0.0835,
-    "_split_words": 0.0,
-    "total": 0.2545
+    "_deskew": 0.0167,
+    "_fields_detector": 0.0936,
+    "_split_words": 0.0001,
+    "total": 0.2611
   },
   "address": null
 }

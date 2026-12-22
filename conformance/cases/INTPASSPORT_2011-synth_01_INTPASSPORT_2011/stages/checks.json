@@ -106,6 +106,18 @@
     ],
     "notes": []
   },
+  "Sex_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-7",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "M"
+      }
+    ],
+    "notes": []
+  },
   "Birth_date": {
     "status": "verified",
     "checks": [
@@ -134,18 +146,6 @@
         "kind": "confirming",
         "result": "ok",
         "reference": "30.06.2008"
-      }
-    ],
-    "notes": []
-  },
-  "Sex_ru": {
-    "status": "verified",
-    "checks": [
-      {
-        "id": "MRZ-7",
-        "kind": "confirming",
-        "result": "ok",
-        "reference": "M"
       }
     ],
     "notes": []

@@ -17,11 +17,11 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 459,
-      "y1": 358,
-      "x2": 590,
-      "y2": 385,
-      "conf": 0.752,
+      "x1": 458,
+      "y1": 357,
+      "x2": 593,
+      "y2": 388,
+      "conf": 0.818,
       "cls": 5,
       "text": "500-284-280 95",
       "ambiguous": false
@@ -31,11 +31,11 @@
       "label": "Last_name_ru",
       "display": "Last name",
       "kind": "text",
-      "x1": 463,
-      "y1": 396,
-      "x2": 574,
-      "y2": 420,
-      "conf": 0.785,
+      "x1": 460,
+      "y1": 393,
+      "x2": 576,
+      "y2": 423,
+      "conf": 0.828,
       "cls": 1,
       "text": "ВАСИЛЬЕВА",
       "ambiguous": false
@@ -45,11 +45,11 @@
       "label": "First_name_ru",
       "display": "First name",
       "kind": "text",
-      "x1": 463,
-      "y1": 432,
-      "x2": 550,
-      "y2": 458,
-      "conf": 0.779,
+      "x1": 459,
+      "y1": 431,
+      "x2": 554,
+      "y2": 461,
+      "conf": 0.821,
       "cls": 2,
       "text": "ЗИНАИДА",
       "ambiguous": false
@@ -59,11 +59,11 @@
       "label": "Middle_name_ru",
       "display": "Middle name",
       "kind": "text",
-      "x1": 463,
-      "y1": 469,
-      "x2": 579,
-      "y2": 493,
-      "conf": 0.797,
+      "x1": 459,
+      "y1": 466,
+      "x2": 584,
+      "y2": 499,
+      "conf": 0.819,
       "cls": 17,
       "text": "ВАЛЕРЬЕВНА",
       "ambiguous": false
@@ -73,11 +73,11 @@
       "label": "Birth_date",
       "display": "Date of birth",
       "kind": "text",
-      "x1": 470,
-      "y1": 509,
-      "x2": 565,
-      "y2": 531,
-      "conf": 0.8,
+      "x1": 467,
+      "y1": 502,
+      "x2": 571,
+      "y2": 535,
+      "conf": 0.769,
       "cls": 10,
       "text": "26.10.1980",
       "ambiguous": false
@@ -87,11 +87,11 @@
       "label": "Birth_place_ru",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 464,
-      "y1": 542,
-      "x2": 597,
-      "y2": 574,
-      "conf": 0.742,
+      "x1": 462,
+      "y1": 540,
+      "x2": 601,
+      "y2": 575,
+      "conf": 0.826,
       "cls": 11,
       "text": null,
       "ambiguous": true
@@ -101,11 +101,11 @@
       "label": "Birth_place_ru",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 459,
-      "y1": 577,
-      "x2": 670,
-      "y2": 610,
-      "conf": 0.854,
+      "x1": 456,
+      "y1": 574,
+      "x2": 673,
+      "y2": 612,
+      "conf": 0.835,
       "cls": 11,
       "text": "Г. КРАСНОДАР КРАСНОДАРСКИЙ КРАЙ",
       "ambiguous": false
@@ -115,11 +115,11 @@
       "label": "Sex_ru",
       "display": "Sex",
       "kind": "text",
-      "x1": 460,
-      "y1": 659,
-      "x2": 554,
-      "y2": 688,
-      "conf": 0.807,
+      "x1": 461,
+      "y1": 660,
+      "x2": 553,
+      "y2": 687,
+      "conf": 0.816,
       "cls": 18,
       "text": "Ж",
       "ambiguous": false
@@ -130,10 +130,10 @@
       "display": "Date of issue",
       "kind": "text",
       "x1": 467,
-      "y1": 698,
+      "y1": 697,
       "x2": 568,
       "y2": 726,
-      "conf": 0.804,
+      "conf": 0.818,
       "cls": 6,
       "text": "29.09.1999",
       "ambiguous": false
@@ -145,7 +145,7 @@
       "display": "Last name",
       "value": "ВАСИЛЬЕВА",
       "script": "ru",
-      "conf": 0.785,
+      "conf": 0.828,
       "box_ids": [
         "b1"
       ]
@@ -155,7 +155,7 @@
       "display": "First name",
       "value": "ЗИНАИДА",
       "script": "ru",
-      "conf": 0.779,
+      "conf": 0.821,
       "box_ids": [
         "b2"
       ]
@@ -165,7 +165,7 @@
       "display": "Middle name",
       "value": "ВАЛЕРЬЕВНА",
       "script": "ru",
-      "conf": 0.797,
+      "conf": 0.819,
       "box_ids": [
         "b3"
       ]
@@ -175,7 +175,7 @@
       "display": "Sex",
       "value": "Ж",
       "script": "ru",
-      "conf": 0.807,
+      "conf": 0.816,
       "box_ids": [
         "b7"
       ]
@@ -185,7 +185,7 @@
       "display": "Date of birth",
       "value": "26.10.1980",
       "script": "num",
-      "conf": 0.8,
+      "conf": 0.769,
       "box_ids": [
         "b4"
       ],
@@ -196,7 +196,7 @@
       "display": "Place of birth",
       "value": "Г. КРАСНОДАР КРАСНОДАРСКИЙ КРАЙ",
       "script": "ru",
-      "conf": 0.854,
+      "conf": 0.835,
       "box_ids": [
         "b5",
         "b6"
@@ -207,7 +207,7 @@
       "display": "Document number",
       "value": "500-284-280 95",
       "script": "num",
-      "conf": 0.752,
+      "conf": 0.818,
       "box_ids": [
         "b0"
       ]
@@ -217,7 +217,7 @@
       "display": "Date of issue",
       "value": "29.09.1999",
       "script": "num",
-      "conf": 0.804,
+      "conf": 0.818,
       "box_ids": [
         "b8"
       ],
@@ -235,27 +235,27 @@
     "Issue_date": "29.09.1999"
   },
   "quality": {
-    "DocConf": 0.88,
+    "DocConf": 0.24,
     "Glare": "good",
     "Blur": "bad",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.0405,
-    "_doctype_angle": 0.0074,
-    "_quality_and_borders": 0.1107,
-    "_glare": 0.0576,
-    "_blur": 0.0526,
-    "_print_spoofing": 0.0091,
-    "_lcd_spoofing": 0.0133,
-    "_doc_detector": 0.1081,
+    "_document_detector": 0.045,
+    "_doctype_angle": 0.007,
+    "_quality_and_borders": 0.1142,
+    "_glare": 0.0559,
+    "_blur": 0.0566,
+    "_print_spoofing": 0.0107,
+    "_lcd_spoofing": 0.01,
+    "_doc_detector": 0.1124,
     "_register_pages": 0.0,
-    "_deskew": 0.0218,
-    "_fields_detector": 0.1072,
-    "_split_words": 0.0041,
-    "_ocr": 0.1423,
-    "total": 0.434
+    "_deskew": 0.0202,
+    "_fields_detector": 0.116,
+    "_split_words": 0.0055,
+    "_ocr": 0.1282,
+    "total": 0.4361
   },
   "address": null
 }

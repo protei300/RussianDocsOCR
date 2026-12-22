@@ -1,20 +1,20 @@
 [
   {
     "kind": "printed",
+    "p_handwritten": 0.4811219871044159,
+    "text": "М РЯДИНОВАЯ",
+    "stamp": 2
+  },
+  {
+    "kind": "printed",
     "p_handwritten": 0.0,
     "text": "ОБЛ. ПСКОВСКАЯ",
     "stamp": 0
   },
   {
-    "kind": "handwritten",
-    "p_handwritten": 0.9999464154243469,
-    "text": null,
-    "stamp": 2
-  },
-  {
-    "kind": "handwritten",
-    "p_handwritten": 0.9996192455291748,
-    "text": null,
+    "kind": "printed",
+    "p_handwritten": 0.000872492790222168,
+    "text": ".676,K.60",
     "stamp": 2
   },
   {
@@ -32,7 +32,7 @@
   {
     "kind": "printed",
     "p_handwritten": 0.0,
-    "text": ". 16 К 1, КВ. 76",
+    "text": "- 16 К КВ. 76",
     "stamp": 0
   }
 ]

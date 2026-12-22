@@ -4,41 +4,41 @@
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.947,
+      "conf": 0.931,
       "display": "Document number",
       "id": "b0",
       "kind": "text",
       "label": "Licence_number",
       "text": "99 67 939892",
       "x1": 62,
-      "x2": 330,
-      "y1": 177,
+      "x2": 331,
+      "y1": 176,
       "y2": 222
     },
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.914,
+      "conf": 0.885,
       "display": "Last name",
       "id": "b1",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "КИСЕЛЁВ",
       "x1": 139,
-      "x2": 276,
+      "x2": 274,
       "y1": 311,
       "y2": 352
     },
     {
       "ambiguous": false,
       "cls": 3,
-      "conf": 0.928,
+      "conf": 0.915,
       "display": "Last name",
       "id": "b2",
       "kind": "text",
       "label": "Last_name_en",
       "text": "KISELEV",
-      "x1": 198,
+      "x1": 199,
       "x2": 320,
       "y1": 356,
       "y2": 390
@@ -46,21 +46,21 @@
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.88,
+      "conf": 0.893,
       "display": "First name",
       "id": "b3",
       "kind": "text",
       "label": "First_name_ru",
       "text": "ЕВГЕНИЙ",
       "x1": 138,
-      "x2": 272,
+      "x2": 273,
       "y1": 387,
       "y2": 431
     },
     {
       "ambiguous": false,
       "cls": 4,
-      "conf": 0.934,
+      "conf": 0.904,
       "display": "First name",
       "id": "b4",
       "kind": "text",
@@ -74,49 +74,49 @@
     {
       "ambiguous": false,
       "cls": 17,
-      "conf": 0.909,
+      "conf": 0.913,
       "display": "Middle name",
       "id": "b5",
       "kind": "text",
       "label": "Middle_name_ru",
       "text": "ДАНИИЛОВИЧ",
-      "x1": 138,
+      "x1": 139,
       "x2": 338,
-      "y1": 474,
-      "y2": 516
+      "y1": 473,
+      "y2": 515
     },
     {
       "ambiguous": true,
       "cls": 15,
-      "conf": 0.913,
+      "conf": 0.889,
       "display": "Place of residence",
       "id": "b6",
       "kind": "text",
       "label": "Living_region_ru",
       "text": null,
       "x1": 115,
-      "x2": 373,
+      "x2": 375,
       "y1": 582,
       "y2": 618
     },
     {
       "ambiguous": true,
       "cls": 15,
-      "conf": 0.898,
+      "conf": 0.869,
       "display": "Place of residence",
       "id": "b7",
       "kind": "text",
       "label": "Living_region_ru",
       "text": null,
-      "x1": 306,
-      "x2": 530,
+      "x1": 305,
+      "x2": 533,
       "y1": 692,
-      "y2": 736
+      "y2": 737
     },
     {
       "ambiguous": false,
       "cls": 15,
-      "conf": 0.915,
+      "conf": 0.896,
       "display": "Place of residence",
       "id": "b8",
       "kind": "text",
@@ -124,13 +124,13 @@
       "text": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
       "x1": 218,
       "x2": 420,
-      "y1": 748,
-      "y2": 793
+      "y1": 746,
+      "y2": 794
     },
     {
       "ambiguous": false,
       "cls": 48,
-      "conf": 0.925,
+      "conf": 0.886,
       "display": "Apartment_number",
       "id": "b9",
       "kind": "text",
@@ -144,7 +144,7 @@
     {
       "ambiguous": false,
       "cls": 47,
-      "conf": 0.907,
+      "conf": 0.898,
       "display": "House_number",
       "id": "b10",
       "kind": "text",
@@ -158,41 +158,41 @@
     {
       "ambiguous": false,
       "cls": 46,
-      "conf": 0.888,
+      "conf": 0.897,
       "display": "Special_marks",
       "id": "b11",
       "kind": "text",
       "label": "Special_marks",
       "text": "ЭЛЕКТРОННЫЙ ПТС",
       "x1": 120,
-      "x2": 419,
-      "y1": 903,
+      "x2": 418,
+      "y1": 902,
       "y2": 934
     },
     {
       "ambiguous": false,
       "cls": 20,
-      "conf": 0.838,
+      "conf": 0.824,
       "display": "Authority code",
       "id": "b12",
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": "1161188",
-      "x1": 622,
-      "x2": 721,
-      "y1": 1092,
-      "y2": 1125
+      "x1": 623,
+      "x2": 720,
+      "y1": 1093,
+      "y2": 1127
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.878,
+      "conf": 0.86,
       "display": "Date of issue",
       "id": "b13",
       "kind": "text",
       "label": "Issue_date",
       "text": "18АПРЕЛЯ 2017",
-      "x1": 240,
+      "x1": 239,
       "x2": 737,
       "y1": 1253,
       "y2": 1301
@@ -214,7 +214,7 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.925,
+      "conf": 0.886,
       "display": "Apartment_number",
       "name": "Apartment_number",
       "script": "ru",
@@ -224,7 +224,7 @@
       "box_ids": [
         "b4"
       ],
-      "conf": 0.934,
+      "conf": 0.904,
       "display": "First name",
       "name": "First_name_en",
       "script": "en",
@@ -234,7 +234,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.88,
+      "conf": 0.893,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -244,7 +244,7 @@
       "box_ids": [
         "b10"
       ],
-      "conf": 0.907,
+      "conf": 0.898,
       "display": "House_number",
       "name": "House_number",
       "script": "ru",
@@ -254,7 +254,7 @@
       "box_ids": [
         "b13"
       ],
-      "conf": 0.878,
+      "conf": 0.86,
       "display": "Date of issue",
       "name": "Issue_date",
       "normalized": "18.04.2017",
@@ -265,7 +265,7 @@
       "box_ids": [
         "b12"
       ],
-      "conf": 0.838,
+      "conf": 0.824,
       "display": "Authority code",
       "name": "Issue_organisation_code",
       "script": "num",
@@ -275,7 +275,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.928,
+      "conf": 0.915,
       "display": "Last name",
       "name": "Last_name_en",
       "script": "en",
@@ -285,7 +285,7 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.914,
+      "conf": 0.885,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -295,7 +295,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.947,
+      "conf": 0.931,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -307,7 +307,7 @@
         "b7",
         "b8"
       ],
-      "conf": 0.915,
+      "conf": 0.896,
       "display": "Place of residence",
       "name": "Living_region_ru",
       "script": "ru",
@@ -317,7 +317,7 @@
       "box_ids": [
         "b5"
       ],
-      "conf": 0.909,
+      "conf": 0.913,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -327,7 +327,7 @@
       "box_ids": [
         "b11"
       ],
-      "conf": 0.888,
+      "conf": 0.897,
       "display": "Special_marks",
       "name": "Special_marks",
       "script": "ru",
@@ -357,19 +357,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0533,
-    "_deskew": 0.0113,
-    "_doc_detector": 0.1055,
-    "_doctype_angle": 0.01,
-    "_document_detector": 0.0375,
-    "_fields_detector": 0.1001,
-    "_glare": 0.0538,
-    "_lcd_spoofing": 0.0091,
-    "_ocr": 0.2995,
-    "_print_spoofing": 0.0093,
-    "_quality_and_borders": 0.108,
-    "_register_pages": 1.2463,
-    "_split_words": 0.0519,
-    "total": 1.8646
+    "_blur": 0.081,
+    "_deskew": 0.0125,
+    "_doc_detector": 0.1231,
+    "_doctype_angle": 0.0075,
+    "_document_detector": 0.0498,
+    "_fields_detector": 0.1148,
+    "_glare": 0.0524,
+    "_lcd_spoofing": 0.014,
+    "_ocr": 0.3711,
+    "_print_spoofing": 0.0082,
+    "_quality_and_borders": 0.1334,
+    "_register_pages": 1.4158,
+    "_split_words": 0.0573,
+    "total": 2.1622
   }
 }

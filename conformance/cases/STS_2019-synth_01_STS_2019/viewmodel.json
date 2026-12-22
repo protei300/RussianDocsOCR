@@ -4,21 +4,21 @@
     {
       "ambiguous": false,
       "cls": 31,
-      "conf": 0.942,
+      "conf": 0.931,
       "display": "Reg_number",
       "id": "b0",
       "kind": "text",
       "label": "Reg_number",
       "text": "T336PY23",
       "x1": 160,
-      "x2": 363,
-      "y1": 343,
+      "x2": 362,
+      "y1": 342,
       "y2": 380
     },
     {
       "ambiguous": false,
       "cls": 32,
-      "conf": 0.922,
+      "conf": 0.911,
       "display": "VIN",
       "id": "b1",
       "kind": "text",
@@ -26,13 +26,13 @@
       "text": "SL71B9E398LV3UY6H",
       "x1": 158,
       "x2": 562,
-      "y1": 438,
-      "y2": 477
+      "y1": 437,
+      "y2": 478
     },
     {
       "ambiguous": false,
       "cls": 33,
-      "conf": 0.934,
+      "conf": 0.929,
       "display": "Vehicle_make_ru",
       "id": "b2",
       "kind": "text",
@@ -46,7 +46,7 @@
     {
       "ambiguous": false,
       "cls": 34,
-      "conf": 0.938,
+      "conf": 0.933,
       "display": "Vehicle_make_en",
       "id": "b3",
       "kind": "text",
@@ -55,40 +55,40 @@
       "x1": 296,
       "x2": 453,
       "y1": 544,
-      "y2": 581
+      "y2": 582
     },
     {
       "ambiguous": false,
       "cls": 35,
-      "conf": 0.921,
+      "conf": 0.929,
       "display": "Vehicle_type",
       "id": "b4",
       "kind": "text",
       "label": "Vehicle_type",
       "text": "ЛЕГКОВОЙ ПРОЧЕЕ",
-      "x1": 291,
-      "x2": 655,
+      "x1": 292,
+      "x2": 656,
       "y1": 591,
       "y2": 645
     },
     {
       "ambiguous": false,
       "cls": 36,
-      "conf": 0.897,
+      "conf": 0.902,
       "display": "Vehicle_category",
       "id": "b5",
       "kind": "text",
       "label": "Vehicle_category",
       "text": "B",
-      "x1": 746,
-      "x2": 783,
-      "y1": 661,
+      "x1": 747,
+      "x2": 782,
+      "y1": 662,
       "y2": 699
     },
     {
       "ambiguous": false,
       "cls": 37,
-      "conf": 0.94,
+      "conf": 0.929,
       "display": "Vehicle_year",
       "id": "b6",
       "kind": "text",
@@ -96,75 +96,75 @@
       "text": "2024",
       "x1": 462,
       "x2": 568,
-      "y1": 713,
-      "y2": 750
+      "y1": 712,
+      "y2": 751
     },
     {
       "ambiguous": false,
       "cls": 38,
-      "conf": 0.937,
+      "conf": 0.906,
       "display": "Chassis_number",
       "id": "b7",
       "kind": "text",
       "label": "Chassis_number",
       "text": "ОТСУТСТВУЕТ",
-      "x1": 458,
-      "x2": 723,
-      "y1": 764,
+      "x1": 456,
+      "x2": 722,
+      "y1": 763,
       "y2": 801
     },
     {
       "ambiguous": false,
       "cls": 39,
-      "conf": 0.928,
+      "conf": 0.911,
       "display": "Body_number",
       "id": "b8",
       "kind": "text",
       "label": "Body_number",
       "text": "SL71B9E398LV3UY6H",
-      "x1": 153,
+      "x1": 152,
       "x2": 558,
-      "y1": 876,
-      "y2": 914
+      "y1": 875,
+      "y2": 915
     },
     {
       "ambiguous": false,
       "cls": 40,
-      "conf": 0.954,
+      "conf": 0.939,
       "display": "Vehicle_color",
       "id": "b9",
       "kind": "text",
       "label": "Vehicle_color",
       "text": "ЖЕЛТЫЙ",
-      "x1": 191,
-      "x2": 345,
-      "y1": 923,
-      "y2": 969
+      "x1": 192,
+      "x2": 346,
+      "y1": 922,
+      "y2": 970
     },
     {
       "ambiguous": false,
       "cls": 49,
-      "conf": 0.904,
+      "conf": 0.887,
       "display": "Type_approval",
       "id": "b10",
       "kind": "text",
       "label": "Type_approval",
       "text": "ТС RU E-DE.AE95.36480",
-      "x1": 564,
-      "x2": 1019,
+      "x1": 565,
+      "x2": 1018,
       "y1": 1001,
       "y2": 1036
     },
     {
       "ambiguous": false,
       "cls": 42,
-      "conf": 0.923,
+      "conf": 0.915,
       "display": "Eco_class",
       "id": "b11",
       "kind": "text",
       "label": "Eco_class",
       "text": "ЧЕТВЕРТЫЙ/4",
-      "x1": 557,
+      "x1": 556,
       "x2": 829,
       "y1": 1044,
       "y2": 1097
@@ -172,13 +172,13 @@
     {
       "ambiguous": false,
       "cls": 45,
-      "conf": 0.917,
+      "conf": 0.91,
       "display": "PTS_number",
       "id": "b12",
       "kind": "text",
       "label": "PTS_number",
       "text": "1644 06917387251",
-      "x1": 440,
+      "x1": 441,
       "x2": 820,
       "y1": 1102,
       "y2": 1142
@@ -193,37 +193,37 @@
       "label": "Max_mass",
       "text": "1901",
       "x1": 927,
-      "x2": 1023,
+      "x2": 1022,
       "y1": 1157,
-      "y2": 1188
+      "y2": 1189
     },
     {
       "ambiguous": false,
       "cls": 44,
-      "conf": 0.924,
+      "conf": 0.919,
       "display": "Curb_mass",
       "id": "b14",
       "kind": "text",
       "label": "Curb_mass",
       "text": "1478",
-      "x1": 866,
+      "x1": 865,
       "x2": 972,
-      "y1": 1211,
+      "y1": 1210,
       "y2": 1247
     },
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.938,
+      "conf": 0.933,
       "display": "Document number",
       "id": "b15",
       "kind": "text",
       "label": "Licence_number",
       "text": "99 86 876564",
       "x1": 325,
-      "x2": 686,
+      "x2": 687,
       "y1": 1291,
-      "y2": 1343
+      "y2": 1344
     }
   ],
   "canvas": {
@@ -242,7 +242,7 @@
       "box_ids": [
         "b8"
       ],
-      "conf": 0.928,
+      "conf": 0.911,
       "display": "Body_number",
       "name": "Body_number",
       "script": "ru",
@@ -252,7 +252,7 @@
       "box_ids": [
         "b7"
       ],
-      "conf": 0.937,
+      "conf": 0.906,
       "display": "Chassis_number",
       "name": "Chassis_number",
       "script": "ru",
@@ -262,7 +262,7 @@
       "box_ids": [
         "b14"
       ],
-      "conf": 0.924,
+      "conf": 0.919,
       "display": "Curb_mass",
       "name": "Curb_mass",
       "script": "ru",
@@ -272,7 +272,7 @@
       "box_ids": [
         "b11"
       ],
-      "conf": 0.923,
+      "conf": 0.915,
       "display": "Eco_class",
       "name": "Eco_class",
       "script": "ru",
@@ -282,7 +282,7 @@
       "box_ids": [
         "b15"
       ],
-      "conf": 0.938,
+      "conf": 0.933,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -302,7 +302,7 @@
       "box_ids": [
         "b12"
       ],
-      "conf": 0.917,
+      "conf": 0.91,
       "display": "PTS_number",
       "name": "PTS_number",
       "script": "ru",
@@ -312,7 +312,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.942,
+      "conf": 0.931,
       "display": "Reg_number",
       "name": "Reg_number",
       "script": "ru",
@@ -322,7 +322,7 @@
       "box_ids": [
         "b10"
       ],
-      "conf": 0.904,
+      "conf": 0.887,
       "display": "Type_approval",
       "name": "Type_approval",
       "script": "ru",
@@ -332,7 +332,7 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.922,
+      "conf": 0.911,
       "display": "VIN",
       "name": "VIN",
       "script": "ru",
@@ -342,7 +342,7 @@
       "box_ids": [
         "b5"
       ],
-      "conf": 0.897,
+      "conf": 0.902,
       "display": "Vehicle_category",
       "name": "Vehicle_category",
       "script": "ru",
@@ -352,7 +352,7 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.954,
+      "conf": 0.939,
       "display": "Vehicle_color",
       "name": "Vehicle_color",
       "script": "ru",
@@ -362,7 +362,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.938,
+      "conf": 0.933,
       "display": "Vehicle_make_en",
       "name": "Vehicle_make_en",
       "script": "en",
@@ -372,7 +372,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.934,
+      "conf": 0.929,
       "display": "Vehicle_make_ru",
       "name": "Vehicle_make_ru",
       "script": "ru",
@@ -382,7 +382,7 @@
       "box_ids": [
         "b4"
       ],
-      "conf": 0.921,
+      "conf": 0.929,
       "display": "Vehicle_type",
       "name": "Vehicle_type",
       "script": "ru",
@@ -392,7 +392,7 @@
       "box_ids": [
         "b6"
       ],
-      "conf": 0.94,
+      "conf": 0.929,
       "display": "Vehicle_year",
       "name": "Vehicle_year",
       "script": "ru",
@@ -426,19 +426,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0569,
-    "_deskew": 0.0139,
-    "_doc_detector": 0.1149,
-    "_doctype_angle": 0.0096,
-    "_document_detector": 0.0424,
-    "_fields_detector": 0.0937,
-    "_glare": 0.0533,
-    "_lcd_spoofing": 0.0116,
-    "_ocr": 0.3988,
-    "_print_spoofing": 0.0151,
-    "_quality_and_borders": 0.1174,
-    "_register_pages": 1.1031,
-    "_split_words": 0.0587,
-    "total": 1.8376
+    "_blur": 0.0539,
+    "_deskew": 0.0181,
+    "_doc_detector": 0.1211,
+    "_doctype_angle": 0.0068,
+    "_document_detector": 0.0441,
+    "_fields_detector": 0.0969,
+    "_glare": 0.0622,
+    "_lcd_spoofing": 0.0104,
+    "_ocr": 0.7069,
+    "_print_spoofing": 0.0099,
+    "_quality_and_borders": 0.1229,
+    "_register_pages": 1.4415,
+    "_split_words": 0.0547,
+    "total": 2.4919
   }
 }

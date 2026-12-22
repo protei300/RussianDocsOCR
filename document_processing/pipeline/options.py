@@ -77,6 +77,8 @@ class OCROptionsClass:
             return OCROptionsDL()
         elif 'snils' in doc_type.lower():
             return OCROptionsSNILS()
+        elif doc_type.lower().startswith('inn'):
+            return OCROptionsINN()
         elif 'migrationcard' in doc_type.lower():
             return OCROptionsMigrationCard()
         elif 'birthcert' in doc_type.lower():
@@ -256,6 +258,26 @@ class OCROptionsSNILS(OCROptionsClass):
                     "Birth_date", "Birth_place_ru", "Middle_name_ru", "Sex_ru", ]
     en_fields = ["Licence_number", "Issue_date", "Birth_date"]
     ru_fields = ["Last_name_ru", "First_name_ru", "Birth_place_ru", "Middle_name_ru", "Sex_ru", ]
+
+
+class OCROptionsINN(OCROptionsClass):
+    """OCR options for Russian individual tax ID certificates and EGRN extracts
+    (INN_1999, INN_2011, INN_2017, INN_EGRN_2026).
+
+    All 4 generations reuse the existing TextFields vocabulary (0 new detector
+    classes): the 12-digit INN maps onto ``Licence_number`` (same precedent as
+    SNILS/passports), dates can be either DD.MM.YYYY or worded Cyrillic
+    («7 мая 2022 г.»), so everything routes through the Cyrillic engine.
+    ``Licence_number`` and ``Issue_organisation_code`` are read whole without
+    word splitting so boxed 12-digit / 4-digit cells are not fragmented.
+    """
+
+    needed_split = ["Last_name_ru", "First_name_ru", "Middle_name_ru", "Sex_ru",
+                    "Birth_date", "Birth_place_ru", "Issue_date", "Issue_organization_ru"]
+    en_fields = []
+    ru_fields = ["Last_name_ru", "First_name_ru", "Middle_name_ru", "Sex_ru",
+                 "Birth_date", "Birth_place_ru", "Licence_number", "Issue_date",
+                 "Issue_organization_ru", "Issue_organisation_code"]
 
 
 class OCROptionsSTS(OCROptionsClass):

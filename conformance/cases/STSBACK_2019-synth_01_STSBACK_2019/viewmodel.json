@@ -4,83 +4,83 @@
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.919,
+      "conf": 0.922,
       "display": "Document number",
       "id": "b0",
       "kind": "text",
       "label": "Licence_number",
       "text": "99 81 594334",
       "x1": 15,
-      "x2": 456,
+      "x2": 457,
       "y1": 197,
-      "y2": 247
+      "y2": 248
     },
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.884,
+      "conf": 0.896,
       "display": "Last name",
       "id": "b1",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "СМИРНОВ",
-      "x1": 156,
-      "x2": 330,
-      "y1": 341,
-      "y2": 374
+      "x1": 155,
+      "x2": 332,
+      "y1": 340,
+      "y2": 376
     },
     {
       "ambiguous": false,
       "cls": 3,
-      "conf": 0.891,
+      "conf": 0.899,
       "display": "Last name",
       "id": "b2",
       "kind": "text",
       "label": "Last_name_en",
       "text": "SMIRNOV",
-      "x1": 235,
+      "x1": 234,
       "x2": 411,
-      "y1": 388,
-      "y2": 420
+      "y1": 386,
+      "y2": 421
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.87,
+      "conf": 0.892,
       "display": "First name",
       "id": "b3",
       "kind": "text",
       "label": "First_name_ru",
       "text": "ФЁДОР",
-      "x1": 153,
-      "x2": 283,
-      "y1": 415,
-      "y2": 461
+      "x1": 151,
+      "x2": 285,
+      "y1": 412,
+      "y2": 462
     },
     {
       "ambiguous": false,
       "cls": 4,
-      "conf": 0.876,
+      "conf": 0.882,
       "display": "First name",
       "id": "b4",
       "kind": "text",
       "label": "First_name_en",
       "text": "FEDOR",
-      "x1": 236,
+      "x1": 234,
       "x2": 362,
-      "y1": 465,
-      "y2": 496
+      "y1": 463,
+      "y2": 497
     },
     {
       "ambiguous": false,
       "cls": 17,
-      "conf": 0.878,
+      "conf": 0.889,
       "display": "Middle name",
       "id": "b5",
       "kind": "text",
       "label": "Middle_name_ru",
       "text": "ДЕНИСОВИЧ",
-      "x1": 153,
+      "x1": 154,
       "x2": 381,
       "y1": 500,
       "y2": 540
@@ -88,63 +88,63 @@
     {
       "ambiguous": false,
       "cls": 15,
-      "conf": 0.901,
+      "conf": 0.875,
       "display": "Place of residence",
       "id": "b6",
       "kind": "text",
       "label": "Living_region_ru",
-      "text": "РОСТОВСКАЯ ОБЛАСТЬ ТАГАНРОГ УЛ СОНИ КРИВОЙ",
-      "x1": 153,
-      "x2": 596,
-      "y1": 615,
+      "text": "РОСТОВСКАЯ ОБЛАСТЬ Г ТАГАНТОГ УЛ СОНИ КРИВОЙ",
+      "x1": 152,
+      "x2": 597,
+      "y1": 614,
       "y2": 658
     },
     {
       "ambiguous": true,
       "cls": 15,
-      "conf": 0.853,
+      "conf": 0.862,
       "display": "Place of residence",
       "id": "b7",
       "kind": "text",
       "label": "Living_region_ru",
       "text": null,
-      "x1": 523,
-      "x2": 777,
-      "y1": 671,
-      "y2": 723
+      "x1": 522,
+      "x2": 776,
+      "y1": 670,
+      "y2": 724
     },
     {
       "ambiguous": true,
       "cls": 15,
-      "conf": 0.868,
+      "conf": 0.87,
       "display": "Place of residence",
       "id": "b8",
       "kind": "text",
       "label": "Living_region_ru",
       "text": null,
-      "x1": 220,
-      "x2": 568,
+      "x1": 219,
+      "x2": 570,
       "y1": 724,
-      "y2": 776
+      "y2": 777
     },
     {
       "ambiguous": false,
       "cls": 47,
-      "conf": 0.868,
+      "conf": 0.886,
       "display": "House_number",
       "id": "b9",
       "kind": "text",
       "label": "House_number",
       "text": "79А",
-      "x1": 214,
-      "x2": 295,
+      "x1": 213,
+      "x2": 297,
       "y1": 792,
-      "y2": 825
+      "y2": 826
     },
     {
       "ambiguous": false,
       "cls": 48,
-      "conf": 0.693,
+      "conf": 0.721,
       "display": "Apartment_number",
       "id": "b10",
       "kind": "text",
@@ -158,69 +158,69 @@
     {
       "ambiguous": false,
       "cls": 46,
-      "conf": 0.823,
+      "conf": 0.822,
       "display": "Special_marks",
       "id": "b11",
       "kind": "text",
       "label": "Special_marks",
-      "text": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИН ГПО ДОГОВОРУ ЛЗИНГААЛ423050 3/07-21 ОТ 08.11.2025 ВРЕМ. УЧЕ ТДО 03.02.2030",
-      "x1": 151,
-      "x2": 792,
+      "text": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИНГ ПО ДОГОВОРУ ЛИЗИНГА АЛ423050 3/07-21 ОТ 08.11.2025 ВРЕМ. УЧЕ ТДО 03.02.2030",
+      "x1": 152,
+      "x2": 791,
       "y1": 993,
       "y2": 1020
     },
     {
       "ambiguous": true,
       "cls": 46,
-      "conf": 0.814,
+      "conf": 0.795,
       "display": "Special_marks",
       "id": "b12",
       "kind": "text",
       "label": "Special_marks",
       "text": null,
-      "x1": 156,
-      "x2": 787,
-      "y1": 1017,
+      "x1": 154,
+      "x2": 790,
+      "y1": 1018,
       "y2": 1043
     },
     {
       "ambiguous": true,
       "cls": 46,
-      "conf": 0.807,
+      "conf": 0.813,
       "display": "Special_marks",
       "id": "b13",
       "kind": "text",
       "label": "Special_marks",
       "text": null,
-      "x1": 163,
-      "x2": 788,
-      "y1": 1040,
-      "y2": 1064
+      "x1": 149,
+      "x2": 789,
+      "y1": 1041,
+      "y2": 1065
     },
     {
       "ambiguous": true,
       "cls": 46,
-      "conf": 0.752,
+      "conf": 0.8,
       "display": "Special_marks",
       "id": "b14",
       "kind": "text",
       "label": "Special_marks",
       "text": null,
-      "x1": 167,
-      "x2": 469,
-      "y1": 1065,
-      "y2": 1086
+      "x1": 155,
+      "x2": 468,
+      "y1": 1064,
+      "y2": 1087
     },
     {
       "ambiguous": false,
       "cls": 20,
-      "conf": 0.804,
+      "conf": 0.857,
       "display": "Authority code",
       "id": "b15",
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": "1161195",
-      "x1": 726,
+      "x1": 724,
       "x2": 903,
       "y1": 1180,
       "y2": 1215
@@ -228,14 +228,14 @@
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.868,
+      "conf": 0.862,
       "display": "Date of issue",
       "id": "b16",
       "kind": "text",
       "label": "Issue_date",
       "text": "10.06.2026",
-      "x1": 433,
-      "x2": 675,
+      "x1": 432,
+      "x2": 676,
       "y1": 1270,
       "y2": 1302
     }
@@ -256,7 +256,7 @@
       "box_ids": [
         "b10"
       ],
-      "conf": 0.693,
+      "conf": 0.721,
       "display": "Apartment_number",
       "name": "Apartment_number",
       "script": "ru",
@@ -266,7 +266,7 @@
       "box_ids": [
         "b4"
       ],
-      "conf": 0.876,
+      "conf": 0.882,
       "display": "First name",
       "name": "First_name_en",
       "script": "en",
@@ -276,7 +276,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.87,
+      "conf": 0.892,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -286,7 +286,7 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.868,
+      "conf": 0.886,
       "display": "House_number",
       "name": "House_number",
       "script": "ru",
@@ -296,7 +296,7 @@
       "box_ids": [
         "b16"
       ],
-      "conf": 0.868,
+      "conf": 0.862,
       "display": "Date of issue",
       "name": "Issue_date",
       "normalized": "10.06.2026",
@@ -307,7 +307,7 @@
       "box_ids": [
         "b15"
       ],
-      "conf": 0.804,
+      "conf": 0.857,
       "display": "Authority code",
       "name": "Issue_organisation_code",
       "script": "num",
@@ -317,7 +317,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.891,
+      "conf": 0.899,
       "display": "Last name",
       "name": "Last_name_en",
       "script": "en",
@@ -327,7 +327,7 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.884,
+      "conf": 0.896,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -337,7 +337,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.919,
+      "conf": 0.922,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -349,17 +349,17 @@
         "b7",
         "b8"
       ],
-      "conf": 0.901,
+      "conf": 0.875,
       "display": "Place of residence",
       "name": "Living_region_ru",
       "script": "ru",
-      "value": "РОСТОВСКАЯ ОБЛАСТЬ ТАГАНРОГ УЛ СОНИ КРИВОЙ"
+      "value": "РОСТОВСКАЯ ОБЛАСТЬ Г ТАГАНТОГ УЛ СОНИ КРИВОЙ"
     },
     {
       "box_ids": [
         "b5"
       ],
-      "conf": 0.878,
+      "conf": 0.889,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -372,11 +372,11 @@
         "b13",
         "b14"
       ],
-      "conf": 0.823,
+      "conf": 0.822,
       "display": "Special_marks",
       "name": "Special_marks",
       "script": "ru",
-      "value": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИН ГПО ДОГОВОРУ ЛЗИНГААЛ423050 3/07-21 ОТ 08.11.2025 ВРЕМ. УЧЕ ТДО 03.02.2030"
+      "value": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИНГ ПО ДОГОВОРУ ЛИЗИНГА АЛ423050 3/07-21 ОТ 08.11.2025 ВРЕМ. УЧЕ ТДО 03.02.2030"
     }
   ],
   "ocr": {
@@ -389,32 +389,32 @@
     "Last_name_en": "SMIRNOV",
     "Last_name_ru": "СМИРНОВ",
     "Licence_number": "99 81 594334",
-    "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ ТАГАНРОГ УЛ СОНИ КРИВОЙ",
+    "Living_region_ru": "РОСТОВСКАЯ ОБЛАСТЬ Г ТАГАНТОГ УЛ СОНИ КРИВОЙ",
     "Middle_name_ru": "ДЕНИСОВИЧ",
-    "Special_marks": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИН ГПО ДОГОВОРУ ЛЗИНГААЛ423050 3/07-21 ОТ 08.11.2025 ВРЕМ. УЧЕ ТДО 03.02.2030"
+    "Special_marks": "ЛИЗИНГОДАТЕЛЬ ООО ЭЛЕМЕНТ ЛИЗИНГ ПО ДОГОВОРУ ЛИЗИНГА АЛ423050 3/07-21 ОТ 08.11.2025 ВРЕМ. УЧЕ ТДО 03.02.2030"
   },
   "quality": {
     "Blur": "bad",
-    "DocConf": 0.99,
+    "DocConf": 1.0,
     "Glare": "good",
     "LCDSpoofing": "REAL",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0513,
-    "_deskew": 0.0204,
-    "_doc_detector": 0.1127,
-    "_doctype_angle": 0.0069,
-    "_document_detector": 0.0422,
-    "_fields_detector": 0.1057,
+    "_blur": 0.0536,
+    "_deskew": 0.0209,
+    "_doc_detector": 0.11,
+    "_doctype_angle": 0.0092,
+    "_document_detector": 0.0431,
+    "_fields_detector": 0.1528,
     "_glare": 0.0529,
-    "_lcd_spoofing": 0.0137,
-    "_ocr": 0.5707,
-    "_print_spoofing": 0.0119,
-    "_quality_and_borders": 0.1147,
-    "_register_pages": 0.7632,
-    "_split_words": 0.0583,
-    "total": 1.6821
+    "_lcd_spoofing": 0.0093,
+    "_ocr": 0.6807,
+    "_print_spoofing": 0.0091,
+    "_quality_and_borders": 0.1151,
+    "_register_pages": 0.8592,
+    "_split_words": 0.0491,
+    "total": 1.9301
   }
 }

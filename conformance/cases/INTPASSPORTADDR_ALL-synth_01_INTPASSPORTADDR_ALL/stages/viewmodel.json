@@ -5,8 +5,8 @@
   "recognised": true,
   "device": "cpu",
   "canvas": {
-    "width": 1026,
-    "height": 698,
+    "width": 1020,
+    "height": 696,
     "is_fallback": false
   },
   "coord_space": "canvas",
@@ -16,7 +16,7 @@
     {
       "name": "Address",
       "display": "Registration address",
-      "value": "ОБЛ. ПСКОВСКАЯ\n[рукопись]\n[рукопись]\nГ. ПСКОВ\nУЛ. РЕЧНАЯ\n. 16 К 1, КВ. 76",
+      "value": "М РЯДИНОВАЯ\nОБЛ. ПСКОВСКАЯ\n.676,K.60\nГ. ПСКОВ\nУЛ. РЕЧНАЯ\n- 16 К КВ. 76",
       "script": "ru",
       "conf": null,
       "box_ids": []
@@ -24,39 +24,39 @@
     {
       "name": "Address_has_handwritten",
       "display": "Contains handwriting",
-      "value": "True",
+      "value": "False",
       "script": "ru",
       "conf": null,
       "box_ids": []
     }
   ],
   "ocr": {
-    "Address": "ОБЛ. ПСКОВСКАЯ\n[рукопись]\n[рукопись]\nГ. ПСКОВ\nУЛ. РЕЧНАЯ\n. 16 К 1, КВ. 76",
-    "Address_has_handwritten": "True"
+    "Address": "М РЯДИНОВАЯ\nОБЛ. ПСКОВСКАЯ\n.676,K.60\nГ. ПСКОВ\nУЛ. РЕЧНАЯ\n- 16 К КВ. 76",
+    "Address_has_handwritten": "False"
   },
   "quality": {
-    "DocConf": 0.92,
+    "DocConf": 0.66,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.0392,
-    "_doctype_angle": 0.0083,
-    "_quality_and_borders": 0.1041,
+    "_document_detector": 0.0481,
+    "_doctype_angle": 0.0131,
+    "_doc_detector": 0.2708,
+    "_quality_and_borders": 0.0972,
     "_glare": 0.0535,
-    "_blur": 0.0585,
-    "_print_spoofing": 0.0078,
-    "_lcd_spoofing": 0.0191,
-    "_doc_detector": 0.101,
+    "_blur": 0.0558,
+    "_print_spoofing": 0.0115,
+    "_lcd_spoofing": 0.0067,
     "_register_pages": 0.0,
-    "_deskew": 0.0112,
-    "_fields_detector": 0.1022,
-    "_address_lines": 1.275,
-    "_registration_stamps": 0.1673,
+    "_deskew": 0.0142,
+    "_fields_detector": 0.1326,
+    "_address_lines": 1.6956,
+    "_registration_stamps": 0.2292,
     "_split_words": 0.0,
-    "total": 1.7073
+    "total": 2.406
   },
   "address": {
     "aligned": true,
@@ -64,45 +64,45 @@
       {
         "id": "o0",
         "kind": "printed",
-        "text": "ОБЛ. ПСКОВСКАЯ",
-        "p_handwritten": 0.0,
+        "text": "М РЯДИНОВАЯ",
+        "p_handwritten": 0.4811,
         "obbox": {
-          "cx": 692.3881,
-          "cy": 142.8864,
-          "w": 147.9261,
-          "h": 20.1693,
-          "angle_rad": 0.014232,
-          "conf": 0.8389,
+          "cx": 168.3324,
+          "cy": 143.802,
+          "w": 163.3978,
+          "h": 29.503,
+          "angle_rad": 0.023508,
+          "conf": 0.8714,
           "label": "Living_region_ru"
         }
       },
       {
         "id": "o1",
-        "kind": "handwritten",
-        "text": null,
-        "p_handwritten": 0.9999,
+        "kind": "printed",
+        "text": "ОБЛ. ПСКОВСКАЯ",
+        "p_handwritten": 0.0,
         "obbox": {
-          "cx": 169.6281,
-          "cy": 146.1276,
-          "w": 162.0334,
-          "h": 29.1636,
-          "angle_rad": 0.018897,
-          "conf": 0.8663,
+          "cx": 690.0929,
+          "cy": 142.4102,
+          "w": 140.1762,
+          "h": 22.7522,
+          "angle_rad": 0.028574,
+          "conf": 0.8197,
           "label": "Living_region_ru"
         }
       },
       {
         "id": "o2",
-        "kind": "handwritten",
-        "text": null,
-        "p_handwritten": 0.9996,
+        "kind": "printed",
+        "text": ".676,K.60",
+        "p_handwritten": 0.0009,
         "obbox": {
-          "cx": 164.3565,
-          "cy": 175.4089,
-          "w": 153.2866,
-          "h": 26.7107,
-          "angle_rad": 0.025539,
-          "conf": 0.8485,
+          "cx": 162.9202,
+          "cy": 173.1936,
+          "w": 154.5603,
+          "h": 25.4152,
+          "angle_rad": 0.030052,
+          "conf": 0.8521,
           "label": "Living_region_ru"
         }
       },
@@ -112,12 +112,12 @@
         "text": "Г. ПСКОВ",
         "p_handwritten": 0.0,
         "obbox": {
-          "cx": 666.084,
-          "cy": 184.1442,
-          "w": 83.5002,
-          "h": 18.8632,
-          "angle_rad": -0.011365,
-          "conf": 0.708,
+          "cx": 664.8032,
+          "cy": 182.204,
+          "w": 88.4011,
+          "h": 18.341,
+          "angle_rad": 0.021178,
+          "conf": 0.6978,
           "label": "Living_region_ru"
         }
       },
@@ -127,27 +127,27 @@
         "text": "УЛ. РЕЧНАЯ",
         "p_handwritten": 0.0,
         "obbox": {
-          "cx": 673.3333,
-          "cy": 205.6006,
-          "w": 107.8562,
-          "h": 18.0759,
-          "angle_rad": 0.017303,
-          "conf": 0.8048,
+          "cx": 671.5403,
+          "cy": 204.4753,
+          "w": 103.9662,
+          "h": 17.0447,
+          "angle_rad": 0.02105,
+          "conf": 0.7259,
           "label": "Living_region_ru"
         }
       },
       {
         "id": "o5",
         "kind": "printed",
-        "text": ". 16 К 1, КВ. 76",
+        "text": "- 16 К КВ. 76",
         "p_handwritten": 0.0,
         "obbox": {
-          "cx": 652.73,
-          "cy": 226.0255,
-          "w": 156.7718,
-          "h": 20.8466,
-          "angle_rad": 0.014727,
-          "conf": 0.6684,
+          "cx": 653.6204,
+          "cy": 224.344,
+          "w": 151.3026,
+          "h": 21.6842,
+          "angle_rad": 0.026712,
+          "conf": 0.5644,
           "label": "Living_region_ru"
         }
       }
