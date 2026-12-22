@@ -1,0 +1,16 @@
+{
+  "slug": "INN_2017-synth_01_INN_2017",
+  "sample": "conformance/material/INN_2017/synth_01_INN_2017.jpg",
+  "doc_type": "INN_2017",
+  "args": {
+    "device": "cpu",
+    "ocr": "accurate",
+    "img_size": 1500,
+    "docconf": 0.5,
+    "model_format": "ONNX"
+  },
+  "expect": {
+    "doc_type": "INN_2017"
+  },
+  "note": "Goldens are CPU-generated; see spec/tolerances.md for the separate GPU numeric profile."
+}

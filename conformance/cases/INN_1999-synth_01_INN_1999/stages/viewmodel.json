@@ -1,0 +1,311 @@
+{
+  "doc_type": "INN_1999",
+  "doc_type_base": "INN",
+  "doc_type_era": "1999",
+  "recognised": true,
+  "device": "cpu",
+  "canvas": {
+    "width": 880,
+    "height": 1230,
+    "is_fallback": false
+  },
+  "coord_space": "canvas",
+  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+  "boxes": [
+    {
+      "id": "b0",
+      "label": "Last_name_ru",
+      "display": "Last name",
+      "kind": "text",
+      "x1": 221,
+      "y1": 344,
+      "x2": 387,
+      "y2": 372,
+      "conf": 0.883,
+      "cls": 1,
+      "text": "СЕМЁНОВА",
+      "ambiguous": false
+    },
+    {
+      "id": "b1",
+      "label": "First_name_ru",
+      "display": "First name",
+      "kind": "text",
+      "x1": 384,
+      "y1": 350,
+      "x2": 533,
+      "y2": 376,
+      "conf": 0.877,
+      "cls": 2,
+      "text": "НАДЕЖДА",
+      "ambiguous": false
+    },
+    {
+      "id": "b2",
+      "label": "Middle_name_ru",
+      "display": "Middle name",
+      "kind": "text",
+      "x1": 531,
+      "y1": 350,
+      "x2": 717,
+      "y2": 370,
+      "conf": 0.888,
+      "cls": 17,
+      "text": "НИКИТИЧНА",
+      "ambiguous": false
+    },
+    {
+      "id": "b3",
+      "label": "Sex_ru",
+      "display": "Sex",
+      "kind": "text",
+      "x1": 101,
+      "y1": 402,
+      "x2": 238,
+      "y2": 428,
+      "conf": 0.899,
+      "cls": 18,
+      "text": "Ж",
+      "ambiguous": false
+    },
+    {
+      "id": "b4",
+      "label": "Birth_date",
+      "display": "Date of birth",
+      "kind": "text",
+      "x1": 216,
+      "y1": 454,
+      "x2": 337,
+      "y2": 474,
+      "conf": 0.901,
+      "cls": 10,
+      "text": "04.07.1978",
+      "ambiguous": false
+    },
+    {
+      "id": "b5",
+      "label": "Birth_place_ru",
+      "display": "Place of birth",
+      "kind": "text",
+      "x1": 204,
+      "y1": 510,
+      "x2": 638,
+      "y2": 541,
+      "conf": 0.859,
+      "cls": 11,
+      "text": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
+      "ambiguous": false
+    },
+    {
+      "id": "b6",
+      "label": "Issue_date",
+      "display": "Date of issue",
+      "kind": "text",
+      "x1": 571,
+      "y1": 572,
+      "x2": 692,
+      "y2": 592,
+      "conf": 0.882,
+      "cls": 6,
+      "text": "05.03.1999",
+      "ambiguous": false
+    },
+    {
+      "id": "b7",
+      "label": "Issue_organization_ru",
+      "display": "Issuing authority",
+      "kind": "text",
+      "x1": 86,
+      "y1": 622,
+      "x2": 595,
+      "y2": 651,
+      "conf": 0.832,
+      "cls": 13,
+      "text": null,
+      "ambiguous": true
+    },
+    {
+      "id": "b8",
+      "label": "Issue_organisation_code",
+      "display": "Authority code",
+      "kind": "text",
+      "x1": 708,
+      "y1": 640,
+      "x2": 826,
+      "y2": 661,
+      "conf": 0.87,
+      "cls": 20,
+      "text": "0039",
+      "ambiguous": false
+    },
+    {
+      "id": "b9",
+      "label": "Issue_organization_ru",
+      "display": "Issuing authority",
+      "kind": "text",
+      "x1": 68,
+      "y1": 669,
+      "x2": 354,
+      "y2": 689,
+      "conf": 0.864,
+      "cls": 13,
+      "text": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
+      "ambiguous": false
+    },
+    {
+      "id": "b10",
+      "label": "Licence_number",
+      "display": "Document number",
+      "kind": "text",
+      "x1": 365,
+      "y1": 747,
+      "x2": 782,
+      "y2": 771,
+      "conf": 0.881,
+      "cls": 5,
+      "text": "003994901694",
+      "ambiguous": false
+    }
+  ],
+  "fields": [
+    {
+      "name": "Last_name_ru",
+      "display": "Last name",
+      "value": "СЕМЁНОВА",
+      "script": "ru",
+      "conf": 0.883,
+      "box_ids": [
+        "b0"
+      ]
+    },
+    {
+      "name": "First_name_ru",
+      "display": "First name",
+      "value": "НАДЕЖДА",
+      "script": "ru",
+      "conf": 0.877,
+      "box_ids": [
+        "b1"
+      ]
+    },
+    {
+      "name": "Middle_name_ru",
+      "display": "Middle name",
+      "value": "НИКИТИЧНА",
+      "script": "ru",
+      "conf": 0.888,
+      "box_ids": [
+        "b2"
+      ]
+    },
+    {
+      "name": "Sex_ru",
+      "display": "Sex",
+      "value": "Ж",
+      "script": "ru",
+      "conf": 0.899,
+      "box_ids": [
+        "b3"
+      ]
+    },
+    {
+      "name": "Birth_date",
+      "display": "Date of birth",
+      "value": "04.07.1978",
+      "script": "num",
+      "conf": 0.901,
+      "box_ids": [
+        "b4"
+      ],
+      "normalized": "04.07.1978"
+    },
+    {
+      "name": "Birth_place_ru",
+      "display": "Place of birth",
+      "value": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
+      "script": "ru",
+      "conf": 0.859,
+      "box_ids": [
+        "b5"
+      ]
+    },
+    {
+      "name": "Licence_number",
+      "display": "Document number",
+      "value": "003994901694",
+      "script": "num",
+      "conf": 0.881,
+      "box_ids": [
+        "b10"
+      ]
+    },
+    {
+      "name": "Issue_date",
+      "display": "Date of issue",
+      "value": "05.03.1999",
+      "script": "num",
+      "conf": 0.882,
+      "box_ids": [
+        "b6"
+      ],
+      "normalized": "05.03.1999"
+    },
+    {
+      "name": "Issue_organization_ru",
+      "display": "Issuing authority",
+      "value": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
+      "script": "ru",
+      "conf": 0.864,
+      "box_ids": [
+        "b7",
+        "b9"
+      ]
+    },
+    {
+      "name": "Issue_organisation_code",
+      "display": "Authority code",
+      "value": "0039",
+      "script": "num",
+      "conf": 0.87,
+      "box_ids": [
+        "b8"
+      ]
+    }
+  ],
+  "ocr": {
+    "Last_name_ru": "СЕМЁНОВА",
+    "Middle_name_ru": "НИКИТИЧНА",
+    "First_name_ru": "НАДЕЖДА",
+    "Sex_ru": "Ж",
+    "Birth_date": "04.07.1978",
+    "Birth_place_ru": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
+    "Issue_date": "05.03.1999",
+    "Issue_organization_ru": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
+    "Issue_organisation_code": "0039",
+    "Licence_number": "003994901694"
+  },
+  "quality": {
+    "DocConf": 1.0,
+    "Glare": "good",
+    "Blur": "good",
+    "PrintSpoofing": "FAKE",
+    "LCDSpoofing": "FAKE"
+  },
+  "timings": {
+    "_document_detector": 0.0524,
+    "_doctype_angle": 0.0121,
+    "_quality_and_borders": 0.1362,
+    "_glare": 0.0656,
+    "_blur": 0.058,
+    "_print_spoofing": 0.0391,
+    "_lcd_spoofing": 0.0405,
+    "_doc_detector": 0.1342,
+    "_register_pages": 0.0,
+    "_deskew": 0.0159,
+    "_fields_detector": 0.1333,
+    "_split_words": 0.0073,
+    "_ocr": 0.4106,
+    "total": 0.7678
+  },
+  "address": null
+}

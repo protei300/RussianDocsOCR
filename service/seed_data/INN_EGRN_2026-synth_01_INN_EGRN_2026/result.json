@@ -1,0 +1,305 @@
+{
+ "doc_type": "INN_EGRN_2026",
+ "doc_type_base": "INN_EGRN",
+ "doc_type_era": "2026",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 927,
+  "height": 1360,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Issue_date",
+   "display": "Date of issue",
+   "kind": "text",
+   "x1": 167,
+   "y1": 184,
+   "x2": 267,
+   "y2": 202,
+   "conf": 0.885,
+   "cls": 6,
+   "text": "11.03.2026",
+   "ambiguous": false
+  },
+  {
+   "id": "b1",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 244,
+   "y1": 251,
+   "x2": 365,
+   "y2": 277,
+   "conf": 0.885,
+   "cls": 1,
+   "text": "СИДОРОВ",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 361,
+   "y1": 252,
+   "x2": 472,
+   "y2": 278,
+   "conf": 0.88,
+   "cls": 2,
+   "text": "ДАНИИЛ",
+   "ambiguous": false
+  },
+  {
+   "id": "b3",
+   "label": "Middle_name_ru",
+   "display": "Middle name",
+   "kind": "text",
+   "x1": 470,
+   "y1": 254,
+   "x2": 690,
+   "y2": 275,
+   "conf": 0.87,
+   "cls": 17,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b4",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 345,
+   "y1": 329,
+   "x2": 588,
+   "y2": 348,
+   "conf": 0.845,
+   "cls": 5,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b5",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 456,
+   "y1": 496,
+   "x2": 562,
+   "y2": 519,
+   "conf": 0.87,
+   "cls": 1,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b6",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 559,
+   "y1": 497,
+   "x2": 647,
+   "y2": 519,
+   "conf": 0.843,
+   "cls": 2,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b7",
+   "label": "Middle_name_ru",
+   "display": "Middle name",
+   "kind": "text",
+   "x1": 645,
+   "y1": 498,
+   "x2": 825,
+   "y2": 516,
+   "conf": 0.876,
+   "cls": 17,
+   "text": "СТАНИСЛАВОВИЧ",
+   "ambiguous": false
+  },
+  {
+   "id": "b8",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 576,
+   "y1": 531,
+   "x2": 706,
+   "y2": 549,
+   "conf": 0.862,
+   "cls": 5,
+   "text": "004389339494",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "Birth_date",
+   "display": "Date of birth",
+   "kind": "text",
+   "x1": 597,
+   "y1": 563,
+   "x2": 698,
+   "y2": 581,
+   "conf": 0.87,
+   "cls": 10,
+   "text": "28.01.1995",
+   "ambiguous": false
+  }
+ ],
+ "fields": [
+  {
+   "name": "Last_name_ru",
+   "display": "Last name",
+   "value": "СИДОРОВ",
+   "script": "ru",
+   "conf": 0.885,
+   "box_ids": [
+    "b1",
+    "b5"
+   ]
+  },
+  {
+   "name": "First_name_ru",
+   "display": "First name",
+   "value": "ДАНИИЛ",
+   "script": "ru",
+   "conf": 0.88,
+   "box_ids": [
+    "b2",
+    "b6"
+   ]
+  },
+  {
+   "name": "Middle_name_ru",
+   "display": "Middle name",
+   "value": "СТАНИСЛАВОВИЧ",
+   "script": "ru",
+   "conf": 0.876,
+   "box_ids": [
+    "b3",
+    "b7"
+   ]
+  },
+  {
+   "name": "Birth_date",
+   "display": "Date of birth",
+   "value": "28.01.1995",
+   "script": "num",
+   "conf": 0.87,
+   "box_ids": [
+    "b9"
+   ],
+   "normalized": "28.01.1995"
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "004389339494",
+   "script": "num",
+   "conf": 0.862,
+   "box_ids": [
+    "b4",
+    "b8"
+   ]
+  },
+  {
+   "name": "Issue_date",
+   "display": "Date of issue",
+   "value": "11.03.2026",
+   "script": "num",
+   "conf": 0.885,
+   "box_ids": [
+    "b0"
+   ],
+   "normalized": "11.03.2026"
+  }
+ ],
+ "ocr": {
+  "Issue_date": "11.03.2026",
+  "Last_name_ru": "СИДОРОВ",
+  "First_name_ru": "ДАНИИЛ",
+  "Middle_name_ru": "СТАНИСЛАВОВИЧ",
+  "Licence_number": "004389339494",
+  "Birth_date": "28.01.1995"
+ },
+ "quality": {
+  "DocConf": 0.98,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "FAKE"
+ },
+ "timings": {
+  "_document_detector": 0.014,
+  "_doctype_angle": 0.009,
+  "_quality_and_borders": 0.0547,
+  "_glare": 0.0144,
+  "_blur": 0.015,
+  "_print_spoofing": 0.0156,
+  "_lcd_spoofing": 0.0151,
+  "_doc_detector": 0.0527,
+  "_register_pages": 0.0,
+  "_deskew": 0.0183,
+  "_fields_detector": 0.0173,
+  "_split_words": 0.0007,
+  "_ocr": 0.1363,
+  "total": 0.2503
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 1332.4,
+   "doc_max_side": 1694.6,
+   "doc_conf": 0.98,
+   "blur_source": "quality_net",
+   "qn_blur_risk": 0.0233,
+   "qn_blur_p90": 0.1767,
+   "qn_glare_risk": 0.0431,
+   "qn_glare_max": 0.4448,
+   "qn_info_cells": 463,
+   "blur_coef": 1.0,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 718.34,
+   "q_reblur_median": null,
+   "q_reblur_worst2": null,
+   "q_dir_gap": null,
+   "support_cells": null,
+   "low_energy_cells": null,
+   "max_cell_clip250": null,
+   "max_cell_bright_loss": null,
+   "photo_median": 248.0,
+   "photo_p95": 255.0,
+   "photo_std": 26.31,
+   "photo_dyn_range": 57.0,
+   "photo_bright250_frac": 0.4691,
+   "persp_max_angle_dev": 7.04,
+   "persp_opp_edge_ratio": 1.0914,
+   "quad_clipped_edges": 0,
+   "field_glare_max": 0.1818,
+   "field_clip248_max": null,
+   "glared_fields": "[]",
+   "specular_spot_frac": null,
+   "specular_spot_qn": null,
+   "specular_spot_diff": null,
+   "inner_glare_max": 0.4448,
+   "glare_missing_fields": "[]"
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "INN_EGRN_2026",
+  "checks": {}
+ },
+ "barcode": null
+}

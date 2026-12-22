@@ -5,8 +5,8 @@
  "recognised": true,
  "device": "gpu",
  "canvas": {
-  "width": 892,
-  "height": 1286,
+  "width": 965,
+  "height": 1390,
   "is_fallback": false
  },
  "coord_space": "canvas",
@@ -17,39 +17,39 @@
    "label": "Issue_organization_ru",
    "display": "Issuing authority",
    "kind": "text",
-   "x1": 388,
-   "y1": 115,
-   "x2": 571,
-   "y2": 163,
-   "conf": 0.917,
+   "x1": 422,
+   "y1": 123,
+   "x2": 622,
+   "y2": 177,
+   "conf": 0.886,
    "cls": 13,
-   "text": null,
-   "ambiguous": true
+   "text": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
+   "ambiguous": false
   },
   {
    "id": "b1",
    "label": "Issue_organization_ru",
    "display": "Issuing authority",
    "kind": "text",
-   "x1": 307,
-   "y1": 158,
-   "x2": 590,
-   "y2": 207,
-   "conf": 0.925,
+   "x1": 334,
+   "y1": 166,
+   "x2": 639,
+   "y2": 224,
+   "conf": 0.876,
    "cls": 13,
-   "text": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
-   "ambiguous": false
+   "text": null,
+   "ambiguous": true
   },
   {
    "id": "b2",
    "label": "Licence_number",
    "display": "Document number",
    "kind": "text",
-   "x1": 807,
-   "y1": 160,
-   "x2": 845,
-   "y2": 368,
-   "conf": 0.883,
+   "x1": 881,
+   "y1": 178,
+   "x2": 909,
+   "y2": 404,
+   "conf": 0.765,
    "cls": 5,
    "text": null,
    "ambiguous": true
@@ -59,11 +59,11 @@
    "label": "Issue_date",
    "display": "Date of issue",
    "kind": "text",
-   "x1": 205,
-   "y1": 251,
-   "x2": 331,
-   "y2": 294,
-   "conf": 0.914,
+   "x1": 231,
+   "y1": 272,
+   "x2": 356,
+   "y2": 312,
+   "conf": 0.844,
    "cls": 6,
    "text": "19.02.2023",
    "ambiguous": false
@@ -73,11 +73,11 @@
    "label": "Issue_organisation_code",
    "display": "Authority code",
    "kind": "text",
-   "x1": 591,
-   "y1": 251,
-   "x2": 688,
-   "y2": 292,
-   "conf": 0.927,
+   "x1": 638,
+   "y1": 275,
+   "x2": 742,
+   "y2": 314,
+   "conf": 0.892,
    "cls": 20,
    "text": "700-033",
    "ambiguous": false
@@ -87,11 +87,11 @@
    "label": "Signature",
    "display": "Signature",
    "kind": "visual",
-   "x1": 537,
-   "y1": 403,
-   "x2": 709,
-   "y2": 495,
-   "conf": 0.8,
+   "x1": 596,
+   "y1": 454,
+   "x2": 757,
+   "y2": 524,
+   "conf": 0.882,
    "cls": 9,
    "text": null,
    "ambiguous": false
@@ -101,41 +101,41 @@
    "label": "Last_name_ru",
    "display": "Last name",
    "kind": "text",
-   "x1": 502,
-   "y1": 743,
-   "x2": 634,
-   "y2": 777,
-   "conf": 0.913,
+   "x1": 542,
+   "y1": 798,
+   "x2": 685,
+   "y2": 839,
+   "conf": 0.864,
    "cls": 1,
    "text": "КУЗНЕЦОВ",
    "ambiguous": false
   },
   {
    "id": "b7",
-   "label": "Face",
-   "display": "Photo",
-   "kind": "visual",
-   "x1": 46,
-   "y1": 783,
-   "x2": 308,
-   "y2": 1095,
-   "conf": 0.941,
-   "cls": 0,
-   "text": null,
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 876,
+   "y1": 871,
+   "x2": 904,
+   "y2": 1089,
+   "conf": 0.806,
+   "cls": 5,
+   "text": "99 22 965446",
    "ambiguous": false
   },
   {
    "id": "b8",
-   "label": "Licence_number",
-   "display": "Document number",
-   "kind": "text",
-   "x1": 804,
-   "y1": 806,
-   "x2": 844,
-   "y2": 1006,
-   "conf": 0.896,
-   "cls": 5,
-   "text": "99 22 965446",
+   "label": "Face",
+   "display": "Photo",
+   "kind": "visual",
+   "x1": 65,
+   "y1": 874,
+   "x2": 328,
+   "y2": 1177,
+   "conf": 0.965,
+   "cls": 0,
+   "text": null,
    "ambiguous": false
   },
   {
@@ -143,11 +143,11 @@
    "label": "First_name_ru",
    "display": "First name",
    "kind": "text",
-   "x1": 503,
-   "y1": 832,
-   "x2": 638,
-   "y2": 867,
-   "conf": 0.917,
+   "x1": 538,
+   "y1": 889,
+   "x2": 690,
+   "y2": 939,
+   "conf": 0.875,
    "cls": 2,
    "text": "ГЕННАДИЙ",
    "ambiguous": false
@@ -157,41 +157,41 @@
    "label": "Middle_name_ru",
    "display": "Middle name",
    "kind": "text",
-   "x1": 500,
-   "y1": 874,
-   "x2": 641,
-   "y2": 913,
-   "conf": 0.909,
+   "x1": 541,
+   "y1": 944,
+   "x2": 689,
+   "y2": 981,
+   "conf": 0.886,
    "cls": 17,
    "text": "ОЛЕГОВИЧ",
    "ambiguous": false
   },
   {
    "id": "b11",
-   "label": "Birth_date",
-   "display": "Date of birth",
+   "label": "Sex_ru",
+   "display": "Sex",
    "kind": "text",
-   "x1": 585,
-   "y1": 919,
-   "x2": 706,
-   "y2": 954,
-   "conf": 0.91,
-   "cls": 10,
-   "text": "30.06.2008",
+   "x1": 391,
+   "y1": 992,
+   "x2": 467,
+   "y2": 1027,
+   "conf": 0.86,
+   "cls": 18,
+   "text": "М",
    "ambiguous": false
   },
   {
    "id": "b12",
-   "label": "Sex_ru",
-   "display": "Sex",
+   "label": "Birth_date",
+   "display": "Date of birth",
    "kind": "text",
-   "x1": 363,
-   "y1": 920,
-   "x2": 434,
-   "y2": 954,
-   "conf": 0.891,
-   "cls": 18,
-   "text": "М",
+   "x1": 632,
+   "y1": 993,
+   "x2": 759,
+   "y2": 1027,
+   "conf": 0.899,
+   "cls": 10,
+   "text": "30.06.2008",
    "ambiguous": false
   },
   {
@@ -199,25 +199,25 @@
    "label": "Birth_place_ru",
    "display": "Place of birth",
    "kind": "text",
-   "x1": 472,
-   "y1": 959,
-   "x2": 673,
-   "y2": 999,
-   "conf": 0.906,
+   "x1": 508,
+   "y1": 1036,
+   "x2": 724,
+   "y2": 1075,
+   "conf": 0.883,
    "cls": 11,
-   "text": null,
-   "ambiguous": true
+   "text": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
+   "ambiguous": false
   },
   {
    "id": "b14",
    "label": "Birth_place_ru",
    "display": "Place of birth",
    "kind": "text",
-   "x1": 446,
-   "y1": 1003,
-   "x2": 700,
-   "y2": 1044,
-   "conf": 0.907,
+   "x1": 481,
+   "y1": 1082,
+   "x2": 752,
+   "y2": 1125,
+   "conf": 0.879,
    "cls": 11,
    "text": null,
    "ambiguous": true
@@ -227,42 +227,42 @@
    "label": "Birth_place_ru",
    "display": "Place of birth",
    "kind": "text",
-   "x1": 481,
-   "y1": 1046,
-   "x2": 662,
-   "y2": 1085,
-   "conf": 0.912,
+   "x1": 519,
+   "y1": 1129,
+   "x2": 710,
+   "y2": 1168,
+   "conf": 0.872,
    "cls": 11,
-   "text": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
-   "ambiguous": false
+   "text": null,
+   "ambiguous": true
   },
   {
    "id": "b16",
    "label": "MRZ",
    "display": "MRZ",
    "kind": "text",
-   "x1": 117,
-   "y1": 1141,
-   "x2": 808,
-   "y2": 1181,
-   "conf": 0.759,
+   "x1": 68,
+   "y1": 1236,
+   "x2": 887,
+   "y2": 1268,
+   "conf": 0.779,
    "cls": 26,
-   "text": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
-   "ambiguous": false
+   "text": null,
+   "ambiguous": true
   },
   {
    "id": "b17",
    "label": "MRZ",
    "display": "MRZ",
    "kind": "text",
-   "x1": 95,
-   "y1": 1195,
-   "x2": 786,
-   "y2": 1236,
-   "conf": 0.746,
+   "x1": 67,
+   "y1": 1298,
+   "x2": 884,
+   "y2": 1325,
+   "conf": 0.787,
    "cls": 26,
-   "text": null,
-   "ambiguous": true
+   "text": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
+   "ambiguous": false
   }
  ],
  "fields": [
@@ -271,7 +271,7 @@
    "display": "Last name",
    "value": "КУЗНЕЦОВ",
    "script": "ru",
-   "conf": 0.913,
+   "conf": 0.864,
    "box_ids": [
     "b6"
    ]
@@ -281,7 +281,7 @@
    "display": "First name",
    "value": "ГЕННАДИЙ",
    "script": "ru",
-   "conf": 0.917,
+   "conf": 0.875,
    "box_ids": [
     "b9"
    ]
@@ -291,7 +291,7 @@
    "display": "Middle name",
    "value": "ОЛЕГОВИЧ",
    "script": "ru",
-   "conf": 0.909,
+   "conf": 0.886,
    "box_ids": [
     "b10"
    ]
@@ -301,9 +301,9 @@
    "display": "Sex",
    "value": "М",
    "script": "ru",
-   "conf": 0.891,
+   "conf": 0.86,
    "box_ids": [
-    "b12"
+    "b11"
    ]
   },
   {
@@ -311,9 +311,9 @@
    "display": "Date of birth",
    "value": "30.06.2008",
    "script": "num",
-   "conf": 0.91,
+   "conf": 0.899,
    "box_ids": [
-    "b11"
+    "b12"
    ],
    "normalized": "30.06.2008"
   },
@@ -322,7 +322,7 @@
    "display": "Place of birth",
    "value": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
    "script": "ru",
-   "conf": 0.912,
+   "conf": 0.883,
    "box_ids": [
     "b13",
     "b14",
@@ -334,10 +334,10 @@
    "display": "Document number",
    "value": "99 22 965446",
    "script": "num",
-   "conf": 0.896,
+   "conf": 0.806,
    "box_ids": [
     "b2",
-    "b8"
+    "b7"
    ]
   },
   {
@@ -345,7 +345,7 @@
    "display": "Date of issue",
    "value": "19.02.2023",
    "script": "num",
-   "conf": 0.914,
+   "conf": 0.844,
    "box_ids": [
     "b3"
    ],
@@ -354,9 +354,9 @@
   {
    "name": "Issue_organization_ru",
    "display": "Issuing authority",
-   "value": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
+   "value": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
    "script": "ru",
-   "conf": 0.925,
+   "conf": 0.886,
    "box_ids": [
     "b0",
     "b1"
@@ -367,7 +367,7 @@
    "display": "Authority code",
    "value": "700-033",
    "script": "num",
-   "conf": 0.927,
+   "conf": 0.892,
    "box_ids": [
     "b4"
    ]
@@ -377,7 +377,7 @@
    "display": "MRZ",
    "value": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82",
    "script": "ru",
-   "conf": 0.759,
+   "conf": 0.787,
    "box_ids": [
     "b16",
     "b17"
@@ -385,40 +385,40 @@
   }
  ],
  "ocr": {
-  "Issue_organization_ru": "УМВДРОССИИ ПО ОТОМСКОЙ ОБЛАСТИ",
-  "Issue_organisation_code": "700-033",
+  "Issue_organization_ru": "УМВД РОССИИ ПО ТОМСКОЙ ОБЛАСТИ",
   "Issue_date": "19.02.2023",
+  "Issue_organisation_code": "700-033",
   "Last_name_ru": "КУЗНЕЦОВ",
   "First_name_ru": "ГЕННАДИЙ",
   "Middle_name_ru": "ОЛЕГОВИЧ",
   "Licence_number": "99 22 965446",
-  "Birth_date": "30.06.2008",
   "Sex_ru": "М",
+  "Birth_date": "30.06.2008",
   "Birth_place_ru": "ПОС. ЗАРЕЧНЫЙ ЦЕНТРАЛЬНОГО Р-НА ТОМСКАЯ ОБЛ.",
   "MRZ": "PNRUSKUZNECOV<<GENNADIQ<OLEGOVI3<<<<<<<<<<<<\n9929654464RUS0806305M<<<<<<<2230219700033<82"
  },
  "quality": {
-  "DocConf": 0.98,
+  "DocConf": 0.99,
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "FAKE",
   "LCDSpoofing": "FAKE"
  },
  "timings": {
-  "_document_detector": 0.0154,
-  "_doctype_angle": 0.0065,
-  "_quality_and_borders": 0.0728,
-  "_glare": 0.022,
-  "_blur": 0.023,
-  "_print_spoofing": 0.0201,
-  "_lcd_spoofing": 0.0188,
-  "_doc_detector": 0.072,
-  "_register_pages": 1.0703,
+  "_document_detector": 0.016,
+  "_doctype_angle": 0.0063,
+  "_quality_and_borders": 0.0654,
+  "_glare": 0.0126,
+  "_blur": 0.0146,
+  "_print_spoofing": 0.015,
+  "_lcd_spoofing": 0.0147,
+  "_doc_detector": 0.0633,
+  "_register_pages": 0.5401,
   "_deskew": 0.0,
-  "_fields_detector": 0.105,
-  "_split_words": 0.1486,
-  "_ocr": 0.7374,
-  "total": 2.156
+  "_fields_detector": 0.0302,
+  "_split_words": 0.0144,
+  "_ocr": 0.4038,
+  "total": 1.0762
  },
  "address": null,
  "quality_gate": {
@@ -427,20 +427,41 @@
   "stopped": false,
   "reasons": [],
   "metrics": {
-   "doc_min_side": 1062.1,
-   "doc_max_side": 1497.3,
-   "doc_conf": 0.98,
+   "doc_min_side": 1064.6,
+   "doc_max_side": 1489.6,
+   "doc_conf": 0.99,
+   "blur_source": "quality_net",
+   "qn_blur_risk": 0.0004,
+   "qn_blur_p90": 0.01,
+   "qn_glare_risk": 0.0052,
+   "qn_glare_max": 0.1947,
+   "qn_info_cells": 682,
    "blur_coef": 1.0,
    "glare_coef": 0.0,
-   "lap_var_norm1000": 190.01,
+   "lap_var_norm1000": 205.17,
+   "q_reblur_median": null,
+   "q_reblur_worst2": null,
+   "q_dir_gap": null,
+   "support_cells": null,
+   "low_energy_cells": null,
+   "max_cell_clip250": null,
+   "max_cell_bright_loss": null,
    "photo_median": 198.0,
    "photo_p95": 234.0,
-   "photo_std": 34.16,
-   "photo_dyn_range": 106.0,
-   "photo_bright250_frac": 0.0073,
-   "persp_max_angle_dev": 9.32,
-   "persp_opp_edge_ratio": 1.1248,
-   "quad_clipped_edges": 0
+   "photo_std": 34.35,
+   "photo_dyn_range": 107.0,
+   "photo_bright250_frac": 0.0075,
+   "persp_max_angle_dev": 9.7,
+   "persp_opp_edge_ratio": 1.0947,
+   "quad_clipped_edges": 0,
+   "field_glare_max": 0.0325,
+   "field_clip248_max": 0.0,
+   "glared_fields": "[]",
+   "specular_spot_frac": 0.0107,
+   "specular_spot_qn": 0.0201,
+   "specular_spot_diff": 17.4,
+   "inner_glare_max": 0.1231,
+   "glare_missing_fields": "[]"
   }
  },
  "authenticity": {
@@ -465,8 +486,11 @@
     }
    },
    "issuer_era_consistent": {
-    "status": "not_applicable",
-    "reason": "тип ведомства в органе выдачи не распознан"
+    "status": "ok",
+    "detail": {
+     "agency": "MVD",
+     "issue_year": 2023
+    }
    },
    "series_region_okato": {
     "status": "ok",
@@ -483,55 +507,55 @@
    },
    "grayscale_copy": {
     "status": "ok",
-    "score": 27.0,
+    "score": 28.0,
     "detail": {
      "chroma_p90": 52.0,
-     "rel_chroma_p90": 27.0,
+     "rel_chroma_p90": 28.0,
      "threshold": 10.0,
      "rel_threshold": 11.0
     }
    },
    "photo_red_pattern": {
     "status": "ok",
-    "score": 0.2544,
+    "score": 0.3615,
     "detail": {
-     "crimson_ratio": 0.2544,
+     "crimson_ratio": 0.3615,
      "threshold_warn": 0.055,
      "sides": {
-      "top": 0.3585,
-      "left": 0.2229,
-      "right": 0.0559
+      "top": 0.4343,
+      "left": 0.5104,
+      "right": 0.0515
      }
     }
    },
    "guilloche_integrity": {
     "status": "ok",
-    "score": 0.7018,
+    "score": 0.6503,
     "detail": {
-     "ref_hp": 1.297,
-     "min_ratio": 0.7018,
-     "worst_field": "Middle_name_ru",
+     "ref_hp": 1.273,
+     "min_ratio": 0.6503,
+     "worst_field": "First_name_ru",
      "fields": {
-      "Issue_organization_ru": 0.8171,
-      "Issue_date": 0.9143,
-      "Issue_organisation_code": 0.9514,
-      "Last_name_ru": 1.4322,
-      "First_name_ru": 0.9398,
-      "Middle_name_ru": 0.7018,
-      "Birth_date": 1.0723,
-      "Birth_place_ru": 1.0843
+      "Issue_organization_ru": 0.8533,
+      "Issue_date": 1.1198,
+      "Issue_organisation_code": 0.991,
+      "Last_name_ru": 1.1902,
+      "First_name_ru": 0.6503,
+      "Middle_name_ru": 0.6933,
+      "Birth_date": 1.0046,
+      "Birth_place_ru": 1.1534
      },
-     "ref_hp_p2": 1.367
+     "ref_hp_p2": 1.305
     }
    },
    "carrier_spoofing": {
     "status": "warn",
-    "score": 0.0074,
-    "reason": "признаки пересъёмки носителя: распечатка (p_real=0.007), экран (p_real=0.045)",
+    "score": 0.0229,
+    "reason": "признаки пересъёмки носителя: распечатка (p_real=0.023), экран (p_real=0.041)",
     "detail": {
      "threshold_p_real_warn": 0.05,
-     "print_p_real": 0.0074,
-     "lcd_p_real": 0.0446
+     "print_p_real": 0.0229,
+     "lcd_p_real": 0.0408
     }
    }
   }

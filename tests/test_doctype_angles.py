@@ -13,11 +13,13 @@ SAMPLES_DIR = Path('../samples')
 #: have their material here: `samples/INTPASSPORTADDR_ALL/` (one image) and
 #: `samples/SNILS_2019/` (two).
 #:
-#: The four vehicle registration certificate classes (STS_*, weight set v7) and
-#: the licence back side (DLBACK_ALL) remain uncovered until anonymised
-#: independent samples arrive.
+#: The four vehicle registration certificate classes (STS_*, weight set v7),
+#: the licence back side (DLBACK_ALL), and the four INN classes (INN_*, weight
+#: set v21) remain uncovered in samples/ until anonymised independent samples
+#: arrive (all of them have synthetic conformance cases in conformance/cases/).
 KNOWN_UNCOVERED_DOC_TYPES = frozenset({'STS_1996', 'STSBACK_1996', 'STS_2019', 'STSBACK_2019',
-                                       'DLBACK_ALL'})
+                                       'DLBACK_ALL', 'INN_1999', 'INN_2011', 'INN_2017',
+                                       'INN_EGRN_2026'})
 
 
 def required_doc_types(module):

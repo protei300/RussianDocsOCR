@@ -425,20 +425,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.0441,
-    "_doctype_angle": 0.0068,
-    "_quality_and_borders": 0.1229,
-    "_glare": 0.0622,
-    "_blur": 0.0539,
-    "_print_spoofing": 0.0099,
-    "_lcd_spoofing": 0.0104,
-    "_doc_detector": 0.1211,
-    "_register_pages": 1.4415,
-    "_deskew": 0.0181,
-    "_fields_detector": 0.0969,
-    "_split_words": 0.0547,
-    "_ocr": 0.7069,
-    "total": 2.4919
+    "_document_detector": 0.0446,
+    "_doctype_angle": 0.0072,
+    "_quality_and_borders": 0.1219,
+    "_glare": 0.0592,
+    "_blur": 0.0583,
+    "_print_spoofing": 0.0113,
+    "_lcd_spoofing": 0.0181,
+    "_doc_detector": 0.1197,
+    "_register_pages": 1.1773,
+    "_deskew": 0.019,
+    "_fields_detector": 0.0901,
+    "_split_words": 0.0578,
+    "_ocr": 0.4332,
+    "total": 1.9511
   },
   "address": null
 }

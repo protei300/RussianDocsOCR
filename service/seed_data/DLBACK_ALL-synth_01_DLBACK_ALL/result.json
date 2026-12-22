@@ -5,36 +5,51 @@
  "recognised": true,
  "device": "gpu",
  "canvas": {
-  "width": 1370,
-  "height": 904,
+  "width": 1360,
+  "height": 905,
   "is_fallback": false
  },
  "coord_space": "canvas",
  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
- "boxes": [],
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 676,
+   "y1": 787,
+   "x2": 1238,
+   "y2": 864,
+   "conf": 0.848,
+   "cls": 5,
+   "text": null,
+   "ambiguous": false
+  }
+ ],
  "fields": [],
  "ocr": {},
  "quality": {
-  "DocConf": 0.98,
+  "DocConf": 0.99,
   "Glare": "good",
   "Blur": "bad",
   "PrintSpoofing": "FAKE",
-  "LCDSpoofing": "REAL"
+  "LCDSpoofing": "FAKE"
  },
  "timings": {
-  "_document_detector": 0.0246,
-  "_doctype_angle": 0.0067,
-  "_quality_and_borders": 0.0711,
-  "_glare": 0.0269,
-  "_blur": 0.03,
-  "_print_spoofing": 0.0268,
-  "_lcd_spoofing": 0.0242,
-  "_doc_detector": 0.0707,
+  "_document_detector": 0.0252,
+  "_doctype_angle": 0.0075,
+  "_quality_and_borders": 0.1119,
+  "_glare": 0.0654,
+  "_blur": 0.0662,
+  "_print_spoofing": 0.0639,
+  "_lcd_spoofing": 0.0654,
+  "_doc_detector": 0.1099,
   "_register_pages": 0.0,
-  "_deskew": 0.0188,
-  "_fields_detector": 0.0254,
-  "_split_words": 0.0,
-  "total": 0.1466
+  "_deskew": 0.016,
+  "_fields_detector": 0.0456,
+  "_split_words": 0.0001,
+  "total": 0.2063
  },
  "address": null,
  "quality_gate": {
@@ -43,20 +58,41 @@
   "stopped": false,
   "reasons": [],
   "metrics": {
-   "doc_min_side": 926.3,
-   "doc_max_side": 1368.0,
-   "doc_conf": 0.98,
-   "blur_coef": 0.7667,
+   "doc_min_side": 918.6,
+   "doc_max_side": 1365.4,
+   "doc_conf": 0.99,
+   "blur_source": "quality_net",
+   "qn_blur_risk": 0.0103,
+   "qn_blur_p90": 0.0345,
+   "qn_glare_risk": 0.0549,
+   "qn_glare_max": 0.3986,
+   "qn_info_cells": 672,
+   "blur_coef": 0.7333,
    "glare_coef": 0.0,
-   "lap_var_norm1000": 426.95,
+   "lap_var_norm1000": 421.68,
+   "q_reblur_median": null,
+   "q_reblur_worst2": null,
+   "q_dir_gap": null,
+   "support_cells": null,
+   "low_energy_cells": null,
+   "max_cell_clip250": null,
+   "max_cell_bright_loss": null,
    "photo_median": 152.0,
    "photo_p95": 191.0,
-   "photo_std": 48.23,
+   "photo_std": 48.18,
    "photo_dyn_range": 161.0,
    "photo_bright250_frac": 0.0,
-   "persp_max_angle_dev": 5.68,
-   "persp_opp_edge_ratio": 1.1278,
-   "quad_clipped_edges": 0
+   "persp_max_angle_dev": 5.66,
+   "persp_opp_edge_ratio": 1.1228,
+   "quad_clipped_edges": 0,
+   "field_glare_max": 0.2939,
+   "field_clip248_max": 0.0,
+   "glared_fields": "[]",
+   "specular_spot_frac": 0.0,
+   "specular_spot_qn": 0.0,
+   "specular_spot_diff": 0.0,
+   "inner_glare_max": 0.3986,
+   "glare_missing_fields": "[]"
   }
  },
  "authenticity": {
@@ -105,20 +141,20 @@
   },
   "position": [
    [
-    124,
-    815
+    123,
+    814
    ],
    [
-    128,
-    83
+    126,
+    85
    ],
    [
-    275,
-    82
+    270,
+    85
    ],
    [
-    267,
-    815
+    261,
+    814
    ]
   ],
   "strategy": "left_strip_rot90cw"

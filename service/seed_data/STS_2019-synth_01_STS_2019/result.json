@@ -5,8 +5,8 @@
  "recognised": true,
  "device": "gpu",
  "canvas": {
-  "width": 1060,
-  "height": 1431,
+  "width": 1046,
+  "height": 1422,
   "is_fallback": false
  },
  "coord_space": "canvas",
@@ -17,11 +17,11 @@
    "label": "Reg_number",
    "display": "Reg_number",
    "kind": "text",
-   "x1": 169,
-   "y1": 344,
-   "x2": 372,
-   "y2": 383,
-   "conf": 0.945,
+   "x1": 160,
+   "y1": 342,
+   "x2": 362,
+   "y2": 380,
+   "conf": 0.931,
    "cls": 31,
    "text": "T336PY23",
    "ambiguous": false
@@ -31,11 +31,11 @@
    "label": "VIN",
    "display": "VIN",
    "kind": "text",
-   "x1": 167,
-   "y1": 439,
-   "x2": 573,
-   "y2": 480,
-   "conf": 0.931,
+   "x1": 158,
+   "y1": 437,
+   "x2": 562,
+   "y2": 478,
+   "conf": 0.911,
    "cls": 32,
    "text": "SL71B9E398LV3UY6H",
    "ambiguous": false
@@ -45,11 +45,11 @@
    "label": "Vehicle_make_ru",
    "display": "Vehicle_make_ru",
    "kind": "text",
-   "x1": 305,
-   "y1": 494,
-   "x2": 433,
-   "y2": 532,
-   "conf": 0.94,
+   "x1": 295,
+   "y1": 492,
+   "x2": 422,
+   "y2": 529,
+   "conf": 0.929,
    "cls": 33,
    "text": "HAVAL",
    "ambiguous": false
@@ -59,11 +59,11 @@
    "label": "Vehicle_make_en",
    "display": "Vehicle_make_en",
    "kind": "text",
-   "x1": 307,
-   "y1": 546,
-   "x2": 465,
-   "y2": 585,
-   "conf": 0.945,
+   "x1": 296,
+   "y1": 544,
+   "x2": 453,
+   "y2": 582,
+   "conf": 0.933,
    "cls": 34,
    "text": "JOLION",
    "ambiguous": false
@@ -73,11 +73,11 @@
    "label": "Vehicle_type",
    "display": "Vehicle_type",
    "kind": "text",
-   "x1": 304,
-   "y1": 592,
-   "x2": 671,
-   "y2": 647,
-   "conf": 0.932,
+   "x1": 292,
+   "y1": 591,
+   "x2": 656,
+   "y2": 645,
+   "conf": 0.929,
    "cls": 35,
    "text": "ЛЕГКОВОЙ ПРОЧЕЕ",
    "ambiguous": false
@@ -87,11 +87,11 @@
    "label": "Vehicle_category",
    "display": "Vehicle_category",
    "kind": "text",
-   "x1": 759,
-   "y1": 663,
-   "x2": 796,
-   "y2": 701,
-   "conf": 0.927,
+   "x1": 747,
+   "y1": 661,
+   "x2": 782,
+   "y2": 699,
+   "conf": 0.902,
    "cls": 36,
    "text": "B",
    "ambiguous": false
@@ -101,11 +101,11 @@
    "label": "Vehicle_year",
    "display": "Vehicle_year",
    "kind": "text",
-   "x1": 475,
-   "y1": 715,
-   "x2": 581,
-   "y2": 754,
-   "conf": 0.933,
+   "x1": 462,
+   "y1": 712,
+   "x2": 568,
+   "y2": 751,
+   "conf": 0.929,
    "cls": 37,
    "text": "2024",
    "ambiguous": false
@@ -115,11 +115,11 @@
    "label": "Chassis_number",
    "display": "Chassis_number",
    "kind": "text",
-   "x1": 470,
-   "y1": 766,
-   "x2": 739,
-   "y2": 804,
-   "conf": 0.936,
+   "x1": 456,
+   "y1": 763,
+   "x2": 722,
+   "y2": 801,
+   "conf": 0.906,
    "cls": 38,
    "text": "ОТСУТСТВУЕТ",
    "ambiguous": false
@@ -129,10 +129,10 @@
    "label": "Body_number",
    "display": "Body_number",
    "kind": "text",
-   "x1": 163,
-   "y1": 879,
-   "x2": 571,
-   "y2": 920,
+   "x1": 152,
+   "y1": 875,
+   "x2": 558,
+   "y2": 915,
    "conf": 0.911,
    "cls": 39,
    "text": "SL71B9E398LV3UY6H",
@@ -143,11 +143,11 @@
    "label": "Vehicle_color",
    "display": "Vehicle_color",
    "kind": "text",
-   "x1": 202,
-   "y1": 928,
-   "x2": 359,
-   "y2": 976,
-   "conf": 0.949,
+   "x1": 192,
+   "y1": 922,
+   "x2": 346,
+   "y2": 970,
+   "conf": 0.939,
    "cls": 40,
    "text": "ЖЕЛТЫЙ",
    "ambiguous": false
@@ -157,13 +157,13 @@
    "label": "Type_approval",
    "display": "Type_approval",
    "kind": "text",
-   "x1": 577,
-   "y1": 1004,
-   "x2": 1034,
-   "y2": 1040,
-   "conf": 0.898,
+   "x1": 565,
+   "y1": 1001,
+   "x2": 1018,
+   "y2": 1036,
+   "conf": 0.887,
    "cls": 49,
-   "text": "TCRUE-DE.AE95.36480",
+   "text": "ТС RU E-DE.AE95.36480",
    "ambiguous": false
   },
   {
@@ -171,11 +171,11 @@
    "label": "Eco_class",
    "display": "Eco_class",
    "kind": "text",
-   "x1": 572,
-   "y1": 1046,
-   "x2": 844,
-   "y2": 1102,
-   "conf": 0.944,
+   "x1": 556,
+   "y1": 1044,
+   "x2": 829,
+   "y2": 1097,
+   "conf": 0.915,
    "cls": 42,
    "text": "ЧЕТВЕРТЫЙ/4",
    "ambiguous": false
@@ -185,11 +185,11 @@
    "label": "PTS_number",
    "display": "PTS_number",
    "kind": "text",
-   "x1": 454,
-   "y1": 1107,
-   "x2": 837,
-   "y2": 1147,
-   "conf": 0.919,
+   "x1": 441,
+   "y1": 1102,
+   "x2": 820,
+   "y2": 1142,
+   "conf": 0.91,
    "cls": 45,
    "text": "1644 06917387251",
    "ambiguous": false
@@ -199,11 +199,11 @@
    "label": "Max_mass",
    "display": "Max_mass",
    "kind": "text",
-   "x1": 943,
-   "y1": 1158,
-   "x2": 1040,
-   "y2": 1192,
-   "conf": 0.93,
+   "x1": 927,
+   "y1": 1157,
+   "x2": 1022,
+   "y2": 1189,
+   "conf": 0.9,
    "cls": 43,
    "text": "1901",
    "ambiguous": false
@@ -213,11 +213,11 @@
    "label": "Curb_mass",
    "display": "Curb_mass",
    "kind": "text",
-   "x1": 883,
-   "y1": 1214,
-   "x2": 989,
-   "y2": 1251,
-   "conf": 0.936,
+   "x1": 865,
+   "y1": 1210,
+   "x2": 972,
+   "y2": 1247,
+   "conf": 0.919,
    "cls": 44,
    "text": "1478",
    "ambiguous": false
@@ -227,11 +227,11 @@
    "label": "Licence_number",
    "display": "Document number",
    "kind": "text",
-   "x1": 340,
-   "y1": 1298,
-   "x2": 702,
-   "y2": 1351,
-   "conf": 0.94,
+   "x1": 325,
+   "y1": 1291,
+   "x2": 687,
+   "y2": 1343,
+   "conf": 0.933,
    "cls": 5,
    "text": "99 86 876564",
    "ambiguous": false
@@ -253,7 +253,7 @@
    "display": "Chassis_number",
    "value": "ОТСУТСТВУЕТ",
    "script": "ru",
-   "conf": 0.936,
+   "conf": 0.906,
    "box_ids": [
     "b7"
    ]
@@ -263,7 +263,7 @@
    "display": "Curb_mass",
    "value": "1478",
    "script": "ru",
-   "conf": 0.936,
+   "conf": 0.919,
    "box_ids": [
     "b14"
    ]
@@ -273,7 +273,7 @@
    "display": "Eco_class",
    "value": "ЧЕТВЕРТЫЙ/4",
    "script": "ru",
-   "conf": 0.944,
+   "conf": 0.915,
    "box_ids": [
     "b11"
    ]
@@ -283,7 +283,7 @@
    "display": "Document number",
    "value": "99 86 876564",
    "script": "num",
-   "conf": 0.94,
+   "conf": 0.933,
    "box_ids": [
     "b15"
    ]
@@ -293,7 +293,7 @@
    "display": "Max_mass",
    "value": "1901",
    "script": "ru",
-   "conf": 0.93,
+   "conf": 0.9,
    "box_ids": [
     "b13"
    ]
@@ -303,7 +303,7 @@
    "display": "PTS_number",
    "value": "1644 06917387251",
    "script": "ru",
-   "conf": 0.919,
+   "conf": 0.91,
    "box_ids": [
     "b12"
    ]
@@ -313,7 +313,7 @@
    "display": "Reg_number",
    "value": "T336PY23",
    "script": "ru",
-   "conf": 0.945,
+   "conf": 0.931,
    "box_ids": [
     "b0"
    ]
@@ -321,9 +321,9 @@
   {
    "name": "Type_approval",
    "display": "Type_approval",
-   "value": "TCRUE-DE.AE95.36480",
+   "value": "ТС RU E-DE.AE95.36480",
    "script": "ru",
-   "conf": 0.898,
+   "conf": 0.887,
    "box_ids": [
     "b10"
    ]
@@ -333,7 +333,7 @@
    "display": "VIN",
    "value": "SL71B9E398LV3UY6H",
    "script": "ru",
-   "conf": 0.931,
+   "conf": 0.911,
    "box_ids": [
     "b1"
    ]
@@ -343,7 +343,7 @@
    "display": "Vehicle_category",
    "value": "B",
    "script": "ru",
-   "conf": 0.927,
+   "conf": 0.902,
    "box_ids": [
     "b5"
    ]
@@ -353,7 +353,7 @@
    "display": "Vehicle_color",
    "value": "ЖЕЛТЫЙ",
    "script": "ru",
-   "conf": 0.949,
+   "conf": 0.939,
    "box_ids": [
     "b9"
    ]
@@ -363,7 +363,7 @@
    "display": "Vehicle_make_en",
    "value": "JOLION",
    "script": "en",
-   "conf": 0.945,
+   "conf": 0.933,
    "box_ids": [
     "b3"
    ]
@@ -373,7 +373,7 @@
    "display": "Vehicle_make_ru",
    "value": "HAVAL",
    "script": "ru",
-   "conf": 0.94,
+   "conf": 0.929,
    "box_ids": [
     "b2"
    ]
@@ -383,7 +383,7 @@
    "display": "Vehicle_type",
    "value": "ЛЕГКОВОЙ ПРОЧЕЕ",
    "script": "ru",
-   "conf": 0.932,
+   "conf": 0.929,
    "box_ids": [
     "b4"
    ]
@@ -393,7 +393,7 @@
    "display": "Vehicle_year",
    "value": "2024",
    "script": "ru",
-   "conf": 0.933,
+   "conf": 0.929,
    "box_ids": [
     "b6"
    ]
@@ -410,7 +410,7 @@
   "Chassis_number": "ОТСУТСТВУЕТ",
   "Body_number": "SL71B9E398LV3UY6H",
   "Vehicle_color": "ЖЕЛТЫЙ",
-  "Type_approval": "TCRUE-DE.AE95.36480",
+  "Type_approval": "ТС RU E-DE.AE95.36480",
   "Eco_class": "ЧЕТВЕРТЫЙ/4",
   "PTS_number": "1644 06917387251",
   "Max_mass": "1901",
@@ -422,23 +422,23 @@
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "FAKE",
-  "LCDSpoofing": "REAL"
+  "LCDSpoofing": "FAKE"
  },
  "timings": {
-  "_document_detector": 0.0166,
-  "_doctype_angle": 0.0065,
-  "_quality_and_borders": 0.0558,
-  "_glare": 0.0183,
-  "_blur": 0.021,
-  "_print_spoofing": 0.0176,
-  "_lcd_spoofing": 0.0186,
-  "_doc_detector": 0.0542,
-  "_register_pages": 1.1748,
-  "_deskew": 0.0169,
-  "_fields_detector": 0.0192,
-  "_split_words": 0.0639,
-  "_ocr": 0.3905,
-  "total": 1.7442
+  "_document_detector": 0.0259,
+  "_doctype_angle": 0.0091,
+  "_quality_and_borders": 0.1136,
+  "_glare": 0.0661,
+  "_blur": 0.0655,
+  "_print_spoofing": 0.0662,
+  "_lcd_spoofing": 0.0672,
+  "_doc_detector": 0.1116,
+  "_register_pages": 1.1949,
+  "_deskew": 0.0229,
+  "_fields_detector": 0.0472,
+  "_split_words": 0.0246,
+  "_ocr": 0.367,
+  "total": 1.8052
  },
  "address": null,
  "quality_gate": {
@@ -447,20 +447,41 @@
   "stopped": false,
   "reasons": [],
   "metrics": {
-   "doc_min_side": 1292.7,
-   "doc_max_side": 1675.4,
+   "doc_min_side": 1288.8,
+   "doc_max_side": 1683.0,
    "doc_conf": 0.99,
-   "blur_coef": 1.0,
+   "blur_source": "quality_net",
+   "qn_blur_risk": 0.0,
+   "qn_blur_p90": 0.0015,
+   "qn_glare_risk": 0.0145,
+   "qn_glare_max": 0.1997,
+   "qn_info_cells": 767,
+   "blur_coef": 0.9524,
    "glare_coef": 0.0,
-   "lap_var_norm1000": 247.52,
+   "lap_var_norm1000": 248.22,
+   "q_reblur_median": null,
+   "q_reblur_worst2": null,
+   "q_dir_gap": null,
+   "support_cells": null,
+   "low_energy_cells": null,
+   "max_cell_clip250": null,
+   "max_cell_bright_loss": null,
    "photo_median": 158.0,
    "photo_p95": 190.0,
-   "photo_std": 32.85,
+   "photo_std": 32.91,
    "photo_dyn_range": 115.0,
    "photo_bright250_frac": 0.0,
-   "persp_max_angle_dev": 8.31,
-   "persp_opp_edge_ratio": 1.1479,
-   "quad_clipped_edges": 0
+   "persp_max_angle_dev": 7.95,
+   "persp_opp_edge_ratio": 1.1441,
+   "quad_clipped_edges": 0,
+   "field_glare_max": 0.1997,
+   "field_clip248_max": 0.0,
+   "glared_fields": "[]",
+   "specular_spot_frac": 0.0,
+   "specular_spot_qn": 0.0,
+   "specular_spot_diff": 0.0,
+   "inner_glare_max": 0.1997,
+   "glare_missing_fields": "[]"
   }
  },
  "authenticity": {

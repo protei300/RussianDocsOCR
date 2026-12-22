@@ -1,0 +1,11 @@
+{
+  "stage": "borders.canvas",
+  "dtype": "uint8",
+  "shape": [
+    1230,
+    880,
+    3
+  ],
+  "sha256": "e8fa1befaf70cabc4471da4de42b7d805631bbaf70e1b8796a0858d903ded36f",
+  "note": "pixels are not committed; regenerate with `python -m conformance.refcli regen --with-pixels` to compare magnitudes"
+}

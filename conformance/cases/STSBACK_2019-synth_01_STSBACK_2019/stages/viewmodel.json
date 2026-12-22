@@ -401,20 +401,20 @@
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.0431,
-    "_doctype_angle": 0.0092,
-    "_quality_and_borders": 0.1151,
-    "_glare": 0.0529,
-    "_blur": 0.0536,
-    "_print_spoofing": 0.0091,
-    "_lcd_spoofing": 0.0093,
-    "_doc_detector": 0.11,
-    "_register_pages": 0.8592,
-    "_deskew": 0.0209,
-    "_fields_detector": 0.1528,
-    "_split_words": 0.0491,
-    "_ocr": 0.6807,
-    "total": 1.9301
+    "_document_detector": 0.0588,
+    "_doctype_angle": 0.0108,
+    "_quality_and_borders": 0.1597,
+    "_glare": 0.0809,
+    "_blur": 0.0731,
+    "_print_spoofing": 0.0156,
+    "_lcd_spoofing": 0.0156,
+    "_doc_detector": 0.1551,
+    "_register_pages": 0.839,
+    "_deskew": 0.0222,
+    "_fields_detector": 0.1111,
+    "_split_words": 0.0585,
+    "_ocr": 0.6307,
+    "total": 1.8908
   },
   "address": null
 }

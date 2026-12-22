@@ -1,0 +1,360 @@
+{
+ "doc_type": "INN_1999",
+ "doc_type_base": "INN",
+ "doc_type_era": "1999",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 890,
+  "height": 1238,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 224,
+   "y1": 348,
+   "x2": 391,
+   "y2": 376,
+   "conf": 0.88,
+   "cls": 1,
+   "text": "СЕМЁНОВА",
+   "ambiguous": false
+  },
+  {
+   "id": "b1",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 389,
+   "y1": 354,
+   "x2": 539,
+   "y2": 380,
+   "conf": 0.873,
+   "cls": 2,
+   "text": "НАДЕЖДА",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "Middle_name_ru",
+   "display": "Middle name",
+   "kind": "text",
+   "x1": 537,
+   "y1": 355,
+   "x2": 725,
+   "y2": 375,
+   "conf": 0.889,
+   "cls": 17,
+   "text": "НИКИТИЧНА",
+   "ambiguous": false
+  },
+  {
+   "id": "b3",
+   "label": "Sex_ru",
+   "display": "Sex",
+   "kind": "text",
+   "x1": 104,
+   "y1": 405,
+   "x2": 242,
+   "y2": 431,
+   "conf": 0.897,
+   "cls": 18,
+   "text": "Ж",
+   "ambiguous": false
+  },
+  {
+   "id": "b4",
+   "label": "Birth_date",
+   "display": "Date of birth",
+   "kind": "text",
+   "x1": 220,
+   "y1": 458,
+   "x2": 341,
+   "y2": 478,
+   "conf": 0.9,
+   "cls": 10,
+   "text": "04.07.1978",
+   "ambiguous": false
+  },
+  {
+   "id": "b5",
+   "label": "Birth_place_ru",
+   "display": "Place of birth",
+   "kind": "text",
+   "x1": 207,
+   "y1": 515,
+   "x2": 646,
+   "y2": 546,
+   "conf": 0.859,
+   "cls": 11,
+   "text": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
+   "ambiguous": false
+  },
+  {
+   "id": "b6",
+   "label": "Issue_date",
+   "display": "Date of issue",
+   "kind": "text",
+   "x1": 578,
+   "y1": 579,
+   "x2": 699,
+   "y2": 598,
+   "conf": 0.882,
+   "cls": 6,
+   "text": "05.03.1999",
+   "ambiguous": false
+  },
+  {
+   "id": "b7",
+   "label": "Issue_organization_ru",
+   "display": "Issuing authority",
+   "kind": "text",
+   "x1": 90,
+   "y1": 626,
+   "x2": 602,
+   "y2": 655,
+   "conf": 0.828,
+   "cls": 13,
+   "text": null,
+   "ambiguous": true
+  },
+  {
+   "id": "b8",
+   "label": "Issue_organisation_code",
+   "display": "Authority code",
+   "kind": "text",
+   "x1": 716,
+   "y1": 647,
+   "x2": 835,
+   "y2": 668,
+   "conf": 0.873,
+   "cls": 20,
+   "text": "0039",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "Issue_organization_ru",
+   "display": "Issuing authority",
+   "kind": "text",
+   "x1": 73,
+   "y1": 673,
+   "x2": 360,
+   "y2": 693,
+   "conf": 0.846,
+   "cls": 13,
+   "text": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
+   "ambiguous": false
+  },
+  {
+   "id": "b10",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 371,
+   "y1": 755,
+   "x2": 792,
+   "y2": 776,
+   "conf": 0.862,
+   "cls": 5,
+   "text": "003994901694",
+   "ambiguous": false
+  }
+ ],
+ "fields": [
+  {
+   "name": "Last_name_ru",
+   "display": "Last name",
+   "value": "СЕМЁНОВА",
+   "script": "ru",
+   "conf": 0.88,
+   "box_ids": [
+    "b0"
+   ]
+  },
+  {
+   "name": "First_name_ru",
+   "display": "First name",
+   "value": "НАДЕЖДА",
+   "script": "ru",
+   "conf": 0.873,
+   "box_ids": [
+    "b1"
+   ]
+  },
+  {
+   "name": "Middle_name_ru",
+   "display": "Middle name",
+   "value": "НИКИТИЧНА",
+   "script": "ru",
+   "conf": 0.889,
+   "box_ids": [
+    "b2"
+   ]
+  },
+  {
+   "name": "Sex_ru",
+   "display": "Sex",
+   "value": "Ж",
+   "script": "ru",
+   "conf": 0.897,
+   "box_ids": [
+    "b3"
+   ]
+  },
+  {
+   "name": "Birth_date",
+   "display": "Date of birth",
+   "value": "04.07.1978",
+   "script": "num",
+   "conf": 0.9,
+   "box_ids": [
+    "b4"
+   ],
+   "normalized": "04.07.1978"
+  },
+  {
+   "name": "Birth_place_ru",
+   "display": "Place of birth",
+   "value": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
+   "script": "ru",
+   "conf": 0.859,
+   "box_ids": [
+    "b5"
+   ]
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "003994901694",
+   "script": "num",
+   "conf": 0.862,
+   "box_ids": [
+    "b10"
+   ]
+  },
+  {
+   "name": "Issue_date",
+   "display": "Date of issue",
+   "value": "05.03.1999",
+   "script": "num",
+   "conf": 0.882,
+   "box_ids": [
+    "b6"
+   ],
+   "normalized": "05.03.1999"
+  },
+  {
+   "name": "Issue_organization_ru",
+   "display": "Issuing authority",
+   "value": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
+   "script": "ru",
+   "conf": 0.846,
+   "box_ids": [
+    "b7",
+    "b9"
+   ]
+  },
+  {
+   "name": "Issue_organisation_code",
+   "display": "Authority code",
+   "value": "0039",
+   "script": "num",
+   "conf": 0.873,
+   "box_ids": [
+    "b8"
+   ]
+  }
+ ],
+ "ocr": {
+  "Last_name_ru": "СЕМЁНОВА",
+  "Middle_name_ru": "НИКИТИЧНА",
+  "First_name_ru": "НАДЕЖДА",
+  "Sex_ru": "Ж",
+  "Birth_date": "04.07.1978",
+  "Birth_place_ru": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
+  "Issue_date": "05.03.1999",
+  "Issue_organization_ru": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
+  "Issue_organisation_code": "0039",
+  "Licence_number": "003994901694"
+ },
+ "quality": {
+  "DocConf": 1.0,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "FAKE",
+  "LCDSpoofing": "FAKE"
+ },
+ "timings": {
+  "_document_detector": 0.0244,
+  "_doctype_angle": 0.0077,
+  "_quality_and_borders": 0.1099,
+  "_glare": 0.0651,
+  "_blur": 0.0662,
+  "_print_spoofing": 0.0666,
+  "_lcd_spoofing": 0.0666,
+  "_doc_detector": 0.1083,
+  "_register_pages": 0.0,
+  "_deskew": 0.0152,
+  "_fields_detector": 0.0462,
+  "_split_words": 0.0013,
+  "_ocr": 0.32,
+  "total": 0.5247
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 1156.9,
+   "doc_max_side": 1434.6,
+   "doc_conf": 1.0,
+   "blur_source": "quality_net",
+   "qn_blur_risk": 0.0096,
+   "qn_blur_p90": 0.0364,
+   "qn_glare_risk": 0.0029,
+   "qn_glare_max": 0.0671,
+   "qn_info_cells": 596,
+   "blur_coef": 1.0,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 444.04,
+   "q_reblur_median": null,
+   "q_reblur_worst2": null,
+   "q_dir_gap": null,
+   "support_cells": null,
+   "low_energy_cells": null,
+   "max_cell_clip250": null,
+   "max_cell_bright_loss": null,
+   "photo_median": 195.0,
+   "photo_p95": 219.0,
+   "photo_std": 29.25,
+   "photo_dyn_range": 97.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 2.5,
+   "persp_opp_edge_ratio": 1.0972,
+   "quad_clipped_edges": 0,
+   "field_glare_max": 0.035,
+   "field_clip248_max": 0.0,
+   "glared_fields": "[]",
+   "specular_spot_frac": 0.0,
+   "specular_spot_qn": 0.0139,
+   "specular_spot_diff": 2.0,
+   "inner_glare_max": 0.0671,
+   "glare_missing_fields": "[]"
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "INN_1999",
+  "checks": {}
+ },
+ "barcode": null
+}

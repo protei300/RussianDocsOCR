@@ -1,0 +1,246 @@
+{
+  "address": null,
+  "boxes": [
+    {
+      "ambiguous": false,
+      "cls": 1,
+      "conf": 0.88,
+      "display": "Last name",
+      "id": "b0",
+      "kind": "text",
+      "label": "Last_name_ru",
+      "text": "ЛУГОВОЙ",
+      "x1": 319,
+      "x2": 425,
+      "y1": 486,
+      "y2": 516
+    },
+    {
+      "ambiguous": false,
+      "cls": 2,
+      "conf": 0.875,
+      "display": "First name",
+      "id": "b1",
+      "kind": "text",
+      "label": "First_name_ru",
+      "text": "ДАНИИЛ",
+      "x1": 429,
+      "x2": 527,
+      "y1": 487,
+      "y2": 518
+    },
+    {
+      "ambiguous": false,
+      "cls": 17,
+      "conf": 0.879,
+      "display": "Middle name",
+      "id": "b2",
+      "kind": "text",
+      "label": "Middle_name_ru",
+      "text": "АЛЕКСЕЕВИЧ",
+      "x1": 526,
+      "x2": 678,
+      "y1": 489,
+      "y2": 513
+    },
+    {
+      "ambiguous": false,
+      "cls": 18,
+      "conf": 0.834,
+      "display": "Sex",
+      "id": "b3",
+      "kind": "text",
+      "label": "Sex_ru",
+      "text": "М",
+      "x1": 171,
+      "x2": 223,
+      "y1": 557,
+      "y2": 577
+    },
+    {
+      "ambiguous": false,
+      "cls": 10,
+      "conf": 0.881,
+      "display": "Date of birth",
+      "id": "b4",
+      "kind": "text",
+      "label": "Birth_date",
+      "text": "6 ЯНВАРЯ 1951 Г.",
+      "x1": 671,
+      "x2": 842,
+      "y1": 558,
+      "y2": 585
+    },
+    {
+      "ambiguous": false,
+      "cls": 11,
+      "conf": 0.86,
+      "display": "Place of birth",
+      "id": "b5",
+      "kind": "text",
+      "label": "Birth_place_ru",
+      "text": "ГОР. САМАРА САМАРСКАЯ ОБЛАСТЬ",
+      "x1": 254,
+      "x2": 552,
+      "y1": 612,
+      "y2": 639
+    },
+    {
+      "ambiguous": false,
+      "cls": 6,
+      "conf": 0.866,
+      "display": "Date of issue",
+      "id": "b6",
+      "kind": "text",
+      "label": "Issue_date",
+      "text": "29 ИЮЛЯ 2009 Г.",
+      "x1": 272,
+      "x2": 438,
+      "y1": 777,
+      "y2": 798
+    },
+    {
+      "ambiguous": false,
+      "cls": 5,
+      "conf": 0.829,
+      "display": "Document number",
+      "id": "b7",
+      "kind": "text",
+      "label": "Licence_number",
+      "text": "000357742777",
+      "x1": 538,
+      "x2": 807,
+      "y1": 783,
+      "y2": 801
+    }
+  ],
+  "canvas": {
+    "height": 1439,
+    "is_fallback": false,
+    "width": 988
+  },
+  "coord_space": "canvas",
+  "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+  "device": "cpu",
+  "doc_type": "INN_2011",
+  "doc_type_base": "INN",
+  "doc_type_era": "2011",
+  "fields": [
+    {
+      "box_ids": [
+        "b0"
+      ],
+      "conf": 0.88,
+      "display": "Last name",
+      "name": "Last_name_ru",
+      "script": "ru",
+      "value": "ЛУГОВОЙ"
+    },
+    {
+      "box_ids": [
+        "b1"
+      ],
+      "conf": 0.875,
+      "display": "First name",
+      "name": "First_name_ru",
+      "script": "ru",
+      "value": "ДАНИИЛ"
+    },
+    {
+      "box_ids": [
+        "b2"
+      ],
+      "conf": 0.879,
+      "display": "Middle name",
+      "name": "Middle_name_ru",
+      "script": "ru",
+      "value": "АЛЕКСЕЕВИЧ"
+    },
+    {
+      "box_ids": [
+        "b3"
+      ],
+      "conf": 0.834,
+      "display": "Sex",
+      "name": "Sex_ru",
+      "script": "ru",
+      "value": "М"
+    },
+    {
+      "box_ids": [
+        "b4"
+      ],
+      "conf": 0.881,
+      "display": "Date of birth",
+      "name": "Birth_date",
+      "normalized": "06.01.1951",
+      "script": "num",
+      "value": "6 ЯНВАРЯ 1951 Г."
+    },
+    {
+      "box_ids": [
+        "b5"
+      ],
+      "conf": 0.86,
+      "display": "Place of birth",
+      "name": "Birth_place_ru",
+      "script": "ru",
+      "value": "ГОР. САМАРА САМАРСКАЯ ОБЛАСТЬ"
+    },
+    {
+      "box_ids": [
+        "b7"
+      ],
+      "conf": 0.829,
+      "display": "Document number",
+      "name": "Licence_number",
+      "script": "num",
+      "value": "000357742777"
+    },
+    {
+      "box_ids": [
+        "b6"
+      ],
+      "conf": 0.866,
+      "display": "Date of issue",
+      "name": "Issue_date",
+      "normalized": "29.07.2009",
+      "script": "num",
+      "value": "29 ИЮЛЯ 2009 Г."
+    }
+  ],
+  "ocr": {
+    "Birth_date": "6 ЯНВАРЯ 1951 Г.",
+    "Birth_place_ru": "ГОР. САМАРА САМАРСКАЯ ОБЛАСТЬ",
+    "First_name_ru": "ДАНИИЛ",
+    "Issue_date": "29 ИЮЛЯ 2009 Г.",
+    "Last_name_ru": "ЛУГОВОЙ",
+    "Licence_number": "000357742777",
+    "Middle_name_ru": "АЛЕКСЕЕВИЧ",
+    "Sex_ru": "М"
+  },
+  "quality": {
+    "Blur": "good",
+    "DocConf": 0.97,
+    "Glare": "good",
+    "LCDSpoofing": "REAL",
+    "PrintSpoofing": "FAKE"
+  },
+  "recognised": true,
+  "timings": {
+    "_blur": 0.0718,
+    "_deskew": 0.0165,
+    "_doc_detector": 0.1396,
+    "_doctype_angle": 0.009,
+    "_document_detector": 0.0619,
+    "_fields_detector": 0.1207,
+    "_glare": 0.0743,
+    "_lcd_spoofing": 0.0171,
+    "_ocr": 0.2369,
+    "_print_spoofing": 0.0178,
+    "_quality_and_borders": 0.1415,
+    "_register_pages": 0.0,
+    "_split_words": 0.0061,
+    "total": 0.5926
+  }
+}

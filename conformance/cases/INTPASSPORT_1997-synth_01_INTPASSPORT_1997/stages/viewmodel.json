@@ -428,20 +428,20 @@
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.0466,
-    "_doctype_angle": 0.011,
-    "_quality_and_borders": 0.1237,
-    "_glare": 0.0524,
-    "_blur": 0.0578,
-    "_print_spoofing": 0.0099,
-    "_lcd_spoofing": 0.0102,
-    "_doc_detector": 0.1204,
-    "_register_pages": 1.7095,
+    "_document_detector": 0.068,
+    "_doctype_angle": 0.0163,
+    "_quality_and_borders": 0.1546,
+    "_glare": 0.0737,
+    "_blur": 0.078,
+    "_print_spoofing": 0.019,
+    "_lcd_spoofing": 0.0163,
+    "_doc_detector": 0.1483,
+    "_register_pages": 1.5109,
     "_deskew": 0.0,
-    "_fields_detector": 0.1951,
-    "_split_words": 0.0528,
-    "_ocr": 0.3759,
-    "total": 2.5146
+    "_fields_detector": 0.2363,
+    "_split_words": 0.0635,
+    "_ocr": 0.398,
+    "total": 2.4476
   },
   "address": null
 }

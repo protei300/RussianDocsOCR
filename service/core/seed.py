@@ -30,7 +30,7 @@ Three rules keep this from being a nuisance:
 Re-run the builder after any change to the recognition library — otherwise the
 seeded rows quietly describe an older version's behaviour.
 
-All 17 supported document types use 100 % synthetic renders (``conformance/material/``
+All 21 supported document types use 100 % synthetic renders (``conformance/material/``
 from ``SynDocsGen`` plus the two synthetic birth certificates in ``samples/``), so
 every seeded row carries a full ``result.json``, ``canvas.jpg`` and ``thumb.jpg``
 with zero personal data.
@@ -80,6 +80,10 @@ _TYPE_ORDER = (
     "STS_2019",
     "STSBACK_2019",
     "MIGRATIONCARD_ALL",
+    "INN_1999",
+    "INN_2011",
+    "INN_2017",
+    "INN_EGRN_2026",
 )
 
 SEED_PREFIX = "sample"
