@@ -43,6 +43,18 @@ _COMPOSITE_POS = 43
 
 _MRZ_CHARS = re.compile(r'^[A-Z0-9<]+$')
 
+#: Cyrillic -> zone characters of the internal passport's top MRZ line, FMS
+#: order No. 279 (2011-06-30), the "modernised clear" table: letters with no
+#: Latin counterpart become digits. The Russian visa writes its names the same
+#: way (``visa_mrz.py``).
+ZONE_LETTERS = str.maketrans({
+    'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Е': 'E', 'Ё': '2',
+    'Ж': 'J', 'З': 'Z', 'И': 'I', 'Й': 'Q', 'К': 'K', 'Л': 'L', 'М': 'M',
+    'Н': 'N', 'О': 'O', 'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T', 'У': 'U',
+    'Ф': 'F', 'Х': 'H', 'Ц': 'C', 'Ч': '3', 'Ш': '4', 'Щ': 'W', 'Ъ': 'X',
+    'Ы': 'Y', 'Ь': '9', 'Э': '6', 'Ю': '7', 'Я': '8',
+})
+
 
 def check_digit(payload: str):
     """ICAO 9303 check digit: weights cycle 7-3-1, ``A``-``Z`` are 10-35, ``<`` is 0.
@@ -302,8 +314,14 @@ def cross_check(mrz_text: str, ocr: dict, internal: bool = None, today: date = N
 
 def validate(ocr: dict, today: date = None) -> dict:
     """Both MRZ checks for one document's OCR dict; empty when it carries no MRZ."""
+    # Imported here: visa_mrz builds on this module.
+    from .visa_mrz import cross_check_visa, is_visa_zone, validate_visa_mrz
+
     mrz_text = (ocr or {}).get('MRZ')
     if not mrz_text:
         return {}
+    if is_visa_zone(mrz_text):
+        return {'mrz_checksum': validate_visa_mrz(mrz_text, today=today),
+                'mrz_vs_visual': cross_check_visa(mrz_text, ocr, today=today)}
     return {'mrz_checksum': validate_mrz(mrz_text, today=today),
             'mrz_vs_visual': cross_check(mrz_text, ocr, today=today)}

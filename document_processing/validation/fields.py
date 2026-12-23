@@ -34,7 +34,9 @@ import re
 from datetime import date
 
 from ..pipeline.dates import canonical_date
+from .mrz import ZONE_LETTERS as _ZONE_LETTERS
 from .mrz import numbers_agree, parse_mrz, printed_number, validate_mrz
+from .visa_mrz import page_agreement, validate_visa_mrz, visa_date
 
 VERIFIED = 'verified'
 MISMATCH = 'mismatch'
@@ -44,17 +46,6 @@ CONFIRMING = 'confirming'
 REFUTING = 'refuting'
 
 OK = 'ok'
-
-#: Cyrillic -> zone characters of the internal passport's top MRZ line, FMS
-#: order No. 279 (2011-06-30), the "modernised clear" table: letters with no
-#: Latin counterpart become digits.
-_ZONE_LETTERS = str.maketrans({
-    'А': 'A', 'Б': 'B', 'В': 'V', 'Г': 'G', 'Д': 'D', 'Е': 'E', 'Ё': '2',
-    'Ж': 'J', 'З': 'Z', 'И': 'I', 'Й': 'Q', 'К': 'K', 'Л': 'L', 'М': 'M',
-    'Н': 'N', 'О': 'O', 'П': 'P', 'Р': 'R', 'С': 'S', 'Т': 'T', 'У': 'U',
-    'Ф': 'F', 'Х': 'H', 'Ц': 'C', 'Ч': '3', 'Ш': '4', 'Щ': 'W', 'Ъ': 'X',
-    'Ы': 'Y', 'Ь': '9', 'Э': '6', 'Ю': '7', 'Я': '8',
-})
 
 #: Sex as printed -> the zone's letter. The page prints «МУЖ.»/«ЖЕН.» (the
 #: ground truth keeps the first letter), the external passport also «M»/«F».
@@ -113,6 +104,10 @@ _LINE1_PREFIX = {'INTPASSPORT': 'PNRUS', 'EXTPASSPORT': 'P<RUS'}
 _LATIN = set('ABCDEFGHIJKLMNOPQRSTUVWXYZ<')
 _NAME_CHARS = {'INTPASSPORT': _LATIN | set('2346789'), 'EXTPASSPORT': _LATIN}
 
+#: Page field of the Russian visa -> the check that compares it with the zone.
+_VISA_CHECKS = {'Licence_number': 'VISA-2', 'Birth_date': 'VISA-3', 'Visa_number': 'VISA-4',
+                'Sex_en': 'VISA-5', 'Sex_ru': 'VISA-5'}
+
 
 def family(doc_type) -> str:
     """The document family the checks are defined for, or None.
@@ -124,7 +119,8 @@ def family(doc_type) -> str:
     label = (doc_type or '').upper()
     if 'INTPASSPORTADDR' in label or 'DLBACK' in label:
         return None
-    for name in ('INTPASSPORT', 'EXTPASSPORT', 'SNILS', 'DL', 'MIGRATIONCARD', 'INN'):
+    for name in ('INTPASSPORT', 'EXTPASSPORT', 'SNILS', 'DL', 'MIGRATIONCARD', 'INN',
+                 'VISARUS'):
         if label.startswith(name):
             return name
     return None
@@ -207,21 +203,21 @@ def _digits(text):
 
 
 def _check_dates(v: _Verdicts, fam: str, today: date):
-    """GEN-1, GEN-2, PASS-7 / DL-4, DL-2 / EXT-3, MIG-3."""
-    date_fields = _MIGRATION_DATE_FIELDS if fam == 'MIGRATIONCARD' else _DATE_FIELDS
+    """GEN-1, GEN-2, PASS-7 / DL-4, DL-2 / EXT-3, MIG-3, VISA-6."""
+    date_fields = _MIGRATION_DATE_FIELDS if fam in ('MIGRATIONCARD', 'VISARUS') else _DATE_FIELDS
     dates = {}
     for name in date_fields:
         text = v.value(name)
         if text is None:
             continue
-        parsed = _as_date(name, text)
+        parsed = _as_date(name, visa_date(name, text) if fam == 'VISARUS' else text)
         # GEN-1: every reference date in samples/ converts (309 of 309), so a
         # reading that does not is not a date.
         v.add(name, 'GEN-1', REFUTING, parsed is not None)
         if parsed is not None:
             dates[name] = parsed
 
-    if fam == 'MIGRATIONCARD':
+    if fam in ('MIGRATIONCARD', 'VISARUS'):
         birth, stay_from, stay_to = (dates.get(n) for n in _MIGRATION_DATE_FIELDS)
         if birth is not None:
             v.add('Birth_date', 'GEN-2', REFUTING, birth <= today)
@@ -231,7 +227,8 @@ def _check_dates(v: _Verdicts, fam: str, today: date):
         if birth is not None and stay_from is not None and birth <= today:
             v.add(('Birth_date', 'Stay_from'), 'GEN-2', REFUTING, birth < stay_from)
         if stay_from is not None and stay_to is not None:
-            v.add(('Stay_from', 'Stay_to'), 'MIG-3', REFUTING, stay_from <= stay_to)
+            v.add(('Stay_from', 'Stay_to'), 'MIG-3' if fam == 'MIGRATIONCARD' else 'VISA-6',
+                  REFUTING, stay_from <= stay_to)
         return
 
     birth, issue, expiry = (dates.get(n) for n in _DATE_FIELDS)
@@ -390,6 +387,23 @@ def _check_mrz(v: _Verdicts, fam: str, today: date):
         v.add('MRZ', 'MRZ-8', CONFIRMING, True)
 
 
+def _check_visa(v: _Verdicts, today: date):
+    """VISA-1 .. VISA-5 (docs/validation-checks.md, section VISARUS)."""
+    mrz_text = v.value('MRZ')
+    if mrz_text is None:
+        return
+    checked = validate_visa_mrz(mrz_text, today=today)
+    # The nationality and the sex have no digit, so for the zone as a whole
+    # the digits can refute but not confirm - as MRZ-1 for the passports.
+    v.add('MRZ', 'VISA-1', REFUTING, checked['ok'])
+    digits_ok = checked['checks']
+    for name, (agrees, reference, part) in page_agreement(checked.get('fields') or {},
+                                                          v.ocr).items():
+        # A part whose own digit failed is no reference for the page.
+        if part is None or digits_ok.get(part) == OK:
+            v.add(name, _VISA_CHECKS[name], CONFIRMING, agrees, reference)
+
+
 def _snils_control(body: str) -> int:
     """SNILS check number over nine digits (weights 9..1, mod 101)."""
     total = sum(int(c) * w for c, w in zip(body, range(9, 0, -1)))
@@ -484,6 +498,8 @@ def field_checks(ocr: dict, doc_type, today: date = None) -> dict:
     _check_forms(v, fam)
     if fam in ('INTPASSPORT', 'EXTPASSPORT'):
         _check_mrz(v, fam, today)
+    if fam == 'VISARUS':
+        _check_visa(v, today)
     if fam == 'SNILS':
         _check_snils(v)
     if fam == 'INN':
