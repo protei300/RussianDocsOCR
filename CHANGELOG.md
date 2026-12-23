@@ -13,6 +13,10 @@
 
 ## [Unreleased]
 
+### Добавлено
+
+- **Разбор и проверка МЧЗ визы РФ (`validation/visa_mrz.py`):** пять контрольных цифр, поля зоны, имя кириллицей. `results.validation` распознаёт зону визы сама; в `field_checks` добавлено семейство `VISARUS` (VISA-1…VISA-6, `docs/validation-checks.md`), оно включится вместе с типом `VISARUS_ALL`. Модели не менялись.
+
 ## [4.18.0] - 2026-12-22
 
 Поддержка свидетельств **ИНН физического лица РФ** всех четырёх поколений (**`INN_1999`**, **`INN_2011`**, **`INN_2017`**, **`INN_EGRN_2026`**) и набор весов **`models-v21`** (`DocTypeAngles`, `MigrationPipeline/DocTypeAngles`, `TextFields`).
