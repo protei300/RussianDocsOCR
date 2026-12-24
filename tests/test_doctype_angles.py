@@ -51,8 +51,7 @@ SAMPLES_DIR = Path('../samples')
 #:
 #: The Russian visa class (VISARUS_ALL, weight set v22) joins for the same principle:
 #: conformance uses a synthetic SynDocsGen visa render, while real visas contain PII.
-KNOWN_UNCOVERED_DOC_TYPES = frozenset({'INTPASSPORTADDR_ALL', 'SNILS_2019',
-                                       'STS_1996', 'STSBACK_1996',
+KNOWN_UNCOVERED_DOC_TYPES = frozenset({'STS_1996', 'STSBACK_1996',
                                        'STS_2019', 'STSBACK_2019', 'DLBACK_ALL',
                                        'INN_1999', 'INN_2011', 'INN_2017', 'INN_EGRN_2026',
                                        'VISARUS_ALL'})
