@@ -4,7 +4,7 @@
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.883,
+      "conf": 0.856,
       "display": "Last name",
       "id": "b0",
       "kind": "text",
@@ -12,41 +12,41 @@
       "text": "СЕМЁНОВА",
       "x1": 221,
       "x2": 387,
-      "y1": 344,
+      "y1": 346,
       "y2": 372
     },
     {
       "ambiguous": false,
-      "cls": 2,
-      "conf": 0.877,
-      "display": "First name",
+      "cls": 17,
+      "conf": 0.887,
+      "display": "Middle name",
       "id": "b1",
+      "kind": "text",
+      "label": "Middle_name_ru",
+      "text": "НИКИТИЧНА",
+      "x1": 531,
+      "x2": 717,
+      "y1": 349,
+      "y2": 371
+    },
+    {
+      "ambiguous": false,
+      "cls": 2,
+      "conf": 0.873,
+      "display": "First name",
+      "id": "b2",
       "kind": "text",
       "label": "First_name_ru",
       "text": "НАДЕЖДА",
       "x1": 384,
       "x2": 533,
       "y1": 350,
-      "y2": 376
-    },
-    {
-      "ambiguous": false,
-      "cls": 17,
-      "conf": 0.888,
-      "display": "Middle name",
-      "id": "b2",
-      "kind": "text",
-      "label": "Middle_name_ru",
-      "text": "НИКИТИЧНА",
-      "x1": 531,
-      "x2": 717,
-      "y1": 350,
-      "y2": 370
+      "y2": 377
     },
     {
       "ambiguous": false,
       "cls": 18,
-      "conf": 0.899,
+      "conf": 0.881,
       "display": "Sex",
       "id": "b3",
       "kind": "text",
@@ -55,46 +55,46 @@
       "x1": 101,
       "x2": 238,
       "y1": 402,
-      "y2": 428
+      "y2": 429
     },
     {
       "ambiguous": false,
       "cls": 10,
-      "conf": 0.901,
+      "conf": 0.881,
       "display": "Date of birth",
       "id": "b4",
       "kind": "text",
       "label": "Birth_date",
       "text": "04.07.1978",
       "x1": 216,
-      "x2": 337,
+      "x2": 338,
       "y1": 454,
       "y2": 474
     },
     {
       "ambiguous": false,
       "cls": 11,
-      "conf": 0.859,
+      "conf": 0.877,
       "display": "Place of birth",
       "id": "b5",
       "kind": "text",
       "label": "Birth_place_ru",
       "text": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
-      "x1": 204,
+      "x1": 203,
       "x2": 638,
-      "y1": 510,
-      "y2": 541
+      "y1": 508,
+      "y2": 542
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.882,
+      "conf": 0.874,
       "display": "Date of issue",
       "id": "b6",
       "kind": "text",
       "label": "Issue_date",
       "text": "05.03.1999",
-      "x1": 571,
+      "x1": 570,
       "x2": 692,
       "y1": 572,
       "y2": 592
@@ -102,35 +102,35 @@
     {
       "ambiguous": true,
       "cls": 13,
-      "conf": 0.832,
+      "conf": 0.841,
       "display": "Issuing authority",
       "id": "b7",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": null,
-      "x1": 86,
-      "x2": 595,
+      "x1": 85,
+      "x2": 596,
       "y1": 622,
       "y2": 651
     },
     {
       "ambiguous": false,
       "cls": 20,
-      "conf": 0.87,
+      "conf": 0.845,
       "display": "Authority code",
       "id": "b8",
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": "0039",
-      "x1": 708,
+      "x1": 707,
       "x2": 826,
-      "y1": 640,
-      "y2": 661
+      "y1": 639,
+      "y2": 660
     },
     {
       "ambiguous": false,
       "cls": 13,
-      "conf": 0.864,
+      "conf": 0.856,
       "display": "Issuing authority",
       "id": "b9",
       "kind": "text",
@@ -144,15 +144,15 @@
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.881,
+      "conf": 0.873,
       "display": "Document number",
       "id": "b10",
       "kind": "text",
       "label": "Licence_number",
       "text": "003994901694",
-      "x1": 365,
-      "x2": 782,
-      "y1": 747,
+      "x1": 366,
+      "x2": 781,
+      "y1": 748,
       "y2": 771
     }
   ],
@@ -172,7 +172,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.883,
+      "conf": 0.856,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -180,9 +180,9 @@
     },
     {
       "box_ids": [
-        "b1"
+        "b2"
       ],
-      "conf": 0.877,
+      "conf": 0.873,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -190,9 +190,9 @@
     },
     {
       "box_ids": [
-        "b2"
+        "b1"
       ],
-      "conf": 0.888,
+      "conf": 0.887,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -202,7 +202,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.899,
+      "conf": 0.881,
       "display": "Sex",
       "name": "Sex_ru",
       "script": "ru",
@@ -212,7 +212,7 @@
       "box_ids": [
         "b4"
       ],
-      "conf": 0.901,
+      "conf": 0.881,
       "display": "Date of birth",
       "name": "Birth_date",
       "normalized": "04.07.1978",
@@ -223,7 +223,7 @@
       "box_ids": [
         "b5"
       ],
-      "conf": 0.859,
+      "conf": 0.877,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
@@ -233,7 +233,7 @@
       "box_ids": [
         "b10"
       ],
-      "conf": 0.881,
+      "conf": 0.873,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -243,7 +243,7 @@
       "box_ids": [
         "b6"
       ],
-      "conf": 0.882,
+      "conf": 0.874,
       "display": "Date of issue",
       "name": "Issue_date",
       "normalized": "05.03.1999",
@@ -255,7 +255,7 @@
         "b7",
         "b9"
       ],
-      "conf": 0.864,
+      "conf": 0.856,
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
@@ -265,7 +265,7 @@
       "box_ids": [
         "b8"
       ],
-      "conf": 0.87,
+      "conf": 0.845,
       "display": "Authority code",
       "name": "Issue_organisation_code",
       "script": "num",
@@ -286,7 +286,7 @@
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 1.0,
+    "DocConf": 0.99,
     "Glare": "good",
     "LCDSpoofing": "FAKE",
     "PrintSpoofing": "FAKE"
@@ -294,18 +294,18 @@
   "recognised": true,
   "timings": {
     "_blur": 0.058,
-    "_deskew": 0.0159,
-    "_doc_detector": 0.1342,
-    "_doctype_angle": 0.0121,
-    "_document_detector": 0.0524,
-    "_fields_detector": 0.1333,
-    "_glare": 0.0656,
-    "_lcd_spoofing": 0.0405,
-    "_ocr": 0.4106,
-    "_print_spoofing": 0.0391,
-    "_quality_and_borders": 0.1362,
+    "_deskew": 0.0165,
+    "_doc_detector": 0.1091,
+    "_doctype_angle": 0.0081,
+    "_document_detector": 0.0425,
+    "_fields_detector": 0.1079,
+    "_glare": 0.0565,
+    "_lcd_spoofing": 0.0122,
+    "_ocr": 0.3822,
+    "_print_spoofing": 0.0121,
+    "_quality_and_borders": 0.1161,
     "_register_pages": 0.0,
-    "_split_words": 0.0073,
-    "total": 0.7678
+    "_split_words": 0.007,
+    "total": 0.6803
   }
 }

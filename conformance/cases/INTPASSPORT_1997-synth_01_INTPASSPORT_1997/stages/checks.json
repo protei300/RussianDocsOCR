@@ -26,6 +26,17 @@
     ],
     "notes": []
   },
+  "Licence_number": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "PASS-1",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
   "Last_name_ru": {
     "status": "unchecked",
     "checks": [],
@@ -41,20 +52,25 @@
     "checks": [],
     "notes": []
   },
-  "Licence_number": {
+  "Sex_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Birth_date": {
     "status": "unchecked",
     "checks": [
       {
-        "id": "PASS-1",
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
         "kind": "refuting",
         "result": "ok"
       }
     ],
-    "notes": []
-  },
-  "Sex_ru": {
-    "status": "unchecked",
-    "checks": [],
     "notes": []
   },
   "Birth_place_ru": {

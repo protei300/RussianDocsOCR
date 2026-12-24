@@ -15,7 +15,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 479075,
-  "search_text": "sample-intpassport_1997-synth_01_intpassport_1997.jpg intpassport_1997 тп уфмс россии по республике башкортостан в октябрьском р-не тп уфмс россии по республике башкортоста воктябрьском р-не 17.08.2009.17.08.2009 020-087 орлов валерий владиславович 99 09 441448 м 16.ноябрь.1969 гор. уфа"
+  "search_text": "sample-intpassport_1997-synth_01_intpassport_1997.jpg intpassport_1997 тп уфмс россии по республике башкортостан в октябрьском р-не тп уфмс россии по республике башкортостан воктябрьском р-не 17.08.2009.17.08.2009 020-087 99 09 441448 орлов валерий владиславович м 16.ноябрь.1969 гор. уфа"
  },
  {
   "slug": "INTPASSPORTADDR_ALL-synth_01_INTPASSPORTADDR_ALL",
@@ -23,8 +23,8 @@
   "filename": "sample-INTPASSPORTADDR_ALL-synth_01_INTPASSPORTADDR_ALL.jpg",
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
-  "size_bytes": 267245,
-  "search_text": "sample-intpassportaddr_all-synth_01_intpassportaddr_all.jpg intpassportaddr_all м рядиновая\nобл. псковская\n.676,k.60\nг. псков\nул. речная\n- 16 к кв. 76 false м рядиновая обл. псковская .676,k.60 г. псков ул. речная - 16 к кв. 76"
+  "size_bytes": 269768,
+  "search_text": "sample-intpassportaddr_all-synth_01_intpassportaddr_all.jpg intpassportaddr_all оба. примерская\nг. примерск, р-н\nзаречны\nуа. полевая, д. 19\nкорп. 6, кв 94 false оба. примерская г. примерск, р-н заречны уа. полевая, д. 19 корп. 6, кв 94"
  },
  {
   "slug": "DL_2011-synth_01_DL_2011",
@@ -42,7 +42,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 424912,
-  "search_text": "sample-dl_2020-synth_01_dl_2020.jpg dl_2020 крылова krylova владиславовна жанна vladislavovna zhanna 05.08.1984 самарская обл. samarskaia oblast' 15.10.2031 15.10.2021 6350 гибдд gibdd 00 02 928315 самарская обл. samarskaia obl. a a1 b b1 m"
+  "search_text": "sample-dl_2020-synth_01_dl_2020.jpg dl_2020 крылова krylova владиславовна жанна vladislavovna zhanna 05.08.1984 самарская обл. samarskaia oblast' 15.10.2031 15.10.2021 гибдд 6350 gibdd 00 02 928315 самарская обл. samarskaia obl. a a1 b b1 m"
  },
  {
   "slug": "DLBACK_ALL-synth_01_DLBACK_ALL",
@@ -78,7 +78,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 770363,
-  "search_text": "sample-extpassportbio_2007-synth_01_extpassportbio_2007.jpg extpassportbio_2007 99 9540951 кузнецов kuznetsov михайлович евгений evgenii 11.03.1958 ussr свердловская обл. m 61196 мвд 28.05.2023 28.05.2033 p<ruskuznetsov<<evgenii<<<<<<<<<<<<<<<<<<<<<\n9995409515rus5803114m3305289<<<<<<<<<<<<<<08"
+  "search_text": "sample-extpassportbio_2007-synth_01_extpassportbio_2007.jpg extpassportbio_2007 99 9540951 кузнецов kuznetsov михайлович евгений evgenii 11.03.1958 ussr м свердловская обл. m 61196 мвд 28.05.2023 28.05.2033 p<ruskuznetsov<<evgenii<<<<<<<<<<<<<<<<<<<<<\n9995409515rus5803114m3305289<<<<<<<<<<<<<<08"
  },
  {
   "slug": "EXTPASSPORT_2003-synth_01_EXTPASSPORT_2003",
@@ -87,7 +87,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 990059,
-  "search_text": "sample-extpassport_2003-synth_01_extpassport_2003.jpg extpassport_2003 99 08567391 александрова aleksandrova алла игоревна alla 26.01.1980 г. псков ussr ж f 13.02.2018 13.02.2023 999 мвд p<rusaleksandrova<<alla<<<<<<<<<<<<<<<<<<<<<\n9985673917rus8001265f2302133<<<<<<<<<<<<<<06"
+  "search_text": "sample-extpassport_2003-synth_01_extpassport_2003.jpg extpassport_2003 99 8567391 александрова aleksandrova игоревна алла alla 26.01.1980 г. псков ussr ж f 13.02.2018 13.02.2023 999 мвд p<rusaleksandrova<<alla<<<<<<<<<<<<<<<<<<<<<\n9985673917rus8001265f2302133<<<<<<<<<<<<<<06"
  },
  {
   "slug": "BIRTHCERT_1998-synth_01_BIRTHCERT_1998",
@@ -96,7 +96,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 946599,
-  "search_text": "sample-birthcert_1998-synth_01_birthcert_1998.jpg birthcert_1998 морозова вероиика андреевиа 26.03.2014 г. самара самарская область россия 2014годапрелямесяца30 1833 морозов адрей егорович морозовя зинаида анатольевия отдел загс ленииского района городя самары 15,м2014 vii-чц 752530"
+  "search_text": "sample-birthcert_1998-synth_01_birthcert_1998.jpg birthcert_1998 морозова вероиика андреевиа 26.03.2014 г. самара самарская область россия 2014год апреля месяца 1833 морозов андрей егорович морозовя зинаида анатольевия отдел загс леиииского райоиа городя самары 15,м2014 vii-чц 752530"
  },
  {
   "slug": "BIRTHCERT_2018-synth_01_BIRTHCERT_2018",
@@ -105,7 +105,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 1247432,
-  "search_text": "sample-birthcert_2018-synth_01_birthcert_2018.jpg birthcert_2018 поляков григорий алексяидрович 03 июия 2024 г. российская федерация, иркутская область, г. иркутси 2024голюляс01 119999981096693093009 поляков аленеиядр егорович поликова любовь леонидовии 31 октября 93810966 отдел загс калииинского районя упрявлеиия загс иркутской области 93810966 отдел загс калииииского районя управлеиия загс иркутской облясти 16 июля 2024 v-аг 853326"
+  "search_text": "sample-birthcert_2018-synth_01_birthcert_2018.jpg birthcert_2018 поляков григорий алексиидрович 03 июия 2024 г. российская федерация, иркутская область, г. иркутск 2024 гола июля месяия 119999981096693093009 поляков алеиеиядр егорович поликова любовь леонидовия 93810966 отдел загс калииинского районя упрявлеиия загс иркутской области управлеиия загс иркутской области 93810966 отдел загс калииииского райоия управлеиия загс иркутской области 16 июля 2024 v-аг 853326"
  },
  {
   "slug": "STS_1996-synth_01_STS_1996",
@@ -141,7 +141,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 285130,
-  "search_text": "sample-stsback_2019-synth_01_stsback_2019.jpg stsback_2019 99 81 594334 смирнов smirnov фёдор fedor денисович ростовская область г тагантог ул сони кривой 79а 7 лизингодатель ооо элемент лизинг по договору лизинга ал423050 3/07-21 от 08.11.2025 врем. уче тдо 03.02.2030 1161195 10.06.2026"
+  "search_text": "sample-stsback_2019-synth_01_stsback_2019.jpg stsback_2019 99 81 594334 смирнов smirnov фёдор fedor денисович ростовская область г тагантог ул сони кривой 79а 7 лизингодатель ооо элемент лизинг по договору лизинга ал423050 3/07-21 от 08.11.2025 врем.уче тдо 03.02.2030 1161195 10.06.2026"
  },
  {
   "slug": "MIGRATIONCARD_ALL-synth_01_MIGRATIONCARD_ALL",
@@ -150,7 +150,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 224069,
-  "search_text": "sample-migrationcard_all-synth_01_migrationcard_all.jpg migrationcard_all 2320 1292323 хэ he мин м китай 18.11.2003 1092672 eq70856923 самарская обл. работа/етр/оутеп 15.03.2025 12.12.2024"
+  "search_text": "sample-migrationcard_all-synth_01_migrationcard_all.jpg migrationcard_all 2320 1292323 хэ he мин м китай 18.11.2003 1092672 eq70856923 самарская обл. работа/етрйоутепь 15.03.2025 12.12.2024"
  },
  {
   "slug": "INN_1999-synth_01_INN_1999",
@@ -177,7 +177,7 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 529200,
-  "search_text": "sample-inn_2017-synth_01_inn_2017.jpg inn_2017 тарасова валерия степановна 21.05.2008 ж гор. хабаровск, хабаровский край 11.05.2024 уфнс россии по тюменской области 0002 000228331190"
+  "search_text": "sample-inn_2017-synth_01_inn_2017.jpg inn_2017 тарасова валерия степановна 21.05.2008 ж гор. хабаровск, хабаровский край 11.05.2024 уфнс россии п0 тюменской области 0002 000228331190"
  },
  {
   "slug": "INN_EGRN_2026-synth_01_INN_EGRN_2026",
@@ -186,6 +186,15 @@
   "original_ext": ".jpg",
   "content_type": "image/jpeg",
   "size_bytes": 230588,
-  "search_text": "sample-inn_egrn_2026-synth_01_inn_egrn_2026.jpg inn_egrn_2026 11.03.2026 сидоров даниил станиславович 004389339494 28.01.1995"
+  "search_text": "sample-inn_egrn_2026-synth_01_inn_egrn_2026.jpg inn_egrn_2026 11.03.2026 сидоров станиславович даниил 004389339494 28.01.1995"
+ },
+ {
+  "slug": "VISARUS_ALL-synth_01_VISARUS_ALL",
+  "sample": "conformance/material/VISARUS_ALL/synth_01_VISARUS_ALL.jpg",
+  "filename": "sample-VISARUS_ALL-synth_01_VISARUS_ALL.jpg",
+  "original_ext": ".jpg",
+  "content_type": "image/jpeg",
+  "size_bytes": 472309,
+  "search_text": "sample-visarus_all-synth_01_visarus_all.jpg visarus_all 28.04.25 12.05.25 11.06.25 иран 3з0203200 мохаммади захра mohammadi zahra s73896516 31.03.1997 ж 772469247 деловая,- \"\"ооо \"росэкспорт\"\" vmohammadi<<zahra<<<<<<<<<<<<<<<<<<<<<<<<<<1\ns73896516<<<3ut03103979f7724692470zz02032001"
  }
 ]

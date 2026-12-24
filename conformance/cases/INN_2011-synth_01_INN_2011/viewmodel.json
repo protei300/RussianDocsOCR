@@ -4,7 +4,7 @@
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.88,
+      "conf": 0.879,
       "display": "Last name",
       "id": "b0",
       "kind": "text",
@@ -18,83 +18,83 @@
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.875,
+      "conf": 0.866,
       "display": "First name",
       "id": "b1",
       "kind": "text",
       "label": "First_name_ru",
       "text": "ДАНИИЛ",
-      "x1": 429,
-      "x2": 527,
+      "x1": 428,
+      "x2": 526,
       "y1": 487,
       "y2": 518
     },
     {
       "ambiguous": false,
       "cls": 17,
-      "conf": 0.879,
+      "conf": 0.874,
       "display": "Middle name",
       "id": "b2",
       "kind": "text",
       "label": "Middle_name_ru",
       "text": "АЛЕКСЕЕВИЧ",
-      "x1": 526,
+      "x1": 527,
       "x2": 678,
       "y1": 489,
-      "y2": 513
+      "y2": 514
     },
     {
       "ambiguous": false,
       "cls": 18,
-      "conf": 0.834,
+      "conf": 0.829,
       "display": "Sex",
       "id": "b3",
       "kind": "text",
       "label": "Sex_ru",
       "text": "М",
-      "x1": 171,
-      "x2": 223,
+      "x1": 170,
+      "x2": 224,
       "y1": 557,
-      "y2": 577
+      "y2": 578
     },
     {
       "ambiguous": false,
       "cls": 10,
-      "conf": 0.881,
+      "conf": 0.882,
       "display": "Date of birth",
       "id": "b4",
       "kind": "text",
       "label": "Birth_date",
       "text": "6 ЯНВАРЯ 1951 Г.",
-      "x1": 671,
+      "x1": 672,
       "x2": 842,
-      "y1": 558,
-      "y2": 585
+      "y1": 557,
+      "y2": 586
     },
     {
       "ambiguous": false,
       "cls": 11,
-      "conf": 0.86,
+      "conf": 0.877,
       "display": "Place of birth",
       "id": "b5",
       "kind": "text",
       "label": "Birth_place_ru",
       "text": "ГОР. САМАРА САМАРСКАЯ ОБЛАСТЬ",
-      "x1": 254,
-      "x2": 552,
+      "x1": 255,
+      "x2": 553,
       "y1": 612,
       "y2": 639
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.866,
+      "conf": 0.862,
       "display": "Date of issue",
       "id": "b6",
       "kind": "text",
       "label": "Issue_date",
       "text": "29 ИЮЛЯ 2009 Г.",
-      "x1": 272,
+      "x1": 271,
       "x2": 438,
       "y1": 777,
       "y2": 798
@@ -102,16 +102,16 @@
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.829,
+      "conf": 0.813,
       "display": "Document number",
       "id": "b7",
       "kind": "text",
       "label": "Licence_number",
       "text": "000357742777",
-      "x1": 538,
-      "x2": 807,
-      "y1": 783,
-      "y2": 801
+      "x1": 537,
+      "x2": 808,
+      "y1": 782,
+      "y2": 802
     }
   ],
   "canvas": {
@@ -130,7 +130,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.88,
+      "conf": 0.879,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -140,7 +140,7 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.875,
+      "conf": 0.866,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -150,7 +150,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.879,
+      "conf": 0.874,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -160,7 +160,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.834,
+      "conf": 0.829,
       "display": "Sex",
       "name": "Sex_ru",
       "script": "ru",
@@ -170,7 +170,7 @@
       "box_ids": [
         "b4"
       ],
-      "conf": 0.881,
+      "conf": 0.882,
       "display": "Date of birth",
       "name": "Birth_date",
       "normalized": "06.01.1951",
@@ -181,7 +181,7 @@
       "box_ids": [
         "b5"
       ],
-      "conf": 0.86,
+      "conf": 0.877,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
@@ -191,7 +191,7 @@
       "box_ids": [
         "b7"
       ],
-      "conf": 0.829,
+      "conf": 0.813,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -201,7 +201,7 @@
       "box_ids": [
         "b6"
       ],
-      "conf": 0.866,
+      "conf": 0.862,
       "display": "Date of issue",
       "name": "Issue_date",
       "normalized": "29.07.2009",
@@ -221,26 +221,26 @@
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 0.97,
+    "DocConf": 0.98,
     "Glare": "good",
     "LCDSpoofing": "REAL",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0718,
-    "_deskew": 0.0165,
-    "_doc_detector": 0.1396,
-    "_doctype_angle": 0.009,
-    "_document_detector": 0.0619,
-    "_fields_detector": 0.1207,
-    "_glare": 0.0743,
-    "_lcd_spoofing": 0.0171,
-    "_ocr": 0.2369,
-    "_print_spoofing": 0.0178,
-    "_quality_and_borders": 0.1415,
+    "_blur": 0.0556,
+    "_deskew": 0.0161,
+    "_doc_detector": 0.1104,
+    "_doctype_angle": 0.0084,
+    "_document_detector": 0.0488,
+    "_fields_detector": 0.0968,
+    "_glare": 0.0625,
+    "_lcd_spoofing": 0.0095,
+    "_ocr": 0.1884,
+    "_print_spoofing": 0.0082,
+    "_quality_and_borders": 0.1214,
     "_register_pages": 0.0,
-    "_split_words": 0.0061,
-    "total": 0.5926
+    "_split_words": 0.0051,
+    "total": 0.485
   }
 }

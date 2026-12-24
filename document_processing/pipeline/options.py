@@ -79,6 +79,8 @@ class OCROptionsClass:
             return OCROptionsSNILS()
         elif doc_type.lower().startswith('inn'):
             return OCROptionsINN()
+        elif doc_type.lower().startswith('visarus'):
+            return OCROptionsVISARUS()
         elif 'migrationcard' in doc_type.lower():
             return OCROptionsMigrationCard()
         elif 'birthcert' in doc_type.lower():
@@ -278,6 +280,27 @@ class OCROptionsINN(OCROptionsClass):
     ru_fields = ["Last_name_ru", "First_name_ru", "Middle_name_ru", "Sex_ru",
                  "Birth_date", "Birth_place_ru", "Licence_number", "Issue_date",
                  "Issue_organization_ru", "Issue_organisation_code"]
+
+
+class OCROptionsVISARUS(OCROptionsClass):
+    """OCR options for Russian visa stickers (VISARUS_ALL, issue #34).
+
+    Extends the main TextFields detector vocabulary (classes 55..61: Stay_from,
+    Stay_to, Citizenship, Visa_number, Visit_purpose, Inviting_party,
+    Invitation_number). ``Visa_number`` prints Cyrillic office prefixes
+    (e.g. «Д2П000000», «ГНЧ000123») so it routes to the Cyrillic engine whole,
+    while ``Licence_number`` (foreign passport number), ``Invitation_number``,
+    dot-separated dates and ``MRZ`` route to the Latin engine whole (MRZ is
+    never word-split so the 2x44 fixed layout and check digits remain intact).
+    """
+
+    needed_split = ["Last_name_ru", "First_name_ru", "Last_name_en", "First_name_en",
+                    "Citizenship", "Visit_purpose", "Inviting_party"]
+    extra_dates = ("Stay_from", "Stay_to")
+    en_fields = ["Last_name_en", "First_name_en", "Licence_number", "Issue_date",
+                 "Birth_date", "Stay_from", "Stay_to", "Invitation_number", "MRZ"]
+    ru_fields = ["Last_name_ru", "First_name_ru", "Citizenship", "Visa_number",
+                 "Sex_ru", "Visit_purpose", "Inviting_party"]
 
 
 class OCROptionsSTS(OCROptionsClass):

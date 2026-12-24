@@ -1,0 +1,509 @@
+{
+ "doc_type": "VISARUS_ALL",
+ "doc_type_base": "VISARUS",
+ "doc_type_era": "ALL",
+ "recognised": true,
+ "device": "gpu",
+ "canvas": {
+  "width": 982,
+  "height": 559,
+  "is_fallback": false
+ },
+ "coord_space": "canvas",
+ "coord_space_note": "Box coordinates are in canvas pixel space and match the canvas image exactly. They cannot be mapped onto the original upload: the library does not retain the deskew angle.",
+ "boxes": [
+  {
+   "id": "b0",
+   "label": "Issue_date",
+   "display": "Date of issue",
+   "kind": "text",
+   "x1": 308,
+   "y1": 61,
+   "x2": 406,
+   "y2": 83,
+   "conf": 0.911,
+   "cls": 6,
+   "text": "28.04.25",
+   "ambiguous": false
+  },
+  {
+   "id": "b1",
+   "label": "Stay_from",
+   "display": "Entry from",
+   "kind": "text",
+   "x1": 481,
+   "y1": 74,
+   "x2": 573,
+   "y2": 96,
+   "conf": 0.911,
+   "cls": 55,
+   "text": "12.05.25",
+   "ambiguous": false
+  },
+  {
+   "id": "b2",
+   "label": "Stay_to",
+   "display": "Stay until",
+   "kind": "text",
+   "x1": 583,
+   "y1": 81,
+   "x2": 671,
+   "y2": 103,
+   "conf": 0.916,
+   "cls": 56,
+   "text": "11.06.25",
+   "ambiguous": false
+  },
+  {
+   "id": "b3",
+   "label": "Citizenship",
+   "display": "Citizenship",
+   "kind": "text",
+   "x1": 323,
+   "y1": 97,
+   "x2": 394,
+   "y2": 118,
+   "conf": 0.904,
+   "cls": 57,
+   "text": "ИРАН",
+   "ambiguous": false
+  },
+  {
+   "id": "b4",
+   "label": "Visa_number",
+   "display": "Visa ID",
+   "kind": "text",
+   "x1": 797,
+   "y1": 132,
+   "x2": 907,
+   "y2": 155,
+   "conf": 0.91,
+   "cls": 58,
+   "text": "3З0203200",
+   "ambiguous": false
+  },
+  {
+   "id": "b5",
+   "label": "Last_name_ru",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 311,
+   "y1": 133,
+   "x2": 474,
+   "y2": 164,
+   "conf": 0.887,
+   "cls": 1,
+   "text": "МОХАММАДИ",
+   "ambiguous": false
+  },
+  {
+   "id": "b6",
+   "label": "First_name_ru",
+   "display": "First name",
+   "kind": "text",
+   "x1": 477,
+   "y1": 143,
+   "x2": 559,
+   "y2": 165,
+   "conf": 0.903,
+   "cls": 2,
+   "text": "ЗАХРА",
+   "ambiguous": false
+  },
+  {
+   "id": "b7",
+   "label": "Last_name_en",
+   "display": "Last name",
+   "kind": "text",
+   "x1": 322,
+   "y1": 160,
+   "x2": 474,
+   "y2": 186,
+   "conf": 0.9,
+   "cls": 3,
+   "text": "MOHAMMADI",
+   "ambiguous": false
+  },
+  {
+   "id": "b8",
+   "label": "First_name_en",
+   "display": "First name",
+   "kind": "text",
+   "x1": 478,
+   "y1": 169,
+   "x2": 561,
+   "y2": 191,
+   "conf": 0.902,
+   "cls": 4,
+   "text": "ZAHRA",
+   "ambiguous": false
+  },
+  {
+   "id": "b9",
+   "label": "Licence_number",
+   "display": "Document number",
+   "kind": "text",
+   "x1": 317,
+   "y1": 198,
+   "x2": 444,
+   "y2": 223,
+   "conf": 0.921,
+   "cls": 5,
+   "text": "S73896516",
+   "ambiguous": false
+  },
+  {
+   "id": "b10",
+   "label": "Birth_date",
+   "display": "Date of birth",
+   "kind": "text",
+   "x1": 511,
+   "y1": 209,
+   "x2": 628,
+   "y2": 233,
+   "conf": 0.91,
+   "cls": 10,
+   "text": "31.03.1997",
+   "ambiguous": false
+  },
+  {
+   "id": "b11",
+   "label": "Sex_ru",
+   "display": "Sex",
+   "kind": "text",
+   "x1": 695,
+   "y1": 220,
+   "x2": 747,
+   "y2": 241,
+   "conf": 0.897,
+   "cls": 18,
+   "text": "Ж",
+   "ambiguous": false
+  },
+  {
+   "id": "b12",
+   "label": "Invitation_number",
+   "display": "Invitation number",
+   "kind": "text",
+   "x1": 811,
+   "y1": 226,
+   "x2": 917,
+   "y2": 249,
+   "conf": 0.909,
+   "cls": 61,
+   "text": "772469247",
+   "ambiguous": false
+  },
+  {
+   "id": "b13",
+   "label": "Visit_purpose",
+   "display": "Purpose of entry",
+   "kind": "text",
+   "x1": 319,
+   "y1": 236,
+   "x2": 468,
+   "y2": 266,
+   "conf": 0.91,
+   "cls": 59,
+   "text": "ДЕЛОВАЯ,-",
+   "ambiguous": false
+  },
+  {
+   "id": "b14",
+   "label": "Inviting_party",
+   "display": "Invited by",
+   "kind": "text",
+   "x1": 323,
+   "y1": 272,
+   "x2": 585,
+   "y2": 302,
+   "conf": 0.923,
+   "cls": 60,
+   "text": "\"\"ООО \"РОСЭКСПОРТ\"\"",
+   "ambiguous": false
+  },
+  {
+   "id": "b15",
+   "label": "MRZ",
+   "display": "MRZ",
+   "kind": "text",
+   "x1": 48,
+   "y1": 399,
+   "x2": 934,
+   "y2": 450,
+   "conf": 0.883,
+   "cls": 26,
+   "text": "VMOHAMMADI<<ZAHRA<<<<<<<<<<<<<<<<<<<<<<<<<<1\nS73896516<<<3UT03103979F7724692470ZZ02032001",
+   "ambiguous": false
+  },
+  {
+   "id": "b16",
+   "label": "MRZ",
+   "display": "MRZ",
+   "kind": "text",
+   "x1": 48,
+   "y1": 459,
+   "x2": 933,
+   "y2": 505,
+   "conf": 0.883,
+   "cls": 26,
+   "text": null,
+   "ambiguous": true
+  }
+ ],
+ "fields": [
+  {
+   "name": "Last_name_ru",
+   "display": "Last name",
+   "value": "МОХАММАДИ",
+   "script": "ru",
+   "conf": 0.887,
+   "box_ids": [
+    "b5"
+   ]
+  },
+  {
+   "name": "First_name_ru",
+   "display": "First name",
+   "value": "ЗАХРА",
+   "script": "ru",
+   "conf": 0.903,
+   "box_ids": [
+    "b6"
+   ]
+  },
+  {
+   "name": "Last_name_en",
+   "display": "Last name",
+   "value": "MOHAMMADI",
+   "script": "en",
+   "conf": 0.9,
+   "box_ids": [
+    "b7"
+   ]
+  },
+  {
+   "name": "First_name_en",
+   "display": "First name",
+   "value": "ZAHRA",
+   "script": "en",
+   "conf": 0.902,
+   "box_ids": [
+    "b8"
+   ]
+  },
+  {
+   "name": "Citizenship",
+   "display": "Citizenship",
+   "value": "ИРАН",
+   "script": "ru",
+   "conf": 0.904,
+   "box_ids": [
+    "b3"
+   ]
+  },
+  {
+   "name": "Birth_date",
+   "display": "Date of birth",
+   "value": "31.03.1997",
+   "script": "num",
+   "conf": 0.91,
+   "box_ids": [
+    "b10"
+   ],
+   "normalized": "31.03.1997"
+  },
+  {
+   "name": "Sex_ru",
+   "display": "Sex",
+   "value": "Ж",
+   "script": "ru",
+   "conf": 0.897,
+   "box_ids": [
+    "b11"
+   ]
+  },
+  {
+   "name": "Licence_number",
+   "display": "Document number",
+   "value": "S73896516",
+   "script": "num",
+   "conf": 0.921,
+   "box_ids": [
+    "b9"
+   ]
+  },
+  {
+   "name": "Visa_number",
+   "display": "Visa ID",
+   "value": "3З0203200",
+   "script": "num",
+   "conf": 0.91,
+   "box_ids": [
+    "b4"
+   ]
+  },
+  {
+   "name": "Invitation_number",
+   "display": "Invitation number",
+   "value": "772469247",
+   "script": "num",
+   "conf": 0.909,
+   "box_ids": [
+    "b12"
+   ]
+  },
+  {
+   "name": "Issue_date",
+   "display": "Date of issue",
+   "value": "28.04.25",
+   "script": "num",
+   "conf": 0.911,
+   "box_ids": [
+    "b0"
+   ]
+  },
+  {
+   "name": "Stay_from",
+   "display": "Entry from",
+   "value": "12.05.25",
+   "script": "num",
+   "conf": 0.911,
+   "box_ids": [
+    "b1"
+   ]
+  },
+  {
+   "name": "Stay_to",
+   "display": "Stay until",
+   "value": "11.06.25",
+   "script": "num",
+   "conf": 0.916,
+   "box_ids": [
+    "b2"
+   ]
+  },
+  {
+   "name": "Visit_purpose",
+   "display": "Purpose of entry",
+   "value": "ДЕЛОВАЯ,-",
+   "script": "ru",
+   "conf": 0.91,
+   "box_ids": [
+    "b13"
+   ]
+  },
+  {
+   "name": "Inviting_party",
+   "display": "Invited by",
+   "value": "\"\"ООО \"РОСЭКСПОРТ\"\"",
+   "script": "ru",
+   "conf": 0.923,
+   "box_ids": [
+    "b14"
+   ]
+  },
+  {
+   "name": "MRZ",
+   "display": "MRZ",
+   "value": "VMOHAMMADI<<ZAHRA<<<<<<<<<<<<<<<<<<<<<<<<<<1\nS73896516<<<3UT03103979F7724692470ZZ02032001",
+   "script": "ru",
+   "conf": 0.883,
+   "box_ids": [
+    "b15",
+    "b16"
+   ]
+  }
+ ],
+ "ocr": {
+  "Issue_date": "28.04.25",
+  "Stay_from": "12.05.25",
+  "Stay_to": "11.06.25",
+  "Citizenship": "ИРАН",
+  "Visa_number": "3З0203200",
+  "Last_name_ru": "МОХАММАДИ",
+  "First_name_ru": "ЗАХРА",
+  "Last_name_en": "MOHAMMADI",
+  "First_name_en": "ZAHRA",
+  "Licence_number": "S73896516",
+  "Birth_date": "31.03.1997",
+  "Sex_ru": "Ж",
+  "Invitation_number": "772469247",
+  "Visit_purpose": "ДЕЛОВАЯ,-",
+  "Inviting_party": "\"\"ООО \"РОСЭКСПОРТ\"\"",
+  "MRZ": "VMOHAMMADI<<ZAHRA<<<<<<<<<<<<<<<<<<<<<<<<<<1\nS73896516<<<3UT03103979F7724692470ZZ02032001"
+ },
+ "quality": {
+  "DocConf": 0.98,
+  "Glare": "good",
+  "Blur": "good",
+  "PrintSpoofing": "REAL",
+  "LCDSpoofing": "REAL"
+ },
+ "timings": {
+  "_document_detector": 0.0228,
+  "_doctype_angle": 0.0054,
+  "_quality_and_borders": 0.096,
+  "_glare": 0.0672,
+  "_blur": 0.0667,
+  "_print_spoofing": 0.0635,
+  "_lcd_spoofing": 0.0646,
+  "_doc_detector": 0.0942,
+  "_register_pages": 0.0,
+  "_deskew": 0.008,
+  "_fields_detector": 0.0421,
+  "_split_words": 0.0019,
+  "_ocr": 0.5102,
+  "total": 0.6864
+ },
+ "address": null,
+ "quality_gate": {
+  "status": "pass",
+  "mode": "warn",
+  "stopped": false,
+  "reasons": [],
+  "metrics": {
+   "doc_min_side": 728.8,
+   "doc_max_side": 1049.3,
+   "doc_conf": 0.98,
+   "blur_source": "quality_net",
+   "qn_blur_risk": 0.0009,
+   "qn_blur_p90": 0.0164,
+   "qn_glare_risk": 0.0141,
+   "qn_glare_max": 0.2573,
+   "qn_info_cells": 565,
+   "blur_coef": 0.9048,
+   "glare_coef": 0.0,
+   "lap_var_norm1000": 310.52,
+   "q_reblur_median": null,
+   "q_reblur_worst2": null,
+   "q_dir_gap": null,
+   "support_cells": null,
+   "low_energy_cells": null,
+   "max_cell_clip250": null,
+   "max_cell_bright_loss": null,
+   "photo_median": 194.0,
+   "photo_p95": 217.0,
+   "photo_std": 32.85,
+   "photo_dyn_range": 113.0,
+   "photo_bright250_frac": 0.0,
+   "persp_max_angle_dev": 11.03,
+   "persp_opp_edge_ratio": 1.1522,
+   "quad_clipped_edges": 0,
+   "field_glare_max": 0.1178,
+   "field_clip248_max": 0.0,
+   "glared_fields": "[]",
+   "specular_spot_frac": 0.0,
+   "specular_spot_qn": 0.0029,
+   "specular_spot_diff": 6.0,
+   "inner_glare_max": 0.2573,
+   "glare_missing_fields": "[]"
+  }
+ },
+ "authenticity": {
+  "status": "unavailable",
+  "doc_type": "VISARUS_ALL",
+  "checks": {}
+ },
+ "barcode": null
+}

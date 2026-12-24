@@ -48,6 +48,14 @@ FIELD_LABELS: dict[str, str] = {
     # not a TextFields class, it comes from the address-line branch.
     "Address": "Registration address",
     "Address_has_handwritten": "Contains handwriting",
+    # Russian visa & migration card fields (TextFields classes 55..61).
+    "Stay_from": "Entry from",
+    "Stay_to": "Stay until",
+    "Citizenship": "Citizenship",
+    "Visa_number": "Visa ID",
+    "Visit_purpose": "Purpose of entry",
+    "Inviting_party": "Invited by",
+    "Invitation_number": "Invitation number",
 }
 
 # ---------------------------------------------------------------------------
@@ -72,6 +80,10 @@ MONOSPACE_FIELDS: frozenset[str] = frozenset({
     "Expiration_date",
     "Birth_date",
     "Issue_organisation_code",
+    "Stay_from",
+    "Stay_to",
+    "Visa_number",
+    "Invitation_number",
 })
 
 # ---------------------------------------------------------------------------
@@ -124,6 +136,14 @@ _INN_ORDER = [
     "Issue_organization_ru", "Issue_organisation_code",
 ]
 
+_VISARUS_ORDER = [
+    "Last_name_ru", "First_name_ru", "Last_name_en", "First_name_en",
+    "Citizenship", "Birth_date", "Sex_ru", "Sex_en",
+    "Licence_number", "Visa_number", "Invitation_number",
+    "Issue_date", "Stay_from", "Stay_to",
+    "Visit_purpose", "Inviting_party", "MRZ",
+]
+
 _ADDR_ORDER = ["Address", "Address_has_handwritten"]
 
 # Keyed by the *base* document type — the part before the trailing year, which
@@ -137,6 +157,7 @@ FIELD_ORDER: dict[str, list[str]] = {
     "SNILS": _SNILS_ORDER,
     "INN": _INN_ORDER,
     "INN_EGRN": _INN_ORDER,
+    "VISARUS": _VISARUS_ORDER,
 }
 
 #: Fields the library returns that this module doesn't know about are appended

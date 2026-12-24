@@ -1,0 +1,158 @@
+{
+  "Issue_date": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Stay_from": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "VISA-6",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
+  "Stay_to": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "VISA-6",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  },
+  "Citizenship": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Visa_number": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "VISA-4",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "ZZ0203200"
+      }
+    ],
+    "notes": []
+  },
+  "Last_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "First_name_ru": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Last_name_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "First_name_en": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Licence_number": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "VISA-2",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "S73896516"
+      }
+    ],
+    "notes": []
+  },
+  "Birth_date": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "GEN-1",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "GEN-2",
+        "kind": "refuting",
+        "result": "ok"
+      },
+      {
+        "id": "VISA-3",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "31.03.1997"
+      }
+    ],
+    "notes": []
+  },
+  "Sex_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "VISA-5",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "F"
+      }
+    ],
+    "notes": []
+  },
+  "Invitation_number": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Visit_purpose": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "Inviting_party": {
+    "status": "unchecked",
+    "checks": [],
+    "notes": []
+  },
+  "MRZ": {
+    "status": "unchecked",
+    "checks": [
+      {
+        "id": "VISA-1",
+        "kind": "refuting",
+        "result": "ok"
+      }
+    ],
+    "notes": []
+  }
+}

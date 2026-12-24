@@ -2,14 +2,14 @@
   "address": null,
   "boxes": [
     {
-      "ambiguous": true,
+      "ambiguous": false,
       "cls": 13,
-      "conf": 0.882,
+      "conf": 0.868,
       "display": "Issuing authority",
       "id": "b0",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": null,
+      "text": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН ВОКТЯБРЬСКОМ Р-НЕ",
       "x1": 350,
       "x2": 627,
       "y1": 147,
@@ -18,21 +18,21 @@
     {
       "ambiguous": true,
       "cls": 13,
-      "conf": 0.876,
+      "conf": 0.858,
       "display": "Issuing authority",
       "id": "b1",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": null,
       "x1": 186,
-      "x2": 675,
-      "y1": 188,
-      "y2": 247
+      "x2": 672,
+      "y1": 189,
+      "y2": 245
     },
     {
       "ambiguous": true,
       "cls": 5,
-      "conf": 0.755,
+      "conf": 0.769,
       "display": "Document number",
       "id": "b2",
       "kind": "text",
@@ -40,260 +40,274 @@
       "text": null,
       "x1": 837,
       "x2": 867,
-      "y1": 207,
+      "y1": 205,
       "y2": 442
     },
     {
-      "ambiguous": false,
+      "ambiguous": true,
       "cls": 13,
-      "conf": 0.889,
+      "conf": 0.853,
       "display": "Issuing authority",
       "id": "b3",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТА ВОКТЯБРЬСКОМ Р-НЕ",
+      "text": null,
       "x1": 287,
       "x2": 607,
       "y1": 232,
-      "y2": 283
+      "y2": 284
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.846,
+      "conf": 0.855,
       "display": "Date of issue",
       "id": "b4",
       "kind": "text",
       "label": "Issue_date",
       "text": "17.08.2009.17.08.2009",
-      "x1": 206,
-      "x2": 333,
-      "y1": 283,
-      "y2": 322
+      "x1": 205,
+      "x2": 334,
+      "y1": 282,
+      "y2": 323
     },
     {
       "ambiguous": true,
       "cls": 20,
-      "conf": 0.854,
+      "conf": 0.828,
       "display": "Authority code",
       "id": "b5",
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": null,
-      "x1": 593,
+      "x1": 592,
       "x2": 703,
-      "y1": 291,
+      "y1": 290,
       "y2": 332
     },
     {
       "ambiguous": false,
       "cls": 9,
-      "conf": 0.764,
+      "conf": 0.849,
       "display": "Signature",
       "id": "b6",
       "kind": "visual",
       "label": "Signature",
       "text": null,
-      "x1": 558,
+      "x1": 557,
       "x2": 725,
-      "y1": 464,
-      "y2": 538
+      "y1": 466,
+      "y2": 537
     },
     {
       "ambiguous": true,
       "cls": 13,
-      "conf": 0.814,
+      "conf": 0.733,
       "display": "Issuing authority",
       "id": "b7",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": null,
-      "x1": 360,
-      "x2": 616,
-      "y1": 721,
-      "y2": 750
+      "x1": 362,
+      "x2": 613,
+      "y1": 722,
+      "y2": 749
     },
     {
       "ambiguous": true,
       "cls": 13,
-      "conf": 0.695,
+      "conf": 0.664,
       "display": "Issuing authority",
       "id": "b8",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": null,
       "x1": 194,
-      "x2": 632,
-      "y1": 741,
+      "x2": 648,
+      "y1": 740,
       "y2": 771
     },
     {
-      "ambiguous": true,
+      "ambiguous": false,
       "cls": 5,
-      "conf": 0.755,
+      "conf": 0.843,
       "display": "Document number",
       "id": "b9",
       "kind": "text",
       "label": "Licence_number",
-      "text": null,
+      "text": "99 09 441448",
       "x1": 806,
-      "x2": 837,
+      "x2": 836,
       "y1": 744,
       "y2": 858
     },
     {
       "ambiguous": true,
       "cls": 13,
-      "conf": 0.673,
+      "conf": 0.753,
       "display": "Issuing authority",
       "id": "b10",
       "kind": "text",
       "label": "Issue_organization_ru",
       "text": null,
       "x1": 295,
-      "x2": 597,
+      "x2": 594,
       "y1": 762,
-      "y2": 788
+      "y2": 789
     },
     {
       "ambiguous": false,
       "cls": 20,
-      "conf": 0.862,
+      "conf": 0.863,
       "display": "Authority code",
       "id": "b11",
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": "020-087",
-      "x1": 585,
-      "x2": 684,
-      "y1": 783,
-      "y2": 811
+      "x1": 584,
+      "x2": 683,
+      "y1": 784,
+      "y2": 810
     },
     {
       "ambiguous": true,
       "cls": 6,
-      "conf": 0.825,
+      "conf": 0.818,
       "display": "Date of issue",
       "id": "b12",
       "kind": "text",
       "label": "Issue_date",
       "text": null,
-      "x1": 208,
-      "x2": 330,
+      "x1": 209,
+      "x2": 329,
       "y1": 785,
       "y2": 807
     },
     {
       "ambiguous": false,
-      "cls": 1,
-      "conf": 0.862,
-      "display": "Last name",
+      "cls": 9,
+      "conf": 0.752,
+      "display": "Signature",
       "id": "b13",
+      "kind": "visual",
+      "label": "Signature",
+      "text": null,
+      "x1": 541,
+      "x2": 698,
+      "y1": 866,
+      "y2": 904
+    },
+    {
+      "ambiguous": false,
+      "cls": 1,
+      "conf": 0.801,
+      "display": "Last name",
+      "id": "b14",
       "kind": "text",
       "label": "Last_name_ru",
       "text": "ОРЛОВ",
       "x1": 510,
       "x2": 610,
-      "y1": 1003,
-      "y2": 1028
+      "y1": 1004,
+      "y2": 1027
     },
     {
       "ambiguous": false,
       "cls": 0,
-      "conf": 0.955,
+      "conf": 0.953,
       "display": "Photo",
-      "id": "b14",
+      "id": "b15",
       "kind": "visual",
       "label": "Face",
       "text": null,
-      "x1": 44,
+      "x1": 45,
       "x2": 298,
-      "y1": 1038,
-      "y2": 1190
+      "y1": 1040,
+      "y2": 1189
     },
     {
-      "ambiguous": false,
+      "ambiguous": true,
       "cls": 5,
-      "conf": 0.784,
+      "conf": 0.841,
       "display": "Document number",
-      "id": "b15",
+      "id": "b16",
       "kind": "text",
       "label": "Licence_number",
-      "text": "99 09 441448",
-      "x1": 803,
+      "text": null,
+      "x1": 806,
       "x2": 832,
-      "y1": 1045,
-      "y2": 1159
+      "y1": 1044,
+      "y2": 1160
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.831,
+      "conf": 0.81,
       "display": "First name",
-      "id": "b16",
+      "id": "b17",
       "kind": "text",
       "label": "First_name_ru",
       "text": "ВАЛЕРИЙ",
       "x1": 493,
-      "x2": 629,
-      "y1": 1046,
-      "y2": 1075
+      "x2": 630,
+      "y1": 1047,
+      "y2": 1074
     },
     {
       "ambiguous": false,
       "cls": 17,
-      "conf": 0.789,
+      "conf": 0.817,
       "display": "Middle name",
-      "id": "b17",
+      "id": "b18",
       "kind": "text",
       "label": "Middle_name_ru",
       "text": "ВЛАДИСЛАВОВИЧ",
-      "x1": 435,
-      "x2": 691,
+      "x1": 434,
+      "x2": 690,
       "y1": 1070,
-      "y2": 1103
+      "y2": 1101
     },
     {
       "ambiguous": false,
       "cls": 18,
-      "conf": 0.75,
+      "conf": 0.785,
       "display": "Sex",
-      "id": "b18",
+      "id": "b19",
       "kind": "text",
       "label": "Sex_ru",
       "text": "М",
       "x1": 355,
-      "x2": 431,
+      "x2": 432,
       "y1": 1095,
-      "y2": 1118
+      "y2": 1117
     },
     {
-      "ambiguous": true,
-      "cls": 11,
-      "conf": 0.76,
-      "display": "Place of birth",
-      "id": "b19",
+      "ambiguous": false,
+      "cls": 10,
+      "conf": 0.783,
+      "display": "Date of birth",
+      "id": "b20",
       "kind": "text",
-      "label": "Birth_place_ru",
-      "text": null,
-      "x1": 537,
-      "x2": 741,
+      "label": "Birth_date",
+      "text": "16.НОЯБРЬ.1969",
+      "x1": 536,
+      "x2": 743,
       "y1": 1097,
       "y2": 1122
     },
     {
       "ambiguous": false,
       "cls": 11,
-      "conf": 0.856,
+      "conf": 0.826,
       "display": "Place of birth",
-      "id": "b20",
+      "id": "b21",
       "kind": "text",
       "label": "Birth_place_ru",
-      "text": "16.НОЯБРЬ.1969 ГОР. УФА",
+      "text": "ГОР. УФА",
       "x1": 499,
-      "x2": 631,
-      "y1": 1119,
-      "y2": 1143
+      "x2": 632,
+      "y1": 1118,
+      "y2": 1144
     }
   ],
   "canvas": {
@@ -310,9 +324,9 @@
   "fields": [
     {
       "box_ids": [
-        "b13"
+        "b14"
       ],
-      "conf": 0.862,
+      "conf": 0.801,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -320,9 +334,9 @@
     },
     {
       "box_ids": [
-        "b16"
+        "b17"
       ],
-      "conf": 0.831,
+      "conf": 0.81,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -330,9 +344,9 @@
     },
     {
       "box_ids": [
-        "b17"
+        "b18"
       ],
-      "conf": 0.789,
+      "conf": 0.817,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -340,9 +354,9 @@
     },
     {
       "box_ids": [
-        "b18"
+        "b19"
       ],
-      "conf": 0.75,
+      "conf": 0.785,
       "display": "Sex",
       "name": "Sex_ru",
       "script": "ru",
@@ -350,22 +364,32 @@
     },
     {
       "box_ids": [
-        "b19",
         "b20"
       ],
-      "conf": 0.856,
+      "conf": 0.783,
+      "display": "Date of birth",
+      "name": "Birth_date",
+      "normalized": "16.11.1969",
+      "script": "num",
+      "value": "16.НОЯБРЬ.1969"
+    },
+    {
+      "box_ids": [
+        "b21"
+      ],
+      "conf": 0.826,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
-      "value": "16.НОЯБРЬ.1969 ГОР. УФА"
+      "value": "ГОР. УФА"
     },
     {
       "box_ids": [
         "b2",
         "b9",
-        "b15"
+        "b16"
       ],
-      "conf": 0.784,
+      "conf": 0.843,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -376,7 +400,7 @@
         "b4",
         "b12"
       ],
-      "conf": 0.846,
+      "conf": 0.855,
       "display": "Date of issue",
       "name": "Issue_date",
       "script": "num",
@@ -391,18 +415,18 @@
         "b8",
         "b10"
       ],
-      "conf": 0.889,
+      "conf": 0.868,
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
-      "value": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТА ВОКТЯБРЬСКОМ Р-НЕ"
+      "value": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН ВОКТЯБРЬСКОМ Р-НЕ"
     },
     {
       "box_ids": [
         "b5",
         "b11"
       ],
-      "conf": 0.862,
+      "conf": 0.863,
       "display": "Authority code",
       "name": "Issue_organisation_code",
       "script": "num",
@@ -410,11 +434,12 @@
     }
   ],
   "ocr": {
-    "Birth_place_ru": "16.НОЯБРЬ.1969 ГОР. УФА",
+    "Birth_date": "16.НОЯБРЬ.1969",
+    "Birth_place_ru": "ГОР. УФА",
     "First_name_ru": "ВАЛЕРИЙ",
     "Issue_date": "17.08.2009.17.08.2009",
     "Issue_organisation_code": "020-087",
-    "Issue_organization_ru": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТА ВОКТЯБРЬСКОМ Р-НЕ",
+    "Issue_organization_ru": "ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН В ОКТЯБРЬСКОМ Р-НЕ ТП УФМС РОССИИ ПО РЕСПУБЛИКЕ БАШКОРТОСТАН ВОКТЯБРЬСКОМ Р-НЕ",
     "Last_name_ru": "ОРЛОВ",
     "Licence_number": "99 09 441448",
     "Middle_name_ru": "ВЛАДИСЛАВОВИЧ",
@@ -422,26 +447,26 @@
   },
   "quality": {
     "Blur": "good",
-    "DocConf": 1.0,
+    "DocConf": 0.93,
     "Glare": "good",
     "LCDSpoofing": "FAKE",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.078,
+    "_blur": 0.0552,
     "_deskew": 0.0,
-    "_doc_detector": 0.1483,
-    "_doctype_angle": 0.0163,
-    "_document_detector": 0.068,
-    "_fields_detector": 0.2363,
-    "_glare": 0.0737,
-    "_lcd_spoofing": 0.0163,
-    "_ocr": 0.398,
-    "_print_spoofing": 0.019,
-    "_quality_and_borders": 0.1546,
-    "_register_pages": 1.5109,
-    "_split_words": 0.0635,
-    "total": 2.4476
+    "_doc_detector": 0.1086,
+    "_doctype_angle": 0.0076,
+    "_document_detector": 0.0436,
+    "_fields_detector": 0.1905,
+    "_glare": 0.0513,
+    "_lcd_spoofing": 0.0087,
+    "_ocr": 0.3261,
+    "_print_spoofing": 0.0091,
+    "_quality_and_borders": 0.111,
+    "_register_pages": 1.5914,
+    "_split_words": 0.0534,
+    "total": 2.3236
   }
 }

@@ -1,6 +1,6 @@
 {
-  "doc_type": "NONE",
-  "doc_type_confidence": -3.98,
+  "doc_type": "INTPASSPORTADDR_ALL",
+  "doc_type_confidence": 0.77,
   "angle": 0,
-  "angle_confidence": 0.9999911785125732
+  "angle_confidence": 0.9993244409561157
 }

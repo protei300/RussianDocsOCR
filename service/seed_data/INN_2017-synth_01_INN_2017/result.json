@@ -20,8 +20,8 @@
    "x1": 426,
    "y1": 398,
    "x2": 562,
-   "y2": 433,
-   "conf": 0.858,
+   "y2": 434,
+   "conf": 0.865,
    "cls": 1,
    "text": "ТАРАСОВА",
    "ambiguous": false
@@ -31,11 +31,11 @@
    "label": "First_name_ru",
    "display": "First name",
    "kind": "text",
-   "x1": 421,
+   "x1": 422,
    "y1": 439,
    "x2": 549,
-   "y2": 474,
-   "conf": 0.867,
+   "y2": 475,
+   "conf": 0.874,
    "cls": 2,
    "text": "ВАЛЕРИЯ",
    "ambiguous": false
@@ -46,10 +46,10 @@
    "display": "Middle name",
    "kind": "text",
    "x1": 391,
-   "y1": 482,
+   "y1": 481,
    "x2": 572,
    "y2": 509,
-   "conf": 0.868,
+   "conf": 0.871,
    "cls": 17,
    "text": "СТЕПАНОВНА",
    "ambiguous": false
@@ -60,10 +60,10 @@
    "display": "Date of birth",
    "kind": "text",
    "x1": 602,
-   "y1": 566,
+   "y1": 565,
    "x2": 727,
-   "y2": 587,
-   "conf": 0.886,
+   "y2": 588,
+   "conf": 0.885,
    "cls": 10,
    "text": "21.05.2008",
    "ambiguous": false
@@ -75,9 +75,9 @@
    "kind": "text",
    "x1": 197,
    "y1": 573,
-   "x2": 256,
+   "x2": 255,
    "y2": 589,
-   "conf": 0.831,
+   "conf": 0.822,
    "cls": 18,
    "text": "Ж",
    "ambiguous": false
@@ -89,9 +89,9 @@
    "kind": "text",
    "x1": 263,
    "y1": 638,
-   "x2": 675,
+   "x2": 674,
    "y2": 668,
-   "conf": 0.872,
+   "conf": 0.866,
    "cls": 11,
    "text": "ГОР. ХАБАРОВСК, ХАБАРОВСКИЙ КРАЙ",
    "ambiguous": false
@@ -104,8 +104,8 @@
    "x1": 467,
    "y1": 810,
    "x2": 598,
-   "y2": 832,
-   "conf": 0.88,
+   "y2": 833,
+   "conf": 0.891,
    "cls": 6,
    "text": "11.05.2024",
    "ambiguous": false
@@ -116,12 +116,12 @@
    "display": "Issuing authority",
    "kind": "text",
    "x1": 293,
-   "y1": 866,
+   "y1": 865,
    "x2": 744,
    "y2": 890,
-   "conf": 0.843,
+   "conf": 0.82,
    "cls": 13,
-   "text": "УФНС РОССИИ ПО ТЮМЕНСКОЙ ОБЛАСТИ",
+   "text": "УФНС РОССИИ П0 ТЮМЕНСКОЙ ОБЛАСТИ",
    "ambiguous": false
   },
   {
@@ -130,10 +130,10 @@
    "display": "Authority code",
    "kind": "text",
    "x1": 815,
-   "y1": 910,
-   "x2": 875,
+   "y1": 909,
+   "x2": 874,
    "y2": 931,
-   "conf": 0.878,
+   "conf": 0.865,
    "cls": 20,
    "text": "0002",
    "ambiguous": false
@@ -145,9 +145,9 @@
    "kind": "text",
    "x1": 206,
    "y1": 1016,
-   "x2": 778,
-   "y2": 1047,
-   "conf": 0.872,
+   "x2": 779,
+   "y2": 1046,
+   "conf": 0.853,
    "cls": 5,
    "text": "000228331190",
    "ambiguous": false
@@ -159,7 +159,7 @@
    "display": "Last name",
    "value": "ТАРАСОВА",
    "script": "ru",
-   "conf": 0.858,
+   "conf": 0.865,
    "box_ids": [
     "b0"
    ]
@@ -169,7 +169,7 @@
    "display": "First name",
    "value": "ВАЛЕРИЯ",
    "script": "ru",
-   "conf": 0.867,
+   "conf": 0.874,
    "box_ids": [
     "b1"
    ]
@@ -179,7 +179,7 @@
    "display": "Middle name",
    "value": "СТЕПАНОВНА",
    "script": "ru",
-   "conf": 0.868,
+   "conf": 0.871,
    "box_ids": [
     "b2"
    ]
@@ -189,7 +189,7 @@
    "display": "Sex",
    "value": "Ж",
    "script": "ru",
-   "conf": 0.831,
+   "conf": 0.822,
    "box_ids": [
     "b4"
    ]
@@ -199,7 +199,7 @@
    "display": "Date of birth",
    "value": "21.05.2008",
    "script": "num",
-   "conf": 0.886,
+   "conf": 0.885,
    "box_ids": [
     "b3"
    ],
@@ -210,7 +210,7 @@
    "display": "Place of birth",
    "value": "ГОР. ХАБАРОВСК, ХАБАРОВСКИЙ КРАЙ",
    "script": "ru",
-   "conf": 0.872,
+   "conf": 0.866,
    "box_ids": [
     "b5"
    ]
@@ -220,7 +220,7 @@
    "display": "Document number",
    "value": "000228331190",
    "script": "num",
-   "conf": 0.872,
+   "conf": 0.853,
    "box_ids": [
     "b9"
    ]
@@ -230,7 +230,7 @@
    "display": "Date of issue",
    "value": "11.05.2024",
    "script": "num",
-   "conf": 0.88,
+   "conf": 0.891,
    "box_ids": [
     "b6"
    ],
@@ -239,9 +239,9 @@
   {
    "name": "Issue_organization_ru",
    "display": "Issuing authority",
-   "value": "УФНС РОССИИ ПО ТЮМЕНСКОЙ ОБЛАСТИ",
+   "value": "УФНС РОССИИ П0 ТЮМЕНСКОЙ ОБЛАСТИ",
    "script": "ru",
-   "conf": 0.843,
+   "conf": 0.82,
    "box_ids": [
     "b7"
    ]
@@ -251,7 +251,7 @@
    "display": "Authority code",
    "value": "0002",
    "script": "num",
-   "conf": 0.878,
+   "conf": 0.865,
    "box_ids": [
     "b8"
    ]
@@ -265,7 +265,7 @@
   "Sex_ru": "Ж",
   "Birth_place_ru": "ГОР. ХАБАРОВСК, ХАБАРОВСКИЙ КРАЙ",
   "Issue_date": "11.05.2024",
-  "Issue_organization_ru": "УФНС РОССИИ ПО ТЮМЕНСКОЙ ОБЛАСТИ",
+  "Issue_organization_ru": "УФНС РОССИИ П0 ТЮМЕНСКОЙ ОБЛАСТИ",
   "Issue_organisation_code": "0002",
   "Licence_number": "000228331190"
  },
@@ -277,20 +277,20 @@
   "LCDSpoofing": "REAL"
  },
  "timings": {
-  "_document_detector": 0.0125,
-  "_doctype_angle": 0.006,
-  "_quality_and_borders": 0.0456,
-  "_glare": 0.014,
-  "_blur": 0.015,
-  "_print_spoofing": 0.0154,
-  "_lcd_spoofing": 0.0141,
-  "_doc_detector": 0.0441,
+  "_document_detector": 0.0257,
+  "_doctype_angle": 0.0081,
+  "_quality_and_borders": 0.1099,
+  "_glare": 0.0666,
+  "_blur": 0.0662,
+  "_print_spoofing": 0.0632,
+  "_lcd_spoofing": 0.0637,
+  "_doc_detector": 0.1081,
   "_register_pages": 0.0,
-  "_deskew": 0.0177,
-  "_fields_detector": 0.0169,
+  "_deskew": 0.0178,
+  "_fields_detector": 0.0434,
   "_split_words": 0.001,
-  "_ocr": 0.304,
-  "total": 0.4037
+  "_ocr": 0.241,
+  "total": 0.4469
  },
  "address": null,
  "quality_gate": {

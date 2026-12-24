@@ -11,11 +11,22 @@
 замерами и отклонёнными подходами по-прежнему живёт в
 [`docs/progress-log.md`](docs/progress-log.md).
 
-## [Unreleased]
+## [4.19.0] - 2026-12-24
+
+Полная поддержка **российской визы (`VISARUS_ALL`)**, исправление регрессии ориентации страниц регистрации (`INTPASSPORTADDR_ALL`, issue `#36`) и набор весов **`models-v22`** (`DocTypeAngles`, `MigrationPipeline/DocTypeAngles`, `TextFields`).
 
 ### Добавлено
 
-- **Разбор и проверка МЧЗ визы РФ (`validation/visa_mrz.py`):** пять контрольных цифр, поля зоны, имя кириллицей. `results.validation` распознаёт зону визы сама; в `field_checks` добавлено семейство `VISARUS` (VISA-1…VISA-6, `docs/validation-checks.md`), оно включится вместе с типом `VISARUS_ALL`. Модели не менялись.
+- **Набор весов `models-v22` (6 обновлённых файлов, `58,3 МБ` поверх `models-v21`):**
+  - **`DocTypeAngles` (`heads_v22d_visarus`, 21 класс + негативы) и `MigrationPipeline/DocTypeAngles`:**
+    - Добавлен класс **`VISARUS_ALL`** (российская виза, вклеена в иностранный паспорт или отсканирована рядом с миграционной картой). На отложенном наборе из 32 реальных виз (holdout): детекция **`30/32` (`93,8 %`)**, 2-я строка МЧЗ — **`28/28` (`100 %`)**, сверка с печатными полями: `Birth_date 28/28 (100 %)`, `Sex_ru 27/27 (100 %)`, `Licence_number 27/28 (96,4 %)`, `Visa_number 26/28 (92,9 %)`.
+    - Исправлена регрессия issue `#36` на страницах регистрации **`INTPASSPORTADDR_ALL`** (в `models-v21` выпадали `Stamps/canvases` и аугментации ярких сканов): на всех четырёх holdout-наборах прописок достигнуто **`1064/1064` (`100,0 %`)** по типу и **`99,26–100,0 %`** по углу (`val_addr_single 392/392`, `external_test 404/404`, `main_test 192/192`, `author_holdout 76/76`).
+    - Сохранено качество на базовых документах: `samples/` **`117/117` (`100 %`)**, `Passports_Damir` **`100/100` (`100 %`)**, `INN` **`40/40` (`100 %`)**, `MigrationPipeline` **`0/2448`** ложных срабатываний.
+  - **`TextFields` (`YOLO26s`, 62 класса, append-only):** классы `0..54` сохранены без сдвига индексов; добавлены 7 полей российской визы (`55: Stay_from`, `56: Stay_to`, `57: Citizenship`, `58: Visa_number`, `59: Visit_purpose`, `60: Inviting_party`, `61: Invitation_number`). Метрики: `val_visarus mAP50 = 1,000` (`mAP50-95 = 0,915`), `val_inn mAP50 = 1,000`, `samples/` **`CER = 0,0054`** (`95,1 %` точных полей).
+- **Маршрутизация, валидация и отображение `VISARUS_ALL` (`document_processing/pipeline/options.py`, `validation/visa_mrz.py`, `service/ml/labels.py`, `conformance/`):**
+  - Добавлен `OCROptionsVISARUS` (раздельная маршрутизация кириллических и латинских полей визы, даты `Stay_from`/`Stay_to`, номер визы `Visa_number` без разбиения на слова).
+  - Разбор и проверка МЧЗ российской визы (`validation/visa_mrz.py`, правила `VISA-1…VISA-6` в `field_checks`): пять контрольных цифр, восстановление кириллического имени из зоны, перекрёстная сверка номера паспорта, даты рождения, пола и номера визы.
+  - Обновлены `service/seed_data/` и эталоны сверки `conformance/cases/` под `models-v22` (**22/22 типа**, включая `VISARUS_ALL`).
 
 ## [4.18.0] - 2026-12-22
 

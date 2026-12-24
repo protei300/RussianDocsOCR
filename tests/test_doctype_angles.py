@@ -1,4 +1,3 @@
-import numpy as np
 import pytest
 from pathlib import Path
 from document_processing.pipeline_modules import DocTypeAngles
@@ -7,19 +6,56 @@ SAMPLES_DIR = Path('../samples')
 
 #: The bound for test_module_accuracy is the class list OF THE MODEL, read from
 #: its own centroids - not the set of directories that happen to sit in samples/.
+#: The difference is not arithmetic. Folder names say how many types we were
+#: given; the model's labels say how many it is supposed to tell apart. A test
+#: built on the first number checks "what we were handed" and calls it coverage -
+#: the very disease this test was fixed for, one level up.
 #:
-#: Classes the model knows that samples/ does not cover. The two classes that
-#: are uncovered in the closed tree - the registration page and the 2019 SNILS -
-#: have their material here: `samples/INTPASSPORTADDR_ALL/` (one image) and
-#: `samples/SNILS_2019/` (two).
+#: A class the model knows and the material does not cover therefore FAILS here.
+#: That is deliberate: missing material is a gap in what we can claim, and it has
+#: to be visible as a refusal rather than as a quiet "checked what there was".
+
+
+#: Classes the model knows that samples/ cannot cover, and why. Their material
+#: exists ONLY in the public repository - two registration-page images and two
+#: SNILS of the 2019 form - and was never created in this tree: not lost, never
+#: made.
 #:
-#: The four vehicle registration certificate classes (STS_*, weight set v7),
-#: the licence back side (DLBACK_ALL), and the four INN classes (INN_*, weight
-#: set v21) remain uncovered in samples/ until anonymised independent samples
-#: arrive (all of them have synthetic conformance cases in conformance/cases/).
-KNOWN_UNCOVERED_DOC_TYPES = frozenset({'STS_1996', 'STSBACK_1996', 'STS_2019', 'STSBACK_2019',
-                                       'DLBACK_ALL', 'INN_1999', 'INN_2011', 'INN_2017',
-                                       'INN_EGRN_2026'})
+#: The synthetic registration pages produced for other work do NOT close this gap,
+#: and that is a matter of principle rather than quality: they were picked out of
+#: roughly a hundred and fifty candidates by agreement with this very classifier,
+#: so measuring its accuracy on them measures the model against its own mirror.
+#: Only real or independently produced material closes it.
+#:
+#: Compared for EQUALITY, not membership, and that is the whole point. An
+#: xfail-style "this is expected to fail" would swallow a NEW gap: the test is
+#: already failing, so losing the material for a tenth class would change nothing
+#: in the report. Equality separates the two - a new gap makes the set bigger and
+#: turns the test red, and filling a known gap makes it smaller and ALSO turns it
+#: red, demanding that the entry be struck from here. Self-cleaning in both
+#: directions, and a known gap stays distinguishable from fresh breakage.
+#:
+#: The four vehicle registration certificate classes (STS_*, weight set v7) join
+#: the list for the same principle: the only real certificates are the maintainer's
+#: own documents, which served as donors for the synthetic blanks and are personal
+#: data besides, and the synthetic renders come from the generator the classifier
+#: was trained on. An anonymised independent sample is what closes this gap.
+#:
+#: The licence back side (DLBACK_ALL, weight set v9) joins for the same reason: its
+#: training material is real documents from a client's set that may not be shown,
+#: and there is no anonymised back side to put into samples/ yet.
+#:
+#: The four INN classes (INN_1999, INN_2011, INN_2017, INN_EGRN_2026, weight set v21)
+#: join for the same principle: their conformance cases use synthetic SynDocsGen renders,
+#: while real anonymised samples for samples/ are not yet available without PII.
+#:
+#: The Russian visa class (VISARUS_ALL, weight set v22) joins for the same principle:
+#: conformance uses a synthetic SynDocsGen visa render, while real visas contain PII.
+KNOWN_UNCOVERED_DOC_TYPES = frozenset({'INTPASSPORTADDR_ALL', 'SNILS_2019',
+                                       'STS_1996', 'STSBACK_1996',
+                                       'STS_2019', 'STSBACK_2019', 'DLBACK_ALL',
+                                       'INN_1999', 'INN_2011', 'INN_2017', 'INN_EGRN_2026',
+                                       'VISARUS_ALL'})
 
 
 def required_doc_types(module):
@@ -53,6 +89,8 @@ class TestDocTypeAngles:
                 assert isinstance(doc_type, str), f'doc_type must be a string, got {type(doc_type)}'
                 assert angle in (0, 90, 180, 270), f'Unexpected angle value: {angle}'
                 assert 0.0 <= conf <= 1.0, f'Angle confidence out of range: {conf}'
+        # Nothing above runs when samples/ is empty, and a test that predicted
+        # nothing must not report success.
         assert checked, 'no sample images found under samples/'
 
     def test_module(self, module):
@@ -67,7 +105,13 @@ class TestDocTypeAngles:
         assert 'warped_img' not in meta, 'predict() must not return warped_img'
 
     def test_module_accuracy(self, module):
-        """Predicted doc type matches samples directory name, over every type."""
+        """Predicted doc type matches samples directory name, over every type.
+
+        The loop alone would pass on whatever the directory happens to hold - it
+        takes "however many were given" for "as many as are needed", and a set
+        shrunk to one type would still report success. The set check below is the
+        lower bound, and it is a set rather than a count on purpose.
+        """
         required = required_doc_types(module)
         seen_types = set()
         for doc_dir in sorted(SAMPLES_DIR.iterdir()):
@@ -96,6 +140,8 @@ class TestDocTypeAngles:
 
     def test_module_transform(self, module):
         """predict_transform() adds a valid upright RGB image to the payload."""
+        import numpy as np
+
         doc_dir = next(d for d in sorted(SAMPLES_DIR.iterdir()) if d.is_dir())
         img_file = next(doc_dir.glob('*.jpg'))
         result = module.predict_transform(img_file)

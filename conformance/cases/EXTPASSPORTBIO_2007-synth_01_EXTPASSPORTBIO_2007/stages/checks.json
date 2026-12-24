@@ -87,6 +87,18 @@
     "checks": [],
     "notes": []
   },
+  "Sex_ru": {
+    "status": "verified",
+    "checks": [
+      {
+        "id": "MRZ-7",
+        "kind": "confirming",
+        "result": "ok",
+        "reference": "M"
+      }
+    ],
+    "notes": []
+  },
   "Birth_place_ru": {
     "status": "unchecked",
     "checks": [],

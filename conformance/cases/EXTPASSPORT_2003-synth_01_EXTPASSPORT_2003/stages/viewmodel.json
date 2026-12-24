@@ -18,12 +18,12 @@
       "display": "Document number",
       "kind": "text",
       "x1": 881,
-      "y1": 118,
-      "x2": 1204,
+      "y1": 117,
+      "x2": 1203,
       "y2": 173,
-      "conf": 0.89,
+      "conf": 0.897,
       "cls": 5,
-      "text": "99 08567391",
+      "text": "99 8567391",
       "ambiguous": false
     },
     {
@@ -31,11 +31,11 @@
       "label": "Face",
       "display": "Photo",
       "kind": "visual",
-      "x1": 75,
-      "y1": 155,
-      "x2": 438,
-      "y2": 687,
-      "conf": 0.962,
+      "x1": 74,
+      "y1": 154,
+      "x2": 439,
+      "y2": 688,
+      "conf": 0.969,
       "cls": 0,
       "text": null,
       "ambiguous": false
@@ -47,9 +47,9 @@
       "kind": "text",
       "x1": 492,
       "y1": 156,
-      "x2": 857,
+      "x2": 855,
       "y2": 208,
-      "conf": 0.87,
+      "conf": 0.889,
       "cls": 1,
       "text": "АЛЕКСАНДРОВА",
       "ambiguous": false
@@ -59,41 +59,41 @@
       "label": "Last_name_en",
       "display": "Last name",
       "kind": "text",
-      "x1": 493,
-      "y1": 197,
+      "x1": 494,
+      "y1": 196,
       "x2": 860,
-      "y2": 239,
-      "conf": 0.896,
+      "y2": 240,
+      "conf": 0.881,
       "cls": 3,
       "text": "ALEKSANDROVA",
       "ambiguous": false
     },
     {
       "id": "b4",
-      "label": "First_name_ru",
-      "display": "First name",
+      "label": "Middle_name_ru",
+      "display": "Middle name",
       "kind": "text",
-      "x1": 490,
-      "y1": 270,
-      "x2": 625,
-      "y2": 311,
-      "conf": 0.87,
-      "cls": 2,
-      "text": "АЛЛА",
+      "x1": 632,
+      "y1": 269,
+      "x2": 872,
+      "y2": 312,
+      "conf": 0.877,
+      "cls": 17,
+      "text": "ИГОРЕВНА",
       "ambiguous": false
     },
     {
       "id": "b5",
-      "label": "Middle_name_ru",
-      "display": "Middle name",
+      "label": "First_name_ru",
+      "display": "First name",
       "kind": "text",
-      "x1": 633,
+      "x1": 489,
       "y1": 270,
-      "x2": 869,
-      "y2": 312,
-      "conf": 0.91,
-      "cls": 17,
-      "text": "ИГОРЕВНА",
+      "x2": 625,
+      "y2": 311,
+      "conf": 0.862,
+      "cls": 2,
+      "text": "АЛЛА",
       "ambiguous": false
     },
     {
@@ -102,10 +102,10 @@
       "display": "First name",
       "kind": "text",
       "x1": 490,
-      "y1": 313,
+      "y1": 314,
       "x2": 624,
       "y2": 352,
-      "conf": 0.845,
+      "conf": 0.851,
       "cls": 4,
       "text": "ALLA",
       "ambiguous": false
@@ -115,11 +115,11 @@
       "label": "Birth_date",
       "display": "Date of birth",
       "kind": "text",
-      "x1": 493,
+      "x1": 494,
       "y1": 454,
-      "x2": 816,
+      "x2": 815,
       "y2": 500,
-      "conf": 0.827,
+      "conf": 0.815,
       "cls": 10,
       "text": "26.01.1980",
       "ambiguous": false
@@ -133,7 +133,7 @@
       "y1": 457,
       "x2": 1072,
       "y2": 500,
-      "conf": 0.867,
+      "conf": 0.866,
       "cls": 11,
       "text": "Г. ПСКОВ",
       "ambiguous": false
@@ -143,41 +143,41 @@
       "label": "Birth_place_en",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 836,
+      "x1": 837,
       "y1": 518,
-      "x2": 970,
-      "y2": 565,
-      "conf": 0.843,
+      "x2": 971,
+      "y2": 566,
+      "conf": 0.82,
       "cls": 12,
       "text": "USSR",
       "ambiguous": false
     },
     {
       "id": "b10",
-      "label": "Sex_ru",
-      "display": "Sex",
-      "kind": "text",
-      "x1": 491,
-      "y1": 526,
-      "x2": 528,
-      "y2": 564,
-      "conf": 0.794,
-      "cls": 18,
-      "text": "Ж",
-      "ambiguous": false
-    },
-    {
-      "id": "b11",
       "label": "Sex_en",
       "display": "Sex",
       "kind": "text",
       "x1": 576,
-      "y1": 526,
-      "x2": 601,
+      "y1": 527,
+      "x2": 602,
       "y2": 572,
-      "conf": 0.736,
+      "conf": 0.747,
       "cls": 19,
       "text": "F",
+      "ambiguous": false
+    },
+    {
+      "id": "b11",
+      "label": "Sex_ru",
+      "display": "Sex",
+      "kind": "text",
+      "x1": 492,
+      "y1": 527,
+      "x2": 529,
+      "y2": 564,
+      "conf": 0.796,
+      "cls": 18,
+      "text": "Ж",
       "ambiguous": false
     },
     {
@@ -185,11 +185,11 @@
       "label": "Expiration_date",
       "display": "Valid until",
       "kind": "text",
-      "x1": 938,
+      "x1": 936,
       "y1": 596,
-      "x2": 1288,
+      "x2": 1289,
       "y2": 651,
-      "conf": 0.86,
+      "conf": 0.844,
       "cls": 7,
       "text": "13.02.2023",
       "ambiguous": false
@@ -201,9 +201,9 @@
       "kind": "text",
       "x1": 498,
       "y1": 597,
-      "x2": 825,
+      "x2": 823,
       "y2": 646,
-      "conf": 0.833,
+      "conf": 0.828,
       "cls": 6,
       "text": "13.02.2018",
       "ambiguous": false
@@ -214,10 +214,10 @@
       "display": "Issuing authority",
       "kind": "text",
       "x1": 500,
-      "y1": 673,
-      "x2": 586,
-      "y2": 723,
-      "conf": 0.855,
+      "y1": 672,
+      "x2": 587,
+      "y2": 724,
+      "conf": 0.852,
       "cls": 13,
       "text": "МВД",
       "ambiguous": false
@@ -229,9 +229,9 @@
       "kind": "text",
       "x1": 611,
       "y1": 673,
-      "x2": 699,
+      "x2": 700,
       "y2": 717,
-      "conf": 0.904,
+      "conf": 0.877,
       "cls": 20,
       "text": "999",
       "ambiguous": false
@@ -241,11 +241,11 @@
       "label": "MRZ",
       "display": "MRZ",
       "kind": "text",
-      "x1": 41,
-      "y1": 777,
-      "x2": 1302,
+      "x1": 29,
+      "y1": 776,
+      "x2": 1301,
       "y2": 832,
-      "conf": 0.808,
+      "conf": 0.833,
       "cls": 26,
       "text": null,
       "ambiguous": true
@@ -255,11 +255,11 @@
       "label": "MRZ",
       "display": "MRZ",
       "kind": "text",
-      "x1": 38,
+      "x1": 30,
       "y1": 852,
-      "x2": 1300,
-      "y2": 907,
-      "conf": 0.809,
+      "x2": 1301,
+      "y2": 908,
+      "conf": 0.835,
       "cls": 26,
       "text": "P<RUSALEKSANDROVA<<ALLA<<<<<<<<<<<<<<<<<<<<<\n9985673917RUS8001265F2302133<<<<<<<<<<<<<<06",
       "ambiguous": false
@@ -271,7 +271,7 @@
       "display": "Last name",
       "value": "АЛЕКСАНДРОВА",
       "script": "ru",
-      "conf": 0.87,
+      "conf": 0.889,
       "box_ids": [
         "b2"
       ]
@@ -281,7 +281,7 @@
       "display": "Last name",
       "value": "ALEKSANDROVA",
       "script": "en",
-      "conf": 0.896,
+      "conf": 0.881,
       "box_ids": [
         "b3"
       ]
@@ -291,9 +291,9 @@
       "display": "First name",
       "value": "АЛЛА",
       "script": "ru",
-      "conf": 0.87,
+      "conf": 0.862,
       "box_ids": [
-        "b4"
+        "b5"
       ]
     },
     {
@@ -301,7 +301,7 @@
       "display": "First name",
       "value": "ALLA",
       "script": "en",
-      "conf": 0.845,
+      "conf": 0.851,
       "box_ids": [
         "b6"
       ]
@@ -311,9 +311,9 @@
       "display": "Middle name",
       "value": "ИГОРЕВНА",
       "script": "ru",
-      "conf": 0.91,
+      "conf": 0.877,
       "box_ids": [
-        "b5"
+        "b4"
       ]
     },
     {
@@ -321,9 +321,9 @@
       "display": "Sex",
       "value": "Ж",
       "script": "ru",
-      "conf": 0.794,
+      "conf": 0.796,
       "box_ids": [
-        "b10"
+        "b11"
       ]
     },
     {
@@ -331,9 +331,9 @@
       "display": "Sex",
       "value": "F",
       "script": "en",
-      "conf": 0.736,
+      "conf": 0.747,
       "box_ids": [
-        "b11"
+        "b10"
       ]
     },
     {
@@ -341,7 +341,7 @@
       "display": "Date of birth",
       "value": "26.01.1980",
       "script": "num",
-      "conf": 0.827,
+      "conf": 0.815,
       "box_ids": [
         "b7"
       ],
@@ -352,7 +352,7 @@
       "display": "Place of birth",
       "value": "Г. ПСКОВ",
       "script": "ru",
-      "conf": 0.867,
+      "conf": 0.866,
       "box_ids": [
         "b8"
       ]
@@ -362,7 +362,7 @@
       "display": "Place of birth",
       "value": "USSR",
       "script": "en",
-      "conf": 0.843,
+      "conf": 0.82,
       "box_ids": [
         "b9"
       ]
@@ -370,9 +370,9 @@
     {
       "name": "Licence_number",
       "display": "Document number",
-      "value": "99 08567391",
+      "value": "99 8567391",
       "script": "num",
-      "conf": 0.89,
+      "conf": 0.897,
       "box_ids": [
         "b0"
       ]
@@ -382,7 +382,7 @@
       "display": "Date of issue",
       "value": "13.02.2018",
       "script": "num",
-      "conf": 0.833,
+      "conf": 0.828,
       "box_ids": [
         "b13"
       ],
@@ -393,7 +393,7 @@
       "display": "Valid until",
       "value": "13.02.2023",
       "script": "num",
-      "conf": 0.86,
+      "conf": 0.844,
       "box_ids": [
         "b12"
       ],
@@ -404,7 +404,7 @@
       "display": "Issuing authority",
       "value": "МВД",
       "script": "ru",
-      "conf": 0.855,
+      "conf": 0.852,
       "box_ids": [
         "b14"
       ]
@@ -414,7 +414,7 @@
       "display": "Authority code",
       "value": "999",
       "script": "num",
-      "conf": 0.904,
+      "conf": 0.877,
       "box_ids": [
         "b15"
       ]
@@ -424,7 +424,7 @@
       "display": "MRZ",
       "value": "P<RUSALEKSANDROVA<<ALLA<<<<<<<<<<<<<<<<<<<<<\n9985673917RUS8001265F2302133<<<<<<<<<<<<<<06",
       "script": "ru",
-      "conf": 0.809,
+      "conf": 0.835,
       "box_ids": [
         "b16",
         "b17"
@@ -432,11 +432,11 @@
     }
   ],
   "ocr": {
-    "Licence_number": "99 08567391",
+    "Licence_number": "99 8567391",
     "Last_name_ru": "АЛЕКСАНДРОВА",
     "Last_name_en": "ALEKSANDROVA",
-    "First_name_ru": "АЛЛА",
     "Middle_name_ru": "ИГОРЕВНА",
+    "First_name_ru": "АЛЛА",
     "First_name_en": "ALLA",
     "Birth_date": "26.01.1980",
     "Birth_place_ru": "Г. ПСКОВ",
@@ -450,27 +450,27 @@
     "MRZ": "P<RUSALEKSANDROVA<<ALLA<<<<<<<<<<<<<<<<<<<<<\n9985673917RUS8001265F2302133<<<<<<<<<<<<<<06"
   },
   "quality": {
-    "DocConf": 1.0,
+    "DocConf": 0.95,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "REAL",
     "LCDSpoofing": "FAKE"
   },
   "timings": {
-    "_document_detector": 0.0584,
-    "_doctype_angle": 0.0105,
-    "_quality_and_borders": 0.1357,
-    "_glare": 0.0741,
-    "_blur": 0.0712,
-    "_print_spoofing": 0.015,
-    "_lcd_spoofing": 0.0187,
-    "_doc_detector": 0.1335,
+    "_document_detector": 0.044,
+    "_doctype_angle": 0.0071,
+    "_quality_and_borders": 0.1045,
+    "_glare": 0.0604,
+    "_blur": 0.0589,
+    "_print_spoofing": 0.01,
+    "_lcd_spoofing": 0.0101,
+    "_doc_detector": 0.1021,
     "_register_pages": 0.0,
-    "_deskew": 0.0186,
-    "_fields_detector": 0.1212,
-    "_split_words": 0.0864,
-    "_ocr": 0.76,
-    "total": 1.1908
+    "_deskew": 0.0184,
+    "_fields_detector": 0.1032,
+    "_split_words": 0.0534,
+    "_ocr": 0.4418,
+    "total": 0.7724
   },
   "address": null
 }

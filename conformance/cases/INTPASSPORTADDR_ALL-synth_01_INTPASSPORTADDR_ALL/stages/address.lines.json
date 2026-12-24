@@ -1,38 +1,32 @@
 [
   {
     "kind": "printed",
-    "p_handwritten": 0.4811219871044159,
-    "text": "М РЯДИНОВАЯ",
-    "stamp": 2
-  },
-  {
-    "kind": "printed",
-    "p_handwritten": 0.0,
-    "text": "ОБЛ. ПСКОВСКАЯ",
-    "stamp": 0
-  },
-  {
-    "kind": "printed",
-    "p_handwritten": 0.000872492790222168,
-    "text": ".676,K.60",
-    "stamp": 2
-  },
-  {
-    "kind": "printed",
-    "p_handwritten": 0.0,
-    "text": "Г. ПСКОВ",
+    "p_handwritten": 2.7239322662353516e-05,
+    "text": "ОБА. ПРИМЕРСКАЯ",
     "stamp": 0
   },
   {
     "kind": "printed",
     "p_handwritten": 0.0,
-    "text": "УЛ. РЕЧНАЯ",
+    "text": "Г. ПРИМЕРСК, Р-Н",
     "stamp": 0
   },
   {
     "kind": "printed",
     "p_handwritten": 0.0,
-    "text": "- 16 К КВ. 76",
+    "text": "ЗАРЕЧНЫ",
+    "stamp": 0
+  },
+  {
+    "kind": "printed",
+    "p_handwritten": 0.06939208507537842,
+    "text": "УА. ПОАЕВАЯ, Д. 19,",
+    "stamp": 0
+  },
+  {
+    "kind": "printed",
+    "p_handwritten": 0.0,
+    "text": "КОРП. 6, КВ 94",
     "stamp": 0
   }
 ]

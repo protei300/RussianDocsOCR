@@ -18,10 +18,10 @@
    "display": "Document number",
    "kind": "text",
    "x1": 62,
-   "y1": 176,
-   "x2": 331,
-   "y2": 222,
-   "conf": 0.931,
+   "y1": 177,
+   "x2": 330,
+   "y2": 223,
+   "conf": 0.928,
    "cls": 5,
    "text": "99 67 939892",
    "ambiguous": false
@@ -33,7 +33,7 @@
    "kind": "text",
    "x1": 139,
    "y1": 311,
-   "x2": 274,
+   "x2": 275,
    "y2": 352,
    "conf": 0.885,
    "cls": 1,
@@ -45,11 +45,11 @@
    "label": "Last_name_en",
    "display": "Last name",
    "kind": "text",
-   "x1": 199,
+   "x1": 198,
    "y1": 356,
    "x2": 320,
-   "y2": 390,
-   "conf": 0.915,
+   "y2": 391,
+   "conf": 0.907,
    "cls": 3,
    "text": "KISELEV",
    "ambiguous": false
@@ -60,10 +60,10 @@
    "display": "First name",
    "kind": "text",
    "x1": 138,
-   "y1": 387,
+   "y1": 388,
    "x2": 273,
    "y2": 431,
-   "conf": 0.893,
+   "conf": 0.875,
    "cls": 2,
    "text": "ЕВГЕНИЙ",
    "ambiguous": false
@@ -73,11 +73,11 @@
    "label": "First_name_en",
    "display": "First name",
    "kind": "text",
-   "x1": 198,
+   "x1": 199,
    "y1": 434,
    "x2": 313,
    "y2": 468,
-   "conf": 0.904,
+   "conf": 0.892,
    "cls": 4,
    "text": "EVGENII",
    "ambiguous": false
@@ -87,11 +87,11 @@
    "label": "Middle_name_ru",
    "display": "Middle name",
    "kind": "text",
-   "x1": 139,
-   "y1": 473,
+   "x1": 138,
+   "y1": 474,
    "x2": 338,
-   "y2": 515,
-   "conf": 0.913,
+   "y2": 516,
+   "conf": 0.892,
    "cls": 17,
    "text": "ДАНИИЛОВИЧ",
    "ambiguous": false
@@ -105,7 +105,7 @@
    "y1": 582,
    "x2": 375,
    "y2": 618,
-   "conf": 0.889,
+   "conf": 0.878,
    "cls": 15,
    "text": null,
    "ambiguous": true
@@ -115,11 +115,11 @@
    "label": "Living_region_ru",
    "display": "Place of residence",
    "kind": "text",
-   "x1": 305,
+   "x1": 306,
    "y1": 692,
-   "x2": 533,
-   "y2": 737,
-   "conf": 0.869,
+   "x2": 535,
+   "y2": 736,
+   "conf": 0.852,
    "cls": 15,
    "text": null,
    "ambiguous": true
@@ -130,10 +130,10 @@
    "display": "Place of residence",
    "kind": "text",
    "x1": 218,
-   "y1": 746,
-   "x2": 420,
+   "y1": 747,
+   "x2": 419,
    "y2": 794,
-   "conf": 0.896,
+   "conf": 0.882,
    "cls": 15,
    "text": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
    "ambiguous": false
@@ -147,7 +147,7 @@
    "y1": 804,
    "x2": 646,
    "y2": 839,
-   "conf": 0.886,
+   "conf": 0.846,
    "cls": 48,
    "text": "315",
    "ambiguous": false
@@ -159,9 +159,9 @@
    "kind": "text",
    "x1": 211,
    "y1": 810,
-   "x2": 270,
+   "x2": 271,
    "y2": 845,
-   "conf": 0.898,
+   "conf": 0.871,
    "cls": 47,
    "text": "50А",
    "ambiguous": false
@@ -171,11 +171,11 @@
    "label": "Special_marks",
    "display": "Special_marks",
    "kind": "text",
-   "x1": 120,
+   "x1": 119,
    "y1": 902,
    "x2": 418,
-   "y2": 934,
-   "conf": 0.897,
+   "y2": 933,
+   "conf": 0.867,
    "cls": 46,
    "text": "ЭЛЕКТРОННЫЙ ПТС",
    "ambiguous": false
@@ -185,11 +185,11 @@
    "label": "Issue_organisation_code",
    "display": "Authority code",
    "kind": "text",
-   "x1": 623,
-   "y1": 1093,
-   "x2": 720,
-   "y2": 1127,
-   "conf": 0.824,
+   "x1": 622,
+   "y1": 1092,
+   "x2": 721,
+   "y2": 1125,
+   "conf": 0.809,
    "cls": 20,
    "text": "1161188",
    "ambiguous": false
@@ -200,10 +200,10 @@
    "display": "Date of issue",
    "kind": "text",
    "x1": 239,
-   "y1": 1253,
-   "x2": 737,
-   "y2": 1302,
-   "conf": 0.86,
+   "y1": 1254,
+   "x2": 738,
+   "y2": 1300,
+   "conf": 0.872,
    "cls": 6,
    "text": "18АПРЕЛЯ 2017",
    "ambiguous": false
@@ -215,7 +215,7 @@
    "display": "Apartment_number",
    "value": "315",
    "script": "ru",
-   "conf": 0.886,
+   "conf": 0.846,
    "box_ids": [
     "b9"
    ]
@@ -225,7 +225,7 @@
    "display": "First name",
    "value": "EVGENII",
    "script": "en",
-   "conf": 0.904,
+   "conf": 0.892,
    "box_ids": [
     "b4"
    ]
@@ -235,7 +235,7 @@
    "display": "First name",
    "value": "ЕВГЕНИЙ",
    "script": "ru",
-   "conf": 0.893,
+   "conf": 0.875,
    "box_ids": [
     "b3"
    ]
@@ -245,7 +245,7 @@
    "display": "House_number",
    "value": "50А",
    "script": "ru",
-   "conf": 0.898,
+   "conf": 0.871,
    "box_ids": [
     "b10"
    ]
@@ -255,7 +255,7 @@
    "display": "Date of issue",
    "value": "18АПРЕЛЯ 2017",
    "script": "num",
-   "conf": 0.86,
+   "conf": 0.872,
    "box_ids": [
     "b13"
    ],
@@ -266,7 +266,7 @@
    "display": "Authority code",
    "value": "1161188",
    "script": "num",
-   "conf": 0.824,
+   "conf": 0.809,
    "box_ids": [
     "b12"
    ]
@@ -276,7 +276,7 @@
    "display": "Last name",
    "value": "KISELEV",
    "script": "en",
-   "conf": 0.915,
+   "conf": 0.907,
    "box_ids": [
     "b2"
    ]
@@ -296,7 +296,7 @@
    "display": "Document number",
    "value": "99 67 939892",
    "script": "num",
-   "conf": 0.931,
+   "conf": 0.928,
    "box_ids": [
     "b0"
    ]
@@ -306,7 +306,7 @@
    "display": "Place of residence",
    "value": "РОСТОВСКАЯ ОБЛАСТЬ ГРОСТОВ-НА-ДОНУ ПЕР ШКОЛЬНЫЙ",
    "script": "ru",
-   "conf": 0.896,
+   "conf": 0.882,
    "box_ids": [
     "b6",
     "b7",
@@ -318,7 +318,7 @@
    "display": "Middle name",
    "value": "ДАНИИЛОВИЧ",
    "script": "ru",
-   "conf": 0.913,
+   "conf": 0.892,
    "box_ids": [
     "b5"
    ]
@@ -328,7 +328,7 @@
    "display": "Special_marks",
    "value": "ЭЛЕКТРОННЫЙ ПТС",
    "script": "ru",
-   "conf": 0.897,
+   "conf": 0.867,
    "box_ids": [
     "b11"
    ]
@@ -349,27 +349,27 @@
   "Issue_date": "18АПРЕЛЯ 2017"
  },
  "quality": {
-  "DocConf": 0.98,
+  "DocConf": 0.99,
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "FAKE",
   "LCDSpoofing": "REAL"
  },
  "timings": {
-  "_document_detector": 0.0319,
-  "_doctype_angle": 0.0085,
-  "_quality_and_borders": 0.1177,
-  "_glare": 0.0717,
-  "_blur": 0.074,
-  "_print_spoofing": 0.0717,
-  "_lcd_spoofing": 0.074,
-  "_doc_detector": 0.1159,
-  "_register_pages": 1.2851,
-  "_deskew": 0.0101,
-  "_fields_detector": 0.087,
-  "_split_words": 0.0401,
-  "_ocr": 0.358,
-  "total": 1.9384
+  "_document_detector": 0.0429,
+  "_doctype_angle": 0.01,
+  "_quality_and_borders": 0.1998,
+  "_glare": 0.1432,
+  "_blur": 0.1438,
+  "_print_spoofing": 0.1437,
+  "_lcd_spoofing": 0.1378,
+  "_doc_detector": 0.1981,
+  "_register_pages": 1.3738,
+  "_deskew": 0.0108,
+  "_fields_detector": 0.0465,
+  "_split_words": 0.0243,
+  "_ocr": 0.3971,
+  "total": 2.1052
  },
  "address": null,
  "quality_gate": {
@@ -380,7 +380,7 @@
   "metrics": {
    "doc_min_side": 1050.5,
    "doc_max_side": 1633.1,
-   "doc_conf": 0.98,
+   "doc_conf": 0.99,
    "blur_source": "quality_net",
    "qn_blur_risk": 0.0003,
    "qn_blur_p90": 0.0074,

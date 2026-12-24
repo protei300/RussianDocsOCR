@@ -1,0 +1,11 @@
+{
+  "stage": "prepare",
+  "dtype": "uint8",
+  "shape": [
+    793,
+    1113,
+    3
+  ],
+  "sha256": "51d8570e18c305d122c0df67e955f1d57454878dc3584c40a8ef07e69725bc74",
+  "note": "pixels are not committed; regenerate with `python -m conformance.refcli regen --with-pixels` to compare magnitudes"
+}

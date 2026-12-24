@@ -1,16 +1,16 @@
 {
   "Licence_number": {
-    "status": "mismatch",
+    "status": "verified",
     "checks": [
       {
         "id": "EXT-1",
         "kind": "refuting",
-        "result": "mismatch"
+        "result": "ok"
       },
       {
         "id": "MRZ-2",
         "kind": "confirming",
-        "result": "mismatch",
+        "result": "ok",
         "reference": "998567391"
       }
     ],
@@ -33,12 +33,12 @@
     ],
     "notes": []
   },
-  "First_name_ru": {
+  "Middle_name_ru": {
     "status": "unchecked",
     "checks": [],
     "notes": []
   },
-  "Middle_name_ru": {
+  "First_name_ru": {
     "status": "unchecked",
     "checks": [],
     "notes": []

@@ -1,0 +1,16 @@
+{
+  "slug": "VISARUS_ALL-synth_01_VISARUS_ALL",
+  "sample": "conformance/material/VISARUS_ALL/synth_01_VISARUS_ALL.jpg",
+  "doc_type": "VISARUS_ALL",
+  "args": {
+    "device": "cpu",
+    "ocr": "accurate",
+    "img_size": 1500,
+    "docconf": 0.5,
+    "model_format": "ONNX"
+  },
+  "expect": {
+    "doc_type": "VISARUS_ALL"
+  },
+  "note": "Goldens are CPU-generated; see spec/tolerances.md for the separate GPU numeric profile."
+}

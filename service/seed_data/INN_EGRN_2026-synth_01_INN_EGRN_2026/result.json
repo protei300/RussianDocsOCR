@@ -21,7 +21,7 @@
    "y1": 184,
    "x2": 267,
    "y2": 202,
-   "conf": 0.885,
+   "conf": 0.892,
    "cls": 6,
    "text": "11.03.2026",
    "ambiguous": false
@@ -31,11 +31,11 @@
    "label": "Last_name_ru",
    "display": "Last name",
    "kind": "text",
-   "x1": 244,
+   "x1": 242,
    "y1": 251,
-   "x2": 365,
+   "x2": 364,
    "y2": 277,
-   "conf": 0.885,
+   "conf": 0.884,
    "cls": 1,
    "text": "СИДОРОВ",
    "ambiguous": false
@@ -47,9 +47,9 @@
    "kind": "text",
    "x1": 361,
    "y1": 252,
-   "x2": 472,
+   "x2": 473,
    "y2": 278,
-   "conf": 0.88,
+   "conf": 0.867,
    "cls": 2,
    "text": "ДАНИИЛ",
    "ambiguous": false
@@ -59,25 +59,25 @@
    "label": "Middle_name_ru",
    "display": "Middle name",
    "kind": "text",
-   "x1": 470,
-   "y1": 254,
+   "x1": 469,
+   "y1": 253,
    "x2": 690,
    "y2": 275,
-   "conf": 0.87,
+   "conf": 0.875,
    "cls": 17,
-   "text": null,
-   "ambiguous": true
+   "text": "СТАНИСЛАВОВИЧ",
+   "ambiguous": false
   },
   {
    "id": "b4",
    "label": "Licence_number",
    "display": "Document number",
    "kind": "text",
-   "x1": 345,
-   "y1": 329,
-   "x2": 588,
-   "y2": 348,
-   "conf": 0.845,
+   "x1": 344,
+   "y1": 330,
+   "x2": 591,
+   "y2": 349,
+   "conf": 0.809,
    "cls": 5,
    "text": null,
    "ambiguous": true
@@ -89,9 +89,9 @@
    "kind": "text",
    "x1": 456,
    "y1": 496,
-   "x2": 562,
+   "x2": 561,
    "y2": 519,
-   "conf": 0.87,
+   "conf": 0.857,
    "cls": 1,
    "text": null,
    "ambiguous": true
@@ -103,9 +103,9 @@
    "kind": "text",
    "x1": 559,
    "y1": 497,
-   "x2": 647,
-   "y2": 519,
-   "conf": 0.843,
+   "x2": 646,
+   "y2": 520,
+   "conf": 0.855,
    "cls": 2,
    "text": null,
    "ambiguous": true
@@ -118,11 +118,11 @@
    "x1": 645,
    "y1": 498,
    "x2": 825,
-   "y2": 516,
-   "conf": 0.876,
+   "y2": 517,
+   "conf": 0.843,
    "cls": 17,
-   "text": "СТАНИСЛАВОВИЧ",
-   "ambiguous": false
+   "text": null,
+   "ambiguous": true
   },
   {
    "id": "b8",
@@ -131,9 +131,9 @@
    "kind": "text",
    "x1": 576,
    "y1": 531,
-   "x2": 706,
+   "x2": 707,
    "y2": 549,
-   "conf": 0.862,
+   "conf": 0.876,
    "cls": 5,
    "text": "004389339494",
    "ambiguous": false
@@ -147,7 +147,7 @@
    "y1": 563,
    "x2": 698,
    "y2": 581,
-   "conf": 0.87,
+   "conf": 0.864,
    "cls": 10,
    "text": "28.01.1995",
    "ambiguous": false
@@ -159,7 +159,7 @@
    "display": "Last name",
    "value": "СИДОРОВ",
    "script": "ru",
-   "conf": 0.885,
+   "conf": 0.884,
    "box_ids": [
     "b1",
     "b5"
@@ -170,7 +170,7 @@
    "display": "First name",
    "value": "ДАНИИЛ",
    "script": "ru",
-   "conf": 0.88,
+   "conf": 0.867,
    "box_ids": [
     "b2",
     "b6"
@@ -181,7 +181,7 @@
    "display": "Middle name",
    "value": "СТАНИСЛАВОВИЧ",
    "script": "ru",
-   "conf": 0.876,
+   "conf": 0.875,
    "box_ids": [
     "b3",
     "b7"
@@ -192,7 +192,7 @@
    "display": "Date of birth",
    "value": "28.01.1995",
    "script": "num",
-   "conf": 0.87,
+   "conf": 0.864,
    "box_ids": [
     "b9"
    ],
@@ -203,7 +203,7 @@
    "display": "Document number",
    "value": "004389339494",
    "script": "num",
-   "conf": 0.862,
+   "conf": 0.876,
    "box_ids": [
     "b4",
     "b8"
@@ -214,7 +214,7 @@
    "display": "Date of issue",
    "value": "11.03.2026",
    "script": "num",
-   "conf": 0.885,
+   "conf": 0.892,
    "box_ids": [
     "b0"
    ],
@@ -224,33 +224,33 @@
  "ocr": {
   "Issue_date": "11.03.2026",
   "Last_name_ru": "СИДОРОВ",
-  "First_name_ru": "ДАНИИЛ",
   "Middle_name_ru": "СТАНИСЛАВОВИЧ",
+  "First_name_ru": "ДАНИИЛ",
   "Licence_number": "004389339494",
   "Birth_date": "28.01.1995"
  },
  "quality": {
-  "DocConf": 0.98,
+  "DocConf": 0.96,
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "FAKE",
   "LCDSpoofing": "FAKE"
  },
  "timings": {
-  "_document_detector": 0.014,
-  "_doctype_angle": 0.009,
-  "_quality_and_borders": 0.0547,
-  "_glare": 0.0144,
-  "_blur": 0.015,
-  "_print_spoofing": 0.0156,
-  "_lcd_spoofing": 0.0151,
-  "_doc_detector": 0.0527,
+  "_document_detector": 0.0231,
+  "_doctype_angle": 0.0068,
+  "_quality_and_borders": 0.1042,
+  "_glare": 0.063,
+  "_blur": 0.0647,
+  "_print_spoofing": 0.0609,
+  "_lcd_spoofing": 0.0623,
+  "_doc_detector": 0.1025,
   "_register_pages": 0.0,
-  "_deskew": 0.0183,
-  "_fields_detector": 0.0173,
-  "_split_words": 0.0007,
-  "_ocr": 0.1363,
-  "total": 0.2503
+  "_deskew": 0.0161,
+  "_fields_detector": 0.0431,
+  "_split_words": 0.0008,
+  "_ocr": 0.1632,
+  "total": 0.3573
  },
  "address": null,
  "quality_gate": {
@@ -261,7 +261,7 @@
   "metrics": {
    "doc_min_side": 1332.4,
    "doc_max_side": 1694.6,
-   "doc_conf": 0.98,
+   "doc_conf": 0.96,
    "blur_source": "quality_net",
    "qn_blur_risk": 0.0233,
    "qn_blur_p90": 0.1767,

@@ -17,11 +17,11 @@
    "label": "Licence_number",
    "display": "Document number",
    "kind": "text",
-   "x1": 934,
+   "x1": 933,
    "y1": 89,
-   "x2": 1195,
+   "x2": 1194,
    "y2": 130,
-   "conf": 0.854,
+   "conf": 0.858,
    "cls": 5,
    "text": "99 9540951",
    "ambiguous": false
@@ -31,11 +31,11 @@
    "label": "Last_name_ru",
    "display": "Last name",
    "kind": "text",
-   "x1": 434,
-   "y1": 154,
-   "x2": 645,
-   "y2": 194,
-   "conf": 0.858,
+   "x1": 432,
+   "y1": 153,
+   "x2": 644,
+   "y2": 195,
+   "conf": 0.855,
    "cls": 1,
    "text": "КУЗНЕЦОВ",
    "ambiguous": false
@@ -45,11 +45,11 @@
    "label": "Face",
    "display": "Photo",
    "kind": "visual",
-   "x1": 26,
+   "x1": 24,
    "y1": 175,
-   "x2": 426,
-   "y2": 664,
-   "conf": 0.963,
+   "x2": 428,
+   "y2": 665,
+   "conf": 0.966,
    "cls": 0,
    "text": null,
    "ambiguous": false
@@ -60,10 +60,10 @@
    "display": "Last name",
    "kind": "text",
    "x1": 436,
-   "y1": 196,
-   "x2": 668,
+   "y1": 195,
+   "x2": 667,
    "y2": 228,
-   "conf": 0.843,
+   "conf": 0.837,
    "cls": 3,
    "text": "KUZNETSOV",
    "ambiguous": false
@@ -73,11 +73,11 @@
    "label": "Middle_name_ru",
    "display": "Middle name",
    "kind": "text",
-   "x1": 619,
-   "y1": 252,
-   "x2": 899,
-   "y2": 300,
-   "conf": 0.866,
+   "x1": 620,
+   "y1": 251,
+   "x2": 900,
+   "y2": 299,
+   "conf": 0.861,
    "cls": 17,
    "text": "МИХАЙЛОВИЧ",
    "ambiguous": false
@@ -87,11 +87,11 @@
    "label": "First_name_ru",
    "display": "First name",
    "kind": "text",
-   "x1": 435,
-   "y1": 255,
+   "x1": 434,
+   "y1": 256,
    "x2": 620,
-   "y2": 300,
-   "conf": 0.838,
+   "y2": 299,
+   "conf": 0.83,
    "cls": 2,
    "text": "ЕВГЕНИЙ",
    "ambiguous": false
@@ -101,11 +101,11 @@
    "label": "First_name_en",
    "display": "First name",
    "kind": "text",
-   "x1": 435,
-   "y1": 296,
-   "x2": 600,
+   "x1": 433,
+   "y1": 295,
+   "x2": 601,
    "y2": 335,
-   "conf": 0.843,
+   "conf": 0.82,
    "cls": 4,
    "text": "EVGENII",
    "ambiguous": false
@@ -115,11 +115,11 @@
    "label": "Birth_date",
    "display": "Date of birth",
    "kind": "text",
-   "x1": 436,
+   "x1": 435,
    "y1": 411,
-   "x2": 607,
+   "x2": 608,
    "y2": 450,
-   "conf": 0.886,
+   "conf": 0.879,
    "cls": 10,
    "text": "11.03.1958",
    "ambiguous": false
@@ -131,53 +131,53 @@
    "kind": "text",
    "x1": 966,
    "y1": 468,
-   "x2": 1066,
-   "y2": 510,
-   "conf": 0.877,
+   "x2": 1067,
+   "y2": 511,
+   "conf": 0.84,
    "cls": 12,
    "text": "USSR",
    "ambiguous": false
   },
   {
    "id": "b9",
-   "label": "Sex_en",
-   "display": "Sex",
-   "kind": "text",
-   "x1": 496,
-   "y1": 474,
-   "x2": 524,
-   "y2": 514,
-   "conf": 0.712,
-   "cls": 19,
-   "text": "M",
-   "ambiguous": false
-  },
-  {
-   "id": "b10",
    "label": "Birth_place_ru",
    "display": "Place of birth",
    "kind": "text",
-   "x1": 612,
-   "y1": 474,
-   "x2": 946,
+   "x1": 613,
+   "y1": 473,
+   "x2": 948,
    "y2": 513,
-   "conf": 0.86,
+   "conf": 0.853,
    "cls": 11,
    "text": "СВЕРДЛОВСКАЯ ОБЛ.",
    "ambiguous": false
   },
   {
-   "id": "b11",
-   "label": "Issue_organization_ru",
-   "display": "Issuing authority",
+   "id": "b10",
+   "label": "Sex_en",
+   "display": "Sex",
    "kind": "text",
-   "x1": 938,
-   "y1": 533,
-   "x2": 1016,
-   "y2": 569,
-   "conf": 0.877,
-   "cls": 13,
-   "text": "МВД",
+   "x1": 493,
+   "y1": 473,
+   "x2": 524,
+   "y2": 514,
+   "conf": 0.744,
+   "cls": 19,
+   "text": "M",
+   "ambiguous": false
+  },
+  {
+   "id": "b11",
+   "label": "Sex_ru",
+   "display": "Sex",
+   "kind": "text",
+   "x1": 434,
+   "y1": 479,
+   "x2": 462,
+   "y2": 506,
+   "conf": 0.658,
+   "cls": 18,
+   "text": "М",
    "ambiguous": false
   },
   {
@@ -185,84 +185,98 @@
    "label": "Issue_organisation_code",
    "display": "Authority code",
    "kind": "text",
-   "x1": 1010,
-   "y1": 533,
-   "x2": 1103,
-   "y2": 565,
-   "conf": 0.871,
+   "x1": 1009,
+   "y1": 532,
+   "x2": 1102,
+   "y2": 566,
+   "conf": 0.879,
    "cls": 20,
    "text": "61196",
    "ambiguous": false
   },
   {
    "id": "b13",
+   "label": "Issue_organization_ru",
+   "display": "Issuing authority",
+   "kind": "text",
+   "x1": 938,
+   "y1": 533,
+   "x2": 1015,
+   "y2": 570,
+   "conf": 0.881,
+   "cls": 13,
+   "text": "МВД",
+   "ambiguous": false
+  },
+  {
+   "id": "b14",
    "label": "Issue_date",
    "display": "Date of issue",
    "kind": "text",
-   "x1": 440,
-   "y1": 534,
-   "x2": 606,
+   "x1": 439,
+   "y1": 533,
+   "x2": 605,
    "y2": 573,
-   "conf": 0.853,
+   "conf": 0.845,
    "cls": 6,
    "text": "28.05.2023",
    "ambiguous": false
   },
   {
-   "id": "b14",
+   "id": "b15",
    "label": "Expiration_date",
    "display": "Valid until",
    "kind": "text",
-   "x1": 439,
+   "x1": 440,
    "y1": 616,
    "x2": 607,
    "y2": 654,
-   "conf": 0.875,
+   "conf": 0.868,
    "cls": 7,
    "text": "28.05.2033",
    "ambiguous": false
   },
   {
-   "id": "b15",
+   "id": "b16",
    "label": "Signature",
    "display": "Signature",
    "kind": "visual",
    "x1": 1031,
-   "y1": 621,
+   "y1": 620,
    "x2": 1264,
-   "y2": 689,
-   "conf": 0.936,
+   "y2": 690,
+   "conf": 0.93,
    "cls": 9,
    "text": null,
    "ambiguous": false
-  },
-  {
-   "id": "b16",
-   "label": "MRZ",
-   "display": "MRZ",
-   "kind": "text",
-   "x1": 77,
-   "y1": 794,
-   "x2": 1373,
-   "y2": 852,
-   "conf": 0.806,
-   "cls": 26,
-   "text": null,
-   "ambiguous": true
   },
   {
    "id": "b17",
    "label": "MRZ",
    "display": "MRZ",
    "kind": "text",
-   "x1": 77,
-   "y1": 868,
-   "x2": 1372,
-   "y2": 926,
-   "conf": 0.809,
+   "x1": 78,
+   "y1": 792,
+   "x2": 1373,
+   "y2": 853,
+   "conf": 0.83,
    "cls": 26,
    "text": "P<RUSKUZNETSOV<<EVGENII<<<<<<<<<<<<<<<<<<<<<\n9995409515RUS5803114M3305289<<<<<<<<<<<<<<08",
    "ambiguous": false
+  },
+  {
+   "id": "b18",
+   "label": "MRZ",
+   "display": "MRZ",
+   "kind": "text",
+   "x1": 78,
+   "y1": 868,
+   "x2": 1373,
+   "y2": 927,
+   "conf": 0.824,
+   "cls": 26,
+   "text": null,
+   "ambiguous": true
   }
  ],
  "fields": [
@@ -271,7 +285,7 @@
    "display": "Last name",
    "value": "КУЗНЕЦОВ",
    "script": "ru",
-   "conf": 0.858,
+   "conf": 0.855,
    "box_ids": [
     "b1"
    ]
@@ -281,7 +295,7 @@
    "display": "Last name",
    "value": "KUZNETSOV",
    "script": "en",
-   "conf": 0.843,
+   "conf": 0.837,
    "box_ids": [
     "b3"
    ]
@@ -291,7 +305,7 @@
    "display": "First name",
    "value": "ЕВГЕНИЙ",
    "script": "ru",
-   "conf": 0.838,
+   "conf": 0.83,
    "box_ids": [
     "b5"
    ]
@@ -301,7 +315,7 @@
    "display": "First name",
    "value": "EVGENII",
    "script": "en",
-   "conf": 0.843,
+   "conf": 0.82,
    "box_ids": [
     "b6"
    ]
@@ -311,9 +325,19 @@
    "display": "Middle name",
    "value": "МИХАЙЛОВИЧ",
    "script": "ru",
-   "conf": 0.866,
+   "conf": 0.861,
    "box_ids": [
     "b4"
+   ]
+  },
+  {
+   "name": "Sex_ru",
+   "display": "Sex",
+   "value": "М",
+   "script": "ru",
+   "conf": 0.658,
+   "box_ids": [
+    "b11"
    ]
   },
   {
@@ -321,9 +345,9 @@
    "display": "Sex",
    "value": "M",
    "script": "en",
-   "conf": 0.712,
+   "conf": 0.744,
    "box_ids": [
-    "b9"
+    "b10"
    ]
   },
   {
@@ -331,7 +355,7 @@
    "display": "Date of birth",
    "value": "11.03.1958",
    "script": "num",
-   "conf": 0.886,
+   "conf": 0.879,
    "box_ids": [
     "b7"
    ],
@@ -342,9 +366,9 @@
    "display": "Place of birth",
    "value": "СВЕРДЛОВСКАЯ ОБЛ.",
    "script": "ru",
-   "conf": 0.86,
+   "conf": 0.853,
    "box_ids": [
-    "b10"
+    "b9"
    ]
   },
   {
@@ -352,7 +376,7 @@
    "display": "Place of birth",
    "value": "USSR",
    "script": "en",
-   "conf": 0.877,
+   "conf": 0.84,
    "box_ids": [
     "b8"
    ]
@@ -362,7 +386,7 @@
    "display": "Document number",
    "value": "99 9540951",
    "script": "num",
-   "conf": 0.854,
+   "conf": 0.858,
    "box_ids": [
     "b0"
    ]
@@ -372,9 +396,9 @@
    "display": "Date of issue",
    "value": "28.05.2023",
    "script": "num",
-   "conf": 0.853,
+   "conf": 0.845,
    "box_ids": [
-    "b13"
+    "b14"
    ],
    "normalized": "28.05.2023"
   },
@@ -383,9 +407,9 @@
    "display": "Valid until",
    "value": "28.05.2033",
    "script": "num",
-   "conf": 0.875,
+   "conf": 0.868,
    "box_ids": [
-    "b14"
+    "b15"
    ],
    "normalized": "28.05.2033"
   },
@@ -394,9 +418,9 @@
    "display": "Issuing authority",
    "value": "МВД",
    "script": "ru",
-   "conf": 0.877,
+   "conf": 0.881,
    "box_ids": [
-    "b11"
+    "b13"
    ]
   },
   {
@@ -404,7 +428,7 @@
    "display": "Authority code",
    "value": "61196",
    "script": "num",
-   "conf": 0.871,
+   "conf": 0.879,
    "box_ids": [
     "b12"
    ]
@@ -414,10 +438,10 @@
    "display": "MRZ",
    "value": "P<RUSKUZNETSOV<<EVGENII<<<<<<<<<<<<<<<<<<<<<\n9995409515RUS5803114M3305289<<<<<<<<<<<<<<08",
    "script": "ru",
-   "conf": 0.809,
+   "conf": 0.83,
    "box_ids": [
-    "b16",
-    "b17"
+    "b17",
+    "b18"
    ]
   }
  ],
@@ -430,6 +454,7 @@
   "First_name_en": "EVGENII",
   "Birth_date": "11.03.1958",
   "Birth_place_en": "USSR",
+  "Sex_ru": "М",
   "Birth_place_ru": "СВЕРДЛОВСКАЯ ОБЛ.",
   "Sex_en": "M",
   "Issue_organisation_code": "61196",
@@ -439,27 +464,27 @@
   "MRZ": "P<RUSKUZNETSOV<<EVGENII<<<<<<<<<<<<<<<<<<<<<\n9995409515RUS5803114M3305289<<<<<<<<<<<<<<08"
  },
  "quality": {
-  "DocConf": 0.99,
+  "DocConf": 0.88,
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "REAL",
   "LCDSpoofing": "FAKE"
  },
  "timings": {
-  "_document_detector": 0.0239,
-  "_doctype_angle": 0.0075,
-  "_quality_and_borders": 0.107,
-  "_glare": 0.0642,
-  "_blur": 0.0658,
-  "_print_spoofing": 0.0624,
-  "_lcd_spoofing": 0.0657,
-  "_doc_detector": 0.1053,
+  "_document_detector": 0.0135,
+  "_doctype_angle": 0.0065,
+  "_quality_and_borders": 0.0524,
+  "_glare": 0.0167,
+  "_blur": 0.018,
+  "_print_spoofing": 0.0167,
+  "_lcd_spoofing": 0.0166,
+  "_doc_detector": 0.0505,
   "_register_pages": 0.0,
-  "_deskew": 0.0209,
-  "_fields_detector": 0.045,
-  "_split_words": 0.0225,
-  "_ocr": 0.4126,
-  "total": 0.6394
+  "_deskew": 0.0171,
+  "_fields_detector": 0.0197,
+  "_split_words": 0.0123,
+  "_ocr": 0.4178,
+  "total": 0.5393
  },
  "address": null,
  "quality_gate": {
@@ -470,7 +495,7 @@
   "metrics": {
    "doc_min_side": 1185.1,
    "doc_max_side": 1716.3,
-   "doc_conf": 0.99,
+   "doc_conf": 0.88,
    "blur_source": "quality_net",
    "qn_blur_risk": 0.0013,
    "qn_blur_p90": 0.019,
@@ -521,6 +546,7 @@
    "ext_sex_match": {
     "status": "ok",
     "detail": {
+     "Sex_ru": "M",
      "Sex_en": "M",
      "MRZ": "M"
     }
@@ -545,9 +571,9 @@
    },
    "ghost_photo_present": {
     "status": "ok",
-    "score": 0.3551,
+    "score": 0.3619,
     "detail": {
-     "ncc": 0.3551,
+     "ncc": 0.3619,
      "threshold_suspect": 0.14,
      "threshold_warn": 0.2
     }

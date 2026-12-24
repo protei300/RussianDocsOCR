@@ -77,13 +77,13 @@
       "kind": "json"
     },
     {
-      "stage": "words.Issue_date.bbox",
-      "file": "words.Issue_date.bbox.json",
+      "stage": "words.Issue_organisation_code.bbox",
+      "file": "words.Issue_organisation_code.bbox.json",
       "kind": "json"
     },
     {
-      "stage": "words.Issue_organisation_code.bbox",
-      "file": "words.Issue_organisation_code.bbox.json",
+      "stage": "words.Issue_date.bbox",
+      "file": "words.Issue_date.bbox.json",
       "kind": "json"
     },
     {
@@ -107,13 +107,13 @@
       "kind": "json"
     },
     {
-      "stage": "words.Sex_ru.bbox",
-      "file": "words.Sex_ru.bbox.json",
+      "stage": "words.Birth_date.bbox",
+      "file": "words.Birth_date.bbox.json",
       "kind": "json"
     },
     {
-      "stage": "words.Birth_date.bbox",
-      "file": "words.Birth_date.bbox.json",
+      "stage": "words.Sex_ru.bbox",
+      "file": "words.Sex_ru.bbox.json",
       "kind": "json"
     },
     {
@@ -137,13 +137,13 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.Issue_date.words",
-      "file": "ocr.Issue_date.words.json",
+      "stage": "ocr.Issue_organisation_code.words",
+      "file": "ocr.Issue_organisation_code.words.json",
       "kind": "json"
     },
     {
-      "stage": "ocr.Issue_organisation_code.words",
-      "file": "ocr.Issue_organisation_code.words.json",
+      "stage": "ocr.Issue_date.words",
+      "file": "ocr.Issue_date.words.json",
       "kind": "json"
     },
     {
@@ -167,13 +167,13 @@
       "kind": "json"
     },
     {
-      "stage": "ocr.Sex_ru.words",
-      "file": "ocr.Sex_ru.words.json",
+      "stage": "ocr.Birth_date.words",
+      "file": "ocr.Birth_date.words.json",
       "kind": "json"
     },
     {
-      "stage": "ocr.Birth_date.words",
-      "file": "ocr.Birth_date.words.json",
+      "stage": "ocr.Sex_ru.words",
+      "file": "ocr.Sex_ru.words.json",
       "kind": "json"
     },
     {

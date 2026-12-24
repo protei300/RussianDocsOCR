@@ -4,7 +4,7 @@
     {
       "ambiguous": false,
       "cls": 1,
-      "conf": 0.858,
+      "conf": 0.865,
       "display": "Last name",
       "id": "b0",
       "kind": "text",
@@ -13,26 +13,26 @@
       "x1": 426,
       "x2": 562,
       "y1": 398,
-      "y2": 433
+      "y2": 434
     },
     {
       "ambiguous": false,
       "cls": 2,
-      "conf": 0.867,
+      "conf": 0.874,
       "display": "First name",
       "id": "b1",
       "kind": "text",
       "label": "First_name_ru",
       "text": "ВАЛЕРИЯ",
-      "x1": 421,
+      "x1": 422,
       "x2": 549,
       "y1": 439,
-      "y2": 474
+      "y2": 475
     },
     {
       "ambiguous": false,
       "cls": 17,
-      "conf": 0.868,
+      "conf": 0.871,
       "display": "Middle name",
       "id": "b2",
       "kind": "text",
@@ -40,13 +40,13 @@
       "text": "СТЕПАНОВНА",
       "x1": 391,
       "x2": 572,
-      "y1": 482,
+      "y1": 481,
       "y2": 509
     },
     {
       "ambiguous": false,
       "cls": 10,
-      "conf": 0.886,
+      "conf": 0.885,
       "display": "Date of birth",
       "id": "b3",
       "kind": "text",
@@ -54,41 +54,41 @@
       "text": "21.05.2008",
       "x1": 602,
       "x2": 727,
-      "y1": 566,
-      "y2": 587
+      "y1": 565,
+      "y2": 588
     },
     {
       "ambiguous": false,
       "cls": 18,
-      "conf": 0.831,
+      "conf": 0.822,
       "display": "Sex",
       "id": "b4",
       "kind": "text",
       "label": "Sex_ru",
       "text": "Ж",
       "x1": 197,
-      "x2": 256,
+      "x2": 255,
       "y1": 573,
       "y2": 589
     },
     {
       "ambiguous": false,
       "cls": 11,
-      "conf": 0.872,
+      "conf": 0.866,
       "display": "Place of birth",
       "id": "b5",
       "kind": "text",
       "label": "Birth_place_ru",
       "text": "ГОР. ХАБАРОВСК, ХАБАРОВСКИЙ КРАЙ",
-      "x1": 263,
-      "x2": 675,
+      "x1": 264,
+      "x2": 674,
       "y1": 638,
       "y2": 668
     },
     {
       "ambiguous": false,
       "cls": 6,
-      "conf": 0.88,
+      "conf": 0.891,
       "display": "Date of issue",
       "id": "b6",
       "kind": "text",
@@ -97,49 +97,49 @@
       "x1": 467,
       "x2": 598,
       "y1": 810,
-      "y2": 832
+      "y2": 833
     },
     {
       "ambiguous": false,
       "cls": 13,
-      "conf": 0.843,
+      "conf": 0.82,
       "display": "Issuing authority",
       "id": "b7",
       "kind": "text",
       "label": "Issue_organization_ru",
-      "text": "УФНС РОССИИ ПО ТЮМЕНСКОЙ ОБЛАСТИ",
+      "text": "УФНС РОССИИ П0 ТЮМЕНСКОЙ ОБЛАСТИ",
       "x1": 293,
       "x2": 744,
-      "y1": 866,
+      "y1": 865,
       "y2": 890
     },
     {
       "ambiguous": false,
       "cls": 20,
-      "conf": 0.878,
+      "conf": 0.865,
       "display": "Authority code",
       "id": "b8",
       "kind": "text",
       "label": "Issue_organisation_code",
       "text": "0002",
       "x1": 815,
-      "x2": 875,
-      "y1": 910,
+      "x2": 874,
+      "y1": 909,
       "y2": 931
     },
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.872,
+      "conf": 0.853,
       "display": "Document number",
       "id": "b9",
       "kind": "text",
       "label": "Licence_number",
       "text": "000228331190",
       "x1": 206,
-      "x2": 778,
+      "x2": 779,
       "y1": 1016,
-      "y2": 1047
+      "y2": 1046
     }
   ],
   "canvas": {
@@ -158,7 +158,7 @@
       "box_ids": [
         "b0"
       ],
-      "conf": 0.858,
+      "conf": 0.865,
       "display": "Last name",
       "name": "Last_name_ru",
       "script": "ru",
@@ -168,7 +168,7 @@
       "box_ids": [
         "b1"
       ],
-      "conf": 0.867,
+      "conf": 0.874,
       "display": "First name",
       "name": "First_name_ru",
       "script": "ru",
@@ -178,7 +178,7 @@
       "box_ids": [
         "b2"
       ],
-      "conf": 0.868,
+      "conf": 0.871,
       "display": "Middle name",
       "name": "Middle_name_ru",
       "script": "ru",
@@ -188,7 +188,7 @@
       "box_ids": [
         "b4"
       ],
-      "conf": 0.831,
+      "conf": 0.822,
       "display": "Sex",
       "name": "Sex_ru",
       "script": "ru",
@@ -198,7 +198,7 @@
       "box_ids": [
         "b3"
       ],
-      "conf": 0.886,
+      "conf": 0.885,
       "display": "Date of birth",
       "name": "Birth_date",
       "normalized": "21.05.2008",
@@ -209,7 +209,7 @@
       "box_ids": [
         "b5"
       ],
-      "conf": 0.872,
+      "conf": 0.866,
       "display": "Place of birth",
       "name": "Birth_place_ru",
       "script": "ru",
@@ -219,7 +219,7 @@
       "box_ids": [
         "b9"
       ],
-      "conf": 0.872,
+      "conf": 0.853,
       "display": "Document number",
       "name": "Licence_number",
       "script": "num",
@@ -229,7 +229,7 @@
       "box_ids": [
         "b6"
       ],
-      "conf": 0.88,
+      "conf": 0.891,
       "display": "Date of issue",
       "name": "Issue_date",
       "normalized": "11.05.2024",
@@ -240,17 +240,17 @@
       "box_ids": [
         "b7"
       ],
-      "conf": 0.843,
+      "conf": 0.82,
       "display": "Issuing authority",
       "name": "Issue_organization_ru",
       "script": "ru",
-      "value": "УФНС РОССИИ ПО ТЮМЕНСКОЙ ОБЛАСТИ"
+      "value": "УФНС РОССИИ П0 ТЮМЕНСКОЙ ОБЛАСТИ"
     },
     {
       "box_ids": [
         "b8"
       ],
-      "conf": 0.878,
+      "conf": 0.865,
       "display": "Authority code",
       "name": "Issue_organisation_code",
       "script": "num",
@@ -263,7 +263,7 @@
     "First_name_ru": "ВАЛЕРИЯ",
     "Issue_date": "11.05.2024",
     "Issue_organisation_code": "0002",
-    "Issue_organization_ru": "УФНС РОССИИ ПО ТЮМЕНСКОЙ ОБЛАСТИ",
+    "Issue_organization_ru": "УФНС РОССИИ П0 ТЮМЕНСКОЙ ОБЛАСТИ",
     "Last_name_ru": "ТАРАСОВА",
     "Licence_number": "000228331190",
     "Middle_name_ru": "СТЕПАНОВНА",
@@ -278,19 +278,19 @@
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.056,
-    "_deskew": 0.0251,
-    "_doc_detector": 0.1543,
-    "_doctype_angle": 0.0108,
-    "_document_detector": 0.0498,
-    "_fields_detector": 0.1441,
-    "_glare": 0.0899,
-    "_lcd_spoofing": 0.0118,
-    "_ocr": 0.474,
-    "_print_spoofing": 0.0393,
-    "_quality_and_borders": 0.1561,
+    "_blur": 0.0517,
+    "_deskew": 0.0181,
+    "_doc_detector": 0.0994,
+    "_doctype_angle": 0.0066,
+    "_document_detector": 0.0393,
+    "_fields_detector": 0.0934,
+    "_glare": 0.0447,
+    "_lcd_spoofing": 0.0096,
+    "_ocr": 0.2746,
+    "_print_spoofing": 0.0095,
+    "_quality_and_borders": 0.1013,
     "_register_pages": 0.0,
-    "_split_words": 0.014,
-    "total": 0.8739
+    "_split_words": 0.0053,
+    "total": 0.5386
   }
 }

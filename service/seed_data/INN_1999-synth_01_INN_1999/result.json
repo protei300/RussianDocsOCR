@@ -18,10 +18,10 @@
    "display": "Last name",
    "kind": "text",
    "x1": 224,
-   "y1": 348,
+   "y1": 349,
    "x2": 391,
    "y2": 376,
-   "conf": 0.88,
+   "conf": 0.854,
    "cls": 1,
    "text": "СЕМЁНОВА",
    "ambiguous": false
@@ -31,11 +31,11 @@
    "label": "First_name_ru",
    "display": "First name",
    "kind": "text",
-   "x1": 389,
+   "x1": 388,
    "y1": 354,
    "x2": 539,
-   "y2": 380,
-   "conf": 0.873,
+   "y2": 381,
+   "conf": 0.874,
    "cls": 2,
    "text": "НАДЕЖДА",
    "ambiguous": false
@@ -45,10 +45,10 @@
    "label": "Middle_name_ru",
    "display": "Middle name",
    "kind": "text",
-   "x1": 537,
-   "y1": 355,
+   "x1": 538,
+   "y1": 354,
    "x2": 725,
-   "y2": 375,
+   "y2": 376,
    "conf": 0.889,
    "cls": 17,
    "text": "НИКИТИЧНА",
@@ -59,11 +59,11 @@
    "label": "Sex_ru",
    "display": "Sex",
    "kind": "text",
-   "x1": 104,
+   "x1": 105,
    "y1": 405,
    "x2": 242,
-   "y2": 431,
-   "conf": 0.897,
+   "y2": 432,
+   "conf": 0.881,
    "cls": 18,
    "text": "Ж",
    "ambiguous": false
@@ -73,11 +73,11 @@
    "label": "Birth_date",
    "display": "Date of birth",
    "kind": "text",
-   "x1": 220,
+   "x1": 219,
    "y1": 458,
-   "x2": 341,
+   "x2": 342,
    "y2": 478,
-   "conf": 0.9,
+   "conf": 0.877,
    "cls": 10,
    "text": "04.07.1978",
    "ambiguous": false
@@ -88,10 +88,10 @@
    "display": "Place of birth",
    "kind": "text",
    "x1": 207,
-   "y1": 515,
-   "x2": 646,
-   "y2": 546,
-   "conf": 0.859,
+   "y1": 514,
+   "x2": 645,
+   "y2": 547,
+   "conf": 0.867,
    "cls": 11,
    "text": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
    "ambiguous": false
@@ -103,9 +103,9 @@
    "kind": "text",
    "x1": 578,
    "y1": 579,
-   "x2": 699,
+   "x2": 700,
    "y2": 598,
-   "conf": 0.882,
+   "conf": 0.877,
    "cls": 6,
    "text": "05.03.1999",
    "ambiguous": false
@@ -115,14 +115,14 @@
    "label": "Issue_organization_ru",
    "display": "Issuing authority",
    "kind": "text",
-   "x1": 90,
-   "y1": 626,
-   "x2": 602,
+   "x1": 88,
+   "y1": 627,
+   "x2": 603,
    "y2": 655,
-   "conf": 0.828,
+   "conf": 0.843,
    "cls": 13,
-   "text": null,
-   "ambiguous": true
+   "text": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
+   "ambiguous": false
   },
   {
    "id": "b8",
@@ -131,9 +131,9 @@
    "kind": "text",
    "x1": 716,
    "y1": 647,
-   "x2": 835,
+   "x2": 836,
    "y2": 668,
-   "conf": 0.873,
+   "conf": 0.857,
    "cls": 20,
    "text": "0039",
    "ambiguous": false
@@ -147,10 +147,10 @@
    "y1": 673,
    "x2": 360,
    "y2": 693,
-   "conf": 0.846,
+   "conf": 0.833,
    "cls": 13,
-   "text": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
-   "ambiguous": false
+   "text": null,
+   "ambiguous": true
   },
   {
    "id": "b10",
@@ -161,7 +161,7 @@
    "y1": 755,
    "x2": 792,
    "y2": 776,
-   "conf": 0.862,
+   "conf": 0.858,
    "cls": 5,
    "text": "003994901694",
    "ambiguous": false
@@ -173,7 +173,7 @@
    "display": "Last name",
    "value": "СЕМЁНОВА",
    "script": "ru",
-   "conf": 0.88,
+   "conf": 0.854,
    "box_ids": [
     "b0"
    ]
@@ -183,7 +183,7 @@
    "display": "First name",
    "value": "НАДЕЖДА",
    "script": "ru",
-   "conf": 0.873,
+   "conf": 0.874,
    "box_ids": [
     "b1"
    ]
@@ -203,7 +203,7 @@
    "display": "Sex",
    "value": "Ж",
    "script": "ru",
-   "conf": 0.897,
+   "conf": 0.881,
    "box_ids": [
     "b3"
    ]
@@ -213,7 +213,7 @@
    "display": "Date of birth",
    "value": "04.07.1978",
    "script": "num",
-   "conf": 0.9,
+   "conf": 0.877,
    "box_ids": [
     "b4"
    ],
@@ -224,7 +224,7 @@
    "display": "Place of birth",
    "value": "ГОР. БАРНАУЛ, АЛТАЙСКИЙ КРАЙ",
    "script": "ru",
-   "conf": 0.859,
+   "conf": 0.867,
    "box_ids": [
     "b5"
    ]
@@ -234,7 +234,7 @@
    "display": "Document number",
    "value": "003994901694",
    "script": "num",
-   "conf": 0.862,
+   "conf": 0.858,
    "box_ids": [
     "b10"
    ]
@@ -244,7 +244,7 @@
    "display": "Date of issue",
    "value": "05.03.1999",
    "script": "num",
-   "conf": 0.882,
+   "conf": 0.877,
    "box_ids": [
     "b6"
    ],
@@ -255,7 +255,7 @@
    "display": "Issuing authority",
    "value": "МЕЖРАЙОННОЙ ИМНС РОССИИ 10 ПО ПРИМОРСКОМУ КРАЮ",
    "script": "ru",
-   "conf": 0.846,
+   "conf": 0.843,
    "box_ids": [
     "b7",
     "b9"
@@ -266,7 +266,7 @@
    "display": "Authority code",
    "value": "0039",
    "script": "num",
-   "conf": 0.873,
+   "conf": 0.857,
    "box_ids": [
     "b8"
    ]
@@ -285,27 +285,27 @@
   "Licence_number": "003994901694"
  },
  "quality": {
-  "DocConf": 1.0,
+  "DocConf": 0.99,
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "FAKE",
   "LCDSpoofing": "FAKE"
  },
  "timings": {
-  "_document_detector": 0.0244,
-  "_doctype_angle": 0.0077,
-  "_quality_and_borders": 0.1099,
-  "_glare": 0.0651,
-  "_blur": 0.0662,
-  "_print_spoofing": 0.0666,
-  "_lcd_spoofing": 0.0666,
-  "_doc_detector": 0.1083,
+  "_document_detector": 0.0273,
+  "_doctype_angle": 0.01,
+  "_quality_and_borders": 0.1174,
+  "_glare": 0.0609,
+  "_blur": 0.0668,
+  "_print_spoofing": 0.0667,
+  "_lcd_spoofing": 0.0634,
+  "_doc_detector": 0.1138,
   "_register_pages": 0.0,
-  "_deskew": 0.0152,
-  "_fields_detector": 0.0462,
+  "_deskew": 0.0167,
+  "_fields_detector": 0.0476,
   "_split_words": 0.0013,
-  "_ocr": 0.32,
-  "total": 0.5247
+  "_ocr": 0.3853,
+  "total": 0.6056
  },
  "address": null,
  "quality_gate": {
@@ -316,7 +316,7 @@
   "metrics": {
    "doc_min_side": 1156.9,
    "doc_max_side": 1434.6,
-   "doc_conf": 1.0,
+   "doc_conf": 0.99,
    "blur_source": "quality_net",
    "qn_blur_risk": 0.0096,
    "qn_blur_p90": 0.0364,

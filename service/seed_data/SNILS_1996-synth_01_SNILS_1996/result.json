@@ -17,11 +17,11 @@
    "label": "Licence_number",
    "display": "Document number",
    "kind": "text",
-   "x1": 583,
+   "x1": 582,
    "y1": 210,
-   "x2": 841,
-   "y2": 260,
-   "conf": 0.908,
+   "x2": 843,
+   "y2": 261,
+   "conf": 0.89,
    "cls": 5,
    "text": "067-038-480 65",
    "ambiguous": false
@@ -33,9 +33,9 @@
    "kind": "text",
    "x1": 163,
    "y1": 254,
-   "x2": 327,
+   "x2": 326,
    "y2": 292,
-   "conf": 0.892,
+   "conf": 0.86,
    "cls": 1,
    "text": "ЛУГОВАЯ",
    "ambiguous": false
@@ -46,10 +46,10 @@
    "display": "First name",
    "kind": "text",
    "x1": 162,
-   "y1": 292,
-   "x2": 341,
-   "y2": 329,
-   "conf": 0.892,
+   "y1": 293,
+   "x2": 340,
+   "y2": 328,
+   "conf": 0.873,
    "cls": 2,
    "text": "АНТОНИНА",
    "ambiguous": false
@@ -59,11 +59,11 @@
    "label": "Middle_name_ru",
    "display": "Middle name",
    "kind": "text",
-   "x1": 165,
-   "y1": 327,
-   "x2": 360,
-   "y2": 371,
-   "conf": 0.872,
+   "x1": 163,
+   "y1": 328,
+   "x2": 362,
+   "y2": 370,
+   "conf": 0.87,
    "cls": 17,
    "text": "ПЕТРОВНА",
    "ambiguous": false
@@ -73,11 +73,11 @@
    "label": "Birth_date",
    "display": "Date of birth",
    "kind": "text",
-   "x1": 394,
-   "y1": 384,
-   "x2": 692,
+   "x1": 395,
+   "y1": 383,
+   "x2": 693,
    "y2": 422,
-   "conf": 0.876,
+   "conf": 0.867,
    "cls": 10,
    "text": "12 ФЕВРАЛЯ 1945 ГОДА",
    "ambiguous": false
@@ -89,9 +89,9 @@
    "kind": "text",
    "x1": 167,
    "y1": 431,
-   "x2": 460,
-   "y2": 480,
-   "conf": 0.886,
+   "x2": 461,
+   "y2": 477,
+   "conf": 0.852,
    "cls": 11,
    "text": "ГОР. СВЕРДЛОВСК СВЕРДЛОВСКАЯ ОБЛАСТЬ",
    "ambiguous": false
@@ -103,9 +103,9 @@
    "kind": "text",
    "x1": 160,
    "y1": 471,
-   "x2": 566,
-   "y2": 523,
-   "conf": 0.861,
+   "x2": 568,
+   "y2": 522,
+   "conf": 0.832,
    "cls": 11,
    "text": null,
    "ambiguous": true
@@ -115,11 +115,11 @@
    "label": "Sex_ru",
    "display": "Sex",
    "kind": "text",
-   "x1": 160,
+   "x1": 159,
    "y1": 576,
-   "x2": 294,
-   "y2": 617,
-   "conf": 0.877,
+   "x2": 295,
+   "y2": 616,
+   "conf": 0.854,
    "cls": 18,
    "text": "Ж",
    "ambiguous": false
@@ -129,11 +129,11 @@
    "label": "Issue_date",
    "display": "Date of issue",
    "kind": "text",
-   "x1": 353,
-   "y1": 622,
-   "x2": 661,
+   "x1": 352,
+   "y1": 623,
+   "x2": 662,
    "y2": 666,
-   "conf": 0.897,
+   "conf": 0.89,
    "cls": 6,
    "text": "22 ДЕКАБРЯ 1999 ГОДА",
    "ambiguous": false
@@ -145,7 +145,7 @@
    "display": "Last name",
    "value": "ЛУГОВАЯ",
    "script": "ru",
-   "conf": 0.892,
+   "conf": 0.86,
    "box_ids": [
     "b1"
    ]
@@ -155,7 +155,7 @@
    "display": "First name",
    "value": "АНТОНИНА",
    "script": "ru",
-   "conf": 0.892,
+   "conf": 0.873,
    "box_ids": [
     "b2"
    ]
@@ -165,7 +165,7 @@
    "display": "Middle name",
    "value": "ПЕТРОВНА",
    "script": "ru",
-   "conf": 0.872,
+   "conf": 0.87,
    "box_ids": [
     "b3"
    ]
@@ -175,7 +175,7 @@
    "display": "Sex",
    "value": "Ж",
    "script": "ru",
-   "conf": 0.877,
+   "conf": 0.854,
    "box_ids": [
     "b7"
    ]
@@ -185,7 +185,7 @@
    "display": "Date of birth",
    "value": "12 ФЕВРАЛЯ 1945 ГОДА",
    "script": "num",
-   "conf": 0.876,
+   "conf": 0.867,
    "box_ids": [
     "b4"
    ],
@@ -196,7 +196,7 @@
    "display": "Place of birth",
    "value": "ГОР. СВЕРДЛОВСК СВЕРДЛОВСКАЯ ОБЛАСТЬ",
    "script": "ru",
-   "conf": 0.886,
+   "conf": 0.852,
    "box_ids": [
     "b5",
     "b6"
@@ -207,7 +207,7 @@
    "display": "Document number",
    "value": "067-038-480 65",
    "script": "num",
-   "conf": 0.908,
+   "conf": 0.89,
    "box_ids": [
     "b0"
    ]
@@ -217,7 +217,7 @@
    "display": "Date of issue",
    "value": "22 ДЕКАБРЯ 1999 ГОДА",
    "script": "num",
-   "conf": 0.897,
+   "conf": 0.89,
    "box_ids": [
     "b8"
    ],
@@ -235,27 +235,27 @@
   "Issue_date": "22 ДЕКАБРЯ 1999 ГОДА"
  },
  "quality": {
-  "DocConf": 0.97,
+  "DocConf": 0.91,
   "Glare": "good",
   "Blur": "good",
   "PrintSpoofing": "FAKE",
   "LCDSpoofing": "FAKE"
  },
  "timings": {
-  "_document_detector": 0.0231,
-  "_doctype_angle": 0.006,
-  "_quality_and_borders": 0.0981,
-  "_glare": 0.0653,
-  "_blur": 0.0664,
+  "_document_detector": 0.0233,
+  "_doctype_angle": 0.0055,
+  "_quality_and_borders": 0.0985,
+  "_glare": 0.0659,
+  "_blur": 0.0652,
   "_print_spoofing": 0.0647,
-  "_lcd_spoofing": 0.0654,
-  "_doc_detector": 0.0964,
+  "_lcd_spoofing": 0.0651,
+  "_doc_detector": 0.0969,
   "_register_pages": 0.0,
-  "_deskew": 0.0115,
-  "_fields_detector": 0.0441,
-  "_split_words": 0.001,
-  "_ocr": 0.2017,
-  "total": 0.3855
+  "_deskew": 0.0112,
+  "_fields_detector": 0.0452,
+  "_split_words": 0.0019,
+  "_ocr": 0.1748,
+  "total": 0.3604
  },
  "address": null,
  "quality_gate": {
@@ -266,7 +266,7 @@
   "metrics": {
    "doc_min_side": 707.0,
    "doc_max_side": 960.0,
-   "doc_conf": 0.97,
+   "doc_conf": 0.91,
    "blur_source": "quality_net",
    "qn_blur_risk": 0.0001,
    "qn_blur_p90": 0.0033,

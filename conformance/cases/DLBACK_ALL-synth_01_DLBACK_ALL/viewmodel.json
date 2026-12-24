@@ -4,16 +4,16 @@
     {
       "ambiguous": false,
       "cls": 5,
-      "conf": 0.849,
+      "conf": 0.616,
       "display": "Document number",
       "id": "b0",
       "kind": "text",
       "label": "Licence_number",
       "text": null,
-      "x1": 676,
-      "x2": 1238,
-      "y1": 787,
-      "y2": 864
+      "x1": 620,
+      "x2": 756,
+      "y1": 190,
+      "y2": 213
     }
   ],
   "canvas": {
@@ -31,25 +31,25 @@
   "ocr": {},
   "quality": {
     "Blur": "bad",
-    "DocConf": 0.99,
+    "DocConf": 0.98,
     "Glare": "good",
     "LCDSpoofing": "FAKE",
     "PrintSpoofing": "FAKE"
   },
   "recognised": true,
   "timings": {
-    "_blur": 0.0514,
+    "_blur": 0.0682,
     "_deskew": 0.0136,
-    "_doc_detector": 0.116,
-    "_doctype_angle": 0.029,
-    "_document_detector": 0.0438,
-    "_fields_detector": 0.0993,
-    "_glare": 0.0479,
-    "_lcd_spoofing": 0.0212,
-    "_print_spoofing": 0.0072,
-    "_quality_and_borders": 0.1205,
+    "_doc_detector": 0.1123,
+    "_doctype_angle": 0.006,
+    "_document_detector": 0.0449,
+    "_fields_detector": 0.087,
+    "_glare": 0.0499,
+    "_lcd_spoofing": 0.0122,
+    "_print_spoofing": 0.0111,
+    "_quality_and_borders": 0.1147,
     "_register_pages": 0.0,
-    "_split_words": 0.0,
-    "total": 0.3062
+    "_split_words": 0.0001,
+    "total": 0.2663
   }
 }

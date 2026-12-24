@@ -1,7 +1,7 @@
 {
-  "DocConf": 0.66,
+  "DocConf": 0.77,
   "Glare": "good",
   "Blur": "good",
-  "PrintSpoofing": "FAKE",
+  "PrintSpoofing": "REAL",
   "LCDSpoofing": "REAL"
 }

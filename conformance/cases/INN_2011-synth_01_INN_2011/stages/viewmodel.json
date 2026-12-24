@@ -21,7 +21,7 @@
       "y1": 486,
       "x2": 425,
       "y2": 516,
-      "conf": 0.88,
+      "conf": 0.879,
       "cls": 1,
       "text": "ЛУГОВОЙ",
       "ambiguous": false
@@ -31,11 +31,11 @@
       "label": "First_name_ru",
       "display": "First name",
       "kind": "text",
-      "x1": 429,
+      "x1": 428,
       "y1": 487,
-      "x2": 527,
+      "x2": 526,
       "y2": 518,
-      "conf": 0.875,
+      "conf": 0.866,
       "cls": 2,
       "text": "ДАНИИЛ",
       "ambiguous": false
@@ -45,11 +45,11 @@
       "label": "Middle_name_ru",
       "display": "Middle name",
       "kind": "text",
-      "x1": 526,
+      "x1": 527,
       "y1": 489,
       "x2": 678,
-      "y2": 513,
-      "conf": 0.879,
+      "y2": 514,
+      "conf": 0.874,
       "cls": 17,
       "text": "АЛЕКСЕЕВИЧ",
       "ambiguous": false
@@ -59,11 +59,11 @@
       "label": "Sex_ru",
       "display": "Sex",
       "kind": "text",
-      "x1": 171,
+      "x1": 170,
       "y1": 557,
-      "x2": 223,
-      "y2": 577,
-      "conf": 0.834,
+      "x2": 224,
+      "y2": 578,
+      "conf": 0.829,
       "cls": 18,
       "text": "М",
       "ambiguous": false
@@ -73,11 +73,11 @@
       "label": "Birth_date",
       "display": "Date of birth",
       "kind": "text",
-      "x1": 671,
-      "y1": 558,
+      "x1": 672,
+      "y1": 557,
       "x2": 842,
-      "y2": 585,
-      "conf": 0.881,
+      "y2": 586,
+      "conf": 0.882,
       "cls": 10,
       "text": "6 ЯНВАРЯ 1951 Г.",
       "ambiguous": false
@@ -87,11 +87,11 @@
       "label": "Birth_place_ru",
       "display": "Place of birth",
       "kind": "text",
-      "x1": 254,
+      "x1": 255,
       "y1": 612,
-      "x2": 552,
+      "x2": 553,
       "y2": 639,
-      "conf": 0.86,
+      "conf": 0.877,
       "cls": 11,
       "text": "ГОР. САМАРА САМАРСКАЯ ОБЛАСТЬ",
       "ambiguous": false
@@ -101,11 +101,11 @@
       "label": "Issue_date",
       "display": "Date of issue",
       "kind": "text",
-      "x1": 272,
+      "x1": 271,
       "y1": 777,
       "x2": 438,
       "y2": 798,
-      "conf": 0.866,
+      "conf": 0.862,
       "cls": 6,
       "text": "29 ИЮЛЯ 2009 Г.",
       "ambiguous": false
@@ -115,11 +115,11 @@
       "label": "Licence_number",
       "display": "Document number",
       "kind": "text",
-      "x1": 538,
-      "y1": 783,
-      "x2": 807,
-      "y2": 801,
-      "conf": 0.829,
+      "x1": 537,
+      "y1": 782,
+      "x2": 808,
+      "y2": 802,
+      "conf": 0.813,
       "cls": 5,
       "text": "000357742777",
       "ambiguous": false
@@ -131,7 +131,7 @@
       "display": "Last name",
       "value": "ЛУГОВОЙ",
       "script": "ru",
-      "conf": 0.88,
+      "conf": 0.879,
       "box_ids": [
         "b0"
       ]
@@ -141,7 +141,7 @@
       "display": "First name",
       "value": "ДАНИИЛ",
       "script": "ru",
-      "conf": 0.875,
+      "conf": 0.866,
       "box_ids": [
         "b1"
       ]
@@ -151,7 +151,7 @@
       "display": "Middle name",
       "value": "АЛЕКСЕЕВИЧ",
       "script": "ru",
-      "conf": 0.879,
+      "conf": 0.874,
       "box_ids": [
         "b2"
       ]
@@ -161,7 +161,7 @@
       "display": "Sex",
       "value": "М",
       "script": "ru",
-      "conf": 0.834,
+      "conf": 0.829,
       "box_ids": [
         "b3"
       ]
@@ -171,7 +171,7 @@
       "display": "Date of birth",
       "value": "6 ЯНВАРЯ 1951 Г.",
       "script": "num",
-      "conf": 0.881,
+      "conf": 0.882,
       "box_ids": [
         "b4"
       ],
@@ -182,7 +182,7 @@
       "display": "Place of birth",
       "value": "ГОР. САМАРА САМАРСКАЯ ОБЛАСТЬ",
       "script": "ru",
-      "conf": 0.86,
+      "conf": 0.877,
       "box_ids": [
         "b5"
       ]
@@ -192,7 +192,7 @@
       "display": "Document number",
       "value": "000357742777",
       "script": "num",
-      "conf": 0.829,
+      "conf": 0.813,
       "box_ids": [
         "b7"
       ]
@@ -202,7 +202,7 @@
       "display": "Date of issue",
       "value": "29 ИЮЛЯ 2009 Г.",
       "script": "num",
-      "conf": 0.866,
+      "conf": 0.862,
       "box_ids": [
         "b6"
       ],
@@ -220,27 +220,27 @@
     "Licence_number": "000357742777"
   },
   "quality": {
-    "DocConf": 0.97,
+    "DocConf": 0.98,
     "Glare": "good",
     "Blur": "good",
     "PrintSpoofing": "FAKE",
     "LCDSpoofing": "REAL"
   },
   "timings": {
-    "_document_detector": 0.0619,
-    "_doctype_angle": 0.009,
-    "_quality_and_borders": 0.1415,
-    "_glare": 0.0743,
-    "_blur": 0.0718,
-    "_print_spoofing": 0.0178,
-    "_lcd_spoofing": 0.0171,
-    "_doc_detector": 0.1396,
+    "_document_detector": 0.0488,
+    "_doctype_angle": 0.0084,
+    "_quality_and_borders": 0.1214,
+    "_glare": 0.0625,
+    "_blur": 0.0556,
+    "_print_spoofing": 0.0082,
+    "_lcd_spoofing": 0.0095,
+    "_doc_detector": 0.1104,
     "_register_pages": 0.0,
-    "_deskew": 0.0165,
-    "_fields_detector": 0.1207,
-    "_split_words": 0.0061,
-    "_ocr": 0.2369,
-    "total": 0.5926
+    "_deskew": 0.0161,
+    "_fields_detector": 0.0968,
+    "_split_words": 0.0051,
+    "_ocr": 0.1884,
+    "total": 0.485
   },
   "address": null
 }
