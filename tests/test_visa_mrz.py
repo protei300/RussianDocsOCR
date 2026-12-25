@@ -169,6 +169,29 @@ def test_a_part_with_a_failed_digit_is_no_reference():
     assert verdicts['Licence_number']['status'] == VERIFIED
 
 
+def test_a_repaired_name_is_noted_not_refuted():
+    misread = VISA.replace('OBRAZEC<<IM8', '0BRAZEC<<1M8')
+    zone = field_checks(dict(PAGE, MRZ=misread), 'VISARUS_ALL', today=TODAY)['MRZ']
+    assert zone['status'] == UNCHECKED
+    assert zone['checks'] == [{'id': 'VISA-1', 'kind': 'refuting', 'result': 'ok'}]
+    assert [note['id'] for note in zone['notes']] == ['VISA-1']
+    # The zone as read is still reported as failed.
+    assert not validate(dict(PAGE, MRZ=misread), today=TODAY)['mrz_checksum']['ok']
+    assert field_checks(PAGE, 'VISARUS_ALL', today=TODAY)['MRZ']['notes'] == []
+
+
+@pytest.mark.parametrize('zone', [
+    # The replacement does not satisfy the digit.
+    VISA.replace('OBRAZEC<<IM8', '0BRAZEK<<1M8'),
+    # The name is repaired, but line 2 has an error of its own.
+    VISA.replace('OBRAZEC<<IM8', '0BRAZEC<<1M8').replace('D2P0000002', 'D2P0000012'),
+])
+def test_a_repair_does_not_excuse_other_errors(zone):
+    entry = field_checks(dict(PAGE, MRZ=zone), 'VISARUS_ALL', today=TODAY)['MRZ']
+    assert entry['status'] == MISMATCH
+    assert entry['notes'] == []
+
+
 def test_two_digit_years_of_the_24_series():
     page = dict(PAGE, Stay_from='24.05.25', Stay_to='24.12.25')
     verdicts = field_checks(page, 'VISARUS_ALL', today=TODAY)

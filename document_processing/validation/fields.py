@@ -395,8 +395,15 @@ def _check_visa(v: _Verdicts, today: date):
     checked = validate_visa_mrz(mrz_text, today=today)
     # The nationality and the sex have no digit, so for the zone as a whole
     # the digits can refute but not confirm - as MRZ-1 for the passports.
-    v.add('MRZ', 'VISA-1', REFUTING, checked['ok'])
     digits_ok = checked['checks']
+    # A name area that passes its digit once 0/1 are read as O/I is a proven
+    # reading, not a doubt about the document: noted, not refuted.
+    repaired = checked.get('name_repaired', False) and all(
+        verdict == OK for part, verdict in digits_ok.items() if part != 'name')
+    v.add('MRZ', 'VISA-1', REFUTING, checked['ok'] or repaired)
+    if repaired:
+        v.note(('MRZ',), 'VISA-1',
+               'name area read with 0/1 for O/I; its check digit holds after the replacement')
     for name, (agrees, reference, part) in page_agreement(checked.get('fields') or {},
                                                           v.ocr).items():
         # A part whose own digit failed is no reference for the page.
